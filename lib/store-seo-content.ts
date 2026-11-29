@@ -1,6 +1,7 @@
 export type StoreSeoContent = {
   title: string;
   description: string;
+  h1?: string;
   intro: string;
   sections: { heading: string; body: string; bullets?: string[] }[];
   faq: { question: string; answer: string }[];
@@ -9,12 +10,23 @@ export type StoreSeoContent = {
 
 const CONTENT: Record<string, StoreSeoContent> = {
   power: {
-    title: "POWER tilbud, butik og kategorier 2026 | TilbudJagt.dk",
+    title: "POWER åbningstider, butikker og tilbud | TilbudJagt.dk",
     description:
-      "Se POWER butiksinfo, kategorier og hvordan du finder aktuelle tilbud på TV, hvidevarer og elektronik. Tjek altid prisen hos POWER.",
+      "Se POWER-butikker, åbningstider og aktuelle tilbud. Find adresser i Horsens og Aalborg, og tjek priser direkte hos POWER.",
+    h1: "POWER – åbningstider, butikker og tilbud",
     intro:
-      "POWER er en dansk elektronikkæde med både fysiske butikker og webshop. Sortimentet spænder fra TV og hvidevarer til computere, mobiltelefoner og forbrugerelektronik. På denne side samler vi den praktiske butiksinfo, så du hurtigere kan vurdere, om POWER er det rigtige sted at købe.",
+      "POWER er en dansk elektronikkæde med både fysiske butikker og webshop. Sortimentet spænder fra TV og hvidevarer til computere, mobiltelefoner og forbrugerelektronik. På denne side finder du adresser og åbningstider for POWER i Horsens og Aalborg, praktisk butiksinfo og links til aktuelle tilbud.",
     sections: [
+      {
+        heading: "POWER åbningstider og butikker",
+        body:
+          "POWER har butikker i hele Danmark. Den enkelte butik kan have særlige åbningstider på helligdage, i ferier og på kampagnedage, så tjek altid den konkrete butik på POWERs officielle butiksfinder, før du tager af sted. På de undersøgte butikssider i november 2026 var de typiske tider mandag–torsdag 10–20, fredag 10–18 og lørdag–søndag 10–20. Black Friday havde særlige tider.",
+        bullets: [
+          "POWER Horsens: Grønlandsvej 3C, 8700 Horsens. Se aktuel åbningstid på POWERs butiksside for Horsens.",
+          "POWER Aalborg: Løven 25, 9200 Aalborg SV. Se aktuel åbningstid på POWERs butiksside for Aalborg.",
+          "Alle butikker og åbningstider: power.dk/find-power-butik.",
+        ],
+      },
       {
         heading: "Hvad finder du hos POWER?",
         body:
@@ -39,6 +51,26 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
     faq: [
       {
+        question: "Hvornår åbner POWER?",
+        answer:
+          "Det afhænger af butikken og dagen. I november 2026 viste POWERs butikssider typisk 10–20 mandag–torsdag, 10–18 fredag og 10–20 lørdag–søndag. På Black Friday og andre kampagnedage kan tiderne være anderledes. Tjek den konkrete butik på power.dk, før du tager af sted.",
+      },
+      {
+        question: "Hvor ligger POWER i Horsens?",
+        answer:
+          "POWER Horsens ligger på Grønlandsvej 3C, 8700 Horsens. Du kan se den aktuelle åbningstid og vejbeskrivelse på POWERs butiksside for Horsens.",
+      },
+      {
+        question: "Hvor ligger POWER i Aalborg?",
+        answer:
+          "POWER Aalborg ligger på Løven 25, 9200 Aalborg SV. Tjek POWERs butiksside for Aalborg for aktuelle åbningstider og parkeringsforhold.",
+      },
+      {
+        question: "Har POWER tilbud i dag?",
+        answer:
+          "POWERs tilbud skifter ofte, og vi viser ikke priser uden et godkendt feed. Tjek POWERs egen webshop eller butikkens aktuelle kampagneside for dagens priser. På TilbudJagt kan du sammenligne andre elektronikbutikker, indtil der kommer et godkendt POWER-feed.",
+      },
+      {
         question: "Har POWER et officielt affiliate-program?",
         answer:
           "Vi har ikke fundet et offentligt, aktivt affiliate-program for power.dk, som en dansk indholdsside kan tilmelde sig. Derfor bruger vi et almindeligt link uden provision, indtil en godkendt aftale foreligger.",
@@ -55,10 +87,23 @@ const CONTENT: Record<string, StoreSeoContent> = {
       },
     ],
     related: [
+      { label: "Alle butikker", href: "/butikker" },
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
       { label: "Høretelefoner og headsets", href: "/tilbud/hoereboen" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "Gucca.dk", href: "/butikker/gucca" },
+      {
+        label: "POWER Horsens",
+        href: "https://www.power.dk/butik/power-horsens/s-3820/",
+      },
+      {
+        label: "POWER Aalborg",
+        href: "https://www.power.dk/butik/power-aalborg/s-3807/",
+      },
+      {
+        label: "POWERs butiksfinder",
+        href: "https://www.power.dk/find-power-butik/",
+      },
     ],
   },
   loevbjerg: {

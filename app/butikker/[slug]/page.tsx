@@ -118,7 +118,7 @@ export default async function StorePage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
       )}
-      <StoreDetail store={store}>
+      <StoreDetail store={store} heading={seo?.h1}>
         {seo && (
           <StoreSeoContent
             storeName={store.name}

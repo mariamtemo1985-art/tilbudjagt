@@ -180,11 +180,13 @@ export default function StoreDetail({
   store,
   initialLang = "da",
   forcedLang = false,
+  heading,
   children,
 }: {
   store: Store;
   initialLang?: Language;
   forcedLang?: boolean;
+  heading?: string;
   children?: ReactNode;
 }) {
   const [lang, setLang] = useState<Language>(initialLang);
@@ -258,7 +260,7 @@ export default function StoreDetail({
             <span className="eyebrow muted">
               {getStoreCategoryLabel(store, lang)}
             </span>
-            <h1>{store.name}</h1>
+            <h1>{heading ?? store.name}</h1>
             <p>{store.description[lang]}</p>
             <span
               className={

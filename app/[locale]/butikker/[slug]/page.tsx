@@ -137,7 +137,7 @@ export default async function LocalizedStorePage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
       )}
-      <StoreDetail store={store} initialLang={lang} forcedLang>
+      <StoreDetail store={store} initialLang={lang} forcedLang heading={seo?.h1}>
         {seo && (
           <StoreSeoContent
             storeName={store.name}
