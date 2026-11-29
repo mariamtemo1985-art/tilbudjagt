@@ -27,7 +27,6 @@ export default function CopyCode({ code, lang = "da" }: { code: string; lang?: "
       type="button"
       className={`code-copy${copied ? " is-copied" : ""}`}
       onClick={copy}
-      aria-label={labels.aria(code)}
     >
       <code>{code}</code>
       <span>{copied ? labels.copied : labels.copy}</span>
