@@ -236,7 +236,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
                 href={deal.url}
                 target="_blank"
                 rel="sponsored nofollow noopener"
-                aria-label={`${t.seeDeal}: ${deal.title} – ${deal.store}`}
+                aria-label={`${t.seeDeal}: ${deal.title} – ${deal.store} -${deal.discount}%`}
               >
                 <img src={deal.image} alt="" loading="lazy" width={640} height={640} />
                 <span className="deal-badge">-{deal.discount}%</span>
