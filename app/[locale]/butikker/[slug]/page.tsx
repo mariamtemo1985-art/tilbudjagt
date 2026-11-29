@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import StoreDetail from "@/app/butikker/[slug]/store-detail";
 import StoreSeoContent from "@/components/store-seo-content";
 import { STORES, getStore } from "@/lib/stores";
+import { getStoreSeoContentAr } from "@/lib/store-seo-content-ar";
 import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
 import {
   LOCALIZED_LOCALES,
@@ -32,7 +33,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!isLocalizedLocale(locale)) return {};
   const store = getStore(slug);
   if (!store) return { title: locale === "ar" ? "المتجر غير موجود" : "Store not found" };
-  const seo = locale === "en" ? getStoreSeoContentEn(store.slug) : undefined;
+  const seo =
+    locale === "en"
+      ? getStoreSeoContentEn(store.slug)
+      : getStoreSeoContentAr(store.slug);
   const title = seo?.title ?? storeTitle(store.name, locale);
   const description = seo?.description ?? store.description[locale];
   const url = localeUrl(locale, `/butikker/${store.slug}`);
@@ -68,7 +72,10 @@ export default async function LocalizedStorePage({ params }: PageProps) {
   if (!store) notFound();
   const lang = locale as Locale;
   const url = localeUrl(lang, `/butikker/${store.slug}`);
-  const seo = lang === "en" ? getStoreSeoContentEn(store.slug) : undefined;
+  const seo =
+    lang === "en"
+      ? getStoreSeoContentEn(store.slug)
+      : getStoreSeoContentAr(store.slug);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -143,7 +150,7 @@ export default async function LocalizedStorePage({ params }: PageProps) {
             storeName={store.name}
             slug={store.slug}
             content={seo}
-            lang="en"
+            lang={lang}
           />
         )}
       </StoreDetail>

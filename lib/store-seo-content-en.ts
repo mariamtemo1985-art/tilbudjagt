@@ -325,6 +325,364 @@ const CONTENT: Record<string, StoreSeoContent> = {
       { label: "Guides", href: "/en/guides" },
     ],
   },
+  power: {
+    title: "POWER opening hours, stores and deals 2026 | TilbudJagt.dk",
+    description:
+      "See POWER stores and opening hours in Horsens and Aalborg, plus practical store information and links to current deals at POWER.",
+    h1: "POWER – opening hours, stores and deals",
+    intro:
+      "POWER is a Danish electronics chain with physical stores and an online shop. Its range includes TVs, home appliances, computers, mobile phones and consumer electronics. This page gathers addresses and opening hours for POWER in Horsens and Aalborg, practical store information and links to current offers.",
+    sections: [
+      {
+        heading: "POWER opening hours and stores",
+        body:
+          "POWER has stores across Denmark. Opening hours can change on public holidays, during holidays and on campaign days, so always check the specific store on POWER's official store finder before you travel. On the store pages checked in November 2026, the typical hours were Monday–Thursday 10–20, Friday 10–18 and Saturday–Sunday 10–20. Black Friday had special hours.",
+        bullets: [
+          "POWER Horsens: Grønlandsvej 3C, 8700 Horsens. Check the current hours on POWER's Horsens store page.",
+          "POWER Aalborg: Løven 25, 9200 Aalborg SV. Check the current hours on POWER's Aalborg store page.",
+          "All stores and opening hours: power.dk/find-power-butik.",
+        ],
+      },
+      {
+        heading: "What can you find at POWER?",
+        body:
+          "POWER is aimed at customers buying electronics at different price levels. The selection depends on the store and stock, and some items may only be available online or in a particular physical store.",
+        bullets: [
+          "TV, audio and home cinema",
+          "Home appliances for the kitchen and laundry room",
+          "Computers, tablets and mobile phones",
+          "Accessories, cables and gaming",
+        ],
+      },
+      {
+        heading: "How to evaluate a POWER deal",
+        body:
+          "Compare the total price, warranty and delivery terms before buying. A low price is not always the best deal if installation, shipping or returns become more expensive. Also check that the item is in stock in the colour or size you want.",
+      },
+      {
+        heading: "Why we do not show POWER prices",
+        body:
+          "TilbudJagt only shows prices and specific offers when they come from an approved partner feed. We do not have a public, active partner agreement with POWER, so always check the current price directly at POWER. We will update this page if an approved feed becomes available.",
+      },
+    ],
+    faq: [
+      {
+        question: "When does POWER open?",
+        answer:
+          "It depends on the store and the day. In November 2026, POWER's store pages typically showed 10–20 Monday–Thursday, 10–18 Friday and 10–20 Saturday–Sunday. Hours can differ on Black Friday and other campaign days. Check the specific store on power.dk before you travel.",
+      },
+      {
+        question: "Where is POWER in Horsens?",
+        answer:
+          "POWER Horsens is at Grønlandsvej 3C, 8700 Horsens. You can see the current opening hours and directions on POWER's Horsens store page.",
+      },
+      {
+        question: "Where is POWER in Aalborg?",
+        answer:
+          "POWER Aalborg is at Løven 25, 9200 Aalborg SV. Check POWER's Aalborg store page for current hours and parking information.",
+      },
+      {
+        question: "Does POWER have deals today?",
+        answer:
+          "POWER's offers change often, and we do not show prices without an approved feed. Check POWER's own webshop or current campaign page for today's prices. On TilbudJagt you can compare other electronics stores until an approved POWER feed is available.",
+      },
+      {
+        question: "Does POWER have an official affiliate programme?",
+        answer:
+          "We have not found a public, active affiliate programme for power.dk that a Danish content site can join. We therefore use a regular link without commission until an approved agreement is in place.",
+      },
+    ],
+    related: [
+      { label: "Elgiganten", href: "/en/butikker/elgiganten" },
+      { label: "Proshop", href: "/en/butikker/proshop" },
+      { label: "Gucca.dk", href: "/en/butikker/gucca" },
+      { label: "All stores", href: "/en/butikker" },
+    ],
+  },
+  elgiganten: {
+    title: "Elgiganten stores and deals 2026 | TilbudJagt.dk",
+    description:
+      "Store information about Elgiganten, its product categories and how to compare deals on TVs, computers, mobile phones and home appliances.",
+    h1: "Elgiganten – stores and deals",
+    intro:
+      "Elgiganten is a Danish electronics chain with physical warehouse stores and an online shop. Its range includes TVs and audio, computers, mobile phones, home appliances and other consumer electronics. This page gathers practical store information and simple advice for evaluating an offer before you continue to Elgiganten's own site.",
+    sections: [
+      {
+        heading: "What can you find at Elgiganten?",
+        body:
+          "Elgiganten serves both private and professional customers and covers a broad electronics range. The selection can vary between warehouse stores and the online shop, so always check the specific item and stock level with Elgiganten.",
+        bullets: [
+          "TV, audio and home cinema",
+          "Computers, monitors and accessories",
+          "Mobile phones, tablets and wearables",
+          "Home appliances for the kitchen and laundry room",
+          "Gaming, smart home and consumer electronics",
+        ],
+      },
+      {
+        heading: "How to compare an Elgiganten deal",
+        body:
+          "Compare the same model number, energy class and warranty period before looking at the price. For larger appliances and TVs, delivery, installation and disposal of the old item are part of the total cost. Also check that the item is in stock in the size or colour you want, and read the return terms if you buy online.",
+      },
+      {
+        heading: "Physical stores and online shop",
+        body:
+          "Elgiganten has both physical warehouse stores and an online shop. The selection and stock can differ from store to store, and some offers are only available online or for a limited period. Use Elgiganten's own store finder to find your nearest warehouse and current opening hours before you travel.",
+      },
+      {
+        heading: "Store information without partner prices",
+        body:
+          "TilbudJagt only shows specific prices and offers when they come from an approved partner feed. Elgiganten is a regular store link in our directory without commission, so always check the current price, stock and campaign directly at Elgiganten. We will update this page if an approved feed becomes available.",
+      },
+    ],
+    faq: [
+      {
+        question: "Is Elgiganten an approved partner on TilbudJagt?",
+        answer:
+          "No. Elgiganten is a regular store link in our current directory without commission. We therefore do not show a partner feed with prices.",
+      },
+      {
+        question: "Can I buy Elgiganten products through TilbudJagt?",
+        answer:
+          "No. The link leads to Elgiganten's own site, where the purchase and payment take place. TilbudJagt provides store information and sends you onward.",
+      },
+      {
+        question: "What products does Elgiganten sell?",
+        answer:
+          "The range includes TVs, audio, computers, mobile phones, home appliances, gaming and smart home products. The current selection can vary between warehouse stores and the online shop.",
+      },
+      {
+        question: "Where can I find Elgiganten's opening hours?",
+        answer:
+          "Use Elgiganten's official store finder or the individual store page. Opening hours can change on public holidays, during holidays and for special campaigns.",
+      },
+      {
+        question: "Why does TilbudJagt not show Elgiganten prices?",
+        answer:
+          "We only show prices when they come from an approved partner feed. Until then, check the current price directly on Elgiganten's site.",
+      },
+    ],
+    related: [
+      { label: "POWER", href: "/en/butikker/power" },
+      { label: "Proshop", href: "/en/butikker/proshop" },
+      { label: "Gucca.dk", href: "/en/butikker/gucca" },
+      { label: "All stores", href: "/en/butikker" },
+    ],
+  },
+  matas: {
+    title: "Matas stores, products and deals 2026 | TilbudJagt.dk",
+    description:
+      "Store information about Matas, product categories and how to evaluate offers on skincare, makeup and perfume.",
+    h1: "Matas – stores, products and deals",
+    intro:
+      "Matas is a Danish beauty chain with cosmetics, skincare, perfume, haircare and health products. Its range includes well-known brands as well as Matas' own lines, and is available in stores across Denmark and at matas.dk. This page gathers practical store information and advice so you can evaluate an offer before buying.",
+    sections: [
+      {
+        heading: "What can you find at Matas?",
+        body:
+          "Matas covers both everyday care and more specialised products. The selection can vary between stores and the online shop, so always check the specific item, size and stock level with Matas.",
+        bullets: [
+          "Cleansers, moisturisers and facial care",
+          "Makeup, nails and colour products",
+          "Perfume and fragrances",
+          "Haircare and styling",
+          "Health products, sun protection and accessories",
+        ],
+      },
+      {
+        heading: "How to choose skincare and makeup",
+        body:
+          "Start with your skin type and the ingredients you already know your skin tolerates. If you are unsure, compare the product's purpose, texture and instructions instead of choosing on the lowest price alone. Test new products carefully and follow the store's instructions and return terms if something does not suit you.",
+      },
+      {
+        heading: "How to evaluate a Matas offer",
+        body:
+          "Compare the price per millilitre or item, especially for multipacks, travel sizes and gift boxes. Also check shelf life, skin type and whether the product is the same as the one in your usual routine. A good offer is only good when the item suits your needs and is still available in the size you want.",
+      },
+      {
+        heading: "Stores, online shop and customer service",
+        body:
+          "Matas has physical stores across Denmark and an online shop. Opening hours, selection and stock can vary from store to store, so use Matas' own store finder before you travel. Purchase, delivery, returns and any customer service take place at Matas.",
+      },
+      {
+        heading: "Store information without partner prices",
+        body:
+          "We only show specific prices when they come from an approved partner feed. Matas is a regular store link in our directory without commission, so always check the current price and campaign directly at Matas.",
+      },
+    ],
+    faq: [
+      {
+        question: "Does Matas have an affiliate programme?",
+        answer:
+          "We do not have an approved partner agreement with Matas in our current directory. The store is therefore shown as a direct link without commission.",
+      },
+      {
+        question: "Can I buy Matas products through TilbudJagt?",
+        answer:
+          "No. The link leads to Matas' own site, where the purchase and payment take place. TilbudJagt provides store information and sends you onward.",
+      },
+      {
+        question: "What product categories does Matas have?",
+        answer:
+          "Matas covers skincare, makeup, perfume, haircare and health products, among others. See the store's current categories, as the selection can vary between stores and the online shop.",
+      },
+      {
+        question: "Where can I find Matas' opening hours?",
+        answer:
+          "Use Matas' official store finder or the individual store page. Opening hours can change on public holidays, during holidays and for special campaigns.",
+      },
+      {
+        question: "Why does TilbudJagt not show Matas prices?",
+        answer:
+          "We only show prices when they come from an approved partner feed. Until then, check the current price directly on Matas' site.",
+      },
+    ],
+    related: [
+      { label: "Gucca.dk", href: "/en/butikker/gucca" },
+      { label: "Proshop", href: "/en/butikker/proshop" },
+      { label: "All stores", href: "/en/butikker" },
+      { label: "Guides", href: "/en/guides" },
+    ],
+  },
+  proshop: {
+    title: "Proshop computers and deals 2026 | TilbudJagt.dk",
+    description:
+      "See Proshop deals on computers, TVs, mobile phones and electronics. Compare partner-feed prices and read what to check before buying.",
+    h1: "Proshop – computers and deals",
+    intro:
+      "Proshop is a Danish online store with computers, electronics, home appliances and accessories. This page lets you compare a selection of Proshop products from an approved partner feed and find your way to the store's current prices. The range covers components and laptops as well as TVs, mobile phones and office equipment.",
+    sections: [
+      {
+        heading: "What can you find at Proshop?",
+        body:
+          "Proshop covers both hardware and accessories. The selection on TilbudJagt comes from an approved partner feed, but the store's own site still has the final price and stock status.",
+        bullets: [
+          "Laptops and desktop computers",
+          "Components, monitors and accessories",
+          "TV, audio and home cinema",
+          "Mobile phones, tablets and wearables",
+          "Printers, office equipment and gaming",
+        ],
+      },
+      {
+        heading: "How to choose a computer",
+        body:
+          "Start with your needs: ordinary office work, studies, gaming or heavy creative work place different demands on a computer. Compare the processor, memory, storage and screen, and check whether it can be upgraded later. Also read about warranty, delivery and returns before choosing a model.",
+      },
+      {
+        heading: "How to compare Proshop prices",
+        body:
+          "Check the model number, warranty and delivery before buying. Compare with other stores if you are looking for a specific item, as prices and stock can change quickly. A low price is not always the best deal if shipping, installation or returns become more expensive.",
+      },
+      {
+        heading: "Partner links and transparency",
+        body:
+          "Proshop is an approved partner. When you click a product link, TilbudJagt may receive a commission if you complete a purchase. The price you pay does not change, and we only show products from the approved feed.",
+      },
+    ],
+    faq: [
+      {
+        question: "Is Proshop an approved partner?",
+        answer:
+          "Yes. Proshop is an approved partner, and the product links are affiliate links. The page also states that TilbudJagt may receive a commission.",
+      },
+      {
+        question: "How current are Proshop prices?",
+        answer:
+          "Prices come from a partner feed and can change. Always check the final price and stock status on Proshop's product page.",
+      },
+      {
+        question: "Can I buy directly on TilbudJagt?",
+        answer:
+          "No. TilbudJagt shows products and prices, but the purchase is completed at Proshop.",
+      },
+      {
+        question: "How do I choose the right computer?",
+        answer:
+          "Start with your needs and compare the processor, memory, storage and screen. Read Proshop's product description and contact the store if you are unsure about a model.",
+      },
+      {
+        question: "Where can I find delivery and warranty information?",
+        answer:
+          "Delivery, warranty and returns are determined by Proshop. See the store's own terms on the product page or customer service page before ordering.",
+      },
+    ],
+    related: [
+      { label: "Elgiganten", href: "/en/butikker/elgiganten" },
+      { label: "POWER", href: "/en/butikker/power" },
+      { label: "Gucca.dk", href: "/en/butikker/gucca" },
+      { label: "All stores", href: "/en/butikker" },
+    ],
+  },
+  gucca: {
+    title: "Gucca.dk films, games and deals 2026 | TilbudJagt.dk",
+    description:
+      "See Gucca.dk deals on films, games, electronics, books and gifts. Compare partner-feed prices and read what to check before buying.",
+    h1: "Gucca.dk – films, games and deals",
+    intro:
+      "Gucca.dk is a Danish online department store with a broad range of films, games, electronics, books and gifts. The store states that its range includes more than 150,000 products and is updated regularly. This page lets you compare a selection from the approved partner feed and find your way to the store's current prices.",
+    sections: [
+      {
+        heading: "What can you find at Gucca.dk?",
+        body:
+          "Gucca is aimed at customers who want several product types in one place. The range is very broad, so use the search and categories to find the relevant item. Always check the edition, language and stock status on the specific product page.",
+        bullets: [
+          "Films and series",
+          "Games and gaming",
+          "Electronics and accessories",
+          "Books and gifts",
+        ],
+      },
+      {
+        heading: "How to choose films and games",
+        body:
+          "Check the format, region and language, especially for films and games. Films can differ between DVD, Blu-ray and 4K, and audio and subtitles can vary. For games, check the platform, age rating and whether internet access or a subscription is required.",
+      },
+      {
+        heading: "How to compare Gucca prices",
+        body:
+          "Check the edition, platform and language, especially for films and games. Compare the total price including shipping and delivery time before ordering. A limited edition or imported version can be more expensive than a standard edition, so compare the same product and version.",
+      },
+      {
+        heading: "Partner links and transparency",
+        body:
+          "Gucca.dk is an approved partner. When you click a product link, TilbudJagt may receive a commission if you complete a purchase. The price you pay does not change.",
+      },
+    ],
+    faq: [
+      {
+        question: "Is Gucca.dk an approved partner?",
+        answer:
+          "Yes. Gucca.dk is an approved partner, and the product links are affiliate links. The page states that TilbudJagt may receive a commission.",
+      },
+      {
+        question: "How current are Gucca prices?",
+        answer:
+          "Prices come from a partner feed and can change. Always check the final price and stock status on Gucca's product page.",
+      },
+      {
+        question: "Can I buy films and games directly on TilbudJagt?",
+        answer:
+          "No. TilbudJagt shows products and prices, but the purchase is completed at Gucca.dk.",
+      },
+      {
+        question: "How do I know whether a film or game works with my equipment?",
+        answer:
+          "Check the format, region and platform on Gucca's product page. For games, also check the age rating and any requirements for internet access or a subscription.",
+      },
+      {
+        question: "Where can I find delivery and returns at Gucca.dk?",
+        answer:
+          "Delivery, returns and any warranty are determined by Gucca.dk. Read the store's own terms on the product page or customer service page before ordering.",
+      },
+    ],
+    related: [
+      { label: "Proshop", href: "/en/butikker/proshop" },
+      { label: "Elgiganten", href: "/en/butikker/elgiganten" },
+      { label: "All stores", href: "/en/butikker" },
+      { label: "Products", href: "/en/produkter" },
+    ],
+  },
 };
 
 export function getStoreSeoContentEn(slug: string): StoreSeoContent | undefined {

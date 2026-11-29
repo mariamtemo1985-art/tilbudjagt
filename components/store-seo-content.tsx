@@ -4,7 +4,7 @@ type Props = {
   storeName: string;
   slug: string;
   content: StoreSeoContentType;
-  lang?: "da" | "en";
+  lang?: "da" | "en" | "ar";
 };
 
 const COPY = {
@@ -17,6 +17,11 @@ const COPY = {
     about: "About",
     faq: "Frequently asked questions about",
     related: "Related pages",
+  },
+  ar: {
+    about: "عن",
+    faq: "الأسئلة الشائعة حول",
+    related: "صفحات ذات صلة",
   },
 } as const;
 
