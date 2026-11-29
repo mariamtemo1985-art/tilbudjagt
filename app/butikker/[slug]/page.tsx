@@ -4,6 +4,7 @@ import { STORES, getStore } from "@/lib/stores";
 import StoreDetail from "./store-detail";
 import StoreSeoContent from "@/components/store-seo-content";
 import { getStoreSeoContent } from "@/lib/store-seo-content";
+import { POWER_LOCATIONS } from "@/lib/store-locations";
 import { languageAlternates } from "@/lib/i18n";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -105,6 +106,34 @@ export default async function StorePage({ params }: PageProps) {
         })),
       }
     : null;
+  const storeJsonLd =
+    store.slug === "power"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "Store",
+          name: "POWER",
+          url,
+          image: "https://www.tilbudjagt.dk/og-image.png",
+          department: POWER_LOCATIONS.map((location) => ({
+            "@type": "Store",
+            name: location.name,
+            url: location.url,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: location.streetAddress,
+              postalCode: location.postalCode,
+              addressLocality: location.addressLocality,
+              addressCountry: "DK",
+            },
+            openingHoursSpecification: location.openingHours.map((hours) => ({
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: hours.days,
+              opens: hours.opens,
+              closes: hours.closes,
+            })),
+          })),
+        }
+      : null;
 
   return (
     <>
@@ -116,6 +145,12 @@ export default async function StorePage({ params }: PageProps) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
+      {storeJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd) }}
         />
       )}
       <StoreDetail store={store} heading={seo?.h1}>

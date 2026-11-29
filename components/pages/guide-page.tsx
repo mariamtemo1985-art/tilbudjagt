@@ -150,6 +150,8 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
   const t = COPY[lang];
   const home = localePath(lang, "/");
   const guidesPath = localePath(lang, "/guides");
+  const homeUrl = localeUrl(lang, "/");
+  const guidesUrl = localeUrl(lang, "/guides");
   const url = localeUrl(lang, `/guides/${guide.slug}`);
   const published = guide.publishAt || "2026-11-19";
   const related = getPublishedGuides()
@@ -210,13 +212,13 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
             "@type": "ListItem",
             position: 1,
             name: lang === "ar" ? "الرئيسية" : "Forside",
-            item: home,
+            item: homeUrl,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: lang === "ar" ? "الأدلة" : "Guides",
-            item: guidesPath,
+            item: guidesUrl,
           },
           {
             "@type": "ListItem",

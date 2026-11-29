@@ -106,6 +106,77 @@ const CONTENT: Record<string, StoreSeoContent> = {
       },
     ],
   },
+  elgiganten: {
+    title: "Elgiganten tilbud og butiksinfo 2026 | TilbudJagt.dk",
+    description:
+      "Se butiksinfo om Elgiganten, produktkategorier og hvordan du sammenligner tilbud på TV, computere, mobil og hvidevarer. Tjek prisen direkte hos Elgiganten.",
+    h1: "Elgiganten – tilbud og butiksinfo",
+    intro:
+      "Elgiganten er en dansk elektronikkæde med fysiske varehuse og webshop. Sortimentet omfatter TV og lyd, computere, mobiltelefoner, hvidevarer og anden forbrugerelektronik. På denne side samler vi praktisk butiksinfo og enkle råd til at vurdere et tilbud, før du tager videre til Elgigantens egen side.",
+    sections: [
+      {
+        heading: "Hvad finder du hos Elgiganten?",
+        body:
+          "Elgiganten henvender sig til både private og professionelle kunder og dækker et bredt elektroniksortiment. Udvalget kan variere mellem varehusene og webshoppen, så tjek altid den konkrete vare og lagerstatus hos Elgiganten.",
+        bullets: [
+          "TV, lyd og hjemmebiograf",
+          "Computere, skærme og tilbehør",
+          "Mobiltelefoner, tablets og wearables",
+          "Hvidevarer til køkken og vaskerum",
+          "Gaming, smart home og forbrugerelektronik",
+        ],
+      },
+      {
+        heading: "Sådan sammenligner du et Elgiganten-tilbud",
+        body:
+          "Sammenlign samme modelnummer, energiklasse og garantiperiode, før du ser på prisen. Ved større hvidevarer og TV er levering, montering og bortskaffelse af den gamle vare en del af den samlede udgift. Kontroller også, om varen er på lager i den ønskede størrelse eller farve, og læs returvilkårene, hvis du køber online.",
+      },
+      {
+        heading: "Fysiske varehuse og webshop",
+        body:
+          "Elgiganten har både fysiske varehuse og en webshop. Sortiment og lager kan være forskelligt fra butik til butik, og nogle tilbud gælder kun online eller i en bestemt periode. Brug Elgigantens egen butiksfinder til at finde nærmeste varehus og aktuelle åbningstider, før du tager af sted.",
+      },
+      {
+        heading: "Butiksinfo uden partnerpriser",
+        body:
+          "TilbudJagt viser kun konkrete priser og tilbud, når de kommer fra et godkendt partnerfeed. Elgiganten er i vores oversigt et almindeligt butikslink uden provision, så du skal altid kontrollere den aktuelle pris, lagerstatus og kampagne direkte hos Elgiganten. Vi opdaterer siden, hvis der kommer et godkendt feed.",
+      },
+    ],
+    faq: [
+      {
+        question: "Er Elgiganten en godkendt partner på TilbudJagt?",
+        answer:
+          "Nej. Elgiganten er i vores nuværende oversigt et almindeligt butikslink uden provision. Derfor viser vi ikke et partnerfeed med priser.",
+      },
+      {
+        question: "Kan jeg købe Elgiganten-produkter via TilbudJagt?",
+        answer:
+          "Nej. Linket fører til Elgigantens egen side, hvor selve købet og betalingen foregår. TilbudJagt viser kun butiksinfo og sender dig videre.",
+      },
+      {
+        question: "Hvilke produkter sælger Elgiganten?",
+        answer:
+          "Sortimentet omfatter blandt andet TV, lyd, computere, mobiltelefoner, hvidevarer, gaming og smart home. Det aktuelle udvalg kan variere mellem varehuse og webshop.",
+      },
+      {
+        question: "Hvor finder jeg Elgigantens åbningstider?",
+        answer:
+          "Brug Elgigantens officielle butiksfinder eller den enkelte butiksside. Åbningstider kan ændre sig på helligdage, i ferier og ved særlige kampagner.",
+      },
+      {
+        question: "Hvorfor viser TilbudJagt ikke priser fra Elgiganten?",
+        answer:
+          "Vi viser først priser, når de kommer fra et godkendt partnerfeed. Indtil da skal du tjekke den aktuelle pris direkte på Elgigantens side.",
+      },
+    ],
+    related: [
+      { label: "POWER", href: "/butikker/power" },
+      { label: "Proshop", href: "/butikker/proshop" },
+      { label: "Gucca.dk", href: "/butikker/gucca" },
+      { label: "Høretelefoner og headsets", href: "/tilbud/hoereboen" },
+      { label: "Alle butikker", href: "/butikker" },
+    ],
+  },
   loevbjerg: {
     title: "Løvbjerg tilbud og butiksinfo 2026 | TilbudJagt.dk",
     description:
@@ -159,32 +230,44 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   matas: {
-    title: "Matas tilbud og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Matas tilbud, butikker og produkter 2026 | TilbudJagt.dk",
     description:
-      "Se Matas butiksinfo, kategorier og hvordan du finder aktuelle tilbud på hudpleje, kosmetik og parfume. Spar hos TilbudJagt.dk.",
+      "Se butiksinfo om Matas, produktkategorier og hvordan du vurderer tilbud på hudpleje, makeup og parfume. Tjek prisen direkte hos Matas.",
+    h1: "Matas – tilbud, butikker og produkter",
     intro:
-      "Matas er en dansk skønhedskæde med kosmetik, hudpleje, parfume, hårpleje og helseprodukter. Butikkerne findes i hele Danmark, og sortimentet omfatter både kendte mærker og Matas' egne serier.",
+      "Matas er en dansk skønhedskæde med kosmetik, hudpleje, parfume, hårpleje og helseprodukter. Sortimentet omfatter både kendte mærker og Matas' egne serier, og det findes i butikker over hele landet samt på matas.dk. På denne side samler vi praktisk butiksinfo og råd, så du lettere kan vurdere et tilbud, før du køber.",
     sections: [
       {
-        heading: "Hudpleje, kosmetik og parfume",
+        heading: "Hvad finder du hos Matas?",
         body:
-          "Matas dækker både daglig hudpleje og mere specialiserede produkter. Hvis du leder efter et bestemt mærke, kan du med fordel tjekke butikkens egen side for lager og udvalg, før du tager afsted.",
+          "Matas dækker både daglig pleje og mere specialiserede produkter. Udvalget kan variere mellem butikker og webshop, så tjek altid den konkrete vare, størrelse og lagerstatus hos Matas.",
         bullets: [
-          "Ansigts- og kropspleje",
-          "Makeup og negle",
+          "Rens, fugt og ansigtspleje",
+          "Makeup, negle og farveprodukter",
           "Parfume og dufte",
-          "Hårpleje og helseprodukter",
+          "Hårpleje og styling",
+          "Helseprodukter, solbeskyttelse og tilbehør",
         ],
+      },
+      {
+        heading: "Sådan vælger du hudpleje og makeup",
+        body:
+          "Tag udgangspunkt i din hudtype og de ingredienser, du allerede ved, at din hud tåler. Hvis du er i tvivl, kan du sammenligne produktets formål, tekstur og vejledning frem for at gå efter den laveste pris alene. Test nye produkter forsigtigt, og følg butikkens anvisninger og returvilkår, hvis noget ikke passer til dig.",
       },
       {
         heading: "Sådan vurderer du et Matas-tilbud",
         body:
-          "Sammenlign prisen pr. milliliter eller styk, især ved flerpakker og gaveæsker. Kontroller også udløbsdato, hudtype og om produktet er det samme som i din sædvanlige rutine.",
+          "Sammenlign prisen pr. milliliter eller styk, især ved flerpakker, rejseversioner og gaveæsker. Kontroller også holdbarhed, hudtype og om produktet er det samme som i din sædvanlige rutine. Et godt tilbud er først godt, når varen passer til dit behov og stadig er tilgængelig i den ønskede størrelse.",
       },
       {
-        heading: "Hvorfor viser vi ikke priser fra Matas?",
+        heading: "Butikker, webshop og kundeservice",
         body:
-          "Vi viser kun konkrete priser, når de kommer fra et godkendt partnerfeed. Matas er i vores oversigt et almindeligt butikslink uden provision, så du skal altid kontrollere den aktuelle pris direkte hos Matas.",
+          "Matas har fysiske butikker i hele Danmark og en webshop. Åbningstider, udvalg og lager kan variere fra butik til butik, så brug Matas' egen butiksfinder, før du tager af sted. Køb, levering, retur og eventuel kundeservice foregår hos Matas.",
+      },
+      {
+        heading: "Butiksinfo uden partnerpriser",
+        body:
+          "Vi viser kun konkrete priser, når de kommer fra et godkendt partnerfeed. Matas er i vores oversigt et almindeligt butikslink uden provision, så du skal altid kontrollere den aktuelle pris og kampagne direkte hos Matas.",
       },
     ],
     faq: [
@@ -196,17 +279,28 @@ const CONTENT: Record<string, StoreSeoContent> = {
       {
         question: "Kan jeg købe Matas-produkter via TilbudJagt?",
         answer:
-          "Nej, du kan bruge linket til at åbne Matas' egen side. Selve købet og betalingen foregår hos Matas.",
+          "Nej. Linket fører til Matas' egen side, hvor selve købet og betalingen foregår. TilbudJagt viser butiksinfo og sender dig videre.",
       },
       {
-        question: "Hvor ofte kommer der nye tilbud?",
+        question: "Hvilke produktkategorier har Matas?",
         answer:
-          "Det fastsætter Matas. Tjek butikkens egen side eller nyhedsbrev for de nyeste kampagner.",
+          "Matas dækker blandt andet hudpleje, makeup, parfume, hårpleje og helseprodukter. Se butikkens aktuelle kategorier, da udvalget kan variere mellem butikker og webshop.",
+      },
+      {
+        question: "Hvor finder jeg Matas' åbningstider?",
+        answer:
+          "Brug Matas' officielle butiksfinder eller den enkelte butiksside. Åbningstider kan ændre sig på helligdage, i ferier og ved særlige kampagner.",
+      },
+      {
+        question: "Hvorfor viser TilbudJagt ikke priser fra Matas?",
+        answer:
+          "Vi viser først priser, når de kommer fra et godkendt partnerfeed. Indtil da skal du tjekke den aktuelle pris direkte på Matas' side.",
       },
     ],
     related: [
       { label: "Sephora", href: "/butikker/sephora" },
       { label: "Boozt", href: "/butikker/boozt" },
+      { label: "Gucca.dk", href: "/butikker/gucca" },
       { label: "Alle butikker", href: "/butikker" },
       { label: "Guides", href: "/guides" },
     ],
@@ -318,27 +412,34 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   proshop: {
-    title: "Proshop tilbud og rabatkoder 2026 | TilbudJagt.dk",
+    title: "Proshop tilbud, computere og butiksinfo 2026 | TilbudJagt.dk",
     description:
-      "Find Proshop tilbud på computere, TV, mobil og elektronik. Sammenlign aktuelle priser og se butiksinfo hos TilbudJagt.dk.",
+      "Se Proshop tilbud på computere, TV, mobil og elektronik. Sammenlign priser fra partnerfeed, og læs hvad du bør kontrollere før køb.",
+    h1: "Proshop – tilbud, computere og butiksinfo",
     intro:
-      "Proshop er en dansk onlinebutik med computere, elektronik, hvidevarer og tilbehør. På denne side kan du sammenligne et udvalg af Proshops produkter og finde vej til butikkens aktuelle priser.",
+      "Proshop er en dansk onlinebutik med computere, elektronik, hvidevarer og tilbehør. På denne side kan du sammenligne et udvalg af Proshops produkter fra et godkendt partnerfeed og finde vej til butikkens aktuelle priser. Udvalget spænder fra komponenter og bærbare computere til TV, mobiltelefoner og kontorudstyr.",
     sections: [
       {
-        heading: "Elektronik og computerudstyr",
+        heading: "Hvad finder du hos Proshop?",
         body:
           "Proshop dækker både hardware og tilbehør. Udvalget på TilbudJagt kommer fra et godkendt partnerfeed, men det er stadig butikkens egen side, der har den endelige pris og lagerstatus.",
         bullets: [
-          "Computere og komponenter",
-          "TV og lyd",
-          "Mobil og tablets",
-          "Printere og kontorudstyr",
+          "Bærbare og stationære computere",
+          "Komponenter, skærme og tilbehør",
+          "TV, lyd og hjemmebiograf",
+          "Mobiltelefoner, tablets og wearables",
+          "Printere, kontorudstyr og gaming",
         ],
+      },
+      {
+        heading: "Sådan vælger du en computer",
+        body:
+          "Start med dit behov: almindeligt kontorarbejde, studier, gaming eller tungt kreativt arbejde stiller forskellige krav. Sammenlign processor, hukommelse, lagerplads og skærm, og kontroller, om der er mulighed for at opgradere senere. Læs også om garanti, levering og retur, før du vælger model.",
       },
       {
         heading: "Sådan sammenligner du Proshop-priser",
         body:
-          "Kontroller modelnummer, garanti og levering, før du køber. Sammenlign også med andre butikker, hvis du leder efter en bestemt vare, da priser og lager kan ændre sig hurtigt.",
+          "Kontroller modelnummer, garanti og levering, før du køber. Sammenlign også med andre butikker, hvis du leder efter en bestemt vare, da priser og lager kan ændre sig hurtigt. En lav pris er ikke altid den bedste handel, hvis fragt, montering eller retur bliver dyrere.",
       },
       {
         heading: "Partnerlink og gennemsigtighed",
@@ -362,12 +463,23 @@ const CONTENT: Record<string, StoreSeoContent> = {
         answer:
           "Nej. TilbudJagt viser produkter og priser, men købet gennemføres hos Proshop.",
       },
+      {
+        question: "Hvordan vælger jeg den rigtige computer?",
+        answer:
+          "Tag udgangspunkt i dit behov og sammenlign processor, hukommelse, lagerplads og skærm. Læs Proshops produktbeskrivelse og kontakt butikken, hvis du er i tvivl om en model.",
+      },
+      {
+        question: "Hvor finder jeg levering og garanti?",
+        answer:
+          "Levering, garanti og retur er bestemt af Proshop. Se butikkens egne vilkår på produktsiden eller kundeservicesiden, før du bestiller.",
+      },
     ],
     related: [
+      { label: "Elgiganten", href: "/butikker/elgiganten" },
+      { label: "POWER", href: "/butikker/power" },
+      { label: "Gucca.dk", href: "/butikker/gucca" },
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
       { label: "Blæk og printertilbehør", href: "/tilbud/printere-og-blaek" },
-      { label: "Høretelefoner", href: "/tilbud/hoereboen" },
-      { label: "Spil og gaming", href: "/tilbud/spil-og-gaming" },
     ],
   },
   boozt: {
@@ -424,16 +536,17 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   gucca: {
-    title: "Gucca.dk tilbud og rabatkoder 2026 | TilbudJagt.dk",
+    title: "Gucca.dk tilbud, film og butiksinfo 2026 | TilbudJagt.dk",
     description:
-      "Find Gucca.dk tilbud på film, spil, elektronik, bøger og gaver. Sammenlign aktuelle priser og se butiksinfo hos TilbudJagt.dk.",
+      "Se Gucca.dk tilbud på film, spil, elektronik, bøger og gaver. Sammenlign priser fra partnerfeed, og læs hvad du bør kontrollere før køb.",
+    h1: "Gucca.dk – tilbud, film og butiksinfo",
     intro:
-      "Gucca.dk er et dansk online stormagasin med et bredt sortiment af film, spil, elektronik, bøger og gaver. På denne side kan du sammenligne et udvalg af produkter fra det godkendte partnerfeed.",
+      "Gucca.dk er et dansk online stormagasin med et bredt sortiment af film, spil, elektronik, bøger og gaver. Butikken oplyser selv, at sortimentet omfatter mere end 150.000 produkter, og at det opdateres løbende. På denne side kan du sammenligne et udvalg fra det godkendte partnerfeed og finde vej til butikkens aktuelle priser.",
     sections: [
       {
-        heading: "Et bredt stormagasinsortiment",
+        heading: "Hvad finder du hos Gucca.dk?",
         body:
-          "Gucca henvender sig til dig, der vil finde flere produkttyper samlet. Udvalget kan være meget bredt, så brug søgningen og kategorierne for at finde den relevante vare.",
+          "Gucca henvender sig til dig, der vil finde flere produkttyper samlet. Udvalget kan være meget bredt, så brug søgningen og kategorierne for at finde den relevante vare. Tjek altid udgave, sprog og lagerstatus på den konkrete produktside.",
         bullets: [
           "Film og serier",
           "Spil og gaming",
@@ -442,9 +555,14 @@ const CONTENT: Record<string, StoreSeoContent> = {
         ],
       },
       {
+        heading: "Sådan vælger du film og spil",
+        body:
+          "Kontroller format, region og sprog, især ved film og spil. Ved film kan der være forskel på DVD, Blu-ray og 4K, ligesom undertekster og tale kan variere. Ved spil skal du tjekke platform, aldersgrænse og om der kræves internetadgang eller et abonnement.",
+      },
+      {
         heading: "Sådan sammenligner du Gucca-priser",
         body:
-          "Kontroller udgave, platform og sprog, især ved film og spil. Sammenlign den samlede pris inklusive fragt og leveringstid, før du bestiller.",
+          "Kontroller udgave, platform og sprog, især ved film og spil. Sammenlign den samlede pris inklusive fragt og leveringstid, før du bestiller. En limited edition eller importudgave kan være dyrere end en almindelig udgave, så sammenlign samme produkt og version.",
       },
       {
         heading: "Partnerlink og gennemsigtighed",
@@ -468,12 +586,23 @@ const CONTENT: Record<string, StoreSeoContent> = {
         answer:
           "Nej. TilbudJagt viser produkter og priser, men købet gennemføres hos Gucca.dk.",
       },
+      {
+        question: "Hvordan ved jeg, om en film eller et spil passer til mit udstyr?",
+        answer:
+          "Kontroller format, region og platform på Guccas produktside. Ved spil skal du også tjekke aldersgrænse og eventuelle krav om internet eller abonnement.",
+      },
+      {
+        question: "Hvor finder jeg levering og retur hos Gucca.dk?",
+        answer:
+          "Levering, retur og eventuel garanti er bestemt af Gucca.dk. Læs butikkens egne vilkår på produktsiden eller kundeservicesiden, før du bestiller.",
+      },
     ],
     related: [
       { label: "Spil og gaming", href: "/tilbud/spil-og-gaming" },
-      { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
       { label: "Proshop", href: "/butikker/proshop" },
+      { label: "Elgiganten", href: "/butikker/elgiganten" },
       { label: "Alle produkter", href: "/produkter" },
+      { label: "Alle butikker", href: "/butikker" },
     ],
   },
   jysk: {
