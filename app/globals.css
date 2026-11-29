@@ -771,3 +771,20 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
 }
 .partners-note a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 @media(min-width:540px) and (max-width:650px){.store-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Dark mode overrides that must load after page-specific base rules */
+@media (prefers-color-scheme: dark){
+  .partner-disclosure { color: #f0c36a; }
+  .deals-hero p { color: var(--muted); }
+  .coupon-card, .deal-card { background: var(--white); border-color: var(--line); }
+  .coupon-head strong, .deal-body h3 { color: var(--ink); }
+  .coupon-head p, .coupon-desc { color: var(--muted); }
+  .code-copy { background: #1f3a2b; border-color: #3f6b52; color: var(--green); }
+  .code-copy.is-copied { background: #223329; }
+  .coupon-cta { color: var(--green); }
+  .deal-image { background: #223329; }
+  .deal-prices strong { color: var(--green); }
+  .partner-status-table-wrap { background: var(--white); }
+  .partner-status th { background: #1f2a23; color: var(--muted); }
+  .visit-hint { color: var(--muted); }
+}
