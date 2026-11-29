@@ -220,7 +220,6 @@ function StoreCard({
             ? "sponsored nofollow noopener noreferrer"
             : "noopener noreferrer"
         }
-        aria-label={`${copy.visit} ${store.name} – ${lang === "ar" ? "يفتح موقع المتجر في تبويب جديد" : lang === "en" ? "opens the store website in a new tab" : "åbner butikkens hjemmeside i ny fane"}`}
       >
         <StoreLogo
           slug={store.slug}
@@ -254,6 +253,13 @@ function StoreCard({
           </span>
           <span className="store-visit">
             {copy.visit} <ArrowRight size={12} />
+          </span>
+          <span className="sr-only">
+            {lang === "ar"
+              ? "يفتح موقع المتجر في تبويب جديد"
+              : lang === "en"
+                ? "opens the store website in a new tab"
+                : "åbner butikkens hjemmeside i ny fane"}
           </span>
         </span>
       </a>
