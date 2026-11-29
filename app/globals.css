@@ -774,7 +774,7 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
 
 /* Dark mode overrides that must load after page-specific base rules */
 @media (prefers-color-scheme: dark){
-  .partner-disclosure { color: #f0c36a; }
+  .partner-copy .partner-disclosure, .partner-disclosure { color: #f0c36a; }
   .deals-hero p { color: var(--muted); }
   .coupon-card, .deal-card { background: var(--white); border-color: var(--line); }
   .coupon-head strong, .deal-body h3 { color: var(--ink); }
