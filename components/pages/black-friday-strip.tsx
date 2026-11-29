@@ -183,7 +183,7 @@ export default function BlackFridayStrip({ lang = "da" }: { lang?: Language }) {
                 href={deal.url}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
-                aria-label={`${title} – ${deal.store} (-${deal.discount}%)`}
+                aria-label={`${title} -${deal.discount}% – ${deal.store}`}
               >
                 <DealImage deal={deal} title={title} priority={index < 2} />
                 <span className="bf-badge" dir="ltr" aria-hidden="true">
