@@ -13,6 +13,7 @@ import {
   localeUrl,
   type Locale,
 } from "@/lib/i18n";
+import { isIndexableStore } from "@/lib/indexable-stores";
 
 export const dynamicParams = false;
 
@@ -40,6 +41,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = seo?.title ?? storeTitle(store.name, locale);
   const description = seo?.description ?? store.description[locale];
   const url = localeUrl(locale, `/butikker/${store.slug}`);
+  const indexable =
+    isIndexableStore(store.slug) && (locale !== "en" || Boolean(seo));
   return {
     title: seo ? { absolute: seo.title } : title,
     description,
@@ -50,10 +53,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           ? danishArabicAlternates(`/butikker/${store.slug}`)
           : languageAlternates(`/butikker/${store.slug}`),
     },
-    robots:
-      locale === "en" && !seo
-        ? { index: false, follow: true }
-        : { index: true, follow: true },
+    robots: indexable
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     openGraph: {
       type: "website",
       locale: locale === "ar" ? "ar_AR" : "en_US",

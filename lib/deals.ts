@@ -56,3 +56,11 @@ export function getFeaturedDeals(limit = 20): Deal[] {
 
   return ordered.slice(0, limit);
 }
+
+export function getDealsByStore(storeSlug: string, limit = 3): Deal[] {
+  return DEALS.filter(
+    (deal) => deal.storeSlug === storeSlug && isValidDeal(deal),
+  )
+    .sort((a, b) => b.discount - a.discount)
+    .slice(0, limit);
+}

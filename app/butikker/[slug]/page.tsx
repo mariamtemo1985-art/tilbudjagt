@@ -6,6 +6,7 @@ import StoreSeoContent from "@/components/store-seo-content";
 import { getStoreSeoContent } from "@/lib/store-seo-content";
 import { POWER_LOCATIONS } from "@/lib/store-locations";
 import { languageAlternates } from "@/lib/i18n";
+import { isIndexableStore } from "@/lib/indexable-stores";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -27,6 +28,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: {
       canonical: url,
       languages: languageAlternates(`/butikker/${store.slug}`),
+    },
+    robots: {
+      index: isIndexableStore(store.slug),
+      follow: true,
     },
     openGraph: {
       type: "website",

@@ -4,6 +4,7 @@ import { DEAL_CATEGORIES } from "@/lib/deal-categories";
 import { getPublishedGuides } from "@/lib/guides";
 import { STORES } from "@/lib/stores";
 import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
+import { isIndexableStore } from "@/lib/indexable-stores";
 import {
   danishArabicAlternates,
   languageAlternates,
@@ -67,7 +68,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ["da", "ar"],
     ),
   );
-  const storePages = STORES.flatMap((store) => {
+  const storePages = STORES.filter((store) =>
+    isIndexableStore(store.slug),
+  ).flatMap((store) => {
     const path = `/butikker/${store.slug}`;
     const hasEnglishContent = Boolean(getStoreSeoContentEn(store.slug));
     const locales: Locale[] = hasEnglishContent

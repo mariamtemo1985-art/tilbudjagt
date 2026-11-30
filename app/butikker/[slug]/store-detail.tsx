@@ -7,6 +7,7 @@ import StoreLogo from "@/components/store-logo";
 import AdSlot from "@/components/AdSlot";
 import SiteNav from "@/components/site-nav";
 import { getStoreCommission } from "@/lib/store-commissions";
+import { getDealsByStore } from "@/lib/deals";
 import {
   getStoreCategoryLabel,
   type Store,
@@ -40,6 +41,8 @@ const copy = {
     noOffersTitle: "Ingen verificerede tilbud endnu.",
     noOffersText:
       "Vi viser først priser og tilbud, når de kommer fra butikkens egne data eller et godkendt partnerfeed. Kontroller altid aktuelle priser hos butikken.",
+    offersTitle: "Aktuelle tilbud",
+    priceNote: "Kontroller altid prisen hos butikken.",
     partnerStatusTitle: "Partnerstatus og linkdetaljer",
     partnerStatusIntro:
       "Her kan du se, hvordan TilbudJagt linker til denne butik, og om vi modtager provision.",
@@ -85,6 +88,8 @@ const copy = {
     noOffersTitle: "No verified offers yet.",
     noOffersText:
       "We only show prices and offers when they come from the store’s own data or an approved partner feed. Always check current prices with the store.",
+    offersTitle: "Current offers",
+    priceNote: "Always check the price with the store.",
     partnerStatusTitle: "Partner status and link details",
     partnerStatusIntro:
       "Here you can see how TilbudJagt links to this store and whether we receive a commission.",
@@ -130,6 +135,8 @@ const copy = {
     noOffersTitle: "لا توجد عروض مؤكدة بعد.",
     noOffersText:
       "نعرض الأسعار والعروض فقط عندما تأتي من بيانات المتجر نفسه أو من مصدر شركاء معتمد. تحقق دائمًا من السعر الحالي عند المتجر.",
+    offersTitle: "العروض الحالية",
+    priceNote: "تحقق دائمًا من السعر عند المتجر.",
     partnerStatusTitle: "حالة الشراكة وتفاصيل الرابط",
     partnerStatusIntro:
       "هنا يمكنك معرفة كيف يربط TilbudJagt إلى هذا المتجر وما إذا كان يحصل على عمولة.",
@@ -195,6 +202,7 @@ export default function StoreDetail({
   const t = copy[lang];
   const checked = formatCheckedAt(store.checkedAt);
   const commission = getStoreCommission(store.slug);
+  const storeDeals = getDealsByStore(store.slug, 3);
   const destination = linkHostname(href);
   const rtl = lang === "ar";
   const prefix = forcedLang ? `/${initialLang}` : "";
@@ -370,12 +378,46 @@ export default function StoreDetail({
             </table>
           </div>
         </section>
-        <div className="demo-note store-detail-note">
-          <Tag size={15} />
-          <span>
-            <b>{t.noOffersTitle}</b> {t.noOffersText}
-          </span>
-        </div>
+        {storeDeals.length > 0 ? (
+          <section className="store-deals-compact" aria-label={t.offersTitle}>
+            <h2>{t.offersTitle}</h2>
+            <ul>
+              {storeDeals.map((deal) => {
+                const title =
+                  lang === "en"
+                    ? deal.titleEn || deal.title
+                    : lang === "ar"
+                      ? deal.titleAr || deal.title
+                      : deal.title;
+                return (
+                  <li key={`${deal.storeSlug}-${deal.title}`}>
+                    <a
+                      href={deal.url}
+                      target="_blank"
+                      rel="sponsored nofollow noopener noreferrer"
+                    >
+                      <span className="store-deal-title">{title}</span>
+                      <span className="store-deal-price">
+                        {deal.price} kr. <s>{deal.oldPrice} kr.</s>
+                      </span>
+                      <span className="store-deal-discount">
+                        -{deal.discount}%
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="store-deals-note">{t.priceNote}</p>
+          </section>
+        ) : (
+          <div className="demo-note store-detail-note">
+            <Tag size={15} />
+            <span>
+              <b>{t.noOffersTitle}</b> {t.noOffersText}
+            </span>
+          </div>
+        )}
         {children}
       </section>
       <div className="wrap">
