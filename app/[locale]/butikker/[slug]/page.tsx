@@ -43,15 +43,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const url = localeUrl(locale, `/butikker/${store.slug}`);
   const indexable =
     isIndexableStore(store.slug) && (locale !== "en" || Boolean(seo));
+  const hasEnglishContent = Boolean(getStoreSeoContentEn(store.slug));
   return {
     title: seo ? { absolute: seo.title } : title,
     description,
     alternates: {
       canonical: url,
       languages:
-        locale === "en" && !seo
-          ? danishArabicAlternates(`/butikker/${store.slug}`)
-          : languageAlternates(`/butikker/${store.slug}`),
+        indexable && hasEnglishContent
+          ? languageAlternates(`/butikker/${store.slug}`)
+          : danishArabicAlternates(`/butikker/${store.slug}`),
     },
     robots: indexable
       ? { index: true, follow: true }

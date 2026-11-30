@@ -4,8 +4,9 @@ import { STORES, getStore } from "@/lib/stores";
 import StoreDetail from "./store-detail";
 import StoreSeoContent from "@/components/store-seo-content";
 import { getStoreSeoContent } from "@/lib/store-seo-content";
+import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
 import { POWER_LOCATIONS } from "@/lib/store-locations";
-import { languageAlternates } from "@/lib/i18n";
+import { danishArabicAlternates, languageAlternates } from "@/lib/i18n";
 import { isIndexableStore } from "@/lib/indexable-stores";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -22,12 +23,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const seo = getStoreSeoContent(store.slug);
   const title = seo?.title ?? `${store.name} – butiksinfo`;
   const description = seo?.description ?? store.description.da;
+  const hasEnglishContent = Boolean(getStoreSeoContentEn(store.slug));
   return {
     title: seo ? { absolute: seo.title } : title,
     description,
     alternates: {
       canonical: url,
-      languages: languageAlternates(`/butikker/${store.slug}`),
+      languages:
+        isIndexableStore(store.slug) && hasEnglishContent
+          ? languageAlternates(`/butikker/${store.slug}`)
+          : danishArabicAlternates(`/butikker/${store.slug}`),
     },
     robots: {
       index: isIndexableStore(store.slug),
