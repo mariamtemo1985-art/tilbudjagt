@@ -3,7 +3,9 @@ import productsMeta from "@/content/products-meta.json";
 import { DEAL_CATEGORIES } from "@/lib/deal-categories";
 import { getPublishedGuides } from "@/lib/guides";
 import { STORES } from "@/lib/stores";
+import { getStoreSeoContent } from "@/lib/store-seo-content";
 import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
+import { getStoreSeoContentAr } from "@/lib/store-seo-content-ar";
 import { isIndexableStore } from "@/lib/indexable-stores";
 import {
   danishArabicAlternates,
@@ -68,22 +70,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ["da", "ar"],
     ),
   );
-  const storePages = STORES.filter((store) =>
-    isIndexableStore(store.slug),
+  const storePages = STORES.filter(
+    (store) => isIndexableStore(store.slug) && getStoreSeoContent(store.slug),
   ).flatMap((store) => {
     const path = `/butikker/${store.slug}`;
     const hasEnglishContent = Boolean(getStoreSeoContentEn(store.slug));
-    const locales: Locale[] = hasEnglishContent
-      ? ["da", "en", "ar"]
-      : ["da", "ar"];
+    const hasArabicContent = Boolean(getStoreSeoContentAr(store.slug));
+    const locales: Locale[] = ["da"];
+    if (hasEnglishContent) locales.push("en");
+    if (hasArabicContent) locales.push("ar");
+    const languages: Record<string, string> = {
+      "da-DK": localeUrl("da", path),
+      "x-default": localeUrl("da", path),
+      ...(hasEnglishContent ? { en: localeUrl("en", path) } : {}),
+      ...(hasArabicContent ? { ar: localeUrl("ar", path) } : {}),
+    };
     return translatedPages(
       path,
       safeDate(store.checkedAt),
       "monthly",
       0.6,
-      hasEnglishContent
-        ? languageAlternates(path)
-        : danishArabicAlternates(path),
+      languages,
       locales,
     );
   });

@@ -5,8 +5,9 @@ import StoreDetail from "./store-detail";
 import StoreSeoContent from "@/components/store-seo-content";
 import { getStoreSeoContent } from "@/lib/store-seo-content";
 import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
+import { getStoreSeoContentAr } from "@/lib/store-seo-content-ar";
 import { POWER_LOCATIONS } from "@/lib/store-locations";
-import { danishArabicAlternates, languageAlternates } from "@/lib/i18n";
+import { localeUrl } from "@/lib/i18n";
 import { isIndexableStore } from "@/lib/indexable-stores";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -24,18 +25,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = seo?.title ?? `${store.name} – butiksinfo`;
   const description = seo?.description ?? store.description.da;
   const hasEnglishContent = Boolean(getStoreSeoContentEn(store.slug));
+  const hasArabicContent = Boolean(getStoreSeoContentAr(store.slug));
+  const indexable = isIndexableStore(store.slug) && Boolean(seo);
+  const languages: Record<string, string> = {
+    "da-DK": url,
+    "x-default": url,
+    ...(hasEnglishContent
+      ? { en: localeUrl("en", `/butikker/${store.slug}`) }
+      : {}),
+    ...(hasArabicContent
+      ? { ar: localeUrl("ar", `/butikker/${store.slug}`) }
+      : {}),
+  };
   return {
     title: seo ? { absolute: seo.title } : title,
     description,
     alternates: {
       canonical: url,
-      languages:
-        isIndexableStore(store.slug) && hasEnglishContent
-          ? languageAlternates(`/butikker/${store.slug}`)
-          : danishArabicAlternates(`/butikker/${store.slug}`),
+      languages,
     },
     robots: {
-      index: isIndexableStore(store.slug),
+      index: indexable,
       follow: true,
     },
     openGraph: {

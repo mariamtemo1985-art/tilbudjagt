@@ -410,14 +410,7 @@ export default function StoreDetail({
             </ul>
             <p className="store-deals-note">{t.priceNote}</p>
           </section>
-        ) : (
-          <div className="demo-note store-detail-note">
-            <Tag size={15} />
-            <span>
-              <b>{t.noOffersTitle}</b> {t.noOffersText}
-            </span>
-          </div>
-        )}
+        ) : null}
         {children}
       </section>
       <div className="wrap">

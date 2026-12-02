@@ -7,9 +7,7 @@ import { getStoreSeoContentAr } from "@/lib/store-seo-content-ar";
 import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
 import {
   LOCALIZED_LOCALES,
-  danishArabicAlternates,
   isLocalizedLocale,
-  languageAlternates,
   localeUrl,
   type Locale,
 } from "@/lib/i18n";
@@ -41,18 +39,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = seo?.title ?? storeTitle(store.name, locale);
   const description = seo?.description ?? store.description[locale];
   const url = localeUrl(locale, `/butikker/${store.slug}`);
-  const indexable =
-    isIndexableStore(store.slug) && (locale !== "en" || Boolean(seo));
+  const indexable = isIndexableStore(store.slug) && Boolean(seo);
   const hasEnglishContent = Boolean(getStoreSeoContentEn(store.slug));
+  const hasArabicContent = Boolean(getStoreSeoContentAr(store.slug));
+  const languages: Record<string, string> = {
+    "da-DK": localeUrl("da", `/butikker/${store.slug}`),
+    "x-default": localeUrl("da", `/butikker/${store.slug}`),
+    ...(hasEnglishContent
+      ? { en: localeUrl("en", `/butikker/${store.slug}`) }
+      : {}),
+    ...(hasArabicContent
+      ? { ar: localeUrl("ar", `/butikker/${store.slug}`) }
+      : {}),
+  };
   return {
     title: seo ? { absolute: seo.title } : title,
     description,
     alternates: {
       canonical: url,
-      languages:
-        indexable && hasEnglishContent
-          ? languageAlternates(`/butikker/${store.slug}`)
-          : danishArabicAlternates(`/butikker/${store.slug}`),
+      languages,
     },
     robots: indexable
       ? { index: true, follow: true }
