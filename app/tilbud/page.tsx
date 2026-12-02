@@ -84,6 +84,28 @@ export default function DealCategoriesPage() {
         </div>
       </section>
 
+      <section className="wrap category-seo">
+        <h2>Ofte stillede spørgsmål om kategorier</h2>
+        <h3>Hvordan vælger jeg den rigtige kategori?</h3>
+        <p>
+          Start med den produkttype, du har brug for, for eksempel mobiltelefoner
+          eller printere. Sammenlign derefter de viste varer og butikker, og tjek
+          altid pris, lager og levering direkte hos butikken, før du køber.
+        </p>
+        <h3>Hvorfor ændrer antallet af varer sig?</h3>
+        <p>
+          Antallet afhænger af de godkendte partnerfeeds og de varer, der er
+          tilgængelige i øjeblikket. Når en butik opdaterer sit feed, kan nye
+          produkter dukke op, mens udsolgte eller udgåede varer forsvinder.
+        </p>
+        <h3>Er priserne på TilbudJagt altid de nyeste?</h3>
+        <p>
+          Vi opdaterer fra partnerfeeds, men priser og tilbud kan ændre sig hos
+          butikken. Den pris, der står på butikkens egen side ved kassen, er
+          altid den gældende.
+        </p>
+      </section>
+
       <footer className="footer">
         <div className="wrap footer-inner">
           <a className="brand footer-brand" href="/">
