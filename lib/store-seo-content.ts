@@ -8,6 +8,39 @@ export type StoreSeoContent = {
   related: { label: string; href: string }[];
 };
 
+export const MIN_STORE_SEO_WORDS = 200;
+export const MIN_STORE_SEO_SECTIONS = 3;
+export const MIN_STORE_SEO_FAQ = 3;
+
+/**
+ * Runtime guard used by metadata and sitemap generation.
+ * A store page is only indexable when it has enough original content,
+ * even if its slug is accidentally added to the indexable list.
+ */
+export function hasSubstantialStoreSeo(
+  content: StoreSeoContent | undefined,
+): boolean {
+  if (!content) return false;
+  const parts: string[] = [
+    content.title,
+    content.description,
+    content.h1 ?? "",
+    content.intro,
+  ];
+  for (const section of content.sections) {
+    parts.push(section.heading, section.body, ...(section.bullets ?? []));
+  }
+  for (const item of content.faq) {
+    parts.push(item.question, item.answer);
+  }
+  const words = parts.join(" ").split(/\s+/).filter(Boolean).length;
+  return (
+    words >= MIN_STORE_SEO_WORDS &&
+    content.sections.length >= MIN_STORE_SEO_SECTIONS &&
+    content.faq.length >= MIN_STORE_SEO_FAQ
+  );
+}
+
 const CONTENT: Record<string, StoreSeoContent> = {
   power: {
     title: "POWER åbningstider, butikker og tilbud | TilbudJagt.dk",

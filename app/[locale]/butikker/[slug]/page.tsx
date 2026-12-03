@@ -5,6 +5,7 @@ import StoreSeoContent from "@/components/store-seo-content";
 import { STORES, getStore } from "@/lib/stores";
 import { getStoreSeoContentAr } from "@/lib/store-seo-content-ar";
 import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
+import { hasSubstantialStoreSeo } from "@/lib/store-seo-content";
 import {
   LOCALIZED_LOCALES,
   isLocalizedLocale,
@@ -39,9 +40,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = seo?.title ?? storeTitle(store.name, locale);
   const description = seo?.description ?? store.description[locale];
   const url = localeUrl(locale, `/butikker/${store.slug}`);
-  const indexable = isIndexableStore(store.slug) && Boolean(seo);
-  const hasEnglishContent = Boolean(getStoreSeoContentEn(store.slug));
-  const hasArabicContent = Boolean(getStoreSeoContentAr(store.slug));
+  const indexable =
+    isIndexableStore(store.slug) && hasSubstantialStoreSeo(seo);
+  const hasEnglishContent = hasSubstantialStoreSeo(
+    getStoreSeoContentEn(store.slug),
+  );
+  const hasArabicContent = hasSubstantialStoreSeo(
+    getStoreSeoContentAr(store.slug),
+  );
   const languages: Record<string, string> = {
     "da-DK": localeUrl("da", `/butikker/${store.slug}`),
     "x-default": localeUrl("da", `/butikker/${store.slug}`),

@@ -3,6 +3,11 @@
 // Locale versions are added only when that locale has translated SEO content.
 // Stores without unique content stay accessible to users but use noindex
 // until they have enough value for search.
+import {
+  getStoreSeoContent,
+  hasSubstantialStoreSeo,
+} from "@/lib/store-seo-content";
+
 export const INDEXABLE_STORE_SLUGS = new Set([
   "ampmshop",
   "boligcenter",
@@ -28,5 +33,8 @@ export const INDEXABLE_STORE_SLUGS = new Set([
 ]);
 
 export function isIndexableStore(slug: string): boolean {
-  return INDEXABLE_STORE_SLUGS.has(slug);
+  return (
+    INDEXABLE_STORE_SLUGS.has(slug) &&
+    hasSubstantialStoreSeo(getStoreSeoContent(slug))
+  );
 }

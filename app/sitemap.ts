@@ -3,7 +3,7 @@ import productsMeta from "@/content/products-meta.json";
 import { DEAL_CATEGORIES } from "@/lib/deal-categories";
 import { getPublishedGuides } from "@/lib/guides";
 import { STORES } from "@/lib/stores";
-import { getStoreSeoContent } from "@/lib/store-seo-content";
+import { hasSubstantialStoreSeo } from "@/lib/store-seo-content";
 import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
 import { getStoreSeoContentAr } from "@/lib/store-seo-content-ar";
 import { isIndexableStore } from "@/lib/indexable-stores";
@@ -70,12 +70,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ["da", "ar"],
     ),
   );
-  const storePages = STORES.filter(
-    (store) => isIndexableStore(store.slug) && getStoreSeoContent(store.slug),
+  const storePages = STORES.filter((store) =>
+    isIndexableStore(store.slug),
   ).flatMap((store) => {
     const path = `/butikker/${store.slug}`;
-    const hasEnglishContent = Boolean(getStoreSeoContentEn(store.slug));
-    const hasArabicContent = Boolean(getStoreSeoContentAr(store.slug));
+    const hasEnglishContent = hasSubstantialStoreSeo(
+      getStoreSeoContentEn(store.slug),
+    );
+    const hasArabicContent = hasSubstantialStoreSeo(
+      getStoreSeoContentAr(store.slug),
+    );
     const locales: Locale[] = ["da"];
     if (hasEnglishContent) locales.push("en");
     if (hasArabicContent) locales.push("ar");
