@@ -76,18 +76,24 @@ export async function GET(request: Request) {
   }
 
   const urls = sitemapUrls();
-  const response = await fetch("https://api.indexnow.org/indexnow", {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({
-      host: HOST,
-      key: KEY,
-      keyLocation: `${SITE}/${KEY}.txt`,
-      urlList: urls,
-    }),
-    signal: AbortSignal.timeout(15000),
-    cache: "no-store",
-  });
+  let indexNowStatus = 0;
+  try {
+    const response = await fetch("https://api.indexnow.org/indexnow", {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({
+        host: HOST,
+        key: KEY,
+        keyLocation: `${SITE}/${KEY}.txt`,
+        urlList: urls,
+      }),
+      signal: AbortSignal.timeout(15000),
+      cache: "no-store",
+    });
+    indexNowStatus = response.status;
+  } catch (error) {
+    console.error("IndexNow request failed:", error instanceof Error ? error.message : String(error));
+  }
   const supabase = await pingSupabase();
   const guard = await runAdSenseGuard();
   let alertSent = false;
@@ -97,8 +103,8 @@ export async function GET(request: Request) {
   }
 
   return Response.json({
-    ok: [200, 202].includes(response.status),
-    status: response.status,
+    ok: [200, 202].includes(indexNowStatus),
+    status: indexNowStatus,
     submitted: urls.length,
     productsUpdated: isoDate(productsMeta.updatedAt),
     supabase,
