@@ -1,9 +1,11 @@
 import productsMeta from "@/content/products-meta.json";
 import { getPublishedGuides } from "@/lib/guides";
 import { STORES } from "@/lib/stores";
+import { runAdSenseGuard, sendAdSenseGuardAlert } from "@/lib/adsense-guard";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const SITE = "https://www.tilbudjagt.dk";
 const HOST = "www.tilbudjagt.dk";
@@ -87,6 +89,12 @@ export async function GET(request: Request) {
     cache: "no-store",
   });
   const supabase = await pingSupabase();
+  const guard = await runAdSenseGuard();
+  let alertSent = false;
+  if (!guard.ok) {
+    console.error("AdSense guard failures:", guard.failures.join(" | "));
+    alertSent = await sendAdSenseGuardAlert(guard);
+  }
 
   return Response.json({
     ok: [200, 202].includes(response.status),
@@ -94,5 +102,13 @@ export async function GET(request: Request) {
     submitted: urls.length,
     productsUpdated: isoDate(productsMeta.updatedAt),
     supabase,
+    guard: {
+      ok: guard.ok,
+      sitemapUrls: guard.sitemapUrls,
+      minWords: guard.minWords,
+      durationMs: guard.durationMs,
+      failures: guard.failures.slice(0, 10),
+    },
+    alertSent,
   });
 }
