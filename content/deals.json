@@ -582,14 +582,14 @@
   {
     "store": "Topsko.dk",
     "storeSlug": "topsko",
-    "title": "3 par sko for 396 kr. – inkl. fragt",
+    "title": "3 par sko for 396 kr. + 30 kr. fragt",
     "price": 396.0,
     "oldPrice": 594.0,
     "discount": 33,
     "image": "/deals/topsko-3par-396.webp",
     "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=108229&partnerid=58143&htmlurl=https%3A%2F%2Fwww.topsko.dk%2Fkategori%2Ffyld-sko-skabet-3-par-for-399-kr",
-    "titleAr": "3 أزواج أحذية بـ396 kr – شامل الشحن",
-    "titleEn": "3 pairs of shoes for 396 kr – incl. shipping",
+    "titleAr": "3 أزواج أحذية بـ396 kr + 30 kr شحن",
+    "titleEn": "3 pairs of shoes for 396 kr. + 30 kr. shipping",
     "campaign": true
   }
 ]

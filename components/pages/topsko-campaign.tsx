@@ -15,6 +15,7 @@ const COPY: Record<
     text: string;
     price: string;
     oldPrice: string;
+    shipping: string;
     dates: string;
     cta: string;
     note: string;
@@ -24,9 +25,10 @@ const COPY: Record<
   da: {
     kicker: "JULEKAMPAGNE · 7.–20. DECEMBER",
     title: "3 par sko for 396 kr.",
-    text: "Vælg tre par fra Topskos udvalg til 198 kr. pr. par. Det billigste par trækkes automatisk fra, så du betaler 396 kr. i alt inkl. fragt. Ingen rabatkode.",
+    text: "Vælg tre par fra Topskos udvalg til 198 kr. pr. par. Det billigste par trækkes automatisk fra, så du betaler 396 kr. for skoene. DAO-fragt koster 30 kr., så du betaler 426 kr. i alt med levering. Ingen rabatkode.",
     price: "396 kr.",
     oldPrice: "594 kr.",
+    shipping: "+ 30 kr. fragt = 426 kr. med levering",
     dates: "7.–20. december 2026",
     cta: "Se kampagnen hos Topsko",
     note: "Reklamelink: TilbudJagt kan modtage provision, hvis du handler hos Topsko. Din pris ændres ikke.",
@@ -35,9 +37,10 @@ const COPY: Record<
   en: {
     kicker: "HOLIDAY CAMPAIGN · 7–20 DECEMBER",
     title: "3 pairs of shoes for 396 kr.",
-    text: "Choose three pairs from Topsko’s selection at 198 kr. per pair. The cheapest pair is deducted automatically, so you pay 396 kr. in total including shipping. No discount code.",
+    text: "Choose three pairs from Topsko’s selection at 198 kr. per pair. The cheapest pair is deducted automatically, so you pay 396 kr. for the shoes. DAO shipping is 30 kr., so you pay 426 kr. in total with delivery. No discount code.",
     price: "396 kr.",
     oldPrice: "594 kr.",
+    shipping: "+ 30 kr. shipping = 426 kr. delivered",
     dates: "7–20 December 2026",
     cta: "See the Topsko campaign",
     note: "Advertising link: TilbudJagt may receive a commission if you shop at Topsko. Your price does not change.",
@@ -46,9 +49,10 @@ const COPY: Record<
   ar: {
     kicker: "حملة الأعياد · 7–20 ديسمبر",
     title: "3 أزواج أحذية بـ396 kr.",
-    text: "اختاري ثلاثة أزواج من تشكيلة Topsko بسعر 198 kr. للزوج. يُخصم أرخص زوج تلقائيًا، فتدفعين 396 kr. إجمالًا شاملًا الشحن. بدون كود خصم.",
+    text: "اختاري ثلاثة أزواج من تشكيلة Topsko بسعر 198 kr. للزوج. يُخصم أرخص زوج تلقائيًا، فتدفعين 396 kr. للأحذية. شحن DAO يكلف 30 kr.، فتدفعين 426 kr. إجمالًا مع التوصيل. بدون كود خصم.",
     price: "396 kr.",
     oldPrice: "594 kr.",
+    shipping: "+ 30 kr. شحن = 426 kr. مع التوصيل",
     dates: "7–20 ديسمبر 2026",
     cta: "شاهدي حملة Topsko",
     note: "رابط إعلاني: قد تحصل TilbudJagt على عمولة إذا تسوّقتِ من Topsko. سعرك لا يتغير.",
@@ -103,6 +107,7 @@ export default function TopskoCampaign({ lang = "da" }: { lang?: Language }) {
             <strong>{t.price}</strong>
             <s>{t.oldPrice}</s>
           </div>
+          <p className="tc-shipping">{t.shipping}</p>
           <p className="tc-dates">{t.dates}</p>
           <a
             className="tc-cta"
