@@ -103,12 +103,14 @@ export default function TopskoCampaign({ lang = "da" }: { lang?: Language }) {
           <span className="tc-store" translate="no">
             Topsko.dk
           </span>
-          <div className="tc-price">
-            <strong>{t.price}</strong>
-            <s>{t.oldPrice}</s>
+          <div className="tc-info">
+            <div className="tc-price">
+              <strong>{t.price}</strong>
+              <s>{t.oldPrice}</s>
+            </div>
+            <p className="tc-shipping">{t.shipping}</p>
+            <p className="tc-dates">{t.dates}</p>
           </div>
-          <p className="tc-shipping">{t.shipping}</p>
-          <p className="tc-dates">{t.dates}</p>
           <a
             className="tc-cta"
             href={campaign.url}

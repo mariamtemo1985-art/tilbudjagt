@@ -601,6 +601,7 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
 .tc-badge{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:999px;background:#143d2b;color:#fff;font-size:11px;font-weight:800;letter-spacing:.03em;box-shadow:0 3px 10px #10251b26}
 .tc-body{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:16px 22px}
 .tc-store{flex:1 1 100%;color:#6a7a6e;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.tc-info{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-width:0}
 .tc-price{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:1px 0}
 .tc-price strong{color:#143d2b;font:800 34px/1 Manrope,Arial,sans-serif;letter-spacing:-1px}
 .tc-price s{color:#7b897e;font-size:14px}
@@ -615,6 +616,7 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
 @media(max-width:760px){
   .tc-image{aspect-ratio:1200/628}
   .tc-body{padding:14px 16px;gap:6px 12px}
+  .tc-info{flex:1 1 100%}
   .tc-price strong{font-size:28px}
   .tc-cta{width:100%;margin-top:4px}
   .tc-note{font-size:9.5px}
