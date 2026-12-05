@@ -11,6 +11,7 @@ export type Deal = {
   discount: number;
   image: string;
   url: string;
+  campaign?: boolean;
 };
 
 export const DEALS = rawDeals as Deal[];
@@ -61,6 +62,10 @@ export function getDealsByStore(storeSlug: string, limit = 3): Deal[] {
   return DEALS.filter(
     (deal) => deal.storeSlug === storeSlug && isValidDeal(deal),
   )
-    .sort((a, b) => b.discount - a.discount)
+    .sort(
+      (a, b) =>
+        Number(Boolean(b.campaign)) - Number(Boolean(a.campaign)) ||
+        b.discount - a.discount,
+    )
     .slice(0, limit);
 }

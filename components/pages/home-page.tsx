@@ -13,6 +13,7 @@ import SponsoredBanner from "@/components/SponsoredBanner";
 import StoreLogo from "@/components/store-logo";
 import StoreBrowser from "@/app/butikker/store-browser";
 import BlackFridayStrip from "@/components/pages/black-friday-strip";
+import TopskoCampaign from "@/components/pages/topsko-campaign";
 import GuideHighlights from "@/components/pages/guide-highlights";
 
 type Language = "da" | "en" | "ar";
@@ -262,6 +263,7 @@ export default function HomePage({
         </div>
       </header>
 
+      <TopskoCampaign lang={lang} />
       <BlackFridayStrip lang={lang} />
       <div id="butikker">
         <StoreBrowser stores={STORES} initialLang={lang} forcedLang={forcedLang} />
