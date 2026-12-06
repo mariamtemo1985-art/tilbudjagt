@@ -1,67 +1,5 @@
 [
   {
-    "store": "Hydrolife",
-    "storeSlug": "hydrolife",
-    "title": "HydroBottle  Pro - Mørkegrå",
-    "price": 899.0,
-    "oldPrice": 1599.0,
-    "discount": 44,
-    "image": "/deals/hydrolife-0.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=113646&partnerid=58143&htmlurl=https://hydrolife.dk/products/hydrobottle-pro?variant=46289299996927",
-    "titleAr": "زجاجة HydroBottle Pro - رمادي داكن",
-    "titleEn": "HydroBottle Pro - dark grey"
-  },
-  {
-    "store": "Hydrolife",
-    "storeSlug": "hydrolife",
-    "title": "HydroBottle  Pro - Blå",
-    "price": 899.0,
-    "oldPrice": 1599.0,
-    "discount": 44,
-    "image": "/deals/hydrolife-1.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=113646&partnerid=58143&htmlurl=https://hydrolife.dk/products/hydrobottle-pro?variant=46289307762943"
-  },
-  {
-    "store": "Hydrolife",
-    "storeSlug": "hydrolife",
-    "title": "HydroBottle  Pro - Guld",
-    "price": 899.0,
-    "oldPrice": 1599.0,
-    "discount": 44,
-    "image": "/deals/hydrolife-2.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=113646&partnerid=58143&htmlurl=https://hydrolife.dk/products/hydrobottle-pro?variant=55427487760760"
-  },
-  {
-    "store": "Hydrolife",
-    "storeSlug": "hydrolife",
-    "title": "Beskyttelsessleeve til HydroBottle  Pro",
-    "price": 89.0,
-    "oldPrice": 129.0,
-    "discount": 31,
-    "image": "/deals/hydrolife-3.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=113646&partnerid=58143&htmlurl=https://hydrolife.dk/products/beskyttelsessleeve-til-hydrobottle%E2%84%A2-pro?variant=55413233058168"
-  },
-  {
-    "store": "Hydrolife",
-    "storeSlug": "hydrolife",
-    "title": "Luksus-sovemaske i Mulberry-silke - Kongeblå",
-    "price": 279.0,
-    "oldPrice": 349.0,
-    "discount": 20,
-    "image": "/deals/hydrolife-4.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=113646&partnerid=58143&htmlurl=https://hydrolife.dk/products/luksus-sovemaske-i-mulberry-silke?variant=55285007057272"
-  },
-  {
-    "store": "Hydrolife",
-    "storeSlug": "hydrolife",
-    "title": "Luksus-sovemaske i Mulberry-silke - Sort",
-    "price": 279.0,
-    "oldPrice": 349.0,
-    "discount": 20,
-    "image": "/deals/hydrolife-5.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=113646&partnerid=58143&htmlurl=https://hydrolife.dk/products/luksus-sovemaske-i-mulberry-silke?variant=55285007090040"
-  },
-  {
     "store": "DeepBalance",
     "storeSlug": "deepbalance",
     "title": "Deep Calm Pulse",
@@ -72,26 +10,6 @@
     "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=117522&partnerid=58143&htmlurl=https://deepbalance.dk/products/deep-calm-pulse?variant=64813173277049",
     "titleAr": "Deep Calm Pulse",
     "titleEn": "Deep Calm Pulse"
-  },
-  {
-    "store": "DeepBalance",
-    "storeSlug": "deepbalance",
-    "title": "Sovemaske Silke",
-    "price": 349.0,
-    "oldPrice": 465.0,
-    "discount": 25,
-    "image": "/deals/deepbalance-7.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=117522&partnerid=58143&htmlurl=https://deepbalance.dk/products/deepbalance-sovemaske?variant=64057196446073"
-  },
-  {
-    "store": "DeepBalance",
-    "storeSlug": "deepbalance",
-    "title": "Sovemaske Silke 3D",
-    "price": 349.0,
-    "oldPrice": 465.0,
-    "discount": 25,
-    "image": "/deals/deepbalance-8.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=117522&partnerid=58143&htmlurl=https://deepbalance.dk/products/deepbalance-luksus-sovemaske-3d?variant=64298561470841"
   },
   {
     "store": "DeepBalance",
@@ -112,16 +30,6 @@
     "discount": 25,
     "image": "/deals/deepbalance-10.webp",
     "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=117522&partnerid=58143&htmlurl=https://deepbalance.dk/products/deepbalance-pulse?variant=56839235731833"
-  },
-  {
-    "store": "DeepBalance",
-    "storeSlug": "deepbalance",
-    "title": "Infrarødt Saunatæppe",
-    "price": 1999.0,
-    "oldPrice": 2665.0,
-    "discount": 25,
-    "image": "/deals/deepbalance-11.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=117522&partnerid=58143&htmlurl=https://deepbalance.dk/products/infrarodt-saunataeppe?variant=64753379049849"
   },
   {
     "store": "Retrotrøjer.dk",
@@ -414,38 +322,6 @@
     "discount": 67,
     "image": "/deals/hamam-new-2.webp",
     "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=96293&partnerid=58143&htmlurl=https://hamam.dk/products/skindpung-med-kaede-vintage?variant=46979440116052"
-  },
-  {
-    "storeSlug": "skns",
-    "store": "SKNS",
-    "title": "Hand Soap Refill",
-    "price": 96.75,
-    "oldPrice": 129.0,
-    "discount": 25,
-    "image": "/deals/skns-new-0.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=106680&partnerid=58143&htmlurl=https://skns.dk/products/hand-soap-refill?variant=56872069890380&amp;country=DK",
-    "titleAr": "عبوة صابون يدين بديلة",
-    "titleEn": "Hand soap refill"
-  },
-  {
-    "storeSlug": "skns",
-    "store": "SKNS",
-    "title": "Dish Soap Refill",
-    "price": 96.75,
-    "oldPrice": 129.0,
-    "discount": 25,
-    "image": "/deals/skns-new-1.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=106680&partnerid=58143&htmlurl=https://skns.dk/products/dish-soap-refill?variant=56889527796044&amp;country=DK"
-  },
-  {
-    "storeSlug": "skns",
-    "store": "SKNS",
-    "title": "Deo Roll-On",
-    "price": 96.75,
-    "oldPrice": 129.0,
-    "discount": 25,
-    "image": "/deals/skns-new-2.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=106680&partnerid=58143&htmlurl=https://skns.dk/products/deo-roll-on?variant=56889575604556&amp;country=DK"
   },
   {
     "storeSlug": "t-shirten",

@@ -28,46 +28,46 @@ const COPY: Record<
   }
 > = {
   da: {
-    kicker: "BLACK FRIDAY · 27. NOVEMBER 2026",
-    title: "Black Friday-priser",
+    kicker: "DECEMBER · JULEGAVER 2026",
+    title: "Decembertilbud",
     subtitle:
       "Aktuelle nedsatte produkter fra godkendte partnerbutikker. Se prisen og gå direkte til butikken.",
-    guide: "Black Friday-guide",
+    guide: "Julebudget-guide",
     all: "Se alle tilbud",
     visit: "Besøg butik",
     previous: "Forrige produkter",
     next: "Næste produkter",
     disclosure:
       "Udvalgte varer fra butikkernes egne feeds. Pris og lager bekræftes hos butikken. Links kan give os provision.",
-    scrollLabel: "Black Friday-produkter",
+    scrollLabel: "Decembertilbud",
   },
   en: {
-    kicker: "BLACK FRIDAY · 27 NOVEMBER 2026",
-    title: "Black Friday prices",
+    kicker: "DECEMBER · CHRISTMAS GIFTS 2026",
+    title: "December deals",
     subtitle:
       "Current discounted products from approved partner stores. See the price and go straight to the store.",
-    guide: "Black Friday guide",
+    guide: "Christmas guides",
     all: "See all deals",
     visit: "Visit store",
     previous: "Previous products",
     next: "Next products",
     disclosure:
       "Selected items from the stores’ own feeds. Price and stock are confirmed at the store. Links may earn us a commission.",
-    scrollLabel: "Black Friday products",
+    scrollLabel: "December deals",
   },
   ar: {
-    kicker: "البلاك فريدي · 27 نوفمبر 2026",
-    title: "أسعار البلاك فريدي",
+    kicker: "ديسمبر · هدايا عيد الميلاد 2026",
+    title: "عروض ديسمبر",
     subtitle:
       "منتجات مخفّضة حالياً من متاجر شريكة معتمدة. شاهد السعر وانتقل مباشرة إلى المتجر.",
-    guide: "دليل البلاك فريدي",
+    guide: "دليل ميزانية العيد",
     all: "كل العروض",
     visit: "زيارة المتجر",
     previous: "المنتجات السابقة",
     next: "المنتجات التالية",
     disclosure:
       "منتجات مختارة من مصادر المتاجر نفسها. يُؤكَّد السعر والتوفر عند المتجر. قد نحصل على عمولة من الروابط.",
-    scrollLabel: "منتجات البلاك فريدي",
+    scrollLabel: "عروض ديسمبر",
   },
 };
 
@@ -115,8 +115,10 @@ export default function BlackFridayStrip({ lang = "da" }: { lang?: Language }) {
   );
   const guideHref =
     lang === "ar"
-      ? "/ar/guides/black-friday-2026-danmark"
-      : "/guides/black-friday-2026-danmark";
+      ? "/ar/guides/julebudget-og-julemad"
+      : lang === "en"
+        ? "/en/guides"
+        : "/guides/julebudget-og-julemad";
   const allHref =
     lang === "ar" ? "/ar/rabatkoder" : lang === "en" ? "/en/rabatkoder" : "/rabatkoder";
   const guidesHref = lang === "ar" ? "/ar/guides" : lang === "en" ? "/en/guides" : "/guides";
