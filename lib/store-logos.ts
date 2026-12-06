@@ -126,6 +126,7 @@ export const STORE_LOGOS: Record<string, string> = {
   "ampmshop": "/logos/ampmshop.png",
   "global-urban-jewelry": "/logos/global-urban-jewelry.png",
   "natures-nctar": "/logos/natures-nctar.png",
+  "happyclean": "/logos/happyclean.png",
 };
 
 export function getStoreLogo(slug: string): string | undefined {

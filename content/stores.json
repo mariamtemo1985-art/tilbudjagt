@@ -1770,5 +1770,20 @@
       "ar": "متجر دنماركي للمكملات الطبيعية مثل الشيلاجيت والكرياتين والمغنيسيوم والمورينجا، مع حزم للطاقة والتعافي."
     },
     "checkedAt": "2026-12-01T21:02:00.000Z"
+  },
+  {
+    "slug": "happyclean",
+    "name": "HappyClean",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://happyclean.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=118574",
+    "description": {
+      "da": "Dansk mærke til rengøring og hjem med elektriske rengøringsbørster, damprensere og ledningsfri støvsugere. Gratis fragt i Danmark, levering 1-3 hverdage og 30 dages tilfredshedsgaranti.",
+      "en": "Danish home-cleaning brand with electric cleaning brushes, steam cleaners and cordless vacuums. Free shipping in Denmark, 1-3 day delivery and a 30-day satisfaction guarantee.",
+      "ar": "علامة دنماركية لأدوات التنظيف المنزلي، تشمل فرشاة التنظيف الكهربائية ومنظّف السجاد بالبخار والمكانس اللاسلكية. شحن مجاني داخل الدنمارك، توصيل خلال 1-3 أيام، وضمان رضا لمدة 30 يومًا."
+    },
+    "checkedAt": "2026-12-06T10:54:00.000Z"
   }
 ]

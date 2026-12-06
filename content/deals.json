@@ -455,5 +455,41 @@
     "titleAr": "3 أزواج أحذية بـ396 kr + 30 kr شحن",
     "titleEn": "3 pairs of shoes for 396 kr. + 30 kr. shipping",
     "campaign": true
+  },
+  {
+    "title": "HappyClean SpinBrush",
+    "price": 499.0,
+    "oldPrice": 699.0,
+    "discount": 29,
+    "store": "HappyClean",
+    "storeSlug": "happyclean",
+    "image": "/deals/happyclean-spinbrush.webp",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=118574&htmlurl=https%3A%2F%2Fhappyclean.dk%2Fproducts%2Fhappyclean-spinbrush",
+    "titleAr": "HappyClean SpinBrush",
+    "titleEn": "HappyClean SpinBrush"
+  },
+  {
+    "title": "HappyClean Deepwash tæpperenser med damp",
+    "price": 1349.0,
+    "oldPrice": 1899.0,
+    "discount": 29,
+    "store": "HappyClean",
+    "storeSlug": "happyclean",
+    "image": "/deals/happyclean-deepwash.webp",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=118574&htmlurl=https%3A%2F%2Fhappyclean.dk%2Fproducts%2Fhappyclean-deepwash",
+    "titleAr": "HappyClean Deepwash tæpperenser med damp",
+    "titleEn": "HappyClean Deepwash tæpperenser med damp"
+  },
+  {
+    "title": "HappyClean Sweep S7-1 ledningsfri støvsuger",
+    "price": 1499.0,
+    "oldPrice": 1999.0,
+    "discount": 25,
+    "store": "HappyClean",
+    "storeSlug": "happyclean",
+    "image": "/deals/happyclean-happyduster-s7-1.webp",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=118574&htmlurl=https%3A%2F%2Fhappyclean.dk%2Fproducts%2Fhappyduster-s7-1",
+    "titleAr": "HappyClean Sweep S7-1 ledningsfri støvsuger",
+    "titleEn": "HappyClean Sweep S7-1 ledningsfri støvsuger"
   }
 ]
