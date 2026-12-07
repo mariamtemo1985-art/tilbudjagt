@@ -50,12 +50,35 @@ function isoDate(value?: string): string {
   return Number.isNaN(date.getTime()) ? FALLBACK_DATE : date.toISOString().slice(0, 10);
 }
 
-function sitemapUrls(): string[] {
+async function sitemapUrls(): Promise<string[]> {
+  try {
+    const response = await fetch(`${SITE}/sitemap.xml`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    });
+    if (response.ok) {
+      const xml = await response.text();
+      const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)]
+        .map((match) => match[1].replace(/&amp;/g, "&"))
+        .filter((url) => url.startsWith(`${SITE}/`));
+      if (urls.length > 0) return [...new Set(urls)];
+    }
+  } catch (error) {
+    console.error(
+      "Sitemap fetch for IndexNow failed:",
+      error instanceof Error ? error.message : String(error),
+    );
+  }
+
   const urls = [
     `${SITE}/`,
     `${SITE}/butikker`,
     `${SITE}/produkter`,
     `${SITE}/guides`,
+    `${SITE}/ugens-tilbud`,
+    `${SITE}/rabatkoder`,
+    `${SITE}/tilbud`,
+    `${SITE}/partnere`,
     `${SITE}/annoncering`,
     `${SITE}/about.html`,
     `${SITE}/contact.html`,
@@ -75,7 +98,7 @@ export async function GET(request: Request) {
     return Response.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
 
-  const urls = sitemapUrls();
+  const urls = await sitemapUrls();
   let indexNowStatus = 0;
   try {
     const response = await fetch("https://api.indexnow.org/indexnow", {
