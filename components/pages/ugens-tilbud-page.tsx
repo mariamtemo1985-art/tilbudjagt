@@ -15,7 +15,7 @@ const SITE = "https://www.tilbudjagt.dk";
 const PAGE_PATH = "/ugens-tilbud";
 
 export const metadata: Metadata = {
-  title: "Ugens tilbud – 10 udvalgte tilbud | TilbudJagt.dk",
+  title: "Ugens tilbud – 10 udvalgte tilbud",
   description:
     "Se ugens 10 udvalgte tilbud fra danske partnerbutikker. Sammenlign pris, besparelse og levering, og gå direkte til butikken. Opdateres hver uge.",
   alternates: {
@@ -146,7 +146,7 @@ export default function UgensTilbudPage() {
         <span className="eyebrow muted">
           <CalendarDays size={14} /> UGENS TILBUD · UGE {week}
         </span>
-        <h1>Ugens tilbud: 10 udvalgte deals</h1>
+        <h1>Ugens tilbud: 10 udvalgte tilbud</h1>
         <p>
           Hver uge samler vi ti konkrete tilbud fra godkendte partnere og
           butikker i Danmark. Vi viser prisen, den tidligere pris og
