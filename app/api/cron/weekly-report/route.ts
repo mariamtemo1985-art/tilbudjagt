@@ -119,7 +119,7 @@ export async function GET(request: Request) {
   const [counts, byRoute, byDay, byReferrer, byCountry, home, tlsDays, spfRoot, dmarcRoot, spfSend, dkimSend] =
     await Promise.all([
       analytics("visits/count", dateRange),
-      analytics("visits/aggregate", { ...dateRange, by: "route", limit: "8" }),
+      analytics("visits/aggregate", { ...dateRange, by: "requestPath", limit: "8" }),
       analytics("visits/aggregate", { ...dateRange, by: "day" }),
       analytics("visits/aggregate", { ...dateRange, by: "referrerHostname", limit: "5" }),
       analytics("visits/aggregate", { ...dateRange, by: "country", limit: "5" }),

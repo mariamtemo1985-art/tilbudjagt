@@ -18,6 +18,25 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: "/om-os",
+        destination: "/about.html",
+        permanent: true,
+      },
+      {
+        source: "/om-os/",
+        destination: "/about.html",
+        permanent: true,
+      },
+      {
+        source: "/en/guides/julebudget-og-julemad",
+        destination: "/en/guides",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

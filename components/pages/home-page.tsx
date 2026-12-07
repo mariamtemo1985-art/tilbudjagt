@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import {
-  ArrowRight, Bell, Check, Heart, ShieldCheck, Sparkles,
+  ArrowRight, Bell, CalendarDays, Check, Heart, ShieldCheck, Sparkles,
   Menu, Tag, X, Zap,
 } from "lucide-react";
 import { STORES } from "@/lib/stores";
@@ -228,6 +228,9 @@ export default function HomePage({
         <nav className={`nav${menuOpen ? " nav-open" : ""}`}>
           <a href={localHref("/produkter")} onClick={() => setMenuOpen(false)}>{t.navProducts}</a>
           <a href={localHref("/rabatkoder")} onClick={() => setMenuOpen(false)}>Rabatkoder</a>
+          {lang === "da" && (
+            <a href="/ugens-tilbud" onClick={() => setMenuOpen(false)}>Ugens tilbud</a>
+          )}
           <a href={localHref("/#butikker")} onClick={() => setMenuOpen(false)}>{t.explore}</a>
           <a href={localHref("/guides")} onClick={() => setMenuOpen(false)}>{t.navGuides}</a>
           <a href="/about.html" onClick={() => setMenuOpen(false)}>{t.navAbout}</a>
@@ -265,6 +268,23 @@ export default function HomePage({
 
       <TopskoCampaign lang={lang} />
       <BlackFridayStrip lang={lang} />
+      {lang === "da" && (
+        <section className="wrap guides-cta" aria-labelledby="weekly-deals-cta">
+          <div>
+            <span className="eyebrow muted">
+              <CalendarDays size={14} /> UGENS TILBUD
+            </span>
+            <h2 id="weekly-deals-cta">Ti udvalgte tilbud til ugen</h2>
+            <p>
+              Se ugens bedste priser fra godkendte partnere – samlet på ét
+              sted og opdateret hver uge.
+            </p>
+          </div>
+          <a className="partner-cta" href="/ugens-tilbud">
+            Se ugens tilbud <ArrowRight size={16} />
+          </a>
+        </section>
+      )}
       <div id="butikker">
         <StoreBrowser stores={STORES} initialLang={lang} forcedLang={forcedLang} />
       </div>

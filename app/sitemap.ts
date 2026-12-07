@@ -114,6 +114,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const danishOnly: MetadataRoute.Sitemap = [
     {
+      url: "https://www.tilbudjagt.dk/ugens-tilbud",
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: "https://www.tilbudjagt.dk/annoncering",
       lastModified: FALLBACK_DATE,
       changeFrequency: "monthly",
