@@ -7,6 +7,7 @@ import {
   getStoreSeoContent,
   hasSubstantialStoreSeo,
 } from "@/lib/store-seo-content";
+import { getFallbackStoreSeoContent } from "@/lib/store-seo-fallback";
 import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
 import { getStoreSeoContentAr } from "@/lib/store-seo-content-ar";
 import { POWER_LOCATIONS } from "@/lib/store-locations";
@@ -24,17 +25,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const store = getStore(slug);
   if (!store) return { title: "Butik ikke fundet" };
   const url = `https://www.tilbudjagt.dk/butikker/${store.slug}`;
-  const seo = getStoreSeoContent(store.slug);
-  const title = seo?.title ?? `${store.name} – butiksinfo`;
-  const description = seo?.description ?? store.description.da;
+  const customSeo = getStoreSeoContent(store.slug);
+  const seo = customSeo ?? getFallbackStoreSeoContent(store);
+  const title = seo.title;
+  const description = seo.description;
   const hasEnglishContent = hasSubstantialStoreSeo(
     getStoreSeoContentEn(store.slug),
   );
   const hasArabicContent = hasSubstantialStoreSeo(
     getStoreSeoContentAr(store.slug),
   );
-  const indexable =
-    isIndexableStore(store.slug) && hasSubstantialStoreSeo(seo);
+  const indexable = isIndexableStore(store.slug);
   const languages: Record<string, string> = {
     "da-DK": url,
     "x-default": url,
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       : {}),
   };
   return {
-    title: seo ? { absolute: seo.title } : title,
+    title: { absolute: seo.title },
     description,
     alternates: {
       canonical: url,
@@ -78,12 +79,13 @@ export default async function StorePage({ params }: PageProps) {
   const store = getStore(slug);
   if (!store) notFound();
   const url = `https://www.tilbudjagt.dk/butikker/${store.slug}`;
-  const seo = getStoreSeoContent(store.slug);
+  const customSeo = getStoreSeoContent(store.slug);
+  const seo = customSeo ?? getFallbackStoreSeoContent(store);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: seo?.title ?? `${store.name} – butiksinfo`,
-    description: seo?.description ?? store.description.da,
+    name: seo.title,
+    description: seo.description,
     url,
     inLanguage: "da-DK",
     dateModified: store.checkedAt,
@@ -120,11 +122,11 @@ export default async function StorePage({ params }: PageProps) {
       ],
     },
   };
-  const faqJsonLd = seo
+  const faqJsonLd = customSeo
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: seo.faq.map((item) => ({
+        mainEntity: customSeo.faq.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: {
@@ -181,14 +183,12 @@ export default async function StorePage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd) }}
         />
       )}
-      <StoreDetail store={store} heading={seo?.h1}>
-        {seo && (
-          <StoreSeoContent
-            storeName={store.name}
-            slug={store.slug}
-            content={seo}
-          />
-        )}
+      <StoreDetail store={store} heading={seo.h1}>
+        <StoreSeoContent
+          storeName={store.name}
+          slug={store.slug}
+          content={seo}
+        />
       </StoreDetail>
     </>
   );
