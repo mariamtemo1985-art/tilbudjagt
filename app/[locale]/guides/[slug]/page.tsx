@@ -8,7 +8,7 @@ import {
   localeUrl,
 } from "@/lib/i18n";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 type PageProps = { params: Promise<{ locale: string; slug: string }> };
 
