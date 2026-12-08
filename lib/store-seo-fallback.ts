@@ -153,7 +153,7 @@ export function getFallbackStoreSeoContent(store: Store): StoreSeoContent {
     intro: `${store.description.da} På denne side finder du praktisk butiksinfo, købsråd og svar på almindelige spørgsmål, så du kan vurdere et tilbud fra ${store.name} på et bedre grundlag.`,
     sections: [
       {
-        heading: `Om ${store.name}`,
+        heading: "Butikken kort fortalt",
         body: `${store.description.da} ${store.name} er kategoriseret under ${category.toLowerCase()} på TilbudJagt.dk. Vi har sidst kontrolleret butikkens oplysninger ${checked}.`,
       },
       {
