@@ -8,6 +8,7 @@ export const STORE_COMMISSIONS: Record<string, number> = {
   remsleep: 21,
   "nordic-water": 20,
   hamam: 20,
+  zenffuser: 20,
   "mammut-hair": 20,
   restflow: 20,
   skns: 20,
