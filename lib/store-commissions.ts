@@ -4,7 +4,6 @@
 export const STORE_COMMISSIONS: Record<string, number> = {
   goldi: 30,
   trendysun: 25,
-  "lauridsen-vine": 21,
   remsleep: 21,
   "nordic-water": 20,
   hamam: 20,

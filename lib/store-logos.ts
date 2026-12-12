@@ -119,7 +119,6 @@ export const STORE_LOGOS: Record<string, string> = {
   "nordic-wellness": "/logos/nordic-wellness.png",
   "t-shirten": "/logos/t-shirten.png",
   "trendysun": "/logos/trendysun.png",
-  "lauridsen-vine": "/logos/lauridsen-vine.png",
   "aeloa": "/logos/aeloa.png",
   "remsleep": "/logos/remsleep.png",
   "house-lab": "/logos/house-lab.png",
