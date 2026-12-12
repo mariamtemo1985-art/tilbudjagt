@@ -45,19 +45,47 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/ar",
-        headers: [{ key: "Content-Language", value: "ar" }],
+        headers: [
+          { key: "Content-Language", value: "ar" },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+        ],
       },
       {
         source: "/ar/:path*",
-        headers: [{ key: "Content-Language", value: "ar" }],
+        headers: [
+          { key: "Content-Language", value: "ar" },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+        ],
       },
       {
         source: "/en",
-        headers: [{ key: "Content-Language", value: "en" }],
+        headers: [
+          { key: "Content-Language", value: "en" },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+        ],
       },
       {
         source: "/en/:path*",
-        headers: [{ key: "Content-Language", value: "en" }],
+        headers: [
+          { key: "Content-Language", value: "en" },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+        ],
+      },
+      {
+        source: "/login",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/register",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/account",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/account/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
         source: "/admin/:path*",

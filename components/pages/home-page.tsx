@@ -33,8 +33,8 @@ const copy = {
     partnerTitle: "Udvalgt partner", partnerText: "Bazta DK er vores udvalgte partner. Se alle godkendte partnere nedenfor.",
     partnerCta: "Besøg Bazta",
     partnerDisclosure: "Reklamelinks: TilbudJagt kan modtage provision, hvis du klikker på et partnerlink og handler hos partneren. Din pris ændres ikke.",
-    vipTitle: "TilbudJagt VIP", vipText: "En mere personlig tilbudsoplevelse for 40 kr./md.",
-    vipList: ["Personlige tilbud baseret på dine interesser", "Gemte favoritter og tilbudsoverblik", "Ingen skjulte gebyrer – opsig når du vil"],
+    vipTitle: "Gratis tilbudsbrev", vipText: "Få udvalgte tilbud, rabatkoder og guides fra danske butikker i din indbakke.",
+    vipList: ["Udvalgte tilbud fra danske butikker", "Rabatkoder og praktiske guides", "Gratis tilmelding – afmeld når som helst"],
     close: "Luk", login: "Log ind", account: "Opret konto",
     footer: "TilbudJagt gør det lettere at finde butikker og tilbud. Tjek altid pris og vilkår hos butikken.",
     partnerLabel: "Godkendt partner", directoryLabel: "Direkte link",
@@ -44,13 +44,13 @@ const copy = {
     visit: "Besøg", storeInfo: "Butiksinfo", newTab: "åbner butikkens hjemmeside i ny fane",
     navProducts: "Produkter", navGuides: "Guides", navAbout: "Om os", navContact: "Kontakt",
     menu: "Menu", language: "Sprog", footerAria: "Footerlinks",
-    vipWaitlistTitle: "VIP-interesseliste",
-    vipWaitlistText: "Gratis tilmelding uden betaling. Få en velkomstmail og besked, når medlemskabet er klar.",
+    vipWaitlistTitle: "Tilmeld dig",
+    vipWaitlistText: "Skriv din e-mail, så sender vi en velkomstmail og relevante tilbud og guides. Ingen betaling.",
     emailLabel: "E-mail", emailPlaceholder: "Din e-mailadresse",
-    consent: "Jeg accepterer at modtage information om TilbudJagt VIP.",
-    submit: "Tilmeld", sending: "Sender…", success: "Tak! Tjek din indbakke.", already: "Du er allerede på VIP-listen.", error: "Kunne ikke sende endnu. Prøv igen senere.",
-    vipEyebrow: "TILBUDJAGT VIP", vipCta: "Bliv VIP", vipPrice: "40 kr.", perMonth: "/ md.",
-    vipModalNote: "Betaling er midlertidigt deaktiveret. Dette er kun en gratis interesseliste.",
+    consent: "Jeg accepterer at modtage TilbudJagt VIP med udvalgte tilbud, rabatkoder og guides.",
+    submit: "Tilmeld", sending: "Sender…", success: "Tak! Du er nu på listen. Tjek din indbakke for velkomstmailen.", already: "Du er allerede på VIP-listen.", error: "Kunne ikke sende endnu. Prøv igen senere.",
+    vipEyebrow: "TILBUDJAGT VIP", vipCta: "Tilmeld gratis", vipPrice: "Gratis", perMonth: "",
+    vipModalNote: "Tilmeldingen er gratis og uden betaling. Du kan afmelde dig når som helst.",
     footerProducts: "Produkter", footerStores: "Butikker", footerGuides: "Guides", footerAbout: "Om os",
     footerAds: "Annoncering", footerContact: "Kontakt", footerPrivacy: "Privatlivspolitik",
     footerTerms: "Vilkår", footerCookies: "Cookies",
@@ -68,8 +68,8 @@ const copy = {
     partnerTitle: "Featured partner", partnerText: "Bazta DK is our featured partner. See all approved partners below.",
     partnerCta: "Visit Bazta",
     partnerDisclosure: "Affiliate links: TilbudJagt may receive a commission if you click a partner link and buy from that partner. Your price does not change.",
-    vipTitle: "TilbudJagt VIP", vipText: "A more personal deal experience for DKK 40/month.",
-    vipList: ["Personalised deals based on your interests", "Saved favourites and deal overview", "No hidden fees – cancel anytime"],
+    vipTitle: "Free deals newsletter", vipText: "Get selected offers, discount codes and guides from Danish shops in your inbox.",
+    vipList: ["Selected offers from Danish shops", "Discount codes and practical guides", "Free signup – unsubscribe anytime"],
     close: "Close", login: "Log in", account: "Create account",
     footer: "TilbudJagt makes it easier to find stores and deals. Always check prices and terms with the retailer.",
     partnerLabel: "Approved partner", directoryLabel: "Direct link",
@@ -79,13 +79,13 @@ const copy = {
     visit: "Visit", storeInfo: "Store info", newTab: "opens the store website in a new tab",
     navProducts: "Products", navGuides: "Guides", navAbout: "About us", navContact: "Contact",
     menu: "Menu", language: "Language", footerAria: "Footer links",
-    vipWaitlistTitle: "VIP waitlist",
-    vipWaitlistText: "Free signup without payment. Get a welcome email and a message when membership is ready.",
+    vipWaitlistTitle: "Join the list",
+    vipWaitlistText: "Enter your email and we will send a welcome email plus relevant offers and guides. No payment.",
     emailLabel: "Email", emailPlaceholder: "Your email address",
-    consent: "I agree to receive information about TilbudJagt VIP.",
-    submit: "Sign up", sending: "Sending…", success: "Thanks! Check your inbox.", already: "You're already on the VIP list.", error: "Could not send yet. Please try again later.",
-    vipEyebrow: "TILBUDJAGT VIP", vipCta: "Become VIP", vipPrice: "DKK 40", perMonth: "/ month",
-    vipModalNote: "Payment is temporarily disabled. This is only a free interest list.",
+    consent: "I agree to receive TilbudJagt VIP with selected offers, discount codes and guides.",
+    submit: "Sign up", sending: "Sending…", success: "Thanks! You are on the list. Check your inbox for the welcome email.", already: "You're already on the VIP list.", error: "Could not send yet. Please try again later.",
+    vipEyebrow: "TILBUDJAGT VIP", vipCta: "Join for free", vipPrice: "Free", perMonth: "",
+    vipModalNote: "Signup is free with no payment. You can unsubscribe at any time.",
     footerProducts: "Products", footerStores: "Stores", footerGuides: "Guides", footerAbout: "About us",
     footerAds: "Advertising", footerContact: "Contact", footerPrivacy: "Privacy policy",
     footerTerms: "Terms", footerCookies: "Cookies",
@@ -103,8 +103,8 @@ const copy = {
     partnerTitle: "شريك مختار", partnerText: "Bazta DK هو شريكنا المختار. شاهد جميع الشركاء المعتمدين أدناه.",
     partnerCta: "زيارة Bazta",
     partnerDisclosure: "روابط تسويق بالعمولة: قد تحصل TilbudJagt على عمولة إذا ضغطت على رابط شريك وأتممت شراءً لديه. السعر عليك لا يتغير.",
-    vipTitle: "عضوية TilbudJagt VIP", vipText: "تجربة عروض شخصية مقابل 40 كرونة دنماركية شهرياً.",
-    vipList: ["عروض حسب اهتماماتك", "حفظ المفضلة ومتابعة العروض", "بدون رسوم مخفية – ألغِ متى شئت"],
+    vipTitle: "نشرة العروض المجانية", vipText: "تصلك عروض مختارة وأكواد خصم وأدلة من متاجر دنماركية إلى بريدك.",
+    vipList: ["عروض مختارة من متاجر دنماركية", "أكواد خصم وأدلة عملية", "تسجيل مجاني – إلغاء متى شئت"],
     close: "إغلاق", login: "تسجيل الدخول", account: "إنشاء حساب",
     footer: "TilbudJagt تساعدك تكتشف المتاجر والعروض. تحقق دائماً من السعر والشروط عند المتجر.",
     partnerLabel: "شريك معتمد", directoryLabel: "رابط مباشر",
@@ -114,13 +114,13 @@ const copy = {
     visit: "زيارة", storeInfo: "تفاصيل المتجر", newTab: "يفتح موقع المتجر في تبويب جديد",
     navProducts: "المنتجات", navGuides: "الأدلة", navAbout: "من نحن", navContact: "اتصل بنا",
     menu: "القائمة", language: "اللغة", footerAria: "روابط الفوتر",
-    vipWaitlistTitle: "قائمة VIP",
-    vipWaitlistText: "تسجيل مجاني دون دفع. ستصلك رسالة ترحيب وإشعار عندما تصبح العضوية جاهزة.",
+    vipWaitlistTitle: "سجّلي في القائمة",
+    vipWaitlistText: "أدخلي بريدك لنرسل رسالة ترحيب وعروضًا وأدلة مناسبة. بدون دفع.",
     emailLabel: "البريد الإلكتروني", emailPlaceholder: "بريدك الإلكتروني",
-    consent: "أوافق على تلقي معلومات عن عضوية TilbudJagt VIP.",
-    submit: "تسجيل", sending: "جارٍ الإرسال…", success: "شكرًا! تحقق من بريدك.", already: "أنت مشترك بالفعل في قائمة VIP.", error: "لم نتمكن من الإرسال بعد. حاولي لاحقًا.",
-    vipEyebrow: "TILBUDJAGT VIP", vipCta: "انضم إلى VIP", vipPrice: "40 كرونة", perMonth: "/ شهريًا",
-    vipModalNote: "الدفع متوقف مؤقتًا. هذه قائمة اهتمام مجانية فقط.",
+    consent: "أوافق على تلقي TilbudJagt VIP بعروض مختارة وأكواد خصم وأدلة.",
+    submit: "تسجيل", sending: "جارٍ الإرسال…", success: "شكرًا! أنت الآن في القائمة. تحققي من بريدك لرسالة الترحيب.", already: "أنت مشترك بالفعل في قائمة VIP.", error: "لم نتمكن من الإرسال بعد. حاولي لاحقًا.",
+    vipEyebrow: "TILBUDJAGT VIP", vipCta: "سجّل مجانًا", vipPrice: "مجانًا", perMonth: "",
+    vipModalNote: "التسجيل مجاني وبدون دفع. يمكنك إلغاء الاشتراك متى شئت.",
     footerProducts: "المنتجات", footerStores: "المتاجر", footerGuides: "الأدلة", footerAbout: "من نحن",
     footerAds: "الإعلان", footerContact: "اتصل بنا", footerPrivacy: "سياسة الخصوصية",
     footerTerms: "الشروط", footerCookies: "الكوكيز",
@@ -161,7 +161,6 @@ export default function HomePage({
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     window.dispatchEvent(new CustomEvent("tilbudjagt:langchange", { detail: lang }));
   }, [lang, langReady, forcedLang]);
-  const [vipOpen, setVipOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterConsent, setNewsletterConsent] = useState(false);
@@ -249,11 +248,9 @@ export default function HomePage({
               <option value="ar">AR</option>
             </select>
           )}
-          <a className="login-btn" href="/login">{t.login}</a>
-          <a className="login-btn" href="/register">{t.account}</a>
-          <button className="vip-btn" onClick={() => setVipOpen(true)}>
+          <a className="vip-btn" href="/vip">
             <Sparkles size={15} /> VIP
-          </button>
+          </a>
           <button
             className="menu-btn"
             type="button"
@@ -285,10 +282,10 @@ export default function HomePage({
           </a>
         </section>
       )}
+      <GuideHighlights lang={lang} />
       <div id="butikker">
         <StoreBrowser stores={STORES} initialLang={lang} forcedLang={forcedLang} />
       </div>
-      <GuideHighlights lang={lang} />
 
       {lang === "da" && categoryLinks.length > 0 && (
         <section className="wrap category-pills-section" aria-labelledby="home-categories">
@@ -399,17 +396,6 @@ export default function HomePage({
         </div>
       </section>
 
-      <section className="vip-banner">
-        <div className="wrap vip-inner">
-          <div>
-            <span className="eyebrow">{t.vipEyebrow}</span>
-            <h2>{t.vipTitle}</h2>
-            <p>{t.vipText}</p>
-          </div>
-          <button onClick={() => setVipOpen(true)}>{t.vipCta} <ArrowRight size={17} /></button>
-        </div>
-      </section>
-
       <footer className="footer">
         <div className="wrap footer-inner">
           <a className="brand footer-brand" href={localHref("/")}>
@@ -421,29 +407,11 @@ export default function HomePage({
             <a href={localHref("/produkter")}>{t.footerProducts}</a> · <a href={localHref("/#butikker")}>{t.footerStores}</a> · <a href={localHref("/guides")}>{t.footerGuides}</a> · <a href="/about.html">{t.footerAbout}</a> ·{" "}
             <a href="/annoncering">{t.footerAds}</a> · <a href="/contact.html">{t.footerContact}</a> · <a href="/privacy.html">{t.footerPrivacy}</a> · <a href="/vilkaar.html">{t.footerTerms}</a> · <a href="/cookies.html">{t.footerCookies}</a> · <CookieSettingsLink />
           </nav>
+          <span>Ansvarlig udgiver: Mariam Sabri Temo · CVR: ikke registreret</span>
           <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
         </div>
       </footer>
 
-      {vipOpen && (
-        <div className="modal-backdrop" onClick={() => setVipOpen(false)}>
-          <section
-            className="vip-modal"
-            role="dialog"
-            aria-modal="true"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button className="modal-close" onClick={() => setVipOpen(false)}><X /></button>
-            <span className="modal-spark"><Sparkles /></span>
-            <h2>{t.vipTitle}</h2>
-            <p>{t.vipText}</p>
-            <ul>{t.vipList.map((item) => <li key={item}><Check size={17} />{item}</li>)}</ul>
-            <strong className="vip-price">{t.vipPrice} <small>{t.perMonth}</small></strong>
-            <p className="modal-footnote">{t.vipModalNote}</p>
-            <button className="modal-primary" onClick={() => setVipOpen(false)}>{t.close}</button>
-          </section>
-        </div>
-      )}
     </main>
   );
 }

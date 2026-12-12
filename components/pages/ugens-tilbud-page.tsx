@@ -138,7 +138,7 @@ export default function UgensTilbudPage() {
           <a href="/guides">Guides</a>
         </SiteNav>
         <div className="header-actions">
-          <a className="vip-btn" href="/#vip">Bliv VIP</a>
+          <a className="vip-btn" href="/vip">Bliv VIP</a>
         </div>
       </header>
 

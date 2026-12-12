@@ -253,7 +253,7 @@ export default function StoreDetail({
               <option value="ar">AR</option>
             </select>
           )}
-          <a className="vip-btn" href={`${prefix}/#vip`}>
+          <a className="vip-btn" href="/vip">
             {t.vip}
           </a>
         </div>

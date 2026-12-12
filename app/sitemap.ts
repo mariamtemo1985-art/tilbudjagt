@@ -3,9 +3,6 @@ import productsMeta from "@/content/products-meta.json";
 import { DEAL_CATEGORIES } from "@/lib/deal-categories";
 import { getPublishedGuides } from "@/lib/guides";
 import { STORES } from "@/lib/stores";
-import { hasSubstantialStoreSeo } from "@/lib/store-seo-content";
-import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
-import { getStoreSeoContentAr } from "@/lib/store-seo-content-ar";
 import { isIndexableStore } from "@/lib/indexable-stores";
 import {
   danishArabicAlternates,
@@ -17,6 +14,7 @@ import {
 export const revalidate = 3600;
 
 const FALLBACK_DATE = new Date("2026-11-19T00:00:00+01:00");
+const LEGAL_DATE = new Date("2026-12-12T00:00:00+01:00");
 
 function safeDate(value?: string): Date {
   if (!value) return FALLBACK_DATE;
@@ -32,14 +30,19 @@ function translatedPages(
   changeFrequency: ChangeFrequency,
   priority: number,
   languages: Record<string, string>,
-  locales: Locale[] = ["da", "en", "ar"],
+  locales: Locale[] = ["da"],
 ): MetadataRoute.Sitemap {
+  const indexableLanguages = Object.fromEntries(
+    Object.entries(languages).filter(
+      ([key]) => key === "da-DK" || key === "x-default",
+    ),
+  );
   return locales.map((locale) => ({
     url: localeUrl(locale, path),
     lastModified,
     changeFrequency,
     priority: locale === "da" ? priority : Math.max(0.3, priority - 0.1),
-    alternates: { languages },
+    alternates: { languages: indexableLanguages },
   }));
 }
 
@@ -57,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "weekly",
       0.8,
       danishArabicAlternates("/guides"),
-      ["da", "ar"],
+      ["da"],
     ),
   ];
   const guidePages = guides.flatMap((guide) =>
@@ -67,27 +70,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "monthly",
       0.6,
       danishArabicAlternates(`/guides/${guide.slug}`),
-      ["da", "ar"],
+      ["da"],
     ),
   );
   const storePages = STORES.filter((store) =>
     isIndexableStore(store.slug),
   ).flatMap((store) => {
     const path = `/butikker/${store.slug}`;
-    const hasEnglishContent = hasSubstantialStoreSeo(
-      getStoreSeoContentEn(store.slug),
-    );
-    const hasArabicContent = hasSubstantialStoreSeo(
-      getStoreSeoContentAr(store.slug),
-    );
     const locales: Locale[] = ["da"];
-    if (hasEnglishContent) locales.push("en");
-    if (hasArabicContent) locales.push("ar");
     const languages: Record<string, string> = {
       "da-DK": localeUrl("da", path),
       "x-default": localeUrl("da", path),
-      ...(hasEnglishContent ? { en: localeUrl("en", path) } : {}),
-      ...(hasArabicContent ? { ar: localeUrl("ar", path) } : {}),
     };
     return translatedPages(
       path,
@@ -120,6 +113,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://www.tilbudjagt.dk/vip",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
       url: "https://www.tilbudjagt.dk/annoncering",
       lastModified: FALLBACK_DATE,
       changeFrequency: "monthly",
@@ -133,31 +132,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: "https://www.tilbudjagt.dk/about.html",
-      lastModified: FALLBACK_DATE,
+      lastModified: LEGAL_DATE,
       changeFrequency: "monthly",
       priority: 0.4,
     },
     {
       url: "https://www.tilbudjagt.dk/contact.html",
-      lastModified: FALLBACK_DATE,
+      lastModified: LEGAL_DATE,
       changeFrequency: "monthly",
       priority: 0.3,
     },
     {
       url: "https://www.tilbudjagt.dk/privacy.html",
-      lastModified: FALLBACK_DATE,
+      lastModified: LEGAL_DATE,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: "https://www.tilbudjagt.dk/vilkaar.html",
-      lastModified: FALLBACK_DATE,
+      lastModified: LEGAL_DATE,
       changeFrequency: "yearly",
       priority: 0.4,
     },
     {
       url: "https://www.tilbudjagt.dk/cookies.html",
-      lastModified: FALLBACK_DATE,
+      lastModified: LEGAL_DATE,
       changeFrequency: "yearly",
       priority: 0.4,
     },

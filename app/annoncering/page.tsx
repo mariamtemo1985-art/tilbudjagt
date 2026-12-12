@@ -41,7 +41,7 @@ export default function AdvertisePage() {
           <a href="/annoncering" aria-current="page">Annoncering</a>
         </SiteNav>
         <div className="header-actions">
-          <a className="vip-btn" href="/#vip">Bliv VIP</a>
+          <a className="vip-btn" href="/vip">Bliv VIP</a>
         </div>
       </header>
 

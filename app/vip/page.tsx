@@ -1,0 +1,194 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Check, ShieldCheck, Sparkles, Tag } from "lucide-react";
+import SiteNav from "@/components/site-nav";
+import VipWaitlistForm from "@/components/vip-waitlist-form";
+
+export const metadata: Metadata = {
+  title: "TilbudJagt VIP – gratis tilbudsbrev",
+  description:
+    "Tilmeld dig TilbudJagt VIP gratis og få udvalgte tilbud, rabatkoder og guides fra danske butikker i din indbakke.",
+  alternates: { canonical: "https://www.tilbudjagt.dk/vip" },
+  openGraph: {
+    title: "TilbudJagt VIP – gratis tilbudsbrev",
+    description:
+      "Gratis tilmelding uden betaling. Få udvalgte tilbud og guides i din indbakke.",
+    url: "https://www.tilbudjagt.dk/vip",
+    type: "website",
+  },
+};
+
+const benefits = [
+  {
+    title: "Udvalgte tilbud",
+    text: "Vi samler relevante tilbud fra danske butikker, så du ikke skal gennemgå hele butikslisten hver gang.",
+  },
+  {
+    title: "Rabatkoder og guides",
+    text: "Du får også nyttige rabatkoder og praktiske guides, når vi har noget, der er værd at dele.",
+  },
+  {
+    title: "Kun det vigtige",
+    text: "Vi sender ikke tilfældig markedsføring. Du får en mail, når der er relevante tilbud og guides, og du kan afmelde dig når som helst.",
+  },
+];
+
+const faq = [
+  {
+    q: "Koster det noget at være med?",
+    a: "Nej. Tilmeldingen er helt gratis og uden betaling. Du modtager en velkomstmail og kan afmelde dig når som helst.",
+  },
+  {
+    q: "Hvad får jeg i mailen?",
+    a: "Du får udvalgte tilbud, rabatkoder og guides fra danske butikker. Vi sender ikke tilfældig markedsføring og sælger ikke din e-mailadresse.",
+  },
+  {
+    q: "Hvor ofte sender I?",
+    a: "Vi sender, når vi har samlet relevante tilbud og guides. Det kan variere med sæsonen, og du kan altid afmelde dig via linket i mailen.",
+  },
+  {
+    q: "Kan jeg afmelde mig igen?",
+    a: "Ja. Hver mail indeholder et afmeldingslink, og du kan også kontakte support på support@tilbudjagt.dk. Afmeldingen er gratis og øjeblikkelig.",
+  },
+];
+
+export default function VipPage() {
+  return (
+    <main>
+      <header className="header wrap">
+        <Link className="brand" href="/">
+          <span className="brand-mark">
+            <Tag size={22} />
+          </span>
+          <span>
+            Tilbud<span className="brand-accent">Jagt</span>
+            <small>.dk</small>
+          </span>
+        </Link>
+        <SiteNav ariaLabel="Hovedmenu">
+          <Link href="/produkter">Produkter</Link>
+          <Link href="/butikker">Butikker</Link>
+          <Link href="/guides">Guides</Link>
+          <Link href="/vip" aria-current="page">VIP</Link>
+        </SiteNav>
+        <div className="header-actions">
+          <Link className="vip-btn" href="/vip" aria-current="page">
+            <Sparkles size={15} /> VIP
+          </Link>
+        </div>
+      </header>
+
+      <section className="wrap" style={{ paddingTop: 48, paddingBottom: 34 }}>
+        <span className="eyebrow" style={{ display: "inline-flex", gap: 7, alignItems: "center" }}>
+          <Sparkles size={15} /> TILBUDJAGT VIP
+        </span>
+        <h1 style={{ fontSize: "clamp(30px, 5vw, 48px)", lineHeight: 1.08, margin: "12px 0" }}>
+          Få udvalgte tilbud og guides direkte i din indbakke.
+        </h1>
+        <p className="lead" style={{ maxWidth: 760, fontSize: 18, lineHeight: 1.65 }}>
+          VIP er TilbudJagts gratis tilbudsbrev. Vi samler relevante tilbud, rabatkoder og
+          guides fra danske butikker og sender dem til dig, når der er noget, der er værd at
+          dele. Der er ingen betaling, og du kan afmelde dig når som helst.
+        </p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 18 }}>
+          <a className="partner-cta" href="#tilmeld">Tilmeld gratis</a>
+          <Link className="text-link" href="/guides">Læs vores guides</Link>
+        </div>
+      </section>
+
+      <section className="wrap" style={{ paddingBottom: 34 }} aria-label="Fordele ved VIP">
+        <div className="feature-row">
+          {benefits.map((benefit) => (
+            <div className="feature-card" key={benefit.title}>
+              <Check />
+              <div>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="tilmeld"
+        className="wrap"
+        style={{
+          display: "grid",
+          gap: 28,
+          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+          alignItems: "start",
+          paddingTop: 18,
+          paddingBottom: 46,
+        }}
+      >
+        <div>
+          <h2 style={{ fontSize: 28, marginBottom: 10 }}>Tilmeld tilbudsbrevet</h2>
+          <p style={{ lineHeight: 1.7, color: "#4b5b50" }}>
+            Udfyld din e-mailadresse, og giv samtykke til, at vi må sende dig TilbudJagt VIP.
+            Du får en velkomstmail og derefter udvalgte tilbud og guides. Vi sælger ikke din
+            e-mailadresse og sender ikke tilfældig markedsføring.
+          </p>
+          <p style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: "#4b5b50" }}>
+            <ShieldCheck size={16} /> Gratis · uden betaling · afmeld når som helst
+          </p>
+        </div>
+        <div
+          style={{
+            background: "#f4f8f3",
+            border: "1px solid #dbe6db",
+            borderRadius: 16,
+            padding: 24,
+          }}
+        >
+          <VipWaitlistForm />
+          <p style={{ fontSize: 12, color: "#5b6b60", margin: "12px 0 0", lineHeight: 1.6 }}>
+            Læs mere i vores <Link href="/privacy.html">privatlivspolitik</Link>. Du kan altid
+            trække dit samtykke tilbage via afmeldingslinket i vores mails eller ved at
+            kontakte <a href="mailto:support@tilbudjagt.dk">support@tilbudjagt.dk</a>.
+          </p>
+        </div>
+      </section>
+
+      <section className="wrap" style={{ paddingBottom: 50 }}>
+        <h2 style={{ fontSize: 26, marginBottom: 16 }}>Ofte stillede spørgsmål</h2>
+        <div style={{ display: "grid", gap: 12 }}>
+          {faq.map((item) => (
+            <details
+              key={item.q}
+              style={{
+                background: "#fff",
+                border: "1px solid #dfe7df",
+                borderRadius: 12,
+                padding: "14px 16px",
+              }}
+            >
+              <summary style={{ cursor: "pointer", fontWeight: 800 }}>{item.q}</summary>
+              <p style={{ margin: "10px 0 0", lineHeight: 1.7 }}>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <Link className="brand footer-brand" href="/">
+            <span className="brand-mark">
+              <Tag size={20} />
+            </span>
+            <span>
+              Tilbud<span className="brand-accent">Jagt</span>
+              <small>.dk</small>
+            </span>
+          </Link>
+          <p>Gratis tilbudsbrev. Ingen betaling og ingen skjulte vilkår.</p>
+          <nav aria-label="Footer">
+            <Link href="/about.html">Om os</Link> · <Link href="/contact.html">Kontakt</Link> ·{" "}
+            <Link href="/privacy.html">Privatliv</Link> · <Link href="/vilkaar.html">Vilkår</Link>
+          </nav>
+          <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
+        </div>
+      </footer>
+    </main>
+  );
+}

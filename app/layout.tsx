@@ -3,7 +3,6 @@ import "./globals.css";
 import "./auth.css";
 import "./submit.css";
 import { Analytics } from "@vercel/analytics/next";
-import AppInstallBanner from "@/components/AppInstallBanner";
 import SiteTranslator from "@/components/site-translator";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
 import ConsentBanner from "@/components/ConsentBanner";
@@ -133,7 +132,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         {children}
         <SiteTranslator />
-        <AppInstallBanner />
         <Analytics />
         <AnalyticsScripts />
         <ConsentBanner />

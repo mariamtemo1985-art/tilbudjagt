@@ -144,7 +144,7 @@ export default async function ProductsPage({ searchParams, lang = "da" }: PagePr
           <a href="/about.html">{t.navAbout}</a>
         </SiteNav>
         <div className="header-actions">
-          <a className="vip-btn" href={`${home}#vip`}>{t.vip}</a>
+          <a className="vip-btn" href="/vip">{t.vip}</a>
         </div>
       </header>
       <section className="wrap section">

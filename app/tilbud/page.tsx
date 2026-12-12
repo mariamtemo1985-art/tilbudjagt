@@ -32,7 +32,7 @@ export default function DealCategoriesPage() {
           <a href="/about.html">Om os</a>
         </SiteNav>
         <div className="header-actions">
-          <a className="vip-btn" href="/#vip">
+          <a className="vip-btn" href="/vip">
             Bliv VIP
           </a>
         </div>

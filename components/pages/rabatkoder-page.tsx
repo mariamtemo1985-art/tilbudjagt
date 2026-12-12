@@ -184,7 +184,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
           <a href="/contact.html">{t.navContact}</a>
         </SiteNav>
         <div className="header-actions">
-          <a className="vip-btn" href={`${home}#vip`}>{t.vip}</a>
+          <a className="vip-btn" href="/vip">{t.vip}</a>
         </div>
       </header>
       <section className="wrap deals-hero">

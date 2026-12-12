@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: guide.title,
     description: guide.description,
+    robots: { index: false, follow: true },
     alternates: {
       canonical: url,
       languages: danishArabicAlternates(`/guides/${guide.slug}`),

@@ -249,7 +249,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
           <a href="/contact.html">{t.navContact}</a>
         </SiteNav>
         <div className="header-actions">
-          <a className="vip-btn" href={`${home}#vip`}>{t.vip}</a>
+          <a className="vip-btn" href="/vip">{t.vip}</a>
         </div>
       </header>
       <article className="wrap guide-article">

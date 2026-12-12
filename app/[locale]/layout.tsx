@@ -33,6 +33,7 @@ export async function generateMetadata({
       template: "%s | TilbudJagt.dk",
     },
     description: meta.description,
+    robots: { index: false, follow: true },
     openGraph: {
       type: "website",
       locale: locale === "ar" ? "ar_AR" : "en_US",

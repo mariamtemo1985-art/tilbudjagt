@@ -55,7 +55,7 @@ export default function StoresPage() {
           <a href="/contact.html">Kontakt</a>
         </SiteNav>
         <div className="header-actions">
-          <a className="vip-btn" href="/#vip">Bliv VIP</a>
+          <a className="vip-btn" href="/vip">Bliv VIP</a>
         </div>
       </header>
       <SponsoredBanner />
