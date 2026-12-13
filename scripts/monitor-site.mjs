@@ -103,7 +103,7 @@ const doh = async (name, type) => {
 };
 
 async function checkCorePages() {
-  const paths = ['/', '/butikker', '/guides', '/produkter', '/rabatkoder', '/privacy.html', '/cookies.html', '/contact.html', '/about.html', '/annoncering'];
+  const paths = ['/', '/butikker', '/guides', '/produkter', '/rabatkoder', '/privacy.html', '/cookies.html', '/contact.html', '/about.html', '/saadan-vaelger-vi-tilbud.html', '/annoncering'];
   for (const path of paths) {
     try {
       const result = await page(`${BASE}${path}`);
