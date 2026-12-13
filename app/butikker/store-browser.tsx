@@ -202,10 +202,12 @@ function StoreCard({
   store,
   lang,
   prefix,
+  showInfo,
 }: {
   store: Store;
   lang: Language;
   prefix: string;
+  showInfo: boolean;
 }) {
   const copy = COPY[lang];
   const isSupermarket = store.category === "dagligvarer";
@@ -264,9 +266,11 @@ function StoreCard({
         </span>
       </a>
       <div className="store-card-footer">
-        <a className="store-card-info" href={`${prefix}/butikker/${store.slug}`}>
-          {copy.storeInfo}
-        </a>
+        {showInfo && (
+          <a className="store-card-info" href={`${prefix}/butikker/${store.slug}`}>
+            {copy.storeInfo}
+          </a>
+        )}
         {store.status === "partner" && (
           <ShareStoreButton
             name={store.name}
@@ -288,10 +292,12 @@ function StoreGroupSection({
   group,
   lang,
   prefix,
+  indexable,
 }: {
   group: StoreGroup;
   lang: Language;
   prefix: string;
+  indexable: Set<string>;
 }) {
   return (
     <section className={`store-group store-group-${group.key}`}>
@@ -305,7 +311,13 @@ function StoreGroupSection({
       </div>
       <div className="store-grid">
         {group.stores.map((store) => (
-          <StoreCard key={store.slug} store={store} lang={lang} prefix={prefix} />
+          <StoreCard
+            key={store.slug}
+            store={store}
+            lang={lang}
+            prefix={prefix}
+            showInfo={indexable.has(store.slug)}
+          />
         ))}
       </div>
     </section>
@@ -316,16 +328,22 @@ export default function StoreBrowser({
   stores,
   initialLang = "da",
   forcedLang = false,
+  indexableSlugs = [],
 }: {
   stores: Store[];
   initialLang?: Language;
   forcedLang?: boolean;
+  indexableSlugs?: string[];
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryKey>("alle");
   const [lang, setLang] = useState<Language>(initialLang);
   const copy = COPY[lang];
   const prefix = forcedLang ? `/${initialLang}` : "";
+  const indexable = useMemo(
+    () => new Set(indexableSlugs),
+    [indexableSlugs],
+  );
 
   useEffect(() => {
     if (forcedLang) return;
@@ -483,7 +501,13 @@ export default function StoreBrowser({
           ))}
         </div>
         {groups.map((group) => (
-          <StoreGroupSection key={group.key} group={group} lang={lang} prefix={prefix} />
+          <StoreGroupSection
+            key={group.key}
+            group={group}
+            lang={lang}
+            prefix={prefix}
+            indexable={indexable}
+          />
         ))}
 
         {visible.length === 0 && (

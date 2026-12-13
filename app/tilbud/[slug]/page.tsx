@@ -53,7 +53,7 @@ export default async function CategoryPage({ params }: PageProps) {
   const category = getDealCategory(slug);
   if (!category) notFound();
 
-  const products = getCategoryProducts(category, 24);
+  const products = getCategoryProducts(category, 12);
   const total = getCategoryTotal(category);
   const url = `${SITE_URL}/tilbud/${category.slug}`;
 
@@ -154,6 +154,27 @@ export default async function CategoryPage({ params }: PageProps) {
         {category.intro.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
+      </section>
+
+      <section className="wrap category-intro" aria-labelledby="category-method">
+        <h2 id="category-method">Sådan udvælger vi produkterne</h2>
+        <p>
+          Vi viser et begrænset udvalg på op til 12 varer for at gøre siden
+          overskuelig og for at undgå et overdrevent antal produktlinks. Varerne
+          kommer fra vores godkendte partnerfeeds og er sorteret efter den
+          laveste pris, vi har data på. Det er ikke en rangliste over de bedste
+          produkter, men et udgangspunkt for at sammenligne modeller, størrelser
+          og butikker.
+        </p>
+        <p>
+          Vi vælger ikke en vare som &quot;bedst&quot; ud fra en betalt placering.
+          Hvis en butik eller et produkt ikke har et fungerende link og en
+          godkendt aftale, viser vi det ikke i denne liste. Pris, lager og
+          levering kan ændre sig, og derfor skal du altid åbne butikkens egen
+          produktside, før du køber. Hvis du savner en bestemt model, kan du
+          bruge søgningen på butikkens side eller se flere kategorier i vores
+          produktoversigt.
+        </p>
       </section>
 
       <section className="wrap category-products" aria-labelledby="category-products">

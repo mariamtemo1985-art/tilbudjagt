@@ -7,6 +7,7 @@ import AdSlot from "@/components/AdSlot";
 import SponsoredBanner from "@/components/SponsoredBanner";
 import SiteNav from "@/components/site-nav";
 import { STORES } from "@/lib/stores";
+import { INDEXABLE_STORE_SLUGS } from "@/lib/indexable-stores";
 import {
   PAGE_META,
   isLocalizedLocale,
@@ -73,12 +74,15 @@ export default async function LocalizedStoresPage({ params }: PageProps) {
   const t = COPY[lang];
   const home = localePath(lang, "/");
   const stores = localePath(lang, "/butikker");
+  const indexableStores = STORES.filter((store) =>
+    INDEXABLE_STORE_SLUGS.has(store.slug),
+  );
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: t.itemListName,
-    numberOfItems: STORES.length,
-    itemListElement: STORES.map((store, index) => ({
+    numberOfItems: indexableStores.length,
+    itemListElement: indexableStores.map((store, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: store.name,
@@ -111,7 +115,12 @@ export default async function LocalizedStoresPage({ params }: PageProps) {
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_STORES} />
       </div>
       <BlackFridayStrip lang={lang} />
-      <StoreBrowser stores={STORES} initialLang={lang} forcedLang />
+      <StoreBrowser
+        stores={STORES}
+        initialLang={lang}
+        forcedLang
+        indexableSlugs={Array.from(INDEXABLE_STORE_SLUGS)}
+      />
       <footer className="footer">
         <div className="wrap footer-inner">
           <a className="brand footer-brand" href={home}>

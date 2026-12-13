@@ -7,6 +7,10 @@ import {
   Menu, Tag, X, Zap,
 } from "lucide-react";
 import { STORES } from "@/lib/stores";
+import {
+  INDEXABLE_STORE_SLUGS,
+  isIndexableStore,
+} from "@/lib/indexable-stores";
 import { sortStoresByCommission } from "@/lib/store-commissions";
 import AdSlot from "@/components/AdSlot";
 import SponsoredBanner from "@/components/SponsoredBanner";
@@ -129,7 +133,9 @@ const copy = {
 
 const bazta = STORES.find((store) => store.slug === "bazta-dk")!;
 const partners = sortStoresByCommission(
-  STORES.filter((store) => store.status === "partner"),
+  STORES.filter(
+    (store) => store.status === "partner" && isIndexableStore(store.slug),
+  ),
 );
 
 type HomePageProps = {
@@ -284,7 +290,12 @@ export default function HomePage({
       )}
       <GuideHighlights lang={lang} />
       <div id="butikker">
-        <StoreBrowser stores={STORES} initialLang={lang} forcedLang={forcedLang} />
+        <StoreBrowser
+          stores={STORES}
+          initialLang={lang}
+          forcedLang={forcedLang}
+          indexableSlugs={Array.from(INDEXABLE_STORE_SLUGS)}
+        />
       </div>
 
       {lang === "da" && categoryLinks.length > 0 && (

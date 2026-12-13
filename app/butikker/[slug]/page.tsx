@@ -13,6 +13,10 @@ import { getStoreSeoContentAr } from "@/lib/store-seo-content-ar";
 import { POWER_LOCATIONS } from "@/lib/store-locations";
 import { localeUrl } from "@/lib/i18n";
 import { isIndexableStore } from "@/lib/indexable-stores";
+import {
+  getStoreDeepContent,
+  mergeStoreDeepContent,
+} from "@/lib/store-deep-content";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -25,8 +29,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const store = getStore(slug);
   if (!store) return { title: "Butik ikke fundet" };
   const url = `https://www.tilbudjagt.dk/butikker/${store.slug}`;
-  const customSeo = getStoreSeoContent(store.slug);
-  const seo = customSeo ?? getFallbackStoreSeoContent(store);
+  const baseSeo =
+    getStoreSeoContent(store.slug) ?? getFallbackStoreSeoContent(store);
+  const seo = mergeStoreDeepContent(
+    baseSeo,
+    getStoreDeepContent(store.slug),
+  );
   const title = seo.title;
   const description = seo.description;
   const hasEnglishContent = hasSubstantialStoreSeo(
@@ -79,8 +87,12 @@ export default async function StorePage({ params }: PageProps) {
   const store = getStore(slug);
   if (!store) notFound();
   const url = `https://www.tilbudjagt.dk/butikker/${store.slug}`;
-  const customSeo = getStoreSeoContent(store.slug);
-  const seo = customSeo ?? getFallbackStoreSeoContent(store);
+  const baseSeo =
+    getStoreSeoContent(store.slug) ?? getFallbackStoreSeoContent(store);
+  const seo = mergeStoreDeepContent(
+    baseSeo,
+    getStoreDeepContent(store.slug),
+  );
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -122,11 +134,11 @@ export default async function StorePage({ params }: PageProps) {
       ],
     },
   };
-  const faqJsonLd = customSeo
+  const faqJsonLd = seo.faq.length >= 3
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: customSeo.faq.map((item) => ({
+        mainEntity: seo.faq.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: {

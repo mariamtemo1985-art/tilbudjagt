@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import { Tag } from "lucide-react";
 import { STORES } from "@/lib/stores";
+import { INDEXABLE_STORE_SLUGS } from "@/lib/indexable-stores";
 import StoreBrowser from "./store-browser";
 import BlackFridayStrip from "@/components/pages/black-friday-strip";
 import AdSlot from "@/components/AdSlot";
@@ -20,12 +21,15 @@ export const metadata: Metadata = {
 };
 
 export default function StoresPage() {
+  const indexableStores = STORES.filter((store) =>
+    INDEXABLE_STORE_SLUGS.has(store.slug),
+  );
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Butikker i Danmark",
-    numberOfItems: STORES.length,
-    itemListElement: STORES.map((store, index) => ({
+    numberOfItems: indexableStores.length,
+    itemListElement: indexableStores.map((store, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: store.name,
@@ -63,7 +67,10 @@ export default function StoresPage() {
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_STORES} />
       </div>
       <BlackFridayStrip lang="da" />
-      <StoreBrowser stores={STORES} />
+      <StoreBrowser
+        stores={STORES}
+        indexableSlugs={Array.from(INDEXABLE_STORE_SLUGS)}
+      />
       <div className="wrap partner-table-link">
         <a className="text-link" href="/partnere">
           Se partnerstatus og linkdetaljer for alle butikker

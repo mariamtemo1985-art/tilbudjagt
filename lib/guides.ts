@@ -612,11 +612,11 @@ export const GUIDES: Guide[] = [
       }
     ],
     "relatedStores": [
-      "house-lab",
-      "copenhagenpure",
-      "kispus",
-      "hamam",
-      "jotex"
+      "jysk",
+      "dyson",
+      "elgiganten",
+      "proshop",
+      "matas"
     ],
 
   },
@@ -659,10 +659,8 @@ export const GUIDES: Guide[] = [
       }
     ],
     "relatedStores": [
-      "ampmshop",
-      "core-nutrition",
-      "healthwell",
-      "bodylab"
+      "matas",
+      "netto"
     ],
 
   },
@@ -705,13 +703,12 @@ export const GUIDES: Guide[] = [
       }
     ],
     "relatedStores": [
-      "kitchen-gadget",
-      "kirlund",
-      "cleanstream",
-      "nordic-water",
-    "brusefilteret",
-    "aeloa"
-  ],
+      "jysk",
+      "proshop",
+      "elgiganten",
+      "matas",
+      "netto"
+    ],
 
   },
   {

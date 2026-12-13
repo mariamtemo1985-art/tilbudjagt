@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Tag } from "lucide-react";
 import { getGuide, getPublishedGuides } from "@/lib/guides";
 import { localizeGuide } from "@/lib/guides-i18n";
 import { getStore, getStoreCategoryLabel } from "@/lib/stores";
+import { isIndexableStore } from "@/lib/indexable-stores";
 import { getStoreLogo } from "@/lib/store-logos";
 import AdSlot from "@/components/AdSlot";
 import ShareStoreButton from "@/components/ShareStoreButton";
@@ -303,7 +304,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
             <div className="store-grid">
               {guide.relatedStores.map((storeSlug) => {
                 const store = getStore(storeSlug);
-                if (!store) return null;
+                if (!store || !isIndexableStore(storeSlug)) return null;
                 const logo = getStoreLogo(storeSlug);
                 return (
                   <a

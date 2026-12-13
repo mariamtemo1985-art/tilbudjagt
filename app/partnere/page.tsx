@@ -9,6 +9,7 @@ import {
   isAffiliateLink,
   type Store,
 } from "@/lib/stores";
+import { INDEXABLE_STORE_SLUGS } from "@/lib/indexable-stores";
 
 export const metadata: Metadata = {
   title: "Partnere og linkstatus – alle butikker",
@@ -52,7 +53,17 @@ function PartnerTable({
           {stores.map((store) => (
             <tr key={store.slug}>
               <td>
-                <a href={`/butikker/${store.slug}`}>{store.name}</a>
+                {INDEXABLE_STORE_SLUGS.has(store.slug) ? (
+                  <a href={`/butikker/${store.slug}`}>{store.name}</a>
+                ) : (
+                  <a
+                    href={store.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {store.name}
+                  </a>
+                )}
               </td>
               <td>{getStoreCategoryLabel(store, "da")}</td>
               <td>{commissionText(store)}</td>

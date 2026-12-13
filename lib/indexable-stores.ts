@@ -9,27 +9,18 @@ import {
 } from "@/lib/store-seo-content";
 
 export const INDEXABLE_STORE_SLUGS = new Set([
-  "ampmshop",
-  "boligcenter",
   "boozt",
-  "cleanstream",
-  "copenhagenpure",
   "dyson",
   "elgiganten",
   "global-urban-jewelry",
   "gucca",
-  "house-lab",
   "jysk",
-  "loevbjerg",
   "matas",
   "netto",
-  "nordgreen",
   "power",
   "proshop",
   "sephora",
-  "soundliving",
   "topsko",
-  "trendysun",
 ]);
 
 export function isIndexableStore(slug: string): boolean {

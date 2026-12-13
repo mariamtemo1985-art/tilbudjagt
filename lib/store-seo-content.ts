@@ -685,7 +685,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
       },
     ],
     related: [
-      { label: "Boligcenter.dk", href: "/butikker/boligcenter" },
+      { label: "Dyson", href: "/butikker/dyson" },
       { label: "Luftrensere", href: "/tilbud/luftrensere" },
       { label: "Alle butikker", href: "/butikker" },
       { label: "Guides", href: "/guides" },
@@ -743,7 +743,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
       },
     ],
     related: [
-      { label: "Løvbjerg", href: "/butikker/loevbjerg" },
+      { label: "Matas", href: "/butikker/matas" },
       { label: "JYSK", href: "/butikker/jysk" },
       { label: "Alle butikker", href: "/butikker" },
       { label: "Guides", href: "/guides" },
@@ -796,8 +796,8 @@ const CONTENT: Record<string, StoreSeoContent> = {
       },
     ],
     related: [
-      { label: "Trendysun", href: "/butikker/trendysun" },
-      { label: "House Lab", href: "/butikker/house-lab" },
+      { label: "Topsko.dk", href: "/butikker/topsko" },
+      { label: "Boozt", href: "/butikker/boozt" },
       { label: "Alle butikker", href: "/butikker" },
       { label: "Guides", href: "/guides" },
     ],
@@ -1173,8 +1173,8 @@ const CONTENT: Record<string, StoreSeoContent> = {
       },
     ],
     related: [
-      { label: "CopenhagenPure", href: "/butikker/copenhagenpure" },
-      { label: "Cleanstream", href: "/butikker/cleanstream" },
+      { label: "Luftrensere", href: "/tilbud/luftrensere" },
+      { label: "Elgiganten", href: "/butikker/elgiganten" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "Alle butikker", href: "/butikker" },
     ],

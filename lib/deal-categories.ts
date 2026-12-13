@@ -26,6 +26,8 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     intro: [
       "Mobiltelefoner udvikler sig hurtigt, og priserne kan variere meget mellem butikker, modeller og lagerstatus. På denne side samler vi de mobiltelefoner, som vi har produktdata på fra vores godkendte partnere, så du kan sammenligne udgangspunktet uden at åbne flere butikker på én gang.",
       "I det aktuelle datasæt findes blandt andet modeller fra Samsung, OnePlus og realme. Udvalget afhænger af butikkernes lager og opdateres sammen med vores produktfeed. Prisen, farven og lagerstatus skal altid bekræftes på butikkens egen produktside, før du køber.",
+      "Når du sammenligner telefoner, er det værd at se på mere end kamera og skærmstørrelse. Opdateringsgaranti, batterikapacitet, opladningshastighed og hvor længe producenten lover sikkerhedsopdateringer, kan betyde mere for, hvor længe telefonen føles aktuel. Hvis du bruger telefonen til arbejde, så tjek også, om den understøtter de apps og sikkerhedskrav, din arbejdsplads stiller.",
+      "Hvis du overvejer en brugt eller refurbished telefon, så spørg til batteriets sundhed, eventuelle reparationer og garanti. En lavere pris kan være en god handel, men kun hvis telefonen er låst op, har den rigtige lagerplads og kan bruges på dit netværk. Gem annoncen eller produktsiden, så du kan dokumentere, hvad der blev lovet.",
     ],
     tips: [
       {
@@ -43,6 +45,16 @@ export const DEAL_CATEGORIES: DealCategory[] = [
         body:
           "En høj førpris er ikke i sig selv et bevis på en god besparelse. Sammenlign med flere butikker og vurder, om prisen er rimelig for modellen.",
       },
+      {
+        title: "Tjek opdateringsgaranti",
+        body:
+          "En telefon, der får sikkerhedsopdateringer i flere år, kan være billigere i det lange løb end en lidt billigere model, der bliver forældet hurtigt. Se producentens oplysninger om software- og sikkerhedsopdateringer, før du vælger.",
+      },
+      {
+        title: "Regn tilbehør og reparation med",
+        body:
+          "Skærm, batteri og stik kan blive dyre at reparere. Overvej derfor prisen på et cover, en skærmbeskytter og eventuel forsikring, især hvis telefonen skal bruges af et barn eller i mange år.",
+      },
     ],
     faq: [
       {
@@ -59,6 +71,16 @@ export const DEAL_CATEGORIES: DealCategory[] = [
         question: "Hvorfor vises ikke alle mobiltelefoner?",
         answer:
           "Vi viser kun produkter fra butikker, hvor vi har en godkendt partneraftale og et fungerende produktlink. Det betyder, at udvalget er mindre end i en almindelig søgemaskine, men til gengæld er kilden tydelig.",
+      },
+      {
+        question: "Hvor lang tid holder en mobiltelefon?",
+        answer:
+          "Det afhænger af batteriet, softwareopdateringer og hvordan telefonen bruges. Mange telefoner kan holde i flere år, hvis batteriet skiftes i tide, og producenten stadig leverer sikkerhedsopdateringer. Tjek opdateringsgarantien, før du køber.",
+      },
+      {
+        question: "Er det værd at købe en dyrere mobil?",
+        answer:
+          "Det afhænger af dine behov. En dyrere model kan give bedre kamera, skærm og opdateringsgaranti, men hvis du mest bruger telefonen til samtaler og beskeder, kan en enklere model være tilstrækkelig. Sammenlign de funktioner, du faktisk vil bruge.",
       },
     ],
     productCategories: ["Mobil"],
@@ -81,6 +103,8 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     intro: [
       "Printertilbehør er ofte dyrt i forhold til selve printeren, og det kan være svært at gennemskue, om en kompatibel patron passer til din model. På denne side samler vi blæk, toner, etiketter og andet printertilbehør fra vores godkendte partnere, så du kan se priserne samlet.",
       "Vores nuværende feed indeholder især printertilbehør fra Din printer, men udvalget kan ændre sig. Vi viser ikke en patron som et godt tilbud, medmindre den kommer fra et godkendt feed; du skal stadig kontrollere modelnummer og sideantal på butikkens produktside.",
+      "Blækpatroner kan tørre ud, hvis printeren står stille i længere tid, og det kan give fejl, selv om patronen er ny. Hvis du kun printer sjældent, kan en patron med mindre kapacitet eller en printer, der er beregnet til lavt forbrug, være mere praktisk end en stor patron, der går til spilde. Opbevar patroner køligt og tørt, og følg producentens anvisning om opbevaringstid.",
+      "Hvis du printer meget, kan en tankprinter eller en model med større tonerbeholder give en lavere pris pr. side. Regn prisen på blæk, toner og eventuelle vedligeholdelsesdele med over et år, før du vælger printer. Den billigste printer er ikke nødvendigvis billigst i brug, hvis patronerne er dyre eller svære at skaffe.",
     ],
     tips: [
       {
@@ -97,6 +121,16 @@ export const DEAL_CATEGORIES: DealCategory[] = [
         title: "Tjek etiketter og papir",
         body:
           "Hvis du bruger printeren til etiketter, skal du kontrollere arkstørrelse, antal pr. ark og om materialet passer til din printer.",
+      },
+      {
+        title: "Undgå udtørrede patroner",
+        body:
+          "Hvis du printer sjældent, så vælg en patronstørrelse, der passer til dit forbrug, og opbevar den korrekt. Nogle printere bruger blæk til rengøring, når de tændes, så mange små udskrifter kan bruge mere blæk end forventet.",
+      },
+      {
+        title: "Sammenlign pris pr. side",
+        body:
+          "En dyr patron kan give flere sider og dermed være billigere i brug. Divider patronens pris med det angivne sideantal, og sammenlign med andre patroner til samme printer. Vær opmærksom på, at sideantal ofte er målt ved en standarddækning.",
       },
     ],
     faq: [
@@ -115,13 +149,23 @@ export const DEAL_CATEGORIES: DealCategory[] = [
         answer:
           "Priserne kommer fra partnerfeeds og kan ændre sig. Kontroller altid den endelige pris og lagerstatus på butikkens side.",
       },
+      {
+        question: "Hvorfor virker en ny blækpatron ikke?",
+        answer:
+          "Det kan skyldes, at patronen ikke passer til printerens præcise model, at beskyttelsestapen ikke er fjernet, eller at printeren skal genkende patronen. Sluk og tænd printeren, læs manualen, og kontakt butikken eller producenten, hvis fejlen fortsætter.",
+      },
+      {
+        question: "Kan jeg bruge kompatible blækpatroner?",
+        answer:
+          "Mange printere kan bruge kompatible patroner, men kvalitet, sideantal og garanti kan variere. Kontroller, at patronen er beregnet til din model, og læs anmeldelser og butikkens vilkår. Hvis printeren er ny og under garanti, kan det være sikrest at bruge originalpatroner.",
+      },
     ],
     productCategories: ["Printer & blæk"],
     related: [
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
       { label: "Luftrensere", href: "/tilbud/luftrensere" },
       { label: "Proshop", href: "/butikker/proshop" },
-      { label: "Din printer", href: "/butikker/din-printer" },
+      { label: "Gucca.dk", href: "/butikker/gucca" },
       { label: "Alle produkter", href: "/produkter" },
     ],
   },
@@ -136,6 +180,8 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     intro: [
       "En luftrenser kan være relevant, hvis du vil reducere støv, pollen eller andre partikler indendørs. Men pris, filtertype, støjniveau og rumstørrelse betyder mere end et flot design, og derfor bør du sammenligne flere modeller.",
       "På denne side samler vi luftrensere og filtre fra vores godkendte partnere. Udvalget er begrænset til de butikker, vi har en aftale med, og priserne skal altid bekræftes på butikkens produktside.",
+      "En luftrenser kan ikke erstatte almindelig udluftning eller rengøring. Den er et supplement, og effekten afhænger af, om filteret passer til rummet, og om maskinen kører længe nok på en passende indstilling. Hvis du har allergi eller luftvejssygdom, bør du tale med en læge eller fagperson, før du forventer en bestemt helbredseffekt.",
+      "Vælg en model, der er dimensioneret til rummets størrelse. Producenter opgiver ofte en anbefalet kvadratmeter og en luftmængde, men tallene kan være målt under forskellige forhold. Sammenlign også filtertype, støjniveau og hvor ofte filteret skal skiftes, så du kender den samlede udgift over tid.",
     ],
     tips: [
       {
@@ -152,6 +198,16 @@ export const DEAL_CATEGORIES: DealCategory[] = [
         title: "Vurder støj og placering",
         body:
           "Hvis luftrenseren skal stå i soveværelset eller stuen, er støjniveauet vigtigt. Læs butikkens oplysninger om lydniveau og størrelse.",
+      },
+      {
+        title: "Mål rummet og tjek luftmængden",
+        body:
+          "Mål rummets areal og højde, og sammenlign med producentens anbefaling. En model, der er beregnet til et mindre rum, kan køre på højeste trin hele tiden og stadig ikke give den ønskede effekt. Tjek også, om døre og møbler begrænser luftcirkulationen.",
+      },
+      {
+        title: "Regn filtre og strøm med",
+        body:
+          "Ud over købsprisen skal du betale for filtre og strøm. Se prisen på originale og kompatible filtre, og vurder, hvor ofte de skal skiftes. En billig maskine med dyre filtre kan blive dyrere over et par år end en lidt dyrere model.",
       },
     ],
     faq: [
@@ -170,12 +226,22 @@ export const DEAL_CATEGORIES: DealCategory[] = [
         answer:
           "Ikke nødvendigvis. Kontroller, om filteret er kompatibelt med din model, og om butikken har det på lager.",
       },
+      {
+        question: "Hjælper en luftrenser mod allergi?",
+        answer:
+          "En luftrenser med et egnet filter kan reducere visse partikler i luften, men den erstatter ikke rengøring, udluftning og behandling af allergi. Effekten afhænger af filteret, rummets størrelse og maskinens indstilling. Søg lægefaglig rådgivning, hvis du har symptomer.",
+      },
+      {
+        question: "Hvor skal luftrenseren stå?",
+        answer:
+          "Placér den, så luften kan cirkulere frit omkring den, og undgå at dække ind- og udtag med møbler eller gardiner. Følg producentens anvisning, og hold den væk fra varmekilder og fugt. I et soveværelse kan støjniveauet være vigtigere end den højeste rensningskapacitet.",
+      },
     ],
     productCategories: ["Luftrensere, HEPA Max & Aromadiffuser"],
     related: [
       { label: "Høretelefoner og headsets", href: "/tilbud/hoereboen" },
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
-      { label: "ByMøller", href: "/butikker/bymoller" },
+      { label: "Dyson", href: "/butikker/dyson" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "Alle produkter", href: "/produkter" },
     ],
@@ -191,6 +257,8 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     intro: [
       "Høretelefoner bruges i dag til musik, podcasts, møder og gaming, og kravene er forskellige. Nogle har brug for aktiv støjreduktion, andre prioriterer batteritid, pasform eller en lav forsinkelse til spil.",
       "På denne side samler vi høretelefoner og headsets fra vores godkendte partnere. Vi har filtreret simple tilbehørsdele som ørepuder og etuier fra, så du i højere grad ser de faktiske produkter.",
+      "Hvis du bruger høretelefoner mange timer om dagen, er pasform og vægt mindst lige så vigtige som lyden. Over-ear-modeller kan give god lydisolering, men kan også føles varme, mens in-ear-modeller er lettere at have med. Hvis du bruger briller eller høreapparat, så prøv modellen, hvis det er muligt, før du køber.",
+      "Til møder og gaming bør du også se på mikrofonens kvalitet, forsinkelse og hvordan headsettet tilsluttes. Bluetooth er praktisk til telefon og computer, men kabling kan give lavere forsinkelse. Nogle modeller har både trådløs og kablet forbindelse, hvilket kan være en fordel, hvis du vil bruge dem til flere enheder.",
     ],
     tips: [
       {
@@ -207,6 +275,16 @@ export const DEAL_CATEGORIES: DealCategory[] = [
         title: "Sammenlign batteritid",
         body:
           "Batteritiden opgives ofte både for selve enheden og med opladningsetuiet. Se på den samlede brugstid og opladningstiden.",
+      },
+      {
+        title: "Prøv pasformen, før du køber",
+        body:
+          "Høretelefoner, der sidder dårligt, bliver sjældent brugt, uanset hvor god lyden er. Prøv forskellige ørespidser, og tjek om modellen trykker på briller eller ører. Hvis du køber online, så læs returvilkårene, før du åbner emballagen.",
+      },
+      {
+        title: "Tjek tilslutning og codec",
+        body:
+          "Kontroller Bluetooth-version, understøttede codecs og om modellen kan parres med flere enheder. Til gaming og video er lav forsinkelse vigtig, og her kan en kablet forbindelse eller en særlig gaming-tilstand være bedre end almindelig Bluetooth.",
       },
     ],
     faq: [
@@ -225,6 +303,16 @@ export const DEAL_CATEGORIES: DealCategory[] = [
         answer:
           "Prisen afhænger af mærke, funktioner, alder og butikkens lager. Sammenlign den konkrete model og ikke kun produkttypen.",
       },
+      {
+        question: "Hvad er forskellen på ANC og passiv støjreduktion?",
+        answer:
+          "Passiv støjreduktion kommer fra, hvor godt høretelefonerne slutter om øret eller øregangen. ANC bruger mikrofoner og elektronik til at dæmpe vedvarende lyde som motorstøj. ANC kan være mere effektivt, men kræver strøm og kan påvirke lyden eller give et let tryk for nogle brugere.",
+      },
+      {
+        question: "Kan jeg bruge Bluetooth-høretelefoner til gaming?",
+        answer:
+          "Ja, men forsinkelsen kan være mærkbar, især i konkurrencespil. Hvis headsettet har en gaming-tilstand eller en kablet mulighed, kan det give en bedre oplevelse. Kontroller også, om mikrofonen fungerer, når headsettet er tilsluttet din konsol eller computer.",
+      },
     ],
     productCategories: [
       "Hovedtelefonerheadset2",
@@ -236,7 +324,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     related: [
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
       { label: "Spil og gaming", href: "/tilbud/spil-og-gaming" },
-      { label: "Soundliving", href: "/butikker/soundliving" },
+      { label: "Elgiganten", href: "/butikker/elgiganten" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "Alle produkter", href: "/produkter" },
     ],
@@ -252,6 +340,8 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     intro: [
       "Spil findes både som fysiske udgaver, downloadkoder og abonnementer, og prisen kan variere meget gennem året. På denne side samler vi spil fra vores godkendte partnere, så du kan sammenligne udvalget samlet.",
       "Kontroller altid platform, sprog, region og aldersgrænse på butikkens produktside. Et spil, der passer til PlayStation 5, passer ikke nødvendigvis til Nintendo Switch eller Xbox, og en downloadkode kan være bundet til en bestemt butik.",
+      "Spilpriser ændrer sig ofte, især omkring udgivelser, ferier og store kampagner. Et spil, der er dyrt ved lanceringen, kan falde hurtigt i pris, mens en ældre titel kan være billig uden at være dårlig. Hvis du ikke skal spille med det samme, kan det være værd at vente og sammenligne igen efter et par uger.",
+      "Hvis du køber et spil til et barn, så tjek aldersgrænse, indhold og om spillet kræver en onlinekonto eller et abonnement. Læs også, om der er køb i spillet, og om disse kan slås fra. En fysisk udgave kan være lettere at give videre, mens en downloadkode er praktisk, hvis du vil have spillet med det samme.",
     ],
     tips: [
       {
@@ -269,6 +359,16 @@ export const DEAL_CATEGORIES: DealCategory[] = [
         body:
           "Et fysisk spil kan sælges videre, mens en downloadkode ofte er billigere og leveres med det samme. Vælg efter dine behov.",
       },
+      {
+        title: "Tjek aldersgrænse og indhold",
+        body:
+          "Aldersmærkningen handler om indhold, ikke om sværhedsgrad. Læs beskrivelsen, og se om spillet indeholder vold, skræmmende scener eller køb i spillet. Hvis du køber til et barn, så sammenlign med familiens regler og barnets modenhed.",
+      },
+      {
+        title: "Vent på prisfald ved nye udgivelser",
+        body:
+          "Et spil behøver ikke at købes på udgivelsesdagen. Hvis du kan vente, så følg prisen over et par uger, og sammenlign forskellige butikker. Nogle udgivelser falder hurtigt i pris, mens populære titler kan holde prisen længere.",
+      },
     ],
     faq: [
       {
@@ -285,6 +385,16 @@ export const DEAL_CATEGORIES: DealCategory[] = [
         question: "Er priserne opdaterede?",
         answer:
           "Vi henter priser fra godkendte partnerfeeds, men de kan ændre sig. Tjek altid den endelige pris og leveringstid hos butikken.",
+      },
+      {
+        question: "Kan jeg sælge et brugt spil?",
+        answer:
+          "Det afhænger af platform og udgave. Fysiske spil kan ofte sælges videre, mens downloadkoder normalt er bundet til en konto og ikke kan videresælges. Tjek spillets licensvilkår, og gem emballage og kvittering, hvis du vil sælge senere.",
+      },
+      {
+        question: "Hvad betyder region på et spil?",
+        answer:
+          "Region angiver, hvilket marked spillet er beregnet til, og kan påvirke sprog, onlinefunktioner og om spillet kan bruges på din konsol. En importeret udgave kan være billigere, men bør kun købes, hvis du er sikker på, at den passer til din platform og dine behov.",
       },
     ],
     productCategories: ["Spil"],
