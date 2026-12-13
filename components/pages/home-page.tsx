@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import {
-  ArrowRight, Bell, CalendarDays, Check, Heart, ShieldCheck, Sparkles,
+  ArrowRight, Bell, CalendarDays, Check, Heart, ShieldCheck,
   Menu, Tag, X, Zap,
 } from "lucide-react";
 import { STORES } from "@/lib/stores";
@@ -48,12 +48,12 @@ const copy = {
     visit: "Besøg", storeInfo: "Butiksinfo", newTab: "åbner butikkens hjemmeside i ny fane",
     navProducts: "Produkter", navGuides: "Guides", navAbout: "Om os", navContact: "Kontakt",
     menu: "Menu", language: "Sprog", footerAria: "Footerlinks",
-    vipWaitlistTitle: "Tilmeld dig",
-    vipWaitlistText: "Skriv din e-mail, så sender vi en velkomstmail og relevante tilbud og guides. Ingen betaling.",
+    vipWaitlistTitle: "Tilmeld tilbudsbrevet",
+    vipWaitlistText: "Skriv din e-mail, så sender vi et gratis tilbudsbrev med relevante tilbud og guides. Ingen konto, ingen betaling.",
     emailLabel: "E-mail", emailPlaceholder: "Din e-mailadresse",
-    consent: "Jeg accepterer at modtage TilbudJagt VIP med udvalgte tilbud, rabatkoder og guides.",
-    submit: "Tilmeld", sending: "Sender…", success: "Tak! Du er nu på listen. Tjek din indbakke for velkomstmailen.", already: "Du er allerede på VIP-listen.", error: "Kunne ikke sende endnu. Prøv igen senere.",
-    vipEyebrow: "TILBUDJAGT VIP", vipCta: "Tilmeld gratis", vipPrice: "Gratis", perMonth: "",
+    consent: "Jeg accepterer at modtage TilbudJagts gratis tilbudsbrev med udvalgte tilbud, rabatkoder og guides.",
+    submit: "Tilmeld", sending: "Sender…", success: "Tak! Du er nu på listen. Tjek din indbakke for velkomstmailen.", already: "Du er allerede tilmeldt tilbudsbrevet.", error: "Kunne ikke sende endnu. Prøv igen senere.",
+    vipEyebrow: "GRATIS TILBUDSBREV", vipCta: "Tilmeld gratis", vipPrice: "Gratis", perMonth: "",
     vipModalNote: "Tilmeldingen er gratis og uden betaling. Du kan afmelde dig når som helst.",
     footerProducts: "Produkter", footerStores: "Butikker", footerGuides: "Guides", footerAbout: "Om os",
     footerAds: "Annoncering", footerContact: "Kontakt", footerPrivacy: "Privatlivspolitik",
@@ -83,12 +83,12 @@ const copy = {
     visit: "Visit", storeInfo: "Store info", newTab: "opens the store website in a new tab",
     navProducts: "Products", navGuides: "Guides", navAbout: "About us", navContact: "Contact",
     menu: "Menu", language: "Language", footerAria: "Footer links",
-    vipWaitlistTitle: "Join the list",
-    vipWaitlistText: "Enter your email and we will send a welcome email plus relevant offers and guides. No payment.",
+    vipWaitlistTitle: "Join the newsletter",
+    vipWaitlistText: "Enter your email and we will send a free newsletter with relevant offers and guides. No account, no payment.",
     emailLabel: "Email", emailPlaceholder: "Your email address",
-    consent: "I agree to receive TilbudJagt VIP with selected offers, discount codes and guides.",
-    submit: "Sign up", sending: "Sending…", success: "Thanks! You are on the list. Check your inbox for the welcome email.", already: "You're already on the VIP list.", error: "Could not send yet. Please try again later.",
-    vipEyebrow: "TILBUDJAGT VIP", vipCta: "Join for free", vipPrice: "Free", perMonth: "",
+    consent: "I agree to receive the free TilbudJagt newsletter with selected offers, discount codes and guides.",
+    submit: "Sign up", sending: "Sending…", success: "Thanks! You are on the list. Check your inbox for the welcome email.", already: "You're already subscribed to the newsletter.", error: "Could not send yet. Please try again later.",
+    vipEyebrow: "FREE NEWSLETTER", vipCta: "Join for free", vipPrice: "Free", perMonth: "",
     vipModalNote: "Signup is free with no payment. You can unsubscribe at any time.",
     footerProducts: "Products", footerStores: "Stores", footerGuides: "Guides", footerAbout: "About us",
     footerAds: "Advertising", footerContact: "Contact", footerPrivacy: "Privacy policy",
@@ -118,12 +118,12 @@ const copy = {
     visit: "زيارة", storeInfo: "تفاصيل المتجر", newTab: "يفتح موقع المتجر في تبويب جديد",
     navProducts: "المنتجات", navGuides: "الأدلة", navAbout: "من نحن", navContact: "اتصل بنا",
     menu: "القائمة", language: "اللغة", footerAria: "روابط الفوتر",
-    vipWaitlistTitle: "سجّلي في القائمة",
-    vipWaitlistText: "أدخلي بريدك لنرسل رسالة ترحيب وعروضًا وأدلة مناسبة. بدون دفع.",
+    vipWaitlistTitle: "سجّلي في النشرة",
+    vipWaitlistText: "أدخلي بريدك لنرسل نشرة مجانية بعروض وأدلة مناسبة. بدون حساب وبدون دفع.",
     emailLabel: "البريد الإلكتروني", emailPlaceholder: "بريدك الإلكتروني",
-    consent: "أوافق على تلقي TilbudJagt VIP بعروض مختارة وأكواد خصم وأدلة.",
-    submit: "تسجيل", sending: "جارٍ الإرسال…", success: "شكرًا! أنت الآن في القائمة. تحققي من بريدك لرسالة الترحيب.", already: "أنت مشترك بالفعل في قائمة VIP.", error: "لم نتمكن من الإرسال بعد. حاولي لاحقًا.",
-    vipEyebrow: "TILBUDJAGT VIP", vipCta: "سجّل مجانًا", vipPrice: "مجانًا", perMonth: "",
+    consent: "أوافق على تلقي نشرة TilbudJagt المجانية بعروض مختارة وأكواد خصم وأدلة.",
+    submit: "تسجيل", sending: "جارٍ الإرسال…", success: "شكرًا! أنت الآن في القائمة. تحققي من بريدك لرسالة الترحيب.", already: "أنت مشترك بالفعل في النشرة.", error: "لم نتمكن من الإرسال بعد. حاولي لاحقًا.",
+    vipEyebrow: "نشرة مجانية", vipCta: "سجّل مجانًا", vipPrice: "مجانًا", perMonth: "",
     vipModalNote: "التسجيل مجاني وبدون دفع. يمكنك إلغاء الاشتراك متى شئت.",
     footerProducts: "المنتجات", footerStores: "المتاجر", footerGuides: "الأدلة", footerAbout: "من نحن",
     footerAds: "الإعلان", footerContact: "اتصل بنا", footerPrivacy: "سياسة الخصوصية",
@@ -255,7 +255,7 @@ export default function HomePage({
             </select>
           )}
           <a className="vip-btn" href="/vip">
-            <Sparkles size={15} /> VIP
+            <Bell size={15} /> Tilbudsbrev
           </a>
           <button
             className="menu-btn"

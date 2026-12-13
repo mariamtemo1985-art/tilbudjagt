@@ -5,11 +5,11 @@ import { FormEvent, useRef, useState } from "react";
 const COPY = {
   email: "Din e-mailadresse",
   consent:
-    "Jeg accepterer at modtage TilbudJagt VIP med udvalgte tilbud, rabatkoder og guides. Tilmelingen er gratis, og jeg kan afmelde mig når som helst.",
+    "Jeg accepterer at modtage TilbudJagts gratis tilbudsbrev med udvalgte tilbud, rabatkoder og guides. Tilmelingen kræver ingen konto, er gratis, og jeg kan afmelde mig når som helst.",
   submit: "Tilmeld gratis",
   sending: "Sender…",
   success: "Tak! Du er nu på listen. Tjek din indbakke for velkomstmailen.",
-  already: "Du er allerede tilmeldt TilbudJagt VIP.",
+  already: "Du er allerede tilmeldt TilbudJagts tilbudsbrev.",
   error: "Tilmeldingen kunne ikke gennemføres. Prøv igen om et øjeblik.",
 };
 

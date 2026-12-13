@@ -33,7 +33,7 @@ export default function DealCategoriesPage() {
         </SiteNav>
         <div className="header-actions">
           <a className="vip-btn" href="/vip">
-            Bliv VIP
+            Tilbudsbrev
           </a>
         </div>
       </header>

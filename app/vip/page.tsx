@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, ShieldCheck, Sparkles, Tag } from "lucide-react";
+import { Bell, Check, ShieldCheck, Tag } from "lucide-react";
 import SiteNav from "@/components/site-nav";
 import VipWaitlistForm from "@/components/vip-waitlist-form";
 
 export const metadata: Metadata = {
-  title: "TilbudJagt VIP – gratis tilbudsbrev",
+  title: "Gratis tilbudsbrev",
   description:
-    "Tilmeld dig TilbudJagt VIP gratis og få udvalgte tilbud, rabatkoder og guides fra danske butikker i din indbakke.",
+    "Tilmeld dig TilbudJagts gratis tilbudsbrev og få udvalgte tilbud, rabatkoder og guides fra danske butikker i din indbakke.",
   alternates: { canonical: "https://www.tilbudjagt.dk/vip" },
   openGraph: {
-    title: "TilbudJagt VIP – gratis tilbudsbrev",
+    title: "Gratis tilbudsbrev | TilbudJagt",
     description:
-      "Gratis tilmelding uden betaling. Få udvalgte tilbud og guides i din indbakke.",
+      "Gratis tilmelding uden konto eller betaling. Få udvalgte tilbud og guides i din indbakke.",
     url: "https://www.tilbudjagt.dk/vip",
     type: "website",
   },
@@ -36,7 +36,7 @@ const benefits = [
 const faq = [
   {
     q: "Koster det noget at være med?",
-    a: "Nej. Tilmeldingen er helt gratis og uden betaling. Du modtager en velkomstmail og kan afmelde dig når som helst.",
+    a: "Nej. Tilmeldingen er helt gratis og uden betaling. Du behøver ingen konto, modtager en velkomstmail og kan afmelde dig når som helst.",
   },
   {
     q: "Hvad får jeg i mailen?",
@@ -51,8 +51,8 @@ const faq = [
     a: "Ja. Hver mail indeholder et afmeldingslink, og du kan også kontakte support på support@tilbudjagt.dk. Afmeldingen er gratis og øjeblikkelig.",
   },
   {
-    q: "Er VIP det samme som et betalt medlemskab?",
-    a: "Nej. VIP er et gratis tilbudsbrev, ikke et betalt medlemskab. Der er ingen abonnementspris, ingen binding og ingen skjulte gebyrer. Du kan afmelde dig når som helst.",
+    q: "Er tilbudsbrevet et abonnement?",
+    a: "Nej. Det er et gratis tilbudsbrev uden konto, betaling eller binding. Der er ingen skjulte gebyrer, og du kan afmelde dig når som helst.",
   },
   {
     q: "Hvilke butikker kommer med i mailen?",
@@ -77,26 +77,26 @@ export default function VipPage() {
           <Link href="/produkter">Produkter</Link>
           <Link href="/butikker">Butikker</Link>
           <Link href="/guides">Guides</Link>
-          <Link href="/vip" aria-current="page">VIP</Link>
+          <Link href="/vip" aria-current="page">Tilbudsbrev</Link>
         </SiteNav>
         <div className="header-actions">
           <Link className="vip-btn" href="/vip" aria-current="page">
-            <Sparkles size={15} /> VIP
+            <Bell size={15} /> Tilbudsbrev
           </Link>
         </div>
       </header>
 
       <section className="wrap" style={{ paddingTop: 48, paddingBottom: 34 }}>
         <span className="eyebrow" style={{ display: "inline-flex", gap: 7, alignItems: "center" }}>
-          <Sparkles size={15} /> TILBUDJAGT VIP
+          <Bell size={15} /> GRATIS TILBUDSBREV
         </span>
         <h1 style={{ fontSize: "clamp(30px, 5vw, 48px)", lineHeight: 1.08, margin: "12px 0" }}>
           Få udvalgte tilbud og guides direkte i din indbakke.
         </h1>
         <p className="lead" style={{ maxWidth: 760, fontSize: 18, lineHeight: 1.65 }}>
-          VIP er TilbudJagts gratis tilbudsbrev. Vi samler relevante tilbud, rabatkoder og
+          Tilbudsbrevet er TilbudJagts gratis nyhedsbrev. Vi samler relevante tilbud, rabatkoder og
           guides fra danske butikker og sender dem til dig, når der er noget, der er værd at
-          dele. Der er ingen betaling, og du kan afmelde dig når som helst.
+          dele. Der kræves ingen konto, og du kan afmelde dig når som helst.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 18 }}>
           <a className="partner-cta" href="#tilmeld">Tilmeld gratis</a>
@@ -104,7 +104,7 @@ export default function VipPage() {
         </div>
       </section>
 
-      <section className="wrap" style={{ paddingBottom: 34 }} aria-label="Fordele ved VIP">
+      <section className="wrap" style={{ paddingBottom: 34 }} aria-label="Fordele ved tilbudsbrevet">
         <div className="feature-row">
           {benefits.map((benefit) => (
             <div className="feature-card" key={benefit.title}>
@@ -135,9 +135,9 @@ export default function VipPage() {
       </section>
 
       <section className="wrap" style={{ paddingBottom: 34 }}>
-        <h2 style={{ fontSize: 26, marginBottom: 12 }}>Hvad VIP ikke er</h2>
+        <h2 style={{ fontSize: 26, marginBottom: 12 }}>Hvad tilbudsbrevet ikke er</h2>
         <p style={{ lineHeight: 1.7, color: "#4b5b50", maxWidth: 820 }}>
-          VIP er ikke en betalt rabatklub, og du får ikke adgang til hemmelige priser, fordi
+          Tilbudsbrevet er ikke en betalt rabatklub, og du får ikke adgang til hemmelige priser, fordi
           du er på listen. Vi sælger heller ikke din e-mailadresse til tredjeparter og sender
           ikke tilfældige reklamer for produkter, vi ikke selv har valgt.
         </p>
@@ -163,7 +163,7 @@ export default function VipPage() {
         <div>
           <h2 style={{ fontSize: 28, marginBottom: 10 }}>Tilmeld tilbudsbrevet</h2>
           <p style={{ lineHeight: 1.7, color: "#4b5b50" }}>
-            Udfyld din e-mailadresse, og giv samtykke til, at vi må sende dig TilbudJagt VIP.
+            Udfyld din e-mailadresse, og giv samtykke til, at vi må sende dig TilbudJagts gratis tilbudsbrev. Du behøver ikke oprette en konto.
             Du får en velkomstmail og derefter udvalgte tilbud og guides. Vi sælger ikke din
             e-mailadresse og sender ikke tilfældig markedsføring.
           </p>

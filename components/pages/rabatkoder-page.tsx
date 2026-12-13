@@ -59,7 +59,7 @@ const COPY: Record<Locale, {
     navStores: "Butikker",
     navGuides: "Guides",
     navContact: "Kontakt",
-    vip: "Bliv VIP",
+    vip: "Tilbudsbrev",
     eyebrow: "RABATKODER",
     title: "Rabatkoder og aktuelle tilbud",
     intro:
@@ -88,7 +88,7 @@ const COPY: Record<Locale, {
     navStores: "Stores",
     navGuides: "Guides",
     navContact: "Contact",
-    vip: "Become VIP",
+    vip: "Newsletter",
     eyebrow: "COUPON CODES",
     title: "Coupon codes and current deals",
     intro:
@@ -117,7 +117,7 @@ const COPY: Record<Locale, {
     navStores: "المتاجر",
     navGuides: "الأدلة",
     navContact: "اتصل بنا",
-    vip: "انضم إلى VIP",
+    vip: "النشرة البريدية",
     eyebrow: "أكواد الخصم",
     title: "أكواد الخصم والعروض الحالية",
     intro:

@@ -3,10 +3,10 @@ import Link from "next/link";
 import { signUpAction } from "@/app/auth/actions";
 
 export const metadata: Metadata = {
-  title: "Opret konto | TilbudJagt.dk",
+  title: "Opret konto",
   description:
     "Opret en gratis TilbudJagt-konto og gem de tilbud og butikker, du vil vende tilbage til.",
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
 };
 
 type Props = { searchParams: Promise<{ error?: string }> };
@@ -27,7 +27,7 @@ export default async function RegisterPage({ searchParams }: Props) {
           <button type="submit">Opret konto</button>
         </form>
         <p className="auth-switch">Har du allerede en konto? <Link href="/login">Log ind</Link></p>
-        <p className="auth-switch">Vil du kun have besked om VIP? <Link href="/vip">Tilmeld VIP-interesselisten</Link></p>
+        <p className="auth-switch">Vil du have vores gratis tilbudsbrev? <Link href="/vip">Tilmeld tilbudsbrevet</Link></p>
         <Link href="/" className="auth-back">Tilbage til forsiden</Link>
       </section>
     </main>

@@ -108,7 +108,7 @@ export default function PartnersPage() {
         </SiteNav>
         <div className="header-actions">
           <a className="vip-btn" href="/vip">
-            Bliv VIP
+            Tilbudsbrev
           </a>
         </div>
       </header>

@@ -134,7 +134,7 @@ export default async function CategoryPage({ params }: PageProps) {
         </SiteNav>
         <div className="header-actions">
           <a className="vip-btn" href="/vip">
-            Bliv VIP
+            Tilbudsbrev
           </a>
         </div>
       </header>

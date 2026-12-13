@@ -3,10 +3,10 @@ import Link from "next/link";
 import { signInAction } from "@/app/auth/actions";
 
 export const metadata: Metadata = {
-  title: "Log ind | TilbudJagt.dk",
+  title: "Log ind",
   description:
     "Log ind på din TilbudJagt-konto for at gemme tilbud og følge dine favoritbutikker.",
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
 };
 
 type Props = { searchParams: Promise<{ error?: string; message?: string }> };
@@ -27,7 +27,7 @@ export default async function LoginPage({ searchParams }: Props) {
           <button type="submit">Log ind</button>
         </form>
         <p className="auth-switch">Har du ikke en konto? <Link href="/register">Opret en gratis konto</Link></p>
-        <p className="auth-switch">Vil du kun have besked om VIP? <Link href="/vip">Tilmeld tilbudsbrevet</Link></p>
+        <p className="auth-switch">Vil du have vores gratis tilbudsbrev? <Link href="/vip">Tilmeld tilbudsbrevet</Link></p>
         <Link href="/" className="auth-back">Tilbage til forsiden</Link>
       </section>
     </main>

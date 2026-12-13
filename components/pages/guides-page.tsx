@@ -40,7 +40,7 @@ const COPY: Record<Locale, {
     navGuides: "Guides",
     navCoupons: "Rabatkoder",
     navContact: "Kontakt",
-    vip: "Bliv VIP",
+    vip: "Tilbudsbrev",
     eyebrow: "GUIDES",
     title: "Bliv klogere på tilbud",
     intro:
@@ -58,7 +58,7 @@ const COPY: Record<Locale, {
     navGuides: "Guides",
     navCoupons: "Coupon codes",
     navContact: "Contact",
-    vip: "Become VIP",
+    vip: "Newsletter",
     eyebrow: "GUIDES",
     title: "Make better sense of deals",
     intro:
@@ -76,7 +76,7 @@ const COPY: Record<Locale, {
     navGuides: "الأدلة",
     navCoupons: "أكواد الخصم",
     navContact: "اتصل بنا",
-    vip: "انضم إلى VIP",
+    vip: "النشرة البريدية",
     eyebrow: "أدلة",
     title: "افهم العروض قبل أن تشتري",
     intro:

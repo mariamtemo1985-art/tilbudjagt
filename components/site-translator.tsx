@@ -47,7 +47,7 @@ const DA_AR: Record<string, string> = {
   "Butikker": "المتاجر",
   "Guides": "الأدلة",
   "Om os": "من نحن",
-  "Bliv VIP": "انضم إلى VIP",
+  "Tilbudsbrev": "النشرة البريدية",
   "Annoncering": "الإعلان",
   "Kontakt": "التواصل",
   "Privatliv": "الخصوصية",

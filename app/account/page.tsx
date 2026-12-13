@@ -32,7 +32,7 @@ export default async function AccountPage() {
           <p>Du har endnu ikke gemt nogen tilbud. Gå på opdagelse i butikkerne, og gem de tilbud, du vil vende tilbage til.</p>
           <Link href="/butikker" className="auth-back">Se alle butikker</Link>
         </div>
-        <p className="auth-switch">Vil du have besked om VIP? <Link href="/vip">Tilmeld interesselisten</Link></p>
+        <p className="auth-switch">Vil du have vores gratis tilbudsbrev? <Link href="/vip">Tilmeld tilbudsbrevet</Link></p>
         <form action={signOutAction}><button type="submit">Log ud</button></form>
         <Link href="/" className="auth-back">Tilbage til forsiden</Link>
       </section>

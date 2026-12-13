@@ -49,7 +49,7 @@ async function subscriberState(
   }
 }
 
-const page = `<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afmelding bekræftet | TilbudJagt</title><style>body{margin:0;background:#f5f7fb;color:#172033;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center}.card{width:min(92%,520px);box-sizing:border-box;background:#fff;border:1px solid #e6eaf0;border-radius:24px;padding:42px 30px;text-align:center;box-shadow:0 14px 40px #17203318}.icon{width:68px;height:68px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:#e8f8ef;color:#16834b;font-size:38px;font-weight:700}h1{margin:0 0 14px;font-size:28px}p{font-size:17px;line-height:1.7;color:#526071;margin:10px 0}.note{margin:24px 0;padding:14px 16px;background:#f3f7ff;border-radius:14px;font-size:15px;color:#40516a}a{display:inline-block;margin-top:14px;padding:13px 22px;background:#1769e0;color:#fff;text-decoration:none;border-radius:12px;font-weight:700}small{display:block;margin-top:24px;color:#8792a2}</style></head><body><main class="card"><div class="icon">✓</div><h1>Din afmelding er bekræftet</h1><p>Du er nu afmeldt TilbudJagt VIP-listen.</p><p>Du vil ikke modtage flere VIP-beskeder fra os.</p><div class="note">En bekræftelse er sendt til din e-mailadresse. Hvis du senere ønsker at tilmelde dig igen, kan du altid besøge TilbudJagt.</div><a href="https://www.tilbudjagt.dk/">Tilbage til TilbudJagt</a><small>TilbudJagt.dk · Tak fordi du var med</small></main></body></html>`;
+const page = `<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afmelding bekræftet | TilbudJagt</title><style>body{margin:0;background:#f5f7fb;color:#172033;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center}.card{width:min(92%,520px);box-sizing:border-box;background:#fff;border:1px solid #e6eaf0;border-radius:24px;padding:42px 30px;text-align:center;box-shadow:0 14px 40px #17203318}.icon{width:68px;height:68px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:#e8f8ef;color:#16834b;font-size:38px;font-weight:700}h1{margin:0 0 14px;font-size:28px}p{font-size:17px;line-height:1.7;color:#526071;margin:10px 0}.note{margin:24px 0;padding:14px 16px;background:#f3f7ff;border-radius:14px;font-size:15px;color:#40516a}a{display:inline-block;margin-top:14px;padding:13px 22px;background:#1769e0;color:#fff;text-decoration:none;border-radius:12px;font-weight:700}small{display:block;margin-top:24px;color:#8792a2}</style></head><body><main class="card"><div class="icon">✓</div><h1>Din afmelding er bekræftet</h1><p>Du er nu afmeldt TilbudJagts tilbudsbrev.</p><p>Du vil ikke modtage flere tilbudsbreve fra os.</p><div class="note">En bekræftelse er sendt til din e-mailadresse. Hvis du senere ønsker at tilmelde dig igen, kan du altid besøge TilbudJagt.</div><a href="https://www.tilbudjagt.dk/">Tilbage til TilbudJagt</a><small>TilbudJagt.dk · Tak fordi du var med</small></main></body></html>`;
 
 export async function GET(request: NextRequest) {
   const email = emailFromToken(request.nextUrl.searchParams.get("token") || "");
@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
   const removed = await deleted.json().catch(() => []);
   if (!Array.isArray(removed) || removed.length === 0) return new NextResponse(page, { headers: { "Content-Type": "text/html; charset=utf-8" } });
   const resend = process.env.RESEND_API_KEY; const from = process.env.RESEND_FROM_EMAIL;
-  if (resend && from) await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${resend}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [email], subject: "Du er afmeldt TilbudJagt VIP-listen", html: `<h2>Din afmelding er bekræftet</h2><p>Du er nu afmeldt TilbudJagt VIP-listen og vil ikke modtage flere VIP-beskeder.</p><p>Du kan altid tilmelde dig igen på <a href="https://www.tilbudjagt.dk/">TilbudJagt.dk</a>.</p>` }) });
+  if (resend && from) await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${resend}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [email], subject: "Du er afmeldt TilbudJagts tilbudsbrev", html: `<h2>Din afmelding er bekræftet</h2><p>Du er nu afmeldt TilbudJagts tilbudsbrev og vil ikke modtage flere tilbudsbreve.</p><p>Du kan altid tilmelde dig igen på <a href="https://www.tilbudjagt.dk/">TilbudJagt.dk</a>.</p>` }) });
   return new NextResponse(page, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 
@@ -163,8 +163,8 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         from,
         to: [email],
-        subject: "Velkommen til TilbudJagt VIP-listen",
-        html: `<h2>Velkommen til TilbudJagt</h2><p>Tak fordi du tilmeldte dig vores gratis VIP-interesseliste.</p><p><a href="${unsubscribe}">Afmeld VIP-listen</a></p>`,
+        subject: "Velkommen til TilbudJagts tilbudsbrev",
+        html: `<h2>Velkommen til TilbudJagt</h2><p>Tak fordi du tilmeldte dig vores gratis tilbudsbrev.</p><p><a href="${unsubscribe}">Afmeld tilbudsbrevet</a></p>`,
       }),
     });
     if (!sent.ok) {

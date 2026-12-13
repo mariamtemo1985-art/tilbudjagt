@@ -44,7 +44,7 @@ const COPY: Record<Locale, {
     navStores: "Butikker",
     navGuides: "Guides",
     navAbout: "Om os",
-    vip: "Bliv VIP",
+    vip: "Tilbudsbrev",
     eyebrow: "Priser fra partnerbutikker",
     title: "Produkter og priser",
     lead:
@@ -67,7 +67,7 @@ const COPY: Record<Locale, {
     navStores: "Stores",
     navGuides: "Guides",
     navAbout: "About us",
-    vip: "Become VIP",
+    vip: "Newsletter",
     eyebrow: "Prices from partner stores",
     title: "Products and prices",
     lead:
@@ -90,7 +90,7 @@ const COPY: Record<Locale, {
     navStores: "المتاجر",
     navGuides: "الأدلة",
     navAbout: "من نحن",
-    vip: "انضم إلى VIP",
+    vip: "النشرة البريدية",
     eyebrow: "أسعار من المتاجر الشريكة",
     title: "المنتجات والأسعار",
     lead:
