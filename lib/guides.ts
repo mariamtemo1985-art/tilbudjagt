@@ -223,6 +223,37 @@ export const GUIDES: Guide[] = [
           "Det er helt i orden at gå glip af et tilbud. Der kommer nye næste uge. At købe noget, du ikke havde brug for, er dyrere end at vente på det næste reelle behov.",
         ],
       },
+      {
+        heading: "Lav en fast ugentlig rutine",
+        paragraphs: [
+          "Vælg en fast dag, hvor du gennemgår ugens tilbudsaviser. Start med at tjekke køleskab, fryser og tørvarer, og skriv ned, hvad der mangler. Derefter åbner du aviserne og markerer kun de varer, der passer til din madplan og dit budget.",
+          "En fast rutine gør det lettere at sammenligne tilbud på tværs af butikker. Hvis du venter til sidste øjeblik, er risikoen større for at handle efter tilfældige tilbud og glemme de ting, du faktisk skulle have.",
+        ],
+      },
+      {
+        heading: "Del listen op i tre kategorier",
+        paragraphs: [
+          "Skriv din indkøbsseddel i tre dele: nødvendige basisvarer, planlagte tilbud og en lille buffer til uforudsete behov. Basisvarerne køber du, uanset om de er på tilbud. De planlagte tilbud skal have en tydelig plads i madplanen, og bufferen må ikke blive en undskyldning for at købe ekstra.",
+          "På den måde kan du hurtigt se, om et tilbud hører til et reelt behov, eller om det bare er en god pris på noget, du ikke mangler. Hvis varen ikke passer ind i en af de tre kategorier, lader du den ligge.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Hvor ofte bør jeg tjekke tilbudsaviser?",
+        answer:
+          "En gang om ugen er nok for de fleste. Tjek datoen på avisen, og sammenlign kun tilbud, der gælder i den periode, du planlægger indkøb for.",
+      },
+      {
+        question: "Er det altid billigere at købe stort ind?",
+        answer:
+          "Nej. Store pakker kan have en lavere kilopris, men kun hvis du kan bruge indholdet inden holdbarheden. Medregn plads, transport og risikoen for madspild.",
+      },
+      {
+        question: "Hvad gør jeg, hvis jeg går glip af et tilbud?",
+        answer:
+          "Der kommer nye tilbud næste uge. Hvis varen er et reelt behov, så sammenlign prisen hos flere butikker og vent på det næste gode tilbud i stedet for at købe et dyrere alternativ.",
+      },
     ],
   },
   {
@@ -339,6 +370,44 @@ export const GUIDES: Guide[] = [
           "Der kommer flere kampagner i løbet af året. Hvis tilbuddet ikke er klart bedre end det, du normalt ser, så vent. Det er bedre at købe det rigtige produkt til en god pris end at købe et produkt, du ikke har brug for.",
         ],
       },
+      {
+        heading: "Sæt et samlet budget før kampagnen",
+        paragraphs: [
+          "Beslut, hvor meget du maksimalt vil bruge i alt, før du ser på tilbuddene. Del beløbet op efter behov, så du ikke bruger hele budgettet på den første store rabat. Skriv også ned, hvad du vil gøre, hvis en planlagt vare ikke bliver sat ned.",
+          "Undgå at finansiere kampagnen med dyre kredit- eller afbetalingsløsninger. En rabat på selve varen forsvinder hurtigt, hvis du betaler renter eller gebyrer bagefter.",
+        ],
+      },
+      {
+        heading: "Tjek lager, levering og retur",
+        paragraphs: [
+          "Et lavt prisskilt er ikke meget værd, hvis varen er udsolgt i din størrelse eller først leveres efter flere uger. Tjek lagerstatus, forventet leveringstid og om der er ekstra fragt eller installation.",
+          "Læs også retur- og garantivilkårene, især hvis du køber elektronik eller møbler. Gem et skærmbillede af prisen og ordrebekræftelsen, så du kan dokumentere købet, hvis noget går galt.",
+        ],
+      },
+      {
+        heading: "Sådan spotter du en falsk førpris",
+        paragraphs: [
+          "Sammenlign prisen med det, varen normalt koster, ikke kun med butikkens egen førpris. Brug en prishistorik eller tjek den samme model hos flere forhandlere. Hvis prisen aldrig har været tæt på førprisen, er rabatten mindre reel.",
+          "Se også på modelnummer, størrelse og udgave. En ældre model kan være sat ned, fordi den er på vej ud, og det er ikke nødvendigvis et dårligt køb, men du skal sammenligne den rigtige vare.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Er Black Friday altid billigere?",
+        answer:
+          "Nej. Nogle varer er reelt sat ned, mens andre har en højere førpris eller en kortvarig kampagne. Sammenlign med den pris, du normalt ser, og med andre forhandlere.",
+      },
+      {
+        question: "Hvordan tjekker jeg, om førprisen er reel?",
+        answer:
+          "Se på prishistorik, hvis den er tilgængelig, og sammenlign den samme model hos flere butikker. En førpris, der aldrig har været gældende i praksis, giver en mindre reel besparelse.",
+      },
+      {
+        question: "Skal jeg købe med det samme?",
+        answer:
+          "Kun hvis varen er et reelt behov, prisen er god sammenlignet med andre tilbud, og lageret ikke er et problem. En kunstig nedtælling er ikke i sig selv et argument for at købe.",
+      },
     ],
   },
   {
@@ -407,6 +476,44 @@ export const GUIDES: Guide[] = [
           "Hvis et tilbud ikke er klart bedre end den pris, du normalt ser, så vent. Der kommer nye tilbud næste uge.",
         ],
       },
+      {
+        heading: "Sådan læser du Føtex-avisen",
+        paragraphs: [
+          "Start med at finde den avis, der gælder i den uge, du handler. Kig på datoen på forsiden, og kontrollér, om de enkelte tilbud gælder hele perioden eller kun et par dage. Nogle varer er medlemstilbud, og andre kræver, at du køber et bestemt antal.",
+          "Avisen blander dagligvarer og nonfood. Læs derfor både varebeskrivelse og vilkår, før du kører efter et tilbud. Hvis du handler online, så tjek den endelige pris og leveringsmulighed i kurven.",
+        ],
+      },
+      {
+        heading: "Dagligvarer: sammenlign enhedspris",
+        paragraphs: [
+          "For madvarer er kiloprisen eller literprisen mere retvisende end pakkens samlede pris. Sammenlign gerne butikkens eget mærke med et kendt mærke, hvis kvaliteten ellers passer til dit behov.",
+          "Køb ikke store mængder af friske varer, medmindre du har en plan for at bruge dem. En billig pakke, der ender i skraldespanden, er dyrere end en mindre pakke, du faktisk spiser.",
+        ],
+      },
+      {
+        heading: "Nonfood: tjek model, garanti og retur",
+        paragraphs: [
+          "Når Føtex sælger køkkenudstyr, boligting eller elektronik, så sammenlign modelnummer og garanti med andre forhandlere. Et lavt prisskilt kan dække over en ældre model eller et produkt med kortere garanti.",
+          "Læs returvilkårene, før du køber. Gem kvitteringen, og tjek om varen kan returneres i din lokale butik, hvis den ikke passer.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Hvornår skifter Føtex' tilbudsavis?",
+        answer:
+          "Avisen skifter normalt hver uge, men kampagner kan have forskellige start- og slutdatoer. Tjek altid datoen på det enkelte tilbud, før du planlægger dit indkøb.",
+      },
+      {
+        question: "Kan jeg bruge Føtex-avisen online?",
+        answer:
+          "Ja, du kan se avisen på føtex.dk og i appen. Priser og lager kan variere mellem butikker, så kontrollér den endelige pris i kurven, før du betaler.",
+      },
+      {
+        question: "Er Føtex altid billigst?",
+        answer:
+          "Nej. Føtex kan have gode tilbud, men priserne varierer mellem butikker og uger. Sammenlign med andre butikkers aviser, hvis du alligevel skal handle flere steder.",
+      },
     ],
   },
   {
@@ -440,6 +547,44 @@ export const GUIDES: Guide[] = [
           "Start med de måltider, du allerede ved, du skal lave, og find derefter de tilbud, der passer. På den måde bliver tilbudsavisen et værktøj frem for en liste over ting, du ikke mangler.",
           "Hvis du handler ind i flere butikker, så saml indkøbet, så du ikke bruger tid og benzin på at jage en lille besparelse.",
         ],
+      },
+      {
+        heading: "Ugens tilbud og spotvarer: hvad er forskellen?",
+        paragraphs: [
+          "Ugens tilbud gælder normalt hele ugen og er planlagt i forvejen. Spotvarer er typisk indkøbt i begrænsede mængder og kan være udsolgt hurtigt. Nogle spotvarer gælder kun i få dage, så tjek datoen i avisen.",
+          "Hvis du kører efter en spotvare, så tjek lagerstatus i appen eller ring til butikken, før du tager afsted. Det sparer tid og transport.",
+        ],
+      },
+      {
+        heading: "Planlæg efter spotvarer uden at hamstre",
+        paragraphs: [
+          "Spotvarer kan være gode køb, men de er ikke altid et reelt behov. Spørg dig selv, om du ville købe varen til den pris, hvis den ikke var markeret som et tilbud. Hvis svaret er nej, så lad den ligge.",
+          "Hvis varen kan fryses eller opbevares længe, kan et større køb give mening. Regn alligevel på, hvor meget du realistisk bruger, og hvor meget plads du har.",
+        ],
+      },
+      {
+        heading: "Brug avisen sammen med din madplan",
+        paragraphs: [
+          "Start med de måltider, du allerede ved, du skal lave. Find derefter de tilbud, der passer til indkøbslisten, i stedet for at bygge hele ugen op omkring tilfældige spotvarer.",
+          "Hvis du handler i flere butikker, så saml turene, og regn transporttid og benzin med i besparelsen. En lille rabat er ikke en gevinst, hvis den kræver en ekstra køretur.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Hvor længe gælder REMA 1000s tilbud?",
+        answer:
+          "Ugens tilbud gælder normalt en uge, mens spotvarer kan gælde i kortere tid eller så længe lager haves. Tjek datoen i avisen og eventuelle lokale vilkår.",
+      },
+      {
+        question: "Kan jeg se, om en spotvare er på lager?",
+        answer:
+          "Nogle butikker viser lagerstatus i appen, men den kan være vejledende. Ring til din lokale butik, hvis du kører efter en bestemt vare.",
+      },
+      {
+        question: "Er det værd at køre efter et spotkøb?",
+        answer:
+          "Regn transporttid, benzin og din egen tid med. En lille besparelse er ikke en gevinst, hvis turen koster mere, end du sparer.",
       },
     ],
   },

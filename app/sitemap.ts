@@ -14,7 +14,14 @@ import {
 export const revalidate = 3600;
 
 const FALLBACK_DATE = new Date("2026-11-19T00:00:00+01:00");
-const LEGAL_DATE = new Date("2026-12-12T00:00:00+01:00");
+const LEGAL_DATE = new Date("2026-12-13T00:00:00+01:00");
+const CONTENT_DATE = new Date("2026-12-13T00:00:00+01:00");
+const UPDATED_GUIDES = new Set([
+  "black-friday-tjekliste",
+  "foetex-tilbudsavis",
+  "rema-1000-tilbudsavis",
+  "tilbudsaviser-uden-overforbrug",
+]);
 
 function safeDate(value?: string): Date {
   if (!value) return FALLBACK_DATE;
@@ -66,7 +73,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const guidePages = guides.flatMap((guide) =>
     translatedPages(
       `/guides/${guide.slug}`,
-      safeDate(guide.publishAt),
+      UPDATED_GUIDES.has(guide.slug)
+        ? CONTENT_DATE
+        : safeDate(guide.publishAt),
       "monthly",
       0.6,
       danishArabicAlternates(`/guides/${guide.slug}`),
@@ -94,7 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const categoryPages: MetadataRoute.Sitemap = [
     {
       url: "https://www.tilbudjagt.dk/tilbud",
-      lastModified: productDate,
+      lastModified: CONTENT_DATE,
       changeFrequency: "daily",
       priority: 0.8,
     },
@@ -114,13 +123,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: "https://www.tilbudjagt.dk/vip",
-      lastModified: new Date(),
+      lastModified: CONTENT_DATE,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://www.tilbudjagt.dk/annoncering",
-      lastModified: FALLBACK_DATE,
+      lastModified: CONTENT_DATE,
       changeFrequency: "monthly",
       priority: 0.5,
     },

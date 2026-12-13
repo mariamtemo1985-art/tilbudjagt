@@ -127,6 +127,56 @@ export default function AdvertisePage() {
         </p>
       </section>
 
+      <section className="wrap section" aria-labelledby="advertise-process">
+        <div className="section-title">
+          <div>
+            <span className="eyebrow muted">SÅDAN FOREGÅR DET</span>
+            <h2 id="advertise-process">Fra henvendelse til publiceret samarbejde</h2>
+          </div>
+          <Store size={25} />
+        </div>
+        <div className="feature-row">
+          <div className="feature-card">
+            <Mail />
+            <div>
+              <h3>1. Kort behov og målgruppe</h3>
+              <p>Fortæl os, hvad I sælger, hvem I vil nå, og hvilken periode kampagnen skal dække. Jo mere konkret briefen er, jo lettere er det at vurdere, om et samarbejde giver mening.</p>
+            </div>
+          </div>
+          <div className="feature-card">
+            <BarChart3 />
+            <div>
+              <h3>2. Format, placering og pris</h3>
+              <p>Vi foreslår et format, der passer til indholdet – for eksempel en sponsorplads i en kategori eller et diskret banner. Pris, periode og mærkning aftales skriftligt, før noget publiceres.</p>
+            </div>
+          </div>
+          <div className="feature-card">
+            <ShieldCheck />
+            <div>
+              <h3>3. Publicering og evaluering</h3>
+              <p>Når aftalen er på plads, publicerer vi den tydeligt mærkede annonce. I får relevante trafiktal og en kort evaluering, så I kan se, hvordan placeringen blev vist, uden at vi lover bestemte salgstal.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section" aria-labelledby="advertise-faq">
+        <div className="section-title">
+          <div>
+            <span className="eyebrow muted">SPØRGSMÅL OG SVAR</span>
+            <h2 id="advertise-faq">Om annoncering på TilbudJagt</h2>
+          </div>
+        </div>
+        <div className="advertise-note">
+          <h3>Kan jeg få en garanteret placering?</h3>
+          <p>Vi garanterer ikke en bestemt placering eller et bestemt antal visninger. Vi vurderer hver henvendelse ud fra relevans, målgruppe og hvor godt formatet passer til siden. Hvis vi ikke mener, at samarbejdet giver værdi for begge parter, siger vi nej.</p>
+          <h3>Hvordan måles resultaterne?</h3>
+          <p>For affiliate- og CPC-samarbejder måles klik og kvalificerede handlinger gennem det relevante partnernetværk. Vi deler ikke personoplysninger med annoncøren, og vi bruger ikke skjulte trackingmetoder. For displayannoncer aftales måling og rapportering særskilt.</p>
+          <h3>Er sponsorerede placeringer tydeligt markeret?</h3>
+          <p>Ja. Alle betalte placeringer mærkes “Sponsoreret” eller “Reklame”, og de blandes ikke med redaktionelle guides eller vores øvrige butiksoversigt. En betalt placering ændrer ikke vores omtale af en butik.</p>
+        </div>
+      </section>
+
       <section className="wrap section" aria-labelledby="advertise-why">
         <div className="section-title">
           <div>

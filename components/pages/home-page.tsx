@@ -418,7 +418,7 @@ export default function HomePage({
             <a href={localHref("/produkter")}>{t.footerProducts}</a> · <a href={localHref("/#butikker")}>{t.footerStores}</a> · <a href={localHref("/guides")}>{t.footerGuides}</a> · <a href="/about.html">{t.footerAbout}</a> ·{" "}
             <a href="/annoncering">{t.footerAds}</a> · <a href="/contact.html">{t.footerContact}</a> · <a href="/privacy.html">{t.footerPrivacy}</a> · <a href="/vilkaar.html">{t.footerTerms}</a> · <a href="/cookies.html">{t.footerCookies}</a> · <CookieSettingsLink />
           </nav>
-          <span>Ansvarlig udgiver: Mariam Sabri Temo · CVR: ikke registreret</span>
+          <span>Ansvarlig udgiver: Mariam Sabri Temo</span>
           <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
         </div>
       </footer>

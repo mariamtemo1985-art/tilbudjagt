@@ -50,6 +50,14 @@ const faq = [
     q: "Kan jeg afmelde mig igen?",
     a: "Ja. Hver mail indeholder et afmeldingslink, og du kan også kontakte support på support@tilbudjagt.dk. Afmeldingen er gratis og øjeblikkelig.",
   },
+  {
+    q: "Er VIP det samme som et betalt medlemskab?",
+    a: "Nej. VIP er et gratis tilbudsbrev, ikke et betalt medlemskab. Der er ingen abonnementspris, ingen binding og ingen skjulte gebyrer. Du kan afmelde dig når som helst.",
+  },
+  {
+    q: "Hvilke butikker kommer med i mailen?",
+    a: "Vi udvælger butikker og tilbud, som vi vurderer er relevante for danske forbrugere. Udvalget kan variere fra gang til gang, og vi lover ikke et bestemt antal butikker eller tilbud i hver mail.",
+  },
 ];
 
 export default function VipPage() {
@@ -108,6 +116,36 @@ export default function VipPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="wrap" style={{ paddingBottom: 34 }}>
+        <h2 style={{ fontSize: 26, marginBottom: 12 }}>Sådan bruger du tilbudsbrevet</h2>
+        <p style={{ lineHeight: 1.7, color: "#4b5b50", maxWidth: 820 }}>
+          Når du modtager en mail, så start med at se på datoen og de butikker, der er nævnt.
+          Et tilbud kan være tidsbegrænset, og prisen kan ændre sig, før du når at købe. Klik
+          videre til butikkens egen side, og tjek den endelige pris, levering og returvilkår,
+          før du beslutter dig.
+        </p>
+        <p style={{ lineHeight: 1.7, color: "#4b5b50", maxWidth: 820 }}>
+          Du behøver ikke åbne hver mail eller købe noget for at være med. Brug tilbudsbrevet
+          som inspiration, når du alligevel skal handle, og spring de tilbud over, der ikke
+          passer til dit behov. Hvis du vil have færre mails, kan du afmelde dig og tilmelde
+          dig igen senere.
+        </p>
+      </section>
+
+      <section className="wrap" style={{ paddingBottom: 34 }}>
+        <h2 style={{ fontSize: 26, marginBottom: 12 }}>Hvad VIP ikke er</h2>
+        <p style={{ lineHeight: 1.7, color: "#4b5b50", maxWidth: 820 }}>
+          VIP er ikke en betalt rabatklub, og du får ikke adgang til hemmelige priser, fordi
+          du er på listen. Vi sælger heller ikke din e-mailadresse til tredjeparter og sender
+          ikke tilfældige reklamer for produkter, vi ikke selv har valgt.
+        </p>
+        <p style={{ lineHeight: 1.7, color: "#4b5b50", maxWidth: 820 }}>
+          Vi kan ikke garantere, at hver mail indeholder et tilbud, der passer til dig. Du kan
+          altid svare på en mail eller skrive til support, hvis du vil have hjælp til at
+          afmelde dig eller forstå, hvordan vi udvælger indhold.
+        </p>
       </section>
 
       <section

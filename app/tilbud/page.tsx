@@ -106,6 +106,39 @@ export default function DealCategoriesPage() {
         </p>
       </section>
 
+      <section className="wrap category-seo">
+        <h2>Sådan læser du priser og lagerstatus</h2>
+        <p>
+          Priserne på denne side kommer fra butikkernes egne partnerfeeds. Vi
+          viser dem som en hjælp til at sammenligne, men vi kan ikke garantere,
+          at prisen stadig gælder, når du åbner butikkens side. Lagerstatus,
+          leveringstid og eventuelle medlemspriser kan ændre sig flere gange om
+          dagen.
+        </p>
+        <p>
+          Tjek derfor altid den endelige pris i butikkens kurv, før du betaler.
+          Hvis en vare er udsolgt eller prisen er ændret, så sammenlign med en
+          anden butik eller vent på næste opdatering. Det er bedre at bruge et
+          par minutter ekstra end at betale mere, end du havde regnet med.
+        </p>
+      </section>
+
+      <section className="wrap category-seo">
+        <h2>Sådan vælger du kategori ud fra dit behov</h2>
+        <p>
+          Start med det, du skal bruge, ikke med det, der er sat ned. Hvis du
+          mangler en telefon, så sammenlign telefoner med den lagerplads og det
+          kamera, du faktisk har brug for. Hvis du mangler tilbehør til en
+          printer, så tjek modelnummer og kompatibilitet, før du ser på prisen.
+        </p>
+        <p>
+          Kategorierne er lavet til at give et hurtigt overblik, ikke til at
+          presse dig til at købe mere. Brug filtrene, læs varebeskrivelsen, og
+          gå videre til butikken, når du har fundet en vare, der passer til dit
+          behov og dit budget.
+        </p>
+      </section>
+
       <footer className="footer">
         <div className="wrap footer-inner">
           <a className="brand footer-brand" href="/">
