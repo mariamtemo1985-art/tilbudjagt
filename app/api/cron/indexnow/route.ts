@@ -81,6 +81,7 @@ async function sitemapUrls(): Promise<string[]> {
     `${SITE}/partnere`,
     `${SITE}/annoncering`,
     `${SITE}/about.html`,
+    `${SITE}/saadan-vaelger-vi-tilbud.html`,
     `${SITE}/contact.html`,
     `${SITE}/privacy.html`,
     `${SITE}/vilkaar.html`,

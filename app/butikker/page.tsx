@@ -92,7 +92,7 @@ export default function StoresPage() {
             Kontroller altid pris og vilkår hos butikken.
           </p>
           <nav aria-label="Footer links">
-            <a href="/about.html">Om os</a> · <a href="/annoncering">Annoncering</a> ·{" "}
+            <a href="/about.html">Om os</a> · <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> · <a href="/annoncering">Annoncering</a> ·{" "}
             <a href="/contact.html">Kontakt</a> ·{" "}
             <a href="/privacy.html">Privatlivspolitik</a> · <CookieSettingsLink />
           </nav>

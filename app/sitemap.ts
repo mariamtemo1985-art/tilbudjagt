@@ -147,6 +147,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.4,
     },
     {
+      url: "https://www.tilbudjagt.dk/saadan-vaelger-vi-tilbud.html",
+      lastModified: LEGAL_DATE,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
       url: "https://www.tilbudjagt.dk/contact.html",
       lastModified: LEGAL_DATE,
       changeFrequency: "monthly",

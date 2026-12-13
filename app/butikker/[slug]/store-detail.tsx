@@ -430,6 +430,7 @@ export default function StoreDetail({
           <p>© {new Date().getFullYear()} TilbudJagt.dk</p>
           <nav aria-label="Footer links">
             <a href="/about.html">{t.about}</a> ·{" "}
+            <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> ·{" "}
             <a href="/annoncering">{t.advertising}</a> ·{" "}
             <a href="/contact.html">{t.contact}</a> ·{" "}
             <a href="/privacy.html">{t.privacy}</a>
