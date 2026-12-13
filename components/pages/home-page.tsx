@@ -3,19 +3,15 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import {
-  ArrowRight, Bell, CalendarDays, Check, Heart, ShieldCheck,
+  ArrowRight, Bell, BookOpen, CalendarDays, Check, Heart, ShieldCheck,
   Menu, Tag, X, Zap,
 } from "lucide-react";
-import { STORES } from "@/lib/stores";
-import {
-  INDEXABLE_STORE_SLUGS,
-  isIndexableStore,
-} from "@/lib/indexable-stores";
+import { STORES, getStoreCategoryLabel } from "@/lib/stores";
+import { isIndexableStore } from "@/lib/indexable-stores";
 import { sortStoresByCommission } from "@/lib/store-commissions";
 import AdSlot from "@/components/AdSlot";
 import SponsoredBanner from "@/components/SponsoredBanner";
 import StoreLogo from "@/components/store-logo";
-import StoreBrowser from "@/app/butikker/store-browser";
 import BlackFridayStrip from "@/components/pages/black-friday-strip";
 import TopskoCampaign from "@/components/pages/topsko-campaign";
 import GuideHighlights from "@/components/pages/guide-highlights";
@@ -58,6 +54,31 @@ const copy = {
     footerProducts: "Produkter", footerStores: "Butikker", footerGuides: "Guides", footerAbout: "Om os",
     footerAds: "Annoncering", footerContact: "Kontakt", footerPrivacy: "Privatlivspolitik",
     footerTerms: "Vilkår", footerCookies: "Cookies",
+    homeEyebrow: "REDAKTIONEL GUIDE",
+    homeTitle: "Find et bedre tilbud – ikke bare en lavere pris.",
+    homeText: "TilbudJagt er en dansk redaktionel guide til tilbud, priser og smartere indkøb. Vi forklarer, hvad du bør kontrollere, før du køber, og viser tydeligt, når et link kan give os provision.",
+    homePrimary: "Læs vores guides",
+    homeSecondary: "Se butikker",
+    homeTrust: ["Dansk redaktionelt fokus", "Tydelig reklamemærkning", "Ingen opdigtede priser"],
+    methodEyebrow: "SÅDAN VURDERER VI",
+    methodTitle: "Fire tjek, før et tilbud er værd at følge",
+    methodIntro: "Et nedsat prisskilt er ikke nok. Vi ser på pris, vilkår og butikkens oplysninger, før vi kalder noget et godt tilbud.",
+    methodSteps: [
+      { title: "1. Sammenlign prisen", text: "Se på førpris, enhedspris og den pris, du faktisk kan købe varen til i dag." },
+      { title: "2. Læs vilkårene", text: "Tjek levering, lager, retur og garanti, før du lægger varen i kurven." },
+      { title: "3. Kontrollér butikken", text: "Læs butikkens egne oplysninger og find ud af, om linket giver provision." },
+      { title: "4. Køb med overblik", text: "Brug en liste, og lad et dårligt tilbud gå. Der kommer nye tilbud." },
+    ],
+    methodLink: "Læs vores redaktionelle principper",
+    homeStoresTitle: "Udvalgte butikker",
+    homeStoresText: "Et lille udvalg af butikker med butiksinfo og købsguide. Se hele oversigten for alle butikker og kategorier.",
+    homeStoresAll: "Se alle butikker",
+    editorialEyebrow: "OM REDAKTIONEN",
+    editorialTitle: "Vi forklarer, hvad du skal tjekke – før du køber.",
+    editorialText: "TilbudJagt samler ikke bare links. Vi skriver guides om priser, retur, levering og de faldgruber, der gør et tilbud mindre godt, end det ser ud.",
+    editorialByline: "Ansvarlig udgiver: Mariam Sabri Temo",
+    editorialLink: "Læs om vores arbejde",
+    editorialPoints: ["Vi skriver selv vores guides", "Vi viser dato og ansvarlig udgiver", "Vi retter fejl, når vi opdager dem"],
   },
   en: {
     tagline: "The hunt for great deals starts here",
@@ -93,6 +114,31 @@ const copy = {
     footerProducts: "Products", footerStores: "Stores", footerGuides: "Guides", footerAbout: "About us",
     footerAds: "Advertising", footerContact: "Contact", footerPrivacy: "Privacy policy",
     footerTerms: "Terms", footerCookies: "Cookies",
+    homeEyebrow: "EDITORIAL GUIDE",
+    homeTitle: "Find a better deal — not just a lower price.",
+    homeText: "TilbudJagt is a Danish editorial guide to offers, prices and smarter shopping. We explain what to check before you buy and clearly label links that may earn us a commission.",
+    homePrimary: "Read our guides",
+    homeSecondary: "Browse stores",
+    homeTrust: ["Danish editorial focus", "Clear advertising labels", "No invented prices"],
+    methodEyebrow: "HOW WE ASSESS A DEAL",
+    methodTitle: "Four checks before a deal is worth following",
+    methodIntro: "A discounted price tag is not enough. We look at price, terms and the store's own information before calling something a good deal.",
+    methodSteps: [
+      { title: "1. Compare the price", text: "Check the previous price, unit price and the price you can actually buy at today." },
+      { title: "2. Read the terms", text: "Check delivery, stock, returns and warranty before you add the item to your basket." },
+      { title: "3. Check the store", text: "Read the store's own information and see whether the link may earn us a commission." },
+      { title: "4. Buy with a plan", text: "Use a list and let a weak offer go. New offers will come." },
+    ],
+    methodLink: "Read our editorial principles",
+    homeStoresTitle: "Selected stores",
+    homeStoresText: "A small selection of stores with store information and a buying guide. See the full directory for every store and category.",
+    homeStoresAll: "See all stores",
+    editorialEyebrow: "ABOUT THE EDITORIAL TEAM",
+    editorialTitle: "We explain what to check before you buy.",
+    editorialText: "TilbudJagt does more than collect links. We write guides about prices, returns, delivery and the pitfalls that can make an offer worse than it looks.",
+    editorialByline: "Publisher: Mariam Sabri Temo",
+    editorialLink: "Read how we work",
+    editorialPoints: ["We write our own guides", "We show the date and responsible publisher", "We correct mistakes when we find them"],
   },
   ar: {
     tagline: "صيد أفضل العروض يبدأ من هون",
@@ -128,6 +174,31 @@ const copy = {
     footerProducts: "المنتجات", footerStores: "المتاجر", footerGuides: "الأدلة", footerAbout: "من نحن",
     footerAds: "الإعلان", footerContact: "اتصل بنا", footerPrivacy: "سياسة الخصوصية",
     footerTerms: "الشروط", footerCookies: "الكوكيز",
+    homeEyebrow: "دليل تحريري",
+    homeTitle: "ابحث عن عرض أفضل، لا عن سعر أقل فقط.",
+    homeText: "TilbudJagt دليل دنماركي تحريري للعروض والأسعار والتسوق الذكي. نشرح ما يجب أن تتحقق منه قبل الشراء، ونوضح بوضوح متى قد يعطينا الرابط عمولة.",
+    homePrimary: "اقرأ الأدلة",
+    homeSecondary: "استعرض المتاجر",
+    homeTrust: ["تركيز تحريري دنماركي", "وسم واضح للإعلانات", "لا أسعار مختلقة"],
+    methodEyebrow: "كيف نقيّم العرض",
+    methodTitle: "أربعة فحوص قبل أن يستحق العرض المتابعة",
+    methodIntro: "لافتة السعر المخفض ليست كافية. ننظر إلى السعر والشروط ومعلومات المتجر قبل أن نسمي شيئًا عرضًا جيدًا.",
+    methodSteps: [
+      { title: "1. قارن السعر", text: "تحقق من السعر السابق وسعر الوحدة والسعر الذي يمكنك الشراء به فعلاً اليوم." },
+      { title: "2. اقرأ الشروط", text: "تحقق من التوصيل والمخزون والإرجاع والضمان قبل إضافة المنتج إلى السلة." },
+      { title: "3. تحقق من المتجر", text: "اقرأ معلومات المتجر نفسه واعرف ما إذا كان الرابط قد يعطينا عمولة." },
+      { title: "4. اشترِ بخطة", text: "استخدم قائمة، واترك العرض الضعيف. ستأتي عروض جديدة." },
+    ],
+    methodLink: "اقرأ مبادئنا التحريرية",
+    homeStoresTitle: "متاجر مختارة",
+    homeStoresText: "مجموعة صغيرة من المتاجر مع معلومات ودليل شراء. شاهد الدليل الكامل لكل المتاجر والتصنيفات.",
+    homeStoresAll: "شاهد كل المتاجر",
+    editorialEyebrow: "عن فريق التحرير",
+    editorialTitle: "نشرح ما يجب التحقق منه قبل الشراء.",
+    editorialText: "TilbudJagt لا تجمع الروابط فقط. نكتب أدلة عن الأسعار والإرجاع والتوصيل والمزالق التي قد تجعل العرض أسوأ مما يبدو.",
+    editorialByline: "الناشر: مريم صبري تيمو",
+    editorialLink: "اقرأ كيف نعمل",
+    editorialPoints: ["نكتب أدلتنا بأنفسنا", "نعرض التاريخ والناشر المسؤول", "نصحح الأخطاء عندما نكتشفها"],
   },
 } as const;
 
@@ -137,6 +208,23 @@ const partners = sortStoresByCommission(
     (store) => store.status === "partner" && isIndexableStore(store.slug),
   ),
 );
+const HOME_STORE_SLUGS = [
+  "power",
+  "elgiganten",
+  "proshop",
+  "matas",
+  "jysk",
+  "netto",
+  "boozt",
+  "sephora",
+  "topsko",
+  "dyson",
+  "global-urban-jewelry",
+  "gucca",
+];
+const homeStores = HOME_STORE_SLUGS.map((slug) =>
+  STORES.find((store) => store.slug === slug),
+).filter((store): store is (typeof STORES)[number] => Boolean(store));
 
 type HomePageProps = {
   initialLang?: Language;
@@ -269,8 +357,72 @@ export default function HomePage({
         </div>
       </header>
 
-      <TopskoCampaign lang={lang} />
-      <BlackFridayStrip lang={lang} />
+      <section className="home-editorial" aria-labelledby="home-title">
+        <div className="wrap home-editorial-inner">
+          <div>
+            <span className="eyebrow">
+              <BookOpen size={14} /> {t.homeEyebrow}
+            </span>
+            <h1 id="home-title">{t.homeTitle}</h1>
+            <p>{t.homeText}</p>
+            <div className="home-editorial-actions">
+              <a className="partner-cta" href={localHref("/guides")}>
+                {t.homePrimary} <ArrowRight size={16} />
+              </a>
+              <a className="text-link" href="#butikker">
+                {t.homeSecondary} <ArrowRight size={15} />
+              </a>
+            </div>
+            <div className="home-trust">
+              {t.homeTrust.map((item) => (
+                <span key={item}>
+                  <Check size={14} /> {item}
+                </span>
+              ))}
+            </div>
+          </div>
+          <aside className="home-editorial-aside">
+            <span className="eyebrow">{t.editorialEyebrow}</span>
+            <h2>{t.editorialTitle}</h2>
+            <p>{t.editorialText}</p>
+            <ul>
+              {t.editorialPoints.map((item) => (
+                <li key={item}>
+                  <Check size={15} /> {item}
+                </li>
+              ))}
+            </ul>
+            <a className="text-link" href="/redaktion">
+              {t.editorialLink} <ArrowRight size={14} />
+            </a>
+            <small className="home-editorial-byline">{t.editorialByline}</small>
+          </aside>
+        </div>
+      </section>
+
+      <GuideHighlights lang={lang} />
+
+      <section className="wrap home-method" aria-labelledby="home-method-title">
+        <div className="section-title">
+          <div>
+            <p className="eyebrow">{t.methodEyebrow}</p>
+            <h2 id="home-method-title">{t.methodTitle}</h2>
+            <p className="home-method-intro">{t.methodIntro}</p>
+          </div>
+        </div>
+        <div className="home-method-grid">
+          {t.methodSteps.map((step) => (
+            <div className="home-method-card" key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))}
+        </div>
+        <a className="text-link" href="/redaktion">
+          {t.methodLink} <ArrowRight size={14} />
+        </a>
+      </section>
+
       {lang === "da" && (
         <section className="wrap guides-cta" aria-labelledby="weekly-deals-cta">
           <div>
@@ -288,15 +440,37 @@ export default function HomePage({
           </a>
         </section>
       )}
-      <GuideHighlights lang={lang} />
+
       <div id="butikker">
-        <StoreBrowser
-          stores={STORES}
-          initialLang={lang}
-          forcedLang={forcedLang}
-          indexableSlugs={Array.from(INDEXABLE_STORE_SLUGS)}
-        />
+        <section className="wrap home-stores" aria-labelledby="home-stores-title">
+          <div className="section-title">
+            <div>
+              <p className="eyebrow">{t.storesEyebrow}</p>
+              <h2 id="home-stores-title">{t.homeStoresTitle}</h2>
+              <p className="home-stores-intro">{t.homeStoresText}</p>
+            </div>
+            <a className="text-link" href={localHref("/butikker")}>
+              {t.homeStoresAll} <ArrowRight size={14} />
+            </a>
+          </div>
+          <div className="home-store-grid">
+            {homeStores.map((store) => (
+              <a
+                className="home-store-card"
+                href={localHref(`/butikker/${store.slug}`)}
+                key={store.slug}
+              >
+                <StoreLogo slug={store.slug} name={store.name} large />
+                <strong>{store.name}</strong>
+                <small>{getStoreCategoryLabel(store, lang)}</small>
+              </a>
+            ))}
+          </div>
+        </section>
       </div>
+
+      <TopskoCampaign lang={lang} />
+      <BlackFridayStrip lang={lang} />
 
       {lang === "da" && categoryLinks.length > 0 && (
         <section className="wrap category-pills-section" aria-labelledby="home-categories">
@@ -415,7 +589,7 @@ export default function HomePage({
           </a>
           <p>{t.footer}</p>
           <nav aria-label={t.footerAria}>
-            <a href={localHref("/produkter")}>{t.footerProducts}</a> · <a href={localHref("/#butikker")}>{t.footerStores}</a> · <a href={localHref("/guides")}>{t.footerGuides}</a> · <a href="/about.html">{t.footerAbout}</a> · <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> ·{" "}
+            <a href={localHref("/produkter")}>{t.footerProducts}</a> · <a href={localHref("/#butikker")}>{t.footerStores}</a> · <a href={localHref("/guides")}>{t.footerGuides}</a> · <a href="/about.html">{t.footerAbout}</a> · <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> · <a href="/redaktion">Redaktion</a> ·{" "}
             <a href="/annoncering">{t.footerAds}</a> · <a href="/contact.html">{t.footerContact}</a> · <a href="/privacy.html">{t.footerPrivacy}</a> · <a href="/vilkaar.html">{t.footerTerms}</a> · <a href="/cookies.html">{t.footerCookies}</a> · <CookieSettingsLink />
           </nav>
           <span>Ansvarlig udgiver: Mariam Sabri Temo</span>

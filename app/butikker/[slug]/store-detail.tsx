@@ -62,6 +62,7 @@ const copy = {
     checkedLabel: "Sidst kontrolleret",
     destinationLabel: "Destination",
     lastChecked: "Sidst tjekket",
+    byline: "Af TilbudJagt redaktionen",
     advertising: "Annoncering",
     privacy: "Privatlivspolitik",
     language: "Sprog",
@@ -109,6 +110,7 @@ const copy = {
     checkedLabel: "Last checked",
     destinationLabel: "Destination",
     lastChecked: "Last checked",
+    byline: "By the TilbudJagt editorial team",
     advertising: "Advertising",
     privacy: "Privacy policy",
     language: "Language",
@@ -156,6 +158,7 @@ const copy = {
     checkedLabel: "آخر تحقق",
     destinationLabel: "وجهة الرابط",
     lastChecked: "آخر تحقق",
+    byline: "بقلم فريق تحرير TilbudJagt",
     advertising: "الإعلان",
     privacy: "سياسة الخصوصية",
     language: "اللغة",
@@ -269,7 +272,10 @@ export default function StoreDetail({
               {getStoreCategoryLabel(store, lang)}
             </span>
             <h1>{heading ?? store.name}</h1>
-            <p>{store.description[lang]}</p>
+            <p className="guide-updated">
+              <a href="/redaktion">{t.byline}</a>
+              {checked ? ` · ${t.lastChecked} ${checked}` : ""}
+            </p>
             <span
               className={
                 partner ? "status-badge partner" : "status-badge directory"

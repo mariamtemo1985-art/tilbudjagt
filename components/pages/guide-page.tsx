@@ -35,6 +35,7 @@ const COPY: Record<Locale, {
   updated: string;
   readAlso: string;
   readGuide: string;
+  share: string;
   seeStores: string;
   seeCoupons: string;
   readMore: string;
@@ -42,6 +43,7 @@ const COPY: Record<Locale, {
   visitStore: string;
   faqTitle: string;
   methodology: string;
+  byline: string;
   disclaimer: string;
   footer: string;
   footerLinks: string;
@@ -55,6 +57,7 @@ const COPY: Record<Locale, {
     updated: "Opdateret",
     readAlso: "Læs også",
     readGuide: "Læs guiden",
+    share: "Del guiden",
     seeStores: "Se butikker",
     seeCoupons: "Se rabatkoder",
     readMore: "Læs flere guides",
@@ -62,6 +65,7 @@ const COPY: Record<Locale, {
     visitStore: "Se butik",
     faqTitle: "Ofte stillede spørgsmål",
     methodology: "Sådan tjekker vi tilbud",
+    byline: "Af TilbudJagt redaktionen",
     disclaimer:
       "Guiden er generel forbrugerinformation og ikke personlig rådgivning. Kontroller altid pris, lager og vilkår hos butikken, før du køber.",
     footer: "Guiderne er generel forbrugerinformation, ikke personlig rådgivning.",
@@ -76,6 +80,7 @@ const COPY: Record<Locale, {
     updated: "Updated",
     readAlso: "Read also",
     readGuide: "Read the guide",
+    share: "Share guide",
     seeStores: "See stores",
     seeCoupons: "See coupon codes",
     readMore: "Read more guides",
@@ -83,6 +88,7 @@ const COPY: Record<Locale, {
     visitStore: "View store",
     faqTitle: "Frequently asked questions",
     methodology: "How we check offers",
+    byline: "By the TilbudJagt editorial team",
     disclaimer:
       "This guide is general consumer information, not personal advice. Always check price, stock and terms with the store before buying.",
     footer: "The guides are general consumer information, not personal advice.",
@@ -97,6 +103,7 @@ const COPY: Record<Locale, {
     updated: "آخر تحديث",
     readAlso: "اقرأ أيضًا",
     readGuide: "اقرأ الدليل",
+    share: "شارك الدليل",
     seeStores: "شاهد المتاجر",
     seeCoupons: "شاهد أكواد الخصم",
     readMore: "اقرأ المزيد من الأدلة",
@@ -104,6 +111,7 @@ const COPY: Record<Locale, {
     visitStore: "شاهد المتجر",
     faqTitle: "الأسئلة الشائعة",
     methodology: "كيف نتحقق من العروض",
+    byline: "بقلم فريق تحرير TilbudJagt",
     disclaimer:
       "هذا الدليل معلومات عامة للمستهلك وليس نصيحة شخصية. تحقق دائمًا من السعر والتوفر والشروط عند المتجر قبل الشراء.",
     footer: "الأدلة معلومات عامة للمستهلك وليست نصيحة شخصية.",
@@ -260,12 +268,14 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
         <span className="eyebrow muted"><BookOpen size={14} /> {guide.kicker}</span>
         <h1>{guide.title}</h1>
         <p className="guide-article-lead">{guide.lead}</p>
-        <p className="guide-updated">{t.updated} {guide.updated} · TilbudJagt.dk</p>
+        <p className="guide-updated">
+          <a href="/redaktion">{t.byline}</a> · {t.updated} {guide.updated}
+        </p>
         <div className="guide-share">
           <ShareStoreButton
             name={guide.title}
             url={url}
-            label={t.readGuide}
+            label={t.share}
             text={`${t.readGuide}: ${guide.title} – TilbudJagt.dk`}
             ariaLabel={`${t.readGuide}: ${guide.title}`}
           />

@@ -62,6 +62,44 @@ export const GUIDES: Guide[] = [
           "Hvis du er i tvivl, så vent en dag. Mange impulskøb føles mindre oplagte, når den første begejstring har lagt sig.",
         ],
       },
+      {
+        heading: "Sådan tjekker du førprisen",
+        paragraphs: [
+          "En førpris er kun nyttig, hvis den har været gældende i en periode, hvor du selv kunne have købt varen. Tjek butikkens prisskilt, hjemmeside og eventuelle prismatch, og sammenlign med den pris, du husker eller har set tidligere. Hvis førprisen virker urealistisk høj, så regn besparelsen ud fra den pris, varen faktisk blev solgt til.",
+          "På elektronik og større forbrugsgoder kan du søge på modelnummeret og se, om andre forhandlere har en tilsvarende pris. Det giver et bedre billede end et enkelt kampagneskilt, fordi du kan sammenligne samme vare på tværs af butikker.",
+        ],
+      },
+      {
+        heading: "Regn den reelle besparelse ud",
+        paragraphs: [
+          "Skriv den gamle pris, den nye pris og eventuelle ekstra omkostninger ned. Læg fragt, installation, abonnement eller gebyrer til, hvis de er nødvendige for at bruge tilbuddet. Først derefter kan du se, hvor meget du faktisk sparer i forhold til en almindelig handel.",
+          "Hvis tilbuddet kræver, at du køber flere varer for at få rabatten, så regn på hele indkøbet. En rabat på den tredje vare er ikke en besparelse, hvis du ikke havde brug for de to første. På den måde undgår du at sammenligne en rabatprocent med din reelle udgift.",
+        ],
+      },
+      {
+        heading: "Lav en personlig købsregel",
+        paragraphs: [
+          "Beslut på forhånd, hvilke varekategorier du må købe på tilbud, og hvilke der skal vente. For dagligvarer kan det være en fast liste, og for elektronik kan det være et krav om, at den gamle vare er slidt op. Reglen gør det lettere at sige nej, når et skilt skaber lyst til at købe.",
+          "En anden nyttig regel er at vente et døgn på køb over et vist beløb. Hvis behovet stadig er der dagen efter, og prisen stadig er god, kan du købe med bedre ro. Hvis ikke, har du sparet både penge og plads.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Hvordan ved jeg, om førprisen er reel?",
+        answer:
+          "Sammenlign med den pris, varen har haft hos flere forhandlere, og se på en længere periode end kampagnen. Hvis førprisen kun har været gældende kort tid, er det sværere at vurdere besparelsen.",
+      },
+      {
+        question: "Skal jeg altid købe, når rabatten er stor?",
+        answer:
+          "Nej. En stor rabat på en vare, du ikke har brug for, er stadig en udgift. Vurder behov, kvalitet og den samlede pris, før du beslutter dig.",
+      },
+      {
+        question: "Hvad gør jeg, hvis prisen ved kassen er højere end skiltet?",
+        answer:
+          "Spørg personalet, før du betaler, og bed om at få prisen kontrolleret. Gem kvitteringen, hvis du allerede har betalt, så du kan dokumentere forskellen.",
+      },
     ],
   },
   {
@@ -100,6 +138,44 @@ export const GUIDES: Guide[] = [
           "En fast indkøbsliste mindsker impulskøb markant. Skriv listen ud fra madplanen, og hold dig til den. Hvis du handler ind efter arbejde, når du er sulten, er risikoen for ekstra køb størst.",
           "Det kan også betale sig at vælge én butik til de faste basisvarer og kun tage de ekstra ture til andre butikker, når besparelsen tydeligt opvejer transporttiden.",
         ],
+      },
+      {
+        heading: "Før en enkel prisbog",
+        paragraphs: [
+          "Skriv ned, hvad du oftest køber, og hvad det koster i den butik, du bruger mest. En notesbog eller et regneark er nok. Når du ser et tilbud, kan du hurtigt vurdere, om prisen er lavere end din normale pris, i stedet for at gætte ud fra skiltet.",
+          "Opdatér listen med få måneders mellemrum, fordi priser og pakningsstørrelser ændrer sig. Hvis en vare skifter størrelse, så notér enhedsprisen i stedet for pakkeprisen, ellers bliver sammenligningen misvisende.",
+        ],
+      },
+      {
+        heading: "Brug sæsonen i stedet for at købe alt på tilbud",
+        paragraphs: [
+          "Frugt og grøntsager er ofte billigst, når de er i sæson. Det samme gælder visse kød- og mejeriprodukter omkring helligdage. Hvis du planlægger efter sæsonen, kan du købe bedre råvarer til en lavere pris uden at jagte et bestemt tilbud.",
+          "Sæsonvarer kan også fryses eller syltes, hvis du har plads og overskud. Men det er kun en besparelse, hvis du faktisk får brugt det, du gemmer. Overvej derfor, hvor meget din husstand realistisk spiser.",
+        ],
+      },
+      {
+        heading: "Sammenlign butikkernes egne mærker",
+        paragraphs: [
+          "Butikkernes egne mærker kan være billigere end de kendte mærker, men kvaliteten varierer. Prøv en lille mængde, før du skifter hele indkøbet. Hvis smagen eller kvaliteten ikke passer til din husstand, er besparelsen ikke værd at forfølge.",
+          "Læs også varedeklarationen, hvis du sammenligner et billigt mærke med et dyrere. Nogle gange er forskellen i indhold eller mængde større, end pakkerne antyder, og så forsvinder en del af besparelsen.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Hvordan sammenligner jeg to pakker med forskellig størrelse?",
+        answer:
+          "Sammenlign prisen pr. kilo, liter eller styk. Butikken viser ofte enhedsprisen på hylden, men du kan også regne den ud ved at dele pakkens pris med indholdets mængde.",
+      },
+      {
+        question: "Er mængderabat altid en god idé?",
+        answer:
+          "Kun hvis du kan bruge hele mængden, før den bliver dårlig, eller hvis den kan fryses eller opbevares forsvarligt. Ellers kan en mindre pakke være billigere i praksis.",
+      },
+      {
+        question: "Hvor ofte bør jeg sammenligne priser?",
+        answer:
+          "Det er nok at holde øje med de varer, du køber oftest, og tjekke priserne med få måneders mellemrum. Så opdager du ændringer uden at bruge for meget tid på hver enkelt indkøb.",
       },
     ],
   },
@@ -141,6 +217,44 @@ export const GUIDES: Guide[] = [
           "Støjniveau er også værd at tjekke, især hvis maskinen skal stå tæt på køkken eller stue.",
         ],
       },
+      {
+        heading: "Sammenlign med prishistorik og flere forhandlere",
+        paragraphs: [
+          "En rabatprocent siger ikke meget, hvis førprisen har været kunstigt høj. Søg på modelnummeret og sammenlign prisen hos flere forhandlere. Hvis varens pris har ligget stabilt, er et kortvarigt nedslag lettere at vurdere end et skilt, der kun viser den højeste førpris.",
+          "Husk at sammenligne prisen for den præcise konfiguration. Lagerplads, farve, tilbehør og bundkort kan ændre prisen, selv om produktnavnet ser identisk ud. Skriv derfor hele modelbetegnelsen ned, før du sammenligner.",
+        ],
+      },
+      {
+        heading: "Undersøg tilbehør og driftsomkostninger",
+        paragraphs: [
+          "Nogle elektronikprodukter er billige at købe, men kræver dyrt tilbehør, abonnement eller reservedele. Tjek, om der følger strømforsyning, kabel, filter eller installationssæt med. For printere og kaffemaskiner kan prisen på forbrugsvarer betyde mere end selve maskinens pris.",
+          "For produkter med batteri eller elektronik bør du også undersøge, om batteriet kan skiftes, og om der findes service i Danmark. Det er især relevant, hvis du regner med at bruge varen i mange år.",
+        ],
+      },
+      {
+        heading: "Tjek returvilkår, før du pakker ud",
+        paragraphs: [
+          "Læs butikkens returvilkår, før du åbner emballagen. Nogle butikker accepterer kun returnering af ubrugte varer i original emballage, og for nogle produkttyper gælder særlige regler. Hvis du vil teste varen, så gør det på en måde, hvor den stadig kan sælges igen.",
+          "Gem emballage, manualer og kvittering, indtil du er sikker på, at varen fungerer efter hensigten. Det gør både en eventuel returnering og en senere reklamation nemmere at håndtere.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Hvad skal jeg tjekke, før jeg køber et elektroniktilbud?",
+        answer:
+          "Tjek det præcise modelnummer, den samlede pris inklusive fragt og installation, returvilkår, garanti og eventuelle krav til tilbehør. Sammenlign også prisen hos flere forhandlere, så du ikke betaler for en kortvarig rabat på en ældre model.",
+      },
+      {
+        question: "Er en rabat på et elektronikprodukt altid en god pris?",
+        answer:
+          "Nej. Rabatten kan være regnet ud fra en førpris, der ikke har været gældende længe. Vurder den faktiske pris, modelårgangen og de samlede omkostninger i stedet for at se på rabatprocenten alene.",
+      },
+      {
+        question: "Hvilke regler gælder, når jeg køber elektronik fra udlandet?",
+        answer:
+          "Reglerne kan være anderledes, når sælgeren ligger uden for Danmark. Læs leverings- og returvilkårene, og vær opmærksom på eventuel import, fragt og hvem der håndterer garantien. Danske forbrugerregler gælder ikke nødvendigvis på samme måde.",
+      },
     ],
   },
   {
@@ -180,6 +294,44 @@ export const GUIDES: Guide[] = [
           "Den nemmeste måde at støtte TilbudJagt på er at bruge vores links, når du alligevel skal handle. Det koster ikke ekstra, og det hjælper os med at holde siden gratis.",
           "Hvis du opdager et link, der ikke fungerer, eller en pris der er forkert, så skriv til os. Det hjælper både dig og andre brugere.",
         ],
+      },
+      {
+        heading: "Sådan fungerer sporingen i praksis",
+        paragraphs: [
+          "Når du klikker på et affiliate-link, bliver du sendt videre til butikkens side med en kort kode i adressen. Butikken kan bruge koden til at se, at besøget kom fra TilbudJagt. Koden fortæller ikke, hvem du er, og den ændrer ikke den pris, du ser.",
+          "Hvis du køber inden for den aftalte periode, registrerer butikken købet og rapporterer en provision tilbage til os. Nogle butikker bruger cookies til at huske linket, mens andre bruger en anden metode. Derfor kan vilkårene variere fra partner til partner.",
+        ],
+      },
+      {
+        heading: "Hvordan vi holder redaktionelt og betalt indhold adskilt",
+        paragraphs: [
+          "En partneraftale betyder ikke, at butikken får en bedre anmeldelse eller en bedre placering. Vi beskriver butikker efter de oplysninger, vi kan kontrollere, og vi kan skrive om en butik, uden at der er en aftale. Om et link giver provision, ændrer ikke de råd, vi giver om pris, levering og retur.",
+          "Hvis en butik en dag betaler for en synlig placering eller en særlig kampagne, vil det være markeret som reklame. Du skal kunne se forskellen på redaktionel omtale og betalt indhold, før du klikker.",
+        ],
+      },
+      {
+        heading: "Hvad betyder det for dine data?",
+        paragraphs: [
+          "Et affiliate-link kan sætte en cookie eller registrere et besøg hos butikken. Det er butikkens og partnersystemets behandling af data, ikke en ekstra betaling fra dig. Læs butikkens privatlivspolitik, hvis du vil vide, hvordan den behandler oplysningerne.",
+          "Du kan altid gå direkte til butikkens hjemmeside, hvis du ikke ønsker, at et køb skal knyttes til TilbudJagt. Vores guider og butikssider kan bruges på samme måde, uanset om du vælger et direkte link eller et partnerlink.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Koster det mere at købe gennem et affiliate-link?",
+        answer:
+          "Nej. Provisionen betales af butikken og lægges ikke oveni din pris. Du betaler samme pris, som hvis du gik direkte til butikkens hjemmeside.",
+      },
+      {
+        question: "Betyder et affiliate-link, at anbefalingen er købt?",
+        answer:
+          "Nej. Et affiliate-link viser, at vi kan få en provision, hvis du handler. Det betyder ikke, at butikken har købt en positiv omtale eller en bestemt placering.",
+      },
+      {
+        question: "Kan jeg undgå, at mit køb bliver registreret?",
+        answer:
+          "Du kan gå direkte til butikkens hjemmeside i stedet for at bruge et partnerlink. Så bliver købet ikke knyttet til TilbudJagt. Butikken kan stadig behandle oplysninger efter sin egen privatlivspolitik.",
       },
     ],
   },
@@ -293,6 +445,44 @@ export const GUIDES: Guide[] = [
           "Reklamationsretten gælder, når varen er defekt eller mangelfuld. I Danmark er den som udgangspunkt 2 år for nye varer. Den gælder også, selv om fortrydelsesfristen er udløbet.",
           "Gem ordrebekræftelse og kvittering. Kontakt butikken så hurtigt som muligt, hvis varen ikke fungerer, som den skal.",
         ],
+      },
+      {
+        heading: "Sådan fortryder du i praksis",
+        paragraphs: [
+          "Skriv til butikken, før fristen udløber, og gør det tydeligt, at du vil fortryde købet. Gem en kopi af beskeden. Du behøver ikke begrunde fortrydelsen, men du skal kunne identificere ordren og de varer, den gælder.",
+          "Pak varen forsvarligt, og send den retur inden for de næste 14 dage. Gem afsendelseskvittering eller sporingsnummer, så du kan dokumentere, at pakken er sendt inden fristen. Hvis butikken har en returportal, kan du bruge den i stedet.",
+        ],
+      },
+      {
+        heading: "Hvad får du tilbage?",
+        paragraphs: [
+          "Når butikken har modtaget varen, skal du som udgangspunkt have købsprisen og den oprindelige standardlevering tilbage. Hvis du valgte en dyrere leveringsform, er det normalt kun den billigste standardleveringspris, der refunderes.",
+          "Butikken kan vente med at betale, indtil varen er modtaget, eller indtil du har sendt dokumentation for returneringen. Har du brugt varen mere, end du kunne gøre i en fysisk butik, kan butikken reducere beløbet. Derfor bør du kun prøve varen på en måde, der stadig gør den salgbar.",
+        ],
+      },
+      {
+        heading: "Særlige tilfælde: udsalg, gaver og udenlandske butikker",
+        paragraphs: [
+          "Fortrydelsesretten gælder som udgangspunkt også for varer på udsalg, men ikke for alle varetyper. Hvis du har købt en gave, er det normalt den, der har købt varen, som skal fortryde. Giv derfor køberen besked, hvis gaven skal returneres.",
+          "Ved køb fra en udenlandsk webshop kan reglerne være anderledes. Tjek, om butikken oplyser en fortrydelsesret, hvem der betaler returfragten, og hvilket land du skal sende varen til. En billig pris kan blive dyr, hvis returen skal sendes langt væk.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Har jeg altid 14 dages fortrydelsesret?",
+        answer:
+          "Nej. Fortrydelsesretten gælder som udgangspunkt ved fjernsalg, men der er undtagelser for blandt andet letfordærvelige varer, specialfremstillede produkter og forseglede varer, hvor forseglingen er brudt. Læs butikkens vilkår, før du køber.",
+      },
+      {
+        question: "Skal jeg begrunde, hvorfor jeg fortryder?",
+        answer:
+          "Nej. Du behøver ikke give en begrundelse, men du skal give butikken besked inden for fristen og sende varen retur inden for de næste 14 dage. Gem dokumentation for både beskeden og afsendelsen.",
+      },
+      {
+        question: "Hvem betaler returfragten?",
+        answer:
+          "Det afhænger af, hvad butikken har oplyst i sine vilkår. Hvis det ikke er oplyst, skal butikken som udgangspunkt betale returfragten. Tjek derfor handelsbetingelserne, før du bestiller.",
       },
     ],
   },
@@ -460,6 +650,44 @@ export const GUIDES: Guide[] = [
           "Vælg tre eller fire måltider ud fra de varer, du faktisk spiser, og skriv en kort indkøbsliste. På den måde undgår du at købe tilbudsvarer, der ender i skabet.",
           "Sammenlign gerne med de andre butikkers aviser, hvis du alligevel skal handle ind flere steder. Den største besparelse kommer ofte fra at planlægge ugens måltider frem for at købe enkelte nedsatte varer.",
         ],
+      },
+      {
+        heading: "Sådan undgår du at købe for meget",
+        paragraphs: [
+          "Et godt tilbud er kun en besparelse, hvis varen bliver brugt. Tag udgangspunkt i din normale madplan og de mængder, din husstand faktisk spiser. Hvis en pose er større, end I kan nå at bruge, så regn på, om den kan fryses, eller om en mindre pakke er det bedre køb.",
+          "Skriv listen, før du går ind i butikken, og hold dig til den. Butikkens opstilling og de ekstra skilte er designet til at få dig til at købe mere, så en fast liste er den enkleste beskyttelse mod overforbrug.",
+        ],
+      },
+      {
+        heading: "Sammenlign med de andre butikker",
+        paragraphs: [
+          "Netto er ikke nødvendigvis billigst på alle varer. Hvis du alligevel skal forbi flere butikker, kan det betale sig at sammenligne enhedsprisen på de få varer, du køber oftest. En lille forskel pr. kilo bliver hurtigt til mange kroner over et år.",
+          "Vær samtidig opmærksom på, at en ekstra butikstur koster tid og transport. Det giver sjældent mening at køre langt efter en enkelt nedsat vare, medmindre besparelsen er tydelig.",
+        ],
+      },
+      {
+        heading: "Tjek prisen ved kassen",
+        paragraphs: [
+          "Tilbudsavisen er et tilbud, ikke en garanti for den pris, der bliver slået ind. Hvis prisen ved kassen afviger fra skiltet, så spørg personalet, før du betaler. Gem gerne kvitteringen, indtil du har tjekket købet.",
+          "På den måde opdager du også fejl i enhedspriser eller kampagner, mens du stadig er i butikken og kan få det rettet.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Hvor ofte skifter Netto tilbudsavis?",
+        answer:
+          "Avisen skifter normalt hver uge, men gyldighedsperioden kan variere omkring helligdage og særlige kampagner. Tjek altid datoerne i den aktuelle avis, før du planlægger indkøb.",
+      },
+      {
+        question: "Kan jeg bruge tilbudsavisen uden at have Nettos app?",
+        answer:
+          "Ja. Avisen findes normalt både på Nettos hjemmeside, i appen og som fysisk eksemplar i butikken. Nogle særlige tilbud kan kræve app eller medlemskab, så læs betingelserne.",
+      },
+      {
+        question: "Er det altid billigere at købe den store pakke?",
+        answer:
+          "Nej. Sammenlign prisen pr. kilo, liter eller styk, og vurder, om du kan bruge hele indholdet, før det bliver dårligt. En stor pakke, der ikke bliver brugt, er ikke en besparelse.",
       },
     ],
   },
@@ -673,6 +901,44 @@ export const GUIDES: Guide[] = [
           "For ting, der ikke er strengt nødvendige, kan en pause på et døgn hjælpe. Tidsbegrænsede tilbud skaber ofte et pres, men de fleste beslutninger bliver bedre, når den første begejstring har lagt sig.",
         ],
       },
+      {
+        heading: "Beregn portioner efter antal gæster",
+        paragraphs: [
+          "Skriv ned, hvor mange der kommer, og hvilke retter de spiser. Lav en grov portionsberegning for hver ret, og sammenlign med den mængde, opskriften giver. Det er lettere at lave lidt ekstra af en ret, der kan fryses, end at stå med store mængder, der ikke bliver spist.",
+          "Hvis I holder flere julefrokoster, kan nogle retter laves på forhånd og fryses. Så undgår du at købe de samme råvarer flere gange, og du får bedre tid på selve dagen.",
+        ],
+      },
+      {
+        heading: "Brug rester som en del af planen",
+        paragraphs: [
+          "Julemad giver ofte rester. Beslut allerede, før du handler, hvordan resterne skal bruges. Det kan være til frokost, i fryseren eller som en ny ret et par dage senere. På den måde bliver en stor portion ikke et problem.",
+          "Mærk rester med dato, og brug dem i den rækkefølge, de blev lavet. Hvis du fryser ned, så lav passende portioner i stedet for en stor blok, der skal tøs op på én gang.",
+        ],
+      },
+      {
+        heading: "Sæt et gavebudget, der holder",
+        paragraphs: [
+          "Skriv en liste over modtagerne, og sæt et samlet beløb af, før du begynder at købe gaver. Del beløbet mellem gaverne, og notér, hvad du har købt. Så undgår du at overskride budgettet, fordi flere små køb føles billige hver for sig.",
+          "Overvej også, om en fælles gave eller en oplevelse passer bedre end flere separate ting. Det kan give mindre emballage, færre impulskøb og mere tid til dem, gaverne er til for.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Hvornår bør jeg købe julemad?",
+        answer:
+          "Det afhænger af varens holdbarhed og din fryserplads. Tørvarer og frysevarer kan købes tidligt, mens friske varer bør købes tæt på, de skal bruges. Lav en liste, før du ser på tilbuddene.",
+      },
+      {
+        question: "Hvordan undgår jeg at købe for meget julemad?",
+        answer:
+          "Beregn portioner efter antal gæster, tjek hvad du allerede har, og planlæg hvordan resterne skal bruges. En liste og et fast budget er en bedre beskyttelse end at handle efter tilfældige tilbud.",
+      },
+      {
+        question: "Er det billigere at købe julegaver på tilbud?",
+        answer:
+          "Ikke nødvendigvis. Et tilbud er kun en besparelse, hvis gaven passer til modtageren og ligger inden for dit budget. Sammenlign prisen og undgå at købe ekstra, bare fordi rabatten ser stor ud.",
+      },
     ],
   },
   {
@@ -786,7 +1052,7 @@ export const GUIDES: Guide[] = [
   },
   {
     "slug": "proteinpulver-og-greens-guide",
-    "kicker": "مكملات غذائية",
+    "kicker": "Kosttilskud",
     "title": "Proteinpulver og greens: sådan vælger du uden at betale for meget",
     "description": "Lær at læse næringsdeklarationen, sammenligne pris pr. portion og vurdere ingredienser, før du køber proteinpulver eller greens.",
     "lead": "Proteinpulver og greens fås i mange blandinger og priser. Fokusér på indhold, portioner og dit faktiske forbrug – ikke på fronten af posen.",
@@ -820,6 +1086,34 @@ export const GUIDES: Guide[] = [
           "Se på proteinkilden – for eksempel ærteprotein, risprotein eller valle – og på sødestoffer, aromaer og andre ingredienser. Tjek allergener, hvis du er følsom over for mælk, soja eller andre stoffer.",
           "Opbevar posen tørt og lukket, og følg holdbarhedsdatoen. Start med én portion og justér efter behov, i stedet for at erstatte hele måltider uden en plan."
         ]
+      },
+      {
+        "heading": "5. Sammenlign med almindelig mad",
+        "paragraphs": [
+          "Proteinpulver er et supplement, ikke et krav. Æg, mælk, yoghurt, bønner, linser, fisk og kød kan dække en stor del af proteinbehovet i en almindelig varieret kost. Regn derfor på, hvor meget du faktisk mangler, før du køber en stor pose.",
+          "Hvis du bruger pulveret som et hurtigt måltid efter træning, så sammenlign prisen pr. portion protein med prisen på de fødevarer, du ellers ville spise. Nogle gange er en portion yoghurt eller et par æg både billigere og mere mættende."
+        ]
+      },
+      {
+        "heading": "6. Køb efter forbrug og holdbarhed",
+        "paragraphs": [
+          "En stor pose er kun billig, hvis du får brugt den inden for holdbarheden. Tjek åbningsdato, opbevaringsråd og hvor mange portioner, du realistisk bruger om ugen. Hvis du kun bruger produktet af og til, er en mindre pose ofte det bedre valg.",
+          "Undgå at købe flere smagsvarianter på én gang, før du ved, om du kan lide dem. Et produkt, der bliver stående ubrugt, er dyrere end det, du betalte for det."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Hvor meget proteinpulver skal jeg bruge?",
+        "answer": "Det afhænger af din øvrige kost og dit behov. Proteinpulver er et supplement, og en almindelig varieret kost kan dække meget af behovet. Spørg en læge eller diætist, hvis du er i tvivl, er gravid, ammer eller tager medicin."
+      },
+      {
+        "question": "Er proteinpulver bedre end almindelig mad?",
+        "answer": "Nej, det er et supplement. Almindelig mad giver også andre næringsstoffer og kan være både billigere og mere mættende. Brug pulveret, hvis det passer til din hverdag og dit faktiske behov."
+      },
+      {
+        "question": "Hvordan sammenligner jeg pris pr. portion?",
+        "answer": "Divider pakkens pris med antallet af portioner, og medregn fragt. Tjek også, hvor mange gram eller scoop en portion kræver, så du ikke sammenligner to produkter med forskellig portionsstørrelse."
       }
     ],
     "relatedStores": [
@@ -864,6 +1158,34 @@ export const GUIDES: Guide[] = [
           "Ofte er mikrofiberklude, sæbe og et par rengøringsmidler nok til hverdagen. Læs doseringen, og undgå at blande rengøringskemikalier, som ikke er beregnet til det.",
           "Læg fragt, ekstra filtre og tilbehør oveni prisen, før du sammenligner. Brug officielle rabatkoder, og gem kvitteringen, så du kan reklamere, hvis varen ikke holder."
         ]
+      },
+      {
+        "heading": "5. Vurder reservedele og reparation",
+        "paragraphs": [
+          "Før du køber et dyrere køkkenredskab eller apparat, så tjek, om der findes reservedele, filtre og tilbehør, og hvad de koster. Et produkt, der kan repareres, holder ofte længere end et billigt alternativ, der skal skiftes efter få år.",
+          "Gem manualen og kvitteringen, og følg producentens vedligeholdelsesråd. Hvis en pakning eller et filter er slidt, er det ofte billigere at skifte delen end at købe et helt nyt apparat."
+        ]
+      },
+      {
+        "heading": "6. Brug det, du allerede har",
+        "paragraphs": [
+          "Gennemgå skabe og skuffer, før du køber nyt. Mange husholdninger har flere gryder, knive og rengøringsprodukter, end de faktisk bruger. Sæt det, der bruges sjældent, væk i en periode, og se, om du savner det.",
+          "Et enkelt, godt redskab kan erstatte flere specialprodukter. Vælg kvalitet til de opgaver, du laver hver uge, og spar på de ting, der kun bruges en gang imellem."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Hvordan ved jeg, om et køkkenredskab er pengene værd?",
+        "answer": "Se på, hvor ofte du vil bruge det, om det kan rengøres og repareres, og om det erstatter noget, du allerede har. Et dyrere redskab kan være en god investering, hvis det holder længe og bruges ofte."
+      },
+      {
+        "question": "Er billige køkkenredskaber altid et dårligt køb?",
+        "answer": "Nej. Prisen alene afgør ikke kvaliteten. Tjek materiale, samlinger, reservedele og anmeldelser, og vurder, om redskabet passer til den måde, du laver mad på."
+      },
+      {
+        "question": "Hvad koster et apparat over tid?",
+        "answer": "Læg købspris, filtre, rengøringsmidler, energi og eventuelle reparationer sammen. Driftsomkostningerne kan betyde mere end en rabat på selve apparatet."
       }
     ],
     "relatedStores": [
