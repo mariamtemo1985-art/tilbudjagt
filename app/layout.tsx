@@ -121,11 +121,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="da">
       <head>
         <meta name="google-adsense-account" content="ca-pub-6832134002041834" />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832134002041834"
-          crossOrigin="anonymous"
-        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: languageBootstrap }} />
