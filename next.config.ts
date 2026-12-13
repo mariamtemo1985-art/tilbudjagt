@@ -35,6 +35,26 @@ const nextConfig: NextConfig = {
         destination: "/en/guides",
         permanent: true,
       },
+      {
+        source: "/&",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/&/",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/butikker/lauridsen-vine",
+        destination: "/butikker",
+        permanent: true,
+      },
+      {
+        source: "/en/butikker/lauridsen-vine",
+        destination: "/en/butikker",
+        permanent: true,
+      },
     ];
   },
   async headers() {
@@ -42,6 +62,15 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source: "/feed.xml",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
+        source: "/produkter",
+        has: [{ type: "query", key: "q" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },
       {
         source: "/ar",
