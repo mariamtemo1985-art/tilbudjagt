@@ -593,4 +593,12 @@ Object.assign(GUIDES_AR, {
   "Nogle butikker viser lagerstatus i appen, men den kan være vejledende. Ring til din lokale butik, hvis du kører efter en bestemt vare.": "بعض المتاجر تعرض حالة المخزون في التطبيق، لكنها قد تكون إرشادية. اتصلي بمتجرك المحلي إذا كنت ستذهبين للحصول على منتج معين.",
   "Er det værd at køre efter et spotkøb?": "هل يستحق الأمر القيادة للحصول على صفقة Spot؟",
   "Regn transporttid, benzin og din egen tid med. En lille besparelse er ikke en gevinst, hvis turen koster mere, end du sparer.": "احسبي وقت النقل والبنزين ووقتك. التوفير الصغير ليس مكسباً إذا كانت الرحلة تكلف أكثر مما توفرينه.",
+  "Brug anmeldelser som en del af en større beslutning": "استخدمي التقييمات كجزء من قرار أكبر",
+  "Brug anmeldelser som én brik sammen med pris, levering, returvilkår og butikkens omdømme. Selv en ægte anmeldelse kan være skrevet af en køber med andre behov end dine, så vurder, om erfaringen er relevant for dig.": "استخدمي التقييمات كقطعة واحدة من الصورة إلى جانب السعر والتوصيل وشروط الإرجاع وسمعة المتجر. حتى التقييم الحقيقي قد يكتبه مشترٍ له احتياجات مختلفة عن احتياجاتك، لذا قيّمي ما إذا كانت التجربة ذات صلة بك.",
+  "Hvis du er i tvivl, så kontakt butikken og stil et konkret spørgsmål. Et klart og hurtigt svar fortæller mere om kundeservice end mange stjerner alene. Gem også dokumentation for købet, hvis du senere skal bruge garantien eller returnere varen.": "إذا كنت في حيرة، فتواصلي مع المتجر واطرحي سؤالاً محدداً. الإجابة الواضحة والسريعة تخبرك عن خدمة العملاء أكثر من كثير من النجوم وحدها. احفظي أيضاً مستندات الشراء إذا احتجت لاحقاً إلى الضمان أو إرجاع المنتج.",
+  "Hvor mange anmeldelser skal jeg læse?": "كم عدد التقييمات التي ينبغي أن أقرأها؟",
+  "Læs især de kritiske og de nyeste, og sammenlign med anmeldelser på andre sider. Ti lignende anmeldelser på samme dag er mindre værd end forskellige erfaringer over tid.": "اقرئي خصوصاً التقييمات النقدية والأحدث، وقارنيها بتقييمات على مواقع أخرى. عشر مراجعات متشابهة في اليوم نفسه أقل قيمة من تجارب مختلفة على مدار الوقت.",
+  "Er en dårlig anmeldelse altid et dårligt køb?": "هل التقييم السيئ يعني دائماً شراءً سيئاً؟",
+  "Nej. En enkelt dårlig oplevelse kan skyldes en fejl eller en forkert forventning. Se på, om problemet går igen, og om butikken svarer og løser det.": "لا. قد تكون تجربة سيئة واحدة بسبب خطأ أو توقع خاطئ. انظري إلى ما إذا كانت المشكلة تتكرر، وإلى ما إذا كان المتجر يرد عليها ويحلها.",
+  "13. december 2026": "13 ديسمبر 2026",
 });

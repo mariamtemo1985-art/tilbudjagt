@@ -304,7 +304,7 @@ export const GUIDES: Guide[] = [
       "Mange stjerner betyder ikke altid et godt køb. Se på mønstre, datoer og formuleringer, før du lader anmeldelser afgøre dit køb.",
     lead:
       "Anmeldelser kan være en god hjælp, men de kan også være købt eller skrevet af butikken selv. Her er nogle tegn, du kan kigge efter.",
-    updated: "19. november 2026",
+    updated: "13. december 2026",
     sections: [
       {
         heading: "Se på fordelingen, ikke gennemsnittet",
@@ -333,6 +333,25 @@ export const GUIDES: Guide[] = [
           "Sammenlign anmeldelser fra flere sider, og se om butikken svarer på kritik. En butik, der håndterer klager åbent, er ofte mere troværdig end en, hvor alle anmeldelser er perfekte.",
           "Hvis noget virker for godt til at være sandt, så vent og undersøg nærmere, før du køber.",
         ],
+      },
+      {
+        heading: "Brug anmeldelser som en del af en større beslutning",
+        paragraphs: [
+          "Brug anmeldelser som én brik sammen med pris, levering, returvilkår og butikkens omdømme. Selv en ægte anmeldelse kan være skrevet af en køber med andre behov end dine, så vurder, om erfaringen er relevant for dig.",
+          "Hvis du er i tvivl, så kontakt butikken og stil et konkret spørgsmål. Et klart og hurtigt svar fortæller mere om kundeservice end mange stjerner alene. Gem også dokumentation for købet, hvis du senere skal bruge garantien eller returnere varen.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Hvor mange anmeldelser skal jeg læse?",
+        answer:
+          "Læs især de kritiske og de nyeste, og sammenlign med anmeldelser på andre sider. Ti lignende anmeldelser på samme dag er mindre værd end forskellige erfaringer over tid.",
+      },
+      {
+        question: "Er en dårlig anmeldelse altid et dårligt køb?",
+        answer:
+          "Nej. En enkelt dårlig oplevelse kan skyldes en fejl eller en forkert forventning. Se på, om problemet går igen, og om butikken svarer og løser det.",
       },
     ],
   },

@@ -20,6 +20,7 @@ const UPDATED_GUIDES = new Set([
   "black-friday-tjekliste",
   "foetex-tilbudsavis",
   "rema-1000-tilbudsavis",
+  "spot-falske-anmeldelser",
   "tilbudsaviser-uden-overforbrug",
 ]);
 
