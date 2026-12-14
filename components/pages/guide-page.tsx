@@ -78,10 +78,10 @@ const COPY: Record<Locale, {
     sourcesTitle: "Kilder og videre læsning",
     sourcesIntro:
       "Guiden bygger på generel forbrugerinformation. Brug de officielle kilder nedenfor, når du skal kontrollere regler, rettigheder eller butikkens oplysninger.",
-    authorTitle: "Om redaktionen",
+    authorTitle: "Om redaktøren",
     authorText:
-      "TilbudJagt-redaktionen skriver om tilbud, priser og forbrugerrettigheder. Ansvarlig udgiver er Mariam Sabri Temo. Vi retter fejl, når vi opdager dem.",
-    byline: "Af TilbudJagt redaktionen",
+      "Mariam Sabri Temo er redaktør og ansvarlig udgiver af TilbudJagt. Hun skriver om tilbud, priser og forbrugerrettigheder. Vi retter fejl, når vi opdager dem.",
+    byline: "Af Mariam Sabri Temo, redaktør",
     disclaimer:
       "Guiden er generel forbrugerinformation og ikke personlig rådgivning. Kontroller altid pris, lager og vilkår hos butikken, før du køber.",
     footer: "Guiderne er generel forbrugerinformation, ikke personlig rådgivning.",

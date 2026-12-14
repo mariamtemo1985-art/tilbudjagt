@@ -3,15 +3,9 @@ import { notFound } from "next/navigation";
 import { STORES, getStore } from "@/lib/stores";
 import StoreDetail from "./store-detail";
 import StoreSeoContent from "@/components/store-seo-content";
-import {
-  getStoreSeoContent,
-  hasSubstantialStoreSeo,
-} from "@/lib/store-seo-content";
+import { getStoreSeoContent } from "@/lib/store-seo-content";
 import { getFallbackStoreSeoContent } from "@/lib/store-seo-fallback";
-import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
-import { getStoreSeoContentAr } from "@/lib/store-seo-content-ar";
 import { POWER_LOCATIONS } from "@/lib/store-locations";
-import { localeUrl } from "@/lib/i18n";
 import { isIndexableStore } from "@/lib/indexable-stores";
 import {
   getStoreDeepContent,
@@ -27,7 +21,7 @@ export function generateStaticParams() {
 }
 
 // Any store without reviewed content has no detail route at all. This keeps
-// the published pages and the sitemap at exactly the same 12 URLs.
+// the published pages and the sitemap at exactly the same set of URLs.
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -45,21 +39,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   );
   const title = seo.title;
   const description = seo.description;
-  const hasEnglishContent = hasSubstantialStoreSeo(
-    getStoreSeoContentEn(store.slug),
-  );
-  const hasArabicContent = hasSubstantialStoreSeo(
-    getStoreSeoContentAr(store.slug),
-  );
   const languages: Record<string, string> = {
     "da-DK": url,
     "x-default": url,
-    ...(hasEnglishContent
-      ? { en: localeUrl("en", `/butikker/${store.slug}`) }
-      : {}),
-    ...(hasArabicContent
-      ? { ar: localeUrl("ar", `/butikker/${store.slug}`) }
-      : {}),
   };
   return {
     title: { absolute: seo.title },

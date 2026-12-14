@@ -55,7 +55,7 @@ export default function RedaktionPage() {
           give os provision.
         </p>
         <p className="guide-updated">
-          Af Mariam Sabri Temo, stifter · Sidst opdateret 13. december 2026
+          Af Mariam Sabri Temo, redaktør · Sidst opdateret 14. december 2026
         </p>
 
         <section>

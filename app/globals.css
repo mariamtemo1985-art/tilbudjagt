@@ -1007,3 +1007,34 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
   .affiliate-note strong,.guide-toc strong{color:var(--lime)}
   .guides-hero .guides-count{color:#0b3d27;background:#d8f36a}
 }
+
+/* Danish 404 page */
+.notfound{max-width:760px;padding-top:46px;padding-bottom:54px}
+.notfound h1{font:800 clamp(34px,7vw,56px)/1.05 Manrope;letter-spacing:-1.6px;margin:8px 0 14px;color:var(--ink)}
+.notfound .guide-article-lead{max-width:620px;font-size:15px;line-height:1.8;color:#4f5f54}
+.notfound-search{margin:26px 0 18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.notfound-search label{display:block;font:800 12px Manrope;letter-spacing:.3px;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+.notfound-search>div{display:flex;align-items:center;gap:8px;border:1px solid #cbd8cd;border-radius:12px;background:#fbfcfa;padding:7px 9px 7px 12px}
+.notfound-search svg{color:var(--green);flex:0 0 auto}
+.notfound-search input{min-width:0;flex:1;border:0;background:transparent;font:600 14px Manrope;color:var(--ink);outline:none}
+.notfound-search button{border:0;border-radius:9px;background:var(--green);color:#fff;font:800 12px Manrope;padding:10px 16px;cursor:pointer}
+.notfound-search button:hover{background:var(--green2)}
+.notfound-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:4px 0 30px}
+.notfound-popular{border-top:1px solid var(--line);padding-top:22px}
+.notfound-popular h2{font:800 18px Manrope;color:var(--ink);margin:0 0 12px}
+.notfound-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.notfound-grid a{position:relative;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 38px 13px 14px;text-decoration:none;color:var(--ink)}
+.notfound-grid a:hover{border-color:#b8d3b7;background:#f4faf1}
+.notfound-grid strong{font:800 13px Manrope}
+.notfound-grid span{font-size:11px;line-height:1.5;color:var(--muted)}
+.notfound-grid svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--green)}
+@media (max-width:640px){
+  .notfound{padding-top:30px;padding-bottom:38px}
+  .notfound-grid{grid-template-columns:1fr}
+  .notfound-actions{gap:10px 14px}
+}
+@media (prefers-color-scheme: dark){
+  .notfound-search,.notfound-grid a{background:var(--white);border-color:var(--line)}
+  .notfound-search>div{background:#111b15;border-color:#33463a}
+  .notfound .guide-article-lead{color:var(--muted)}
+}

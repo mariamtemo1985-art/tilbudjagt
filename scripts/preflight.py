@@ -187,6 +187,19 @@ for path in REDIRECTS:
     if not ok:
         failures.append(f"redirect {path}: HTTP {status} -> {location} (expected 301/308 to {expected_target})")
 
+# 1b. Danish 404 page: an unknown store slug must not fall back to the
+# bare English Next.js error page.
+status_404, _, html_404, _ = fetch("/butikker/hydrolife")
+if status_404 != 404:
+    failures.append(f"Danish 404 check: /butikker/hydrolife returned HTTP {status_404} (expected 404)")
+else:
+    text_404 = re.sub(r"<[^>]+>", " ", html_404)
+    for marker in ("Siden findes ikke", "Til forsiden", "Se alle butikker", "Læs guides"):
+        if marker not in text_404:
+            failures.append(f"Danish 404 page is missing '{marker}'")
+    if "This page could not be found" in html_404:
+        failures.append("Danish 404 page still contains the English Next.js fallback")
+
 # 2. Sitemap URLs: status, one H1, canonical, no noindex.
 status, _, sitemap_xml, _ = fetch("/sitemap.xml")
 if status != 200:
@@ -216,6 +229,18 @@ for path in to_check:
         failures.append(f"page {path}: noindex but present in sitemap/core list")
     if "adsbygoogle.js" in html:
         failures.append(f"page {path}: AdSense script loaded before approval")
+    # Danish only: no language selector may be rendered anywhere.
+    if re.search(r'<select[^>]*class="language"', html, re.I):
+        failures.append(f"page {path}: language selector still rendered")
+    if "OmElgiganten" in html:
+        failures.append(f"page {path}: missing space in 'Om Elgiganten' heading")
+    if path.startswith("/guides/") or path.startswith("/butikker/"):
+        text = re.sub(r"<[^>]+>", " ", html)
+        if "Af Mariam Sabri Temo, redaktør" not in text:
+            failures.append(f"page {path}: byline is not the named editor")
+        for stale in ("Af TilbudJagt redaktionen", "TilbudJagt-redaktionen", "stifter"):
+            if stale in text:
+                failures.append(f"page {path}: stale author label '{stale}'")
     # Price freshness: a category page may only use "aktuel" language when
     # its product data is at most 48 hours old. Older data must be presented
     # as a dated snapshot (the single-store template does this).
@@ -373,7 +398,13 @@ else:
             f"missing={sorted(INDEXABLE_SLUGS - sitemap_store_slugs)} "
             f"extra={sorted(sitemap_store_slugs - INDEXABLE_SLUGS)}"
         )
-    for slug in sorted(DECLARED_SLUGS):
+    duplicate_declared = sorted(DECLARED_SLUGS & INDEXABLE_SLUGS)
+    if duplicate_declared:
+        failures.append(
+            "stores listed as both indexable and extra-only: "
+            + ", ".join(duplicate_declared)
+        )
+    for slug in sorted(DECLARED_SLUGS - INDEXABLE_SLUGS):
         rst, rheaders = fetch_no_redirect(f"/butikker/{slug}")
         if rst != 404:
             failures.append(

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import {
   ArrowRight, Bell, BookOpen, Check, ShieldCheck,
@@ -12,7 +12,6 @@ import StoreLogo from "@/components/store-logo";
 import GuideHighlights from "@/components/pages/guide-highlights";
 
 type Language = "da" | "en" | "ar";
-const LANG_KEY = "tilbudjagt_lang";
 
 const copy = {
   da: {
@@ -79,7 +78,7 @@ const copy = {
     editorialEyebrow: "OM REDAKTIONEN",
     editorialTitle: "Vi forklarer, hvad du skal tjekke – før du køber.",
     editorialText: "TilbudJagt samler ikke bare links. Vi skriver guides om priser, retur, levering og de faldgruber, der gør et tilbud mindre godt, end det ser ud.",
-    editorialByline: "Ansvarlig udgiver: Mariam Sabri Temo",
+    editorialByline: "Ansvarlig redaktør: Mariam Sabri Temo",
     editorialLink: "Læs om vores arbejde",
     editorialPoints: ["Vi skriver selv vores guides", "Vi viser dato og ansvarlig udgiver", "Vi retter fejl, når vi opdager dem"],
   },
@@ -240,33 +239,8 @@ const homeStores = HOME_STORE_SLUGS.map((slug) =>
 ).filter((store): store is (typeof STORES)[number] => Boolean(store));
 const weeklyDeals = getFeaturedDeals(4);
 
-type HomePageProps = {
-  initialLang?: Language;
-  forcedLang?: boolean;
-};
-
-export default function HomePage({
-  initialLang = "da",
-  forcedLang = false,
-}: HomePageProps) {
-  const [lang, setLang] = useState<Language>(initialLang);
-  const [langReady, setLangReady] = useState(forcedLang);
-  useEffect(() => {
-    if (forcedLang) return;
-    const saved = window.localStorage.getItem(LANG_KEY);
-    if (saved === "da" || saved === "en" || saved === "ar") setLang(saved);
-    setLangReady(true);
-  }, [forcedLang]);
-  useEffect(() => {
-    if (!langReady) return;
-    if (!forcedLang) {
-      window.localStorage.setItem(LANG_KEY, lang);
-      document.cookie = `${LANG_KEY}=${lang}; path=/; max-age=31536000; SameSite=Lax`;
-    }
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    window.dispatchEvent(new CustomEvent("tilbudjagt:langchange", { detail: lang }));
-  }, [lang, langReady, forcedLang]);
+export default function HomePage() {
+  const lang: Language = "da";
   const [menuOpen, setMenuOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterConsent, setNewsletterConsent] = useState(false);
@@ -274,21 +248,8 @@ export default function HomePage({
   const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
   const newsletterSubmittingRef = useRef(false);
   const t = copy[lang];
-  const rtl = lang === "ar";
-  const localHref = (path: string) => {
-    if (!forcedLang) return path;
-    if (path === "/") return `/${initialLang}`;
-    if (path.startsWith("/#")) return `/${initialLang}${path}`;
-    if (
-      path.startsWith("/produkter") ||
-      path.startsWith("/rabatkoder") ||
-      path.startsWith("/guides") ||
-      path.startsWith("/butikker")
-    ) {
-      return `/${initialLang}${path}`;
-    }
-    return path;
-  };
+  const rtl = false;
+  const localHref = (path: string) => path;
 
   const joinVipWaitlist = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -477,16 +438,12 @@ export default function HomePage({
         <p className="affiliate-note">{t.partnerDisclosure}</p>
         <div className="home-weekly-grid">
           {weeklyDeals.map((deal) => {
-            const title =
-              lang === "ar"
-                ? deal.titleAr ?? deal.title
-                : lang === "en"
-                  ? deal.titleEn ?? deal.title
-                  : deal.title;
-            const numberFormat = new Intl.NumberFormat(
-              lang === "da" ? "da-DK" : lang === "ar" ? "ar-DK" : "en-DK",
-              { style: "currency", currency: "DKK", maximumFractionDigits: 0 },
-            );
+            const title = deal.title;
+            const numberFormat = new Intl.NumberFormat("da-DK", {
+              style: "currency",
+              currency: "DKK",
+              maximumFractionDigits: 0,
+            });
             return (
               <article
                 className="home-weekly-card"
@@ -596,7 +553,7 @@ export default function HomePage({
             <a href={localHref("/#butikker")}>{t.footerStores}</a> · <a href={localHref("/guides")}>{t.footerGuides}</a> · <a href="/about.html">{t.footerAbout}</a> · <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> · <a href="/redaktion">Redaktion</a> ·{" "}
             <a href="/annoncering">{t.footerAds}</a> · <a href="/contact.html">{t.footerContact}</a> · <a href="/privacy.html">{t.footerPrivacy}</a> · <a href="/vilkaar.html">{t.footerTerms}</a> · <a href="/cookies.html">{t.footerCookies}</a> · <CookieSettingsLink />
           </nav>
-          <span>Ansvarlig udgiver: Mariam Sabri Temo</span>
+          <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
           <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
         </div>
       </footer>

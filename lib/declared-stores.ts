@@ -24,7 +24,6 @@ export const DECLARED_EXTRA_SLUGS = new Set([
   "aeloa",
   "ampmshop",
   "deepbalance",
-  "goldi",
   "hamam",
   "happyclean",
   "house-lab",

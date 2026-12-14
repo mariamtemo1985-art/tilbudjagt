@@ -14,7 +14,6 @@ import { sortStoresByCommission } from "@/lib/store-commissions";
 
 type CategoryKey = "alle" | StoreCategory;
 type Language = "da" | "en" | "ar";
-const LANG_KEY = "tilbudjagt_lang";
 
 const COPY: Record<
   Language,
@@ -374,50 +373,20 @@ function StoreGroupSection({
 
 export default function StoreBrowser({
   stores,
-  initialLang = "da",
-  forcedLang = false,
   indexableSlugs = [],
 }: {
   stores: Store[];
-  initialLang?: Language;
-  forcedLang?: boolean;
   indexableSlugs?: string[];
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryKey>("alle");
-  const [lang, setLang] = useState<Language>(initialLang);
+  const lang: Language = "da";
   const copy = COPY[lang];
-  const prefix = forcedLang ? `/${initialLang}` : "";
+  const prefix = "";
   const indexable = useMemo(
     () => new Set(indexableSlugs),
     [indexableSlugs],
   );
-
-  useEffect(() => {
-    if (forcedLang) return;
-    const readLanguage = () => {
-      const saved = window.localStorage.getItem(LANG_KEY);
-      if (saved === "da" || saved === "en" || saved === "ar") setLang(saved);
-    };
-    const onLanguage = (event: Event) => {
-      const detail = (event as CustomEvent<Language>).detail;
-      if (detail === "da" || detail === "en" || detail === "ar") setLang(detail);
-      else readLanguage();
-    };
-    readLanguage();
-    window.addEventListener("tilbudjagt:langchange", onLanguage);
-    window.addEventListener("storage", onLanguage);
-    return () => {
-      window.removeEventListener("tilbudjagt:langchange", onLanguage);
-      window.removeEventListener("storage", onLanguage);
-    };
-  }, [forcedLang]);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    if (!forcedLang) window.localStorage.setItem(LANG_KEY, lang);
-  }, [lang, forcedLang]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -507,16 +476,8 @@ export default function StoreBrowser({
   return (
     <>
       <section className="wrap stores-hero" data-no-translate>
-        <span className="eyebrow muted">
-          {lang === "ar" ? "المتاجر" : lang === "en" ? "STORES" : "BUTIKKER"}
-        </span>
-        <h1>
-          {lang === "ar"
-            ? "ابحث عن المتاجر في الدنمارك"
-            : lang === "en"
-              ? "Find stores in Denmark"
-              : "Find butikker i Danmark"}
-        </h1>
+        <span className="eyebrow muted">BUTIKKER</span>
+        <h1>Find butikker i Danmark</h1>
         <div className="hero-search store-search">
           <Search size={19} />
           <input

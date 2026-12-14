@@ -42,6 +42,75 @@ export function hasSubstantialStoreSeo(
 }
 
 const CONTENT: Record<string, StoreSeoContent> = {
+  goldi: {
+    title: "Goldi smykker, materialer og tilbud | TilbudJagt.dk",
+    description:
+      "Læs om Goldi, dansk smykkewebshop med ædelmetal, og se hvordan du vurderer materiale, størrelse og returvilkår, før du køber.",
+    h1: "Goldi – smykker, materialer og tilbud",
+    intro:
+      "Goldi er en dansk smykkewebshop med ægte smykker af ædelmetal til outletpriser. Sortimentet omfatter blandt andet ørestikker og ørehængere i forskellige materialer og designs. På denne side samler vi praktisk butiksinfo og en enkel metode til at vurdere et smykkekøb, før du fortsætter til Goldis egen webshop. Vi viser kun konkrete varer og priser, når de kommer fra vores partnerfeed, og du kan altid se den aktuelle pris og lagerstatus hos Goldi.",
+    sections: [
+      {
+        heading: "Hvad finder du hos Goldi?",
+        body:
+          "Goldi beskriver sit sortiment som ægte smykker af ædelmetal til outletpriser. I vores feed ses eksempler som ørestikker med zirconia og forskellige ørehængere, men udvalget kan ændre sig fra uge til uge. Fordi det er en webshop, foregår hele købet på Goldis egen side. Brug vores side til at få overblik over butikken og de varer, der er registreret i feedet, og tjek derefter størrelse, materiale og lager direkte hos Goldi.",
+        bullets: [
+          "Smykker af ædelmetal ifølge butikkens egen beskrivelse",
+          "Ørestikker, ørehængere og skiftende smykkedesigns",
+          "Outletpriser og kampagner kan variere over tid",
+          "Køb, betaling og levering foregår på goldi.dk",
+        ],
+      },
+      {
+        heading: "Sådan vurderer du et smykkekøb",
+        body:
+          "Ved smykker er materialet mindst lige så vigtigt som prisen. Læs varebeskrivelsen, og se om der står hvilket ædelmetal smykket er lavet af, om det er belagt, og hvordan det skal plejes. Kontroller også mål og vægt, så ørestikker eller en halskæde passer til det, du ønsker. Hvis du køber en gave, så gem en skærmbillede af varebeskrivelsen og ordrebekræftelsen, så du kan sammenligne, hvis der opstår spørgsmål senere.",
+        bullets: [
+          "Læs materiale- og plejeoplysningerne på varens egen side",
+          "Sammenlign mål, vægt og størrelse – ikke kun rabatprocenten",
+          "Tjek butikkens retur- og byttevilkår, før du bestiller",
+          "Gem ordrebekræftelse og varebeskrivelse som dokumentation",
+        ],
+      },
+      {
+        heading: "Sådan fungerer partnerlinket",
+        body:
+          "TilbudJagt har en godkendt partneraftale med Goldi via Partner-ads. Når du klikker på et Goldi-link på vores side, kan vi modtage en provision, hvis du gennemfører et køb. Provisionen ændrer ikke den pris, du betaler hos Goldi. Vi viser tydeligt, at linket er et reklamelink, og vi viser ikke priser, som vi ikke kan dokumentere fra feedet. Hvis du vil undgå partnerlinket, kan du gå direkte til goldi.dk – men så hjælper du ikke TilbudJagt med at finansiere guides og drift.",
+      },
+      {
+        heading: "Priser, lager og ændringer",
+        body:
+          "Priserne i vores feed er et øjebliksbillede og kan ændre sig, hvis Goldi justerer kampagner, størrelser eller lager. Derfor skriver vi altid, at du skal kontrollere den endelige pris i kurven, før du betaler. Hvis en vare er udsolgt, kan den stadig være synlig i vores oversigt, indtil feedet opdateres. Meld gerne en fejl til support@tilbudjagt.dk med sidens adresse og et skærmbillede, så retter vi det hurtigst muligt.",
+      },
+    ],
+    faq: [
+      {
+        question: "Er Goldi en godkendt partner på TilbudJagt?",
+        answer:
+          "Ja. Goldi er en godkendt partner via Partner-ads. Det betyder, at TilbudJagt kan modtage en provision, hvis du køber via et af vores links. Din pris hos Goldi ændres ikke.",
+      },
+      {
+        question: "Hvilke smykker sælger Goldi?",
+        answer:
+          "Goldi beskriver sit sortiment som ægte smykker af ædelmetal til outletpriser. I vores feed findes blandt andet ørestikker og ørehængere, men det konkrete udvalg kan ændre sig. Se altid Goldis egen vareside for materiale, mål og lager.",
+      },
+      {
+        question: "Kan jeg returnere et smykke købt hos Goldi?",
+        answer:
+          "Retur- og byttevilkårene fastsættes af Goldi. Læs dem på goldi.dk, før du bestiller, og gem din ordrebekræftelse. TilbudJagt er ikke sælger og kan ikke behandle returneringer.",
+      },
+      {
+        question: "Er priserne på TilbudJagt altid opdaterede?",
+        answer:
+          "Nej, priser og lager kan ændre sig mellem vores feedopdateringer. Brug priserne som et overblik, og kontroller altid den endelige pris og lagerstatus i Goldis kurv, før du betaler.",
+      },
+    ],
+    related: [
+      { label: "Global Urban Jewelry", href: "/butikker/global-urban-jewelry" },
+      { label: "Boozt", href: "/butikker/boozt" },
+      { label: "Matas", href: "/butikker/matas" },
+    ],
+  },
   power: {
     title: "POWER åbningstider, butikker og tilbud | TilbudJagt.dk",
     description:

@@ -3,7 +3,6 @@ import "./globals.css";
 import "./auth.css";
 import "./submit.css";
 import { Analytics } from "@vercel/analytics/next";
-import SiteTranslator from "@/components/site-translator";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
 import ConsentBanner from "@/components/ConsentBanner";
 import AffiliateLinkGuard from "@/components/AffiliateLinkGuard";
@@ -50,7 +49,6 @@ export const metadata: Metadata = {
     description: "Opdag og del aktuelle tilbud fra danske butikker.",
     images: [OG_IMAGE],
   },
-  robots: { index: true, follow: true },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : undefined,
@@ -112,7 +110,6 @@ const siteJsonLd = {
   ],
 };
 
-const languageBootstrap = `(function(){try{var p=location.pathname;var l=p==='/en'||p.indexOf('/en/')===0?'en':p==='/ar'||p.indexOf('/ar/')===0?'ar':localStorage.getItem('tilbudjagt_lang')||(document.cookie.match(/(?:^|; )tilbudjagt_lang=([^;]+)/)||[])[1]||'da';if(l==='ar'||l==='en'){document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.documentElement.setAttribute('translate','no');document.documentElement.classList.add('notranslate');var m=document.querySelector('meta[name=\"google\"]');if(!m){m=document.createElement('meta');m.name='google';m.content='notranslate';document.head.appendChild(m);}}}catch(e){}})();`;
 const consentDefaults = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -122,7 +119,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <meta name="google-adsense-account" content="ca-pub-6832134002041834" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <script dangerouslySetInnerHTML={{ __html: languageBootstrap }} />
         <script dangerouslySetInnerHTML={{ __html: consentDefaults }} />
       </head>
       <body>
@@ -131,7 +127,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
         {children}
-        <SiteTranslator />
         <Analytics />
         <AnalyticsScripts />
         <ConsentBanner />

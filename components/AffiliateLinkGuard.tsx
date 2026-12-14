@@ -59,12 +59,8 @@ function isAffiliate(anchor: HTMLAnchorElement): boolean {
 }
 
 function readLang(): Lang {
-  try {
-    const stored = window.localStorage.getItem("tilbudjagt_lang");
-    if (stored === "ar" || stored === "en" || stored === "da") return stored;
-  } catch {
-    /* ignore */
-  }
+  // Danish only: ignore old language cookies so a visitor never sees a
+  // half-translated overlay after the English/Arabic routes were retired.
   return "da";
 }
 

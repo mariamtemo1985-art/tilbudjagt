@@ -1,8 +1,7 @@
 // Stores with substantial unique Danish SEO content.
 // Only these store pages are indexable and included in the sitemap.
-// Locale versions are added only when that locale has translated SEO content.
-// Stores without unique content stay accessible to users but use noindex
-// until they have enough value for search.
+// The site is Danish-only; stores without unique reviewed content have no
+// detail route at all instead of a thin, indexable placeholder.
 import {
   getStoreSeoContent,
   hasSubstantialStoreSeo,
@@ -13,6 +12,7 @@ export const INDEXABLE_STORE_SLUGS = new Set([
   "dyson",
   "elgiganten",
   "global-urban-jewelry",
+  "goldi",
   "gucca",
   "jysk",
   "matas",

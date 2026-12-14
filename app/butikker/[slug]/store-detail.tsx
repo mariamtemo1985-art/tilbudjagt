@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Store as StoreIcon, Tag } from "lucide-react";
 import ShareStoreButton from "@/components/ShareStoreButton";
 import StoreLogo from "@/components/store-logo";
@@ -15,8 +15,6 @@ import {
 } from "@/lib/stores";
 
 type Language = "da" | "en" | "ar";
-
-const LANG_KEY = "tilbudjagt_lang";
 
 const copy = {
   da: {
@@ -62,7 +60,7 @@ const copy = {
     checkedLabel: "Sidst kontrolleret",
     destinationLabel: "Destination",
     lastChecked: "Sidst tjekket",
-    byline: "Af TilbudJagt redaktionen",
+    byline: "Af Mariam Sabri Temo, redaktør",
     advertising: "Annoncering",
     privacy: "Privatlivspolitik",
     language: "Sprog",
@@ -165,10 +163,6 @@ const copy = {
   },
 } as const;
 
-function isLanguage(value: string | null): value is Language {
-  return value === "da" || value === "en" || value === "ar";
-}
-
 function formatCheckedAt(value?: string) {
   if (!value) return null;
   const date = new Date(value);
@@ -188,18 +182,14 @@ function linkHostname(value: string) {
 
 export default function StoreDetail({
   store,
-  initialLang = "da",
-  forcedLang = false,
   heading,
   children,
 }: {
   store: Store;
-  initialLang?: Language;
-  forcedLang?: boolean;
   heading?: string;
   children?: ReactNode;
 }) {
-  const [lang, setLang] = useState<Language>(initialLang);
+  const lang: Language = "da";
   const partner = isAffiliateLink(store);
   const href = partner ? store.affiliateUrl! : store.website;
   const t = copy[lang];
@@ -207,27 +197,10 @@ export default function StoreDetail({
   const commission = getStoreCommission(store.slug);
   const storeDeals = getDealsByStore(store.slug, 3);
   const destination = linkHostname(href);
-  const rtl = lang === "ar";
-  const prefix = forcedLang ? `/${initialLang}` : "";
-
-  useEffect(() => {
-    if (forcedLang) return;
-    const saved = window.localStorage.getItem(LANG_KEY);
-    if (isLanguage(saved)) setLang(saved);
-  }, [forcedLang]);
-
-  useEffect(() => {
-    if (!forcedLang) {
-      window.localStorage.setItem(LANG_KEY, lang);
-      document.cookie = `${LANG_KEY}=${lang}; path=/; max-age=31536000; SameSite=Lax`;
-    }
-    document.documentElement.lang = lang;
-    document.documentElement.dir = rtl ? "rtl" : "ltr";
-    window.dispatchEvent(new CustomEvent("tilbudjagt:langchange", { detail: lang }));
-  }, [lang, rtl, forcedLang]);
+  const prefix = "";
 
   return (
-    <main lang={lang} dir={rtl ? "rtl" : "ltr"}>
+    <main lang="da">
       <header className="header wrap">
         <a className="brand" href={prefix || "/"}>
           <span className="brand-mark">
@@ -244,18 +217,6 @@ export default function StoreDetail({
           <a href="/contact.html">{t.contact}</a>
         </SiteNav>
         <div className="header-actions">
-          {!forcedLang && (
-            <select
-              aria-label={t.language}
-              className="language"
-              value={lang}
-              onChange={(event) => setLang(event.target.value as Language)}
-            >
-              <option value="da">DA</option>
-              <option value="en">EN</option>
-              <option value="ar">AR</option>
-            </select>
-          )}
           <a className="vip-btn" href="/vip">
             {t.vip}
           </a>
@@ -389,12 +350,7 @@ export default function StoreDetail({
             <h2>{t.offersTitle}</h2>
             <ul>
               {storeDeals.map((deal) => {
-                const title =
-                  lang === "en"
-                    ? deal.titleEn || deal.title
-                    : lang === "ar"
-                      ? deal.titleAr || deal.title
-                      : deal.title;
+                const title = deal.title;
                 return (
                   <li key={`${deal.storeSlug}-${deal.title}`}>
                     <a
