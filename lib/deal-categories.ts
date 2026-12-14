@@ -22,7 +22,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     description:
       "Sammenlign mobiltelefoner fra godkendte partnerbutikker. Se priser på Samsung, OnePlus, realme og andre modeller hos TilbudJagt.dk.",
     lead:
-      "Sammenlign aktuelle priser på mobiltelefoner fra godkendte partnerbutikker. Vi viser kun varer, hvor vi har en aftale og et fungerende link til butikken.",
+      "Sammenlign priser på mobiltelefoner fra godkendte partnerbutikker. Vi viser kun varer, hvor vi har en aftale og et fungerende link til butikken.",
     intro: [
       "Mobiltelefoner udvikler sig hurtigt, og priserne kan variere meget mellem butikker, modeller og lagerstatus. På denne side samler vi de mobiltelefoner, som vi har produktdata på fra vores godkendte partnere, så du kan sammenligne udgangspunktet uden at åbne flere butikker på én gang.",
       "I det aktuelle datasæt findes blandt andet modeller fra Samsung, OnePlus og realme. Udvalget afhænger af butikkernes lager og opdateres sammen med vores produktfeed. Prisen, farven og lagerstatus skal altid bekræftes på butikkens egen produktside, før du køber.",
@@ -97,7 +97,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     h1: "Blæk, toner og printertilbehør",
     title: "Blæk, toner og printertilbehør – priser | TilbudJagt.dk",
     description:
-      "Find blækpatroner, toner, etiketter og printertilbehør fra godkendte partnerbutikker. Sammenlign aktuelle priser hos TilbudJagt.dk.",
+      "Find blækpatroner, toner, etiketter og printertilbehør fra godkendte partnerbutikker. Sammenlign priser hos TilbudJagt.dk.",
     lead:
       "Find blækpatroner, toner, etiketter og printertilbehør fra godkendte partnerbutikker. Se aktuelle priser og sammenlign, før du bestiller.",
     intro: [
@@ -251,7 +251,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     h1: "Høretelefoner og headsets",
     title: "Høretelefoner og headsets – priser | TilbudJagt.dk",
     description:
-      "Find trådløse høretelefoner, earbuds og gaming-headsets fra godkendte partnerbutikker. Sammenlign aktuelle priser hos TilbudJagt.dk.",
+      "Find trådløse høretelefoner, earbuds og gaming-headsets fra godkendte partnerbutikker. Sammenlign priser hos TilbudJagt.dk.",
     lead:
       "Find trådløse høretelefoner, earbuds og gaming-headsets fra godkendte partnerbutikker. Sammenlign priser og find den model, der passer til din brug.",
     intro: [

@@ -15,7 +15,7 @@ export const revalidate = 3600;
 
 const FALLBACK_DATE = new Date("2026-11-19T00:00:00+01:00");
 // Real change date for the homepage, directory, coupon page and guide index.
-const HOME_UPDATE = new Date("2026-12-14T08:00:00+01:00");
+const HOME_UPDATE = new Date("2026-12-14T05:00:00+01:00");
 const LEGAL_DATE = new Date("2026-12-13T00:00:00+01:00");
 const CONTENT_DATE = new Date("2026-12-13T00:00:00+01:00");
 const UPDATED_GUIDES = new Set<string>([]);
