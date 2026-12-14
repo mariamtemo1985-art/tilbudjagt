@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      // 2026-12-14: Danish only. The half-finished English and Arabic copies
+      // are retired with permanent redirects, not just a noindex header.
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/", permanent: true },
+      { source: "/ar", destination: "/", permanent: true },
+      { source: "/ar/:path*", destination: "/", permanent: true },
       // 2026-12-14: the feed catalogue and the old partner list are retired;
       // they contradicted the simplified, reviewed store overview.
       { source: "/produkter", destination: "/butikker", permanent: true },

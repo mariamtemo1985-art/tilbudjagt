@@ -49,7 +49,7 @@ export const STORE_CATEGORIES: Record<
   StoreCategory,
   { da: string; en: string; ar: string }
 > = {
-  dagligvarer: { da: "Dagligvarer", en: "Groceries", ar: "مواد غذائية" },
+  dagligvarer: { da: "Supermarkeder", en: "Supermarkets", ar: "سوبرماركت" },
   elektronik: { da: "Elektronik", en: "Electronics", ar: "إلكترونيات" },
   hjem: { da: "Hjem & bolig", en: "Home", ar: "المنزل" },
   mode: { da: "Mode", en: "Fashion", ar: "أزياء" },

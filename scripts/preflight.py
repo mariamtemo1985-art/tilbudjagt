@@ -17,11 +17,53 @@ import time
 import urllib.error
 import urllib.request
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3300").rstrip("/")
 ORIGIN = "https://www.tilbudjagt.dk"
 UA = {"User-Agent": "TilbudJagt-Preflight/1.0"}
+ROOT = Path(__file__).resolve().parent.parent
+
+stores_data = json.loads((ROOT / "content/stores.json").read_text(encoding="utf-8"))
+deals_data = json.loads((ROOT / "content/deals.json").read_text(encoding="utf-8"))
+coupons_data = json.loads((ROOT / "content/coupons.json").read_text(encoding="utf-8"))
+STORE_NAMES = {s["slug"]: s["name"] for s in stores_data}
+DEAL_SLUGS = {d.get("storeSlug") for d in deals_data if d.get("storeSlug")}
+COUPON_SLUGS = {c.get("slug") for c in coupons_data if c.get("slug")}
+INDEXABLE_SLUGS = set(
+    re.findall(
+        r'"([a-z0-9-]+)"',
+        (ROOT / "lib/indexable-stores.ts").read_text(encoding="utf-8").split(
+            "new Set(["
+        )[-1],
+    )
+)
+_declared_source = (ROOT / "lib/declared-stores.ts").read_text(encoding="utf-8")
+_declared_block = _declared_source.split("DECLARED_EXTRA_SLUGS = new Set([", 1)[-1].split(
+    "]);", 1
+)[0]
+DECLARED_SLUGS = set(re.findall(r'"([a-z0-9-]+)"', _declared_block))
+VISIBLE_PARTNER_SLUGS = DEAL_SLUGS | COUPON_SLUGS
+
+
+def rgb_parts(value):
+    nums = re.findall(r"[\d.]+", value or "")
+    if len(nums) < 3:
+        return None
+    return tuple(float(n) for n in nums[:3])
+
+
+def contrast_ratio(fg, bg):
+    def luminance(rgb):
+        channels = []
+        for n in rgb:
+            c = n / 255
+            channels.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+    a, b = luminance(fg), luminance(bg)
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
 
 CATEGORY_KEYWORDS = {
     "mobiltelefoner": r"mobil|telefon|iphone|galaxy|pixel|oneplus|realme|xiaomi|nokia|sony|smartphone",
@@ -127,7 +169,9 @@ REDIRECT_TARGETS = {"/tilbud/hoereboen": "/tilbud/headset"}
 for path in REDIRECTS:
     status, headers = fetch_no_redirect(path)
     location = next((v for k, v in headers.items() if k.lower() == "location"), "")
-    expected_target = REDIRECT_TARGETS.get(path, "/butikker")
+    expected_target = (
+        "/" if path.startswith(("/en", "/ar")) else REDIRECT_TARGETS.get(path, "/butikker")
+    )
     ok = status in (301, 308) and expected_target in location
     if not ok:
         failures.append(f"redirect {path}: HTTP {status} -> {location} (expected 301/308 to {expected_target})")
@@ -223,6 +267,86 @@ for path in to_check:
         if re.search(r"([A-ZÆØÅ][\wÆØÅæøå &]+) · \1", html):
             failures.append("page /butikker: duplicated category label")
 
+# 2b. One declared store list must cover every store visible in deals or codes.
+import html as html_mod
+
+st, _, butikker_html, _ = fetch("/butikker")
+if st != 200:
+    failures.append(f"page /butikker: HTTP {st} (store checks skipped)")
+else:
+    declared = INDEXABLE_SLUGS | DECLARED_SLUGS
+    used = INDEXABLE_SLUGS | VISIBLE_PARTNER_SLUGS
+    missing = sorted(used - declared)
+    if missing:
+        failures.append(
+            "hidden stores outside /butikker: " + ", ".join(missing)
+        )
+    unknown = sorted((DEAL_SLUGS | COUPON_SLUGS) - set(STORE_NAMES))
+    if unknown:
+        failures.append("deal/coupon slugs missing from stores.json: " + ", ".join(unknown))
+
+    butikker_text = html_mod.unescape(re.sub(r"<[^>]+>", " ", butikker_html))
+    butikker_text = re.sub(r"\s+", " ", butikker_text)
+    absent = [
+        STORE_NAMES[slug]
+        for slug in sorted(declared)
+        if slug in STORE_NAMES and STORE_NAMES[slug] not in butikker_text
+    ]
+    if absent:
+        failures.append("declared stores missing from /butikker: " + ", ".join(absent))
+
+    cards = len(re.findall(r'class="store-card[ "]', butikker_html))
+    info_links = butikker_html.count('class="store-card-info"')
+    if cards != len(declared):
+        failures.append(
+            f"/butikker renders {cards} store cards but {len(declared)} are declared"
+        )
+    if info_links != len(INDEXABLE_SLUGS):
+        failures.append(
+            f"/butikker renders {info_links} Butiksinfo links but {len(INDEXABLE_SLUGS)} stores have a detail page"
+        )
+
+    if re.search(r">\s*Dagligvarer\s*<", butikker_html, re.I):
+        failures.append("/butikker: stale category label 'Dagligvarer' (expected 'Supermarkeder')")
+    if "Supermarkeder" not in butikker_text:
+        failures.append("/butikker: supermarket category label missing")
+
+    group_descriptions = [
+        re.sub(r"\s+", " ", html_mod.unescape(re.sub(r"<[^>]+>", " ", desc))).strip()
+        for desc in re.findall(
+            r'<section class="store-group[^"]*".*?<h2>.*?</h2>\s*<p>(.*?)</p>',
+            butikker_html,
+            re.S,
+        )
+    ]
+    if len(group_descriptions) < 5:
+        failures.append(
+            f"/butikker: only {len(group_descriptions)} category descriptions found (expected at least 5)"
+        )
+    if len(set(group_descriptions)) != len(group_descriptions):
+        failures.append("/butikker: duplicate category descriptions")
+    if any("Butikker i kategorien" in d for d in group_descriptions):
+        failures.append("/butikker: template category description still present")
+
+    # Store detail pages must be exactly the indexable set: no half coverage.
+    sitemap_store_slugs = {
+        path.rsplit("/", 1)[-1]
+        for path in sitemap_paths
+        if path.startswith("/butikker/")
+    }
+    if sitemap_store_slugs != INDEXABLE_SLUGS:
+        failures.append(
+            "sitemap store pages do not match indexable stores: "
+            f"missing={sorted(INDEXABLE_SLUGS - sitemap_store_slugs)} "
+            f"extra={sorted(sitemap_store_slugs - INDEXABLE_SLUGS)}"
+        )
+    for slug in sorted(DECLARED_SLUGS):
+        rst, rheaders = fetch_no_redirect(f"/butikker/{slug}")
+        if rst != 404:
+            failures.append(
+                f"non-indexable store page /butikker/{slug}: HTTP {rst} (expected 404; only indexable stores may have detail pages)"
+            )
+
 # 3. Unique titles and descriptions across sitemap pages.
 seen_t, seen_d = {}, {}
 for path, data in pages.items():
@@ -275,13 +399,16 @@ for path, data in pages.items():
         if img_checked[src] >= 400:
             failures.append(f"broken image {src} on {path} (HTTP {img_checked[src]})")
 
-# 6. Danish-only phase: the English and Arabic copies must be noindexed.
-for loc in ["/en", "/ar"]:
-    st, _, html, headers = fetch(loc)
-    meta = re.search(r'<meta[^>]+name="robots"[^>]+content="([^"]*)"', html, re.I)
-    xrobots = next((v for k, v in headers.items() if k.lower() == "x-robots-tag"), "")
-    if not (meta and "noindex" in meta.group(1).lower()) and "noindex" not in xrobots.lower():
-        failures.append(f"locale {loc}: not noindexed during the Danish-only phase")
+# 6. Danish-only phase: English and Arabic URLs must redirect permanently to
+# the Danish homepage, not merely carry a noindex header.
+for loc in ["/en", "/en/butikker", "/en/guides", "/ar", "/ar/butikker", "/ar/guides"]:
+    st, headers = fetch_no_redirect(loc)
+    location = next((v for k, v in headers.items() if k.lower() == "location"), "")
+    target = urlparse(location).path or "/"
+    if st not in (301, 308) or target != "/":
+        failures.append(
+            f"locale {loc}: HTTP {st} -> {location or '(none)'} (expected 301/308 to /)"
+        )
 
 # 7. Mobile layout: no overlapping weekly header and no horizontal overflow.
 try:
@@ -300,12 +427,51 @@ try:
                 a, b = link.bounding_box(), note.bounding_box()
                 if a and b and a["y"] + a["height"] > b["y"] + 1:
                     failures.append("/ugens-tilbud: weekly link overlaps the note on mobile")
-            for path in ["/", "/butikker", "/tilbud/luftrensere", "/guides"]:
+            for path in ["/", "/butikker", "/tilbud/luftrensere", "/guides", "/ugens-tilbud"]:
                 pg.goto(BASE + path, wait_until="domcontentloaded", timeout=60000)
                 pg.wait_for_timeout(500)
                 overflow = pg.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                 if overflow:
                     failures.append(f"mobile overflow on {path}")
+
+            # The guide counter must stay readable: WCAG AA 4.5:1.
+            pg.goto(BASE + "/guides", wait_until="domcontentloaded", timeout=60000)
+            pg.wait_for_timeout(500)
+            badge = pg.query_selector(".guides-count")
+            if not badge:
+                failures.append("/guides: .guides-count badge not found")
+            else:
+                colors = pg.evaluate(
+                    """el => { const s = getComputedStyle(el);
+                        return [s.color, s.backgroundColor, s.opacity]; }""",
+                    badge,
+                )
+                fg, bg = rgb_parts(colors[0]), rgb_parts(colors[1])
+                if not fg or not bg:
+                    failures.append(f"/guides: cannot read badge colours ({colors})")
+                else:
+                    ratio = contrast_ratio(fg, bg)
+                    if float(colors[2]) < 1:
+                        failures.append(f"/guides: badge opacity is {colors[2]} (expected 1)")
+                    if ratio < 4.5:
+                        failures.append(
+                            f"/guides: badge contrast {ratio:.2f}:1 (expected at least 4.5:1)"
+                        )
+
+            # No weekly card title may be visually clipped.
+            for path in ["/", "/ugens-tilbud"]:
+                pg.goto(BASE + path, wait_until="domcontentloaded", timeout=60000)
+                pg.wait_for_timeout(500)
+                clipped = pg.evaluate(
+                    """() => Array.from(document.querySelectorAll(
+                        '.home-weekly-body h3, .weekly-card h3, .deal-card h3, .coupon-card h3'
+                    )).filter(el => el.scrollHeight > el.clientHeight + 1)
+                      .map(el => el.textContent.trim().slice(0, 70))"""
+                )
+                if clipped:
+                    failures.append(
+                        f"{path}: clipped weekly card titles: " + " | ".join(clipped[:3])
+                    )
             browser.close()
 
     mobile_layout_checks()

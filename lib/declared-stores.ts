@@ -4,8 +4,9 @@ import { INDEXABLE_STORE_SLUGS } from "@/lib/indexable-stores";
 /**
  * Stores that are visibly part of the site: they appear on category pages,
  * in coupon codes or in the curated homepage selection. Keeping one declared
- * list prevents "hidden" stores that show products without being listed on
- * /butikker.
+ * list prevents "hidden" stores that show products or codes without being
+ * listed on /butikker. The list is the union of the indexable stores and every
+ * partner used by content/coupons.json and content/deals.json.
  */
 export const DECLARED_EXTRA_SLUGS = new Set([
   "bazta-dk",
@@ -20,6 +21,24 @@ export const DECLARED_EXTRA_SLUGS = new Set([
   "offi",
   "okologisk-supermarked",
   "soundliving",
+  "aeloa",
+  "ampmshop",
+  "deepbalance",
+  "goldi",
+  "hamam",
+  "happyclean",
+  "house-lab",
+  "hydrolife",
+  "kidskitchen",
+  "kurvemageren",
+  "matrivo",
+  "nordic-water",
+  "remsleep",
+  "restflow",
+  "retrotrojer",
+  "skns",
+  "t-shirten",
+  "trendysun",
 ]);
 
 export function isDeclaredStore(slug: string): boolean {

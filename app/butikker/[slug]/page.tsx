@@ -21,13 +21,21 @@ import {
 type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return STORES.map((store) => ({ slug: store.slug }));
+  return STORES.filter((store) => isIndexableStore(store.slug)).map((store) => ({
+    slug: store.slug,
+  }));
 }
+
+// Any store without reviewed content has no detail route at all. This keeps
+// the published pages and the sitemap at exactly the same 12 URLs.
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const store = getStore(slug);
-  if (!store) return { title: "Butik ikke fundet" };
+  if (!store || !isIndexableStore(store.slug)) {
+    return { title: "Butik ikke fundet", robots: { index: false, follow: true } };
+  }
   const url = `https://www.tilbudjagt.dk/butikker/${store.slug}`;
   const baseSeo =
     getStoreSeoContent(store.slug) ?? getFallbackStoreSeoContent(store);
@@ -43,7 +51,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const hasArabicContent = hasSubstantialStoreSeo(
     getStoreSeoContentAr(store.slug),
   );
-  const indexable = isIndexableStore(store.slug);
   const languages: Record<string, string> = {
     "da-DK": url,
     "x-default": url,
@@ -62,7 +69,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       languages,
     },
     robots: {
-      index: indexable,
+      index: true,
       follow: true,
     },
     openGraph: {
@@ -86,6 +93,8 @@ export default async function StorePage({ params }: PageProps) {
   const { slug } = await params;
   const store = getStore(slug);
   if (!store) notFound();
+  // Only stores with reviewed, substantial content get a detail page.
+  if (!isIndexableStore(store.slug)) notFound();
   const url = `https://www.tilbudjagt.dk/butikker/${store.slug}`;
   const baseSeo =
     getStoreSeoContent(store.slug) ?? getFallbackStoreSeoContent(store);

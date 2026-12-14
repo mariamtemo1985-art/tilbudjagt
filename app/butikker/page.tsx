@@ -30,7 +30,9 @@ export default function StoresPage() {
       "@type": "ListItem",
       position: index + 1,
       name: store.name,
-      url: `https://www.tilbudjagt.dk/butikker/${store.slug}`,
+      url: INDEXABLE_STORE_SLUGS.has(store.slug)
+        ? `https://www.tilbudjagt.dk/butikker/${store.slug}`
+        : store.website,
     })),
   };
 
@@ -64,12 +66,13 @@ export default function StoresPage() {
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_STORES} />
       </div>
       <p className="wrap stores-scope-note">
-        Her er de butikker, der leverer varer eller rabatkoder til TilbudJagt.
+        Her er alle {indexableStores.length} butikker, der optræder med varer,
+        rabatkoder eller links på TilbudJagt. {INDEXABLE_STORE_SLUGS.size} har en
+        uddybende butiksside; de øvrige kort går direkte til butikken.
         <strong> Partner</strong> betyder, at vi har en aftale og kan modtage en
         provision, hvis du køber via vores link – din pris ændres ikke.
-        <strong> Direkte link</strong> betyder, at vi ikke har en aftale; linket
-        går direkte til butikken uden provision. Butikssider uden tilstrækkeligt
-        indhold er sat til noindex, indtil de er gennemarbejdet.
+        <strong> Direkte link</strong> betyder, at vi ikke har en aftale, og at
+        linket går direkte til butikken uden provision.
       </p>
       <StoreBrowser
         stores={indexableStores}

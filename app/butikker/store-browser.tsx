@@ -47,7 +47,7 @@ const COPY: Record<
     othersTitle: string;
     othersDescription: string;
     categoryKicker: string;
-    categoryDescription: (label: string) => string;
+    categoryDescriptions: Record<StoreCategory, string>;
     featuredKicker: string;
     featuredTitle: string;
     featuredDescription: string;
@@ -73,7 +73,7 @@ const COPY: Record<
     searchAria: "Søg butik",
     categoriesAria: "Kategorier",
     empty: "Ingen butikker matcher søgningen. Prøv et andet navn eller en anden kategori.",
-    supermarketKicker: "DAGLIGVARER",
+    supermarketKicker: "BUTIKKER",
     supermarketTitle: "Supermarkeder",
     supermarketDescription:
       "Dagligvarebutikker og supermarkeder samlet ét sted. Klik på logoet for at åbne butikken.",
@@ -86,8 +86,24 @@ const COPY: Record<
     othersDescription:
       "Øvrige butikker uden en godkendt partneraftale. Linket går direkte til butikken uden provision.",
     categoryKicker: "KATEGORI",
-    categoryDescription: (label) =>
-      `Butikker i kategorien ${label}. Klik på et logo for at besøge butikken.`,
+    categoryDescriptions: {
+      dagligvarer:
+        "Supermarkeder og dagligvarekæder til ugens indkøb. Åbn butikkens egen side for at se åbningstider, tilbudsavis og sortiment.",
+      elektronik:
+        "Telefoner, computere, TV og hvidevarer. Sammenlign butikkernes sortiment og service, før du vælger, hvor du køber.",
+      hjem:
+        "Møbler, køkken, tekstil og interiør til boligen. Her er både små hverdagsindkøb og større indretningsprojekter.",
+      mode:
+        "Tøj, sko og accessories til hverdag og fest. Find butikker med dame-, herre- eller børnetøj.",
+      skoenhed:
+        "Parfume, makeup og hudpleje. Kig efter butikker med fysisk butik, hvis du vil dufte eller prøve produktet først.",
+      stormagasin:
+        "Stormagasiner samler mode, skønhed, bolig og elektronik under ét tag. Se butikkens eget udvalg og åbningstider.",
+      pleje:
+        "Personlig pleje og daglig hygiejne. Her finder du butikker med hud-, hår- og tandpleje.",
+      sport:
+        "Sport, træning og outdoor. Find butikker efter din aktivitet, uanset om du løber, cykler eller vandrer.",
+    },
     featuredKicker: "UDVALGTE",
     featuredTitle: "Fremhævede partnerbutikker",
     featuredDescription:
@@ -113,7 +129,7 @@ const COPY: Record<
     searchAria: "Search stores",
     categoriesAria: "Categories",
     empty: "No stores match your search. Try another name or category.",
-    supermarketKicker: "GROCERIES",
+    supermarketKicker: "STORES",
     supermarketTitle: "Supermarkets",
     supermarketDescription:
       "Grocery stores and supermarkets in one place. Click a logo to open the store.",
@@ -126,8 +142,24 @@ const COPY: Record<
     othersDescription:
       "Other stores without an approved partner agreement. The link goes directly to the store without commission.",
     categoryKicker: "CATEGORY",
-    categoryDescription: (label) =>
-      `Stores in ${label}. Click a logo to visit the store.`,
+    categoryDescriptions: {
+      dagligvarer:
+        "Supermarkets and grocery chains for the weekly shop. Open the store's own page for opening hours, offers and range.",
+      elektronik:
+        "Phones, computers, TVs and white goods. Compare each store's range and service before choosing where to buy.",
+      hjem:
+        "Furniture, kitchenware, textiles and interiors for the home. Here you will find both everyday buys and larger projects.",
+      mode:
+        "Clothes, shoes and accessories for everyday and occasions. Find stores with womenswear, menswear or childrenswear.",
+      skoenhed:
+        "Perfume, makeup and skincare. Look for stores with a physical shop if you want to try a product first.",
+      stormagasin:
+        "Department stores bring fashion, beauty, home and electronics together. Check the store's own range and opening hours.",
+      pleje:
+        "Personal care and daily hygiene. Here you will find stores with skin, hair and dental care.",
+      sport:
+        "Sport, training and outdoor gear. Find stores by activity, whether you run, cycle or hike.",
+    },
     featuredKicker: "FEATURED",
     featuredTitle: "Featured partner stores",
     featuredDescription:
@@ -153,7 +185,7 @@ const COPY: Record<
     searchAria: "ابحث عن متجر",
     categoriesAria: "التصنيفات",
     empty: "لا توجد متاجر مطابقة. جرّب اسمًا أو تصنيفًا آخر.",
-    supermarketKicker: "مواد غذائية",
+    supermarketKicker: "متاجر",
     supermarketTitle: "محلات السوبر ماركت",
     supermarketDescription:
       "متاجر المواد الغذائية والسوبر ماركت في مكان واحد. اضغط على الشعار لفتح المتجر.",
@@ -166,8 +198,24 @@ const COPY: Record<
     othersDescription:
       "متاجر أخرى دون اتفاقية شراكة معتمدة. يفتح الرابط المتجر مباشرة دون عمولة.",
     categoryKicker: "تصنيف",
-    categoryDescription: (label) =>
-      `متاجر في تصنيف ${label}. اضغط على الشعار لزيارة المتجر.`,
+    categoryDescriptions: {
+      dagligvarer:
+        "محلات السوبر ماركت وسلاسل المواد الغذائية لشراء الأسبوع. افتح صفحة المتجر لمعرفة ساعات العمل والعروض والتشكيلة.",
+      elektronik:
+        "هواتف وحواسيب وتلفزيونات وأجهزة منزلية. قارن تشكيلة كل متجر وخدمته قبل اختيار مكان الشراء.",
+      hjem:
+        "أثاث ومطبخ ومنسوجات وديكور المنزل. ستجد هنا مشتريات يومية صغيرة ومشاريع تجهيز أكبر.",
+      mode:
+        "ملابس وأحذية وإكسسوارات لكل يوم والمناسبات. ابحث عن متاجر لملابس النساء أو الرجال أو الأطفال.",
+      skoenhed:
+        "عطور ومكياج وعناية بالبشرة. ابحث عن متجر له فرع فعلي إذا أردت تجربة المنتج قبل الشراء.",
+      stormagasin:
+        "متاجر متعددة الأقسام تجمع الأزياء والتجميل والمنزل والإلكترونيات. راجع تشكيلة المتجر وساعات عمله.",
+      pleje:
+        "العناية الشخصية والنظافة اليومية. ستجد هنا متاجر للعناية بالبشرة والشعر والأسنان.",
+      sport:
+        "الرياضة والتدريب والأنشطة الخارجية. اختر المتجر حسب نشاطك، سواء كنت تركض أو تركب الدراجة أو تمشي.",
+    },
     featuredKicker: "مختارة",
     featuredTitle: "متاجر شركاء مميزة",
     featuredDescription:
@@ -231,14 +279,11 @@ function StoreCard({
         />
         <span className="store-card-body">
           <strong>{store.name}</strong>
-          <small>
-            {STORE_CATEGORIES[store.category][lang]}
-            {store.specialty &&
-            STORE_SPECIALTIES[store.specialty][lang] !==
-              STORE_CATEGORIES[store.category][lang]
-              ? ` · ${STORE_SPECIALTIES[store.specialty][lang]}`
-              : ""}
-          </small>
+          {store.specialty &&
+          STORE_SPECIALTIES[store.specialty][lang] !==
+            STORE_CATEGORIES[store.category][lang] ? (
+            <small>{STORE_SPECIALTIES[store.specialty][lang]}</small>
+          ) : null}
           <span
             className={
               store.status === "partner"
@@ -439,7 +484,7 @@ export default function StoreBrowser({
             ? copy.supermarketDescription
             : isElectronics
               ? copy.electronicsDescription(stores.length)
-              : copy.categoryDescription(label),
+              : copy.categoryDescriptions[key],
           stores,
         } satisfies StoreGroup;
       })
