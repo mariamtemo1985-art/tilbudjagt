@@ -13,6 +13,7 @@ Exit code 0 = safe to publish, 1 = stop and fix.
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from html.parser import HTMLParser
@@ -82,12 +83,19 @@ class Page(HTMLParser):
 
 
 def fetch(path, method="GET"):
-    req = urllib.request.Request(BASE + path, headers=UA, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as res:
-            return res.status, res.geturl(), res.read().decode("utf-8", "replace"), dict(res.headers)
-    except urllib.error.HTTPError as e:
-        return e.code, e.geturl() if hasattr(e, "geturl") else BASE + path, "", dict(e.headers or {})
+    last = (0, BASE + path, "", {})
+    for attempt in range(3):
+        req = urllib.request.Request(BASE + path, headers=UA, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as res:
+                return res.status, res.geturl(), res.read().decode("utf-8", "replace"), dict(res.headers)
+        except urllib.error.HTTPError as e:
+            return e.code, e.geturl() if hasattr(e, "geturl") else BASE + path, "", dict(e.headers or {})
+        except Exception as e:
+            last = (0, BASE + path, "", {"error": str(e)})
+            if attempt < 2:
+                time.sleep(3)
+    return last
 
 
 def fetch_no_redirect(path):
@@ -96,11 +104,16 @@ def fetch_no_redirect(path):
             return None
     opener = urllib.request.build_opener(NoRedirect)
     req = urllib.request.Request(BASE + path, headers=UA)
-    try:
-        with opener.open(req, timeout=30) as res:
-            return res.status, dict(res.headers)
-    except urllib.error.HTTPError as e:
-        return e.code, dict(e.headers or {})
+    for attempt in range(3):
+        try:
+            with opener.open(req, timeout=30) as res:
+                return res.status, dict(res.headers)
+        except urllib.error.HTTPError as e:
+            return e.code, dict(e.headers or {})
+        except Exception:
+            if attempt < 2:
+                time.sleep(3)
+    return 0, {}
 
 
 def parse(html):
