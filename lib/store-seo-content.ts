@@ -122,7 +122,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     related: [
       { label: "Alle butikker", href: "/butikker" },
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
-      { label: "Høretelefoner og headsets", href: "/tilbud/hoereboen" },
+      { label: "Høretelefoner og headsets", href: "/tilbud/headset" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "Gucca.dk", href: "/butikker/gucca" },
       {
@@ -206,7 +206,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
       { label: "POWER", href: "/butikker/power" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "Gucca.dk", href: "/butikker/gucca" },
-      { label: "Høretelefoner og headsets", href: "/tilbud/hoereboen" },
+      { label: "Høretelefoner og headsets", href: "/tilbud/headset" },
       { label: "Alle butikker", href: "/butikker" },
     ],
   },
@@ -1121,7 +1121,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     related: [
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "POWER", href: "/butikker/power" },
-      { label: "Høretelefoner og headsets", href: "/tilbud/hoereboen" },
+      { label: "Høretelefoner og headsets", href: "/tilbud/headset" },
       { label: "Alle butikker", href: "/butikker" },
     ],
   },

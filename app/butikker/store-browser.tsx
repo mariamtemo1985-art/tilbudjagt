@@ -5,7 +5,6 @@ import { ArrowRight, Search, Store as StoreIcon, Tag } from "lucide-react";
 import {
   STORE_CATEGORIES,
   STORE_SPECIALTIES,
-  getStoreCategoryLabel,
   type Store,
   type StoreCategory,
 } from "@/lib/stores";
@@ -233,8 +232,10 @@ function StoreCard({
         <span className="store-card-body">
           <strong>{store.name}</strong>
           <small>
-            {getStoreCategoryLabel(store, lang)}
-            {store.specialty
+            {STORE_CATEGORIES[store.category][lang]}
+            {store.specialty &&
+            STORE_SPECIALTIES[store.specialty][lang] !==
+              STORE_CATEGORIES[store.category][lang]
               ? ` · ${STORE_SPECIALTIES[store.specialty][lang]}`
               : ""}
           </small>
@@ -486,7 +487,10 @@ export default function StoreBrowser({
       </section>
       <section className="wrap stores-section" data-no-translate>
         <div className="deal-toolbar" role="tablist" aria-label={copy.categoriesAria}>
-          {CATEGORY_ORDER.map((key) => (
+          {CATEGORY_ORDER.filter(
+            (key) =>
+              key === "alle" || stores.some((store) => store.category === key),
+          ).map((key) => (
             <button
               key={key}
               role="tab"

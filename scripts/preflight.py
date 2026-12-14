@@ -22,13 +22,21 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3300").rstrip("/
 ORIGIN = "https://www.tilbudjagt.dk"
 UA = {"User-Agent": "TilbudJagt-Preflight/1.0"}
 
+CATEGORY_KEYWORDS = {
+    "mobiltelefoner": r"mobil|telefon|iphone|galaxy|pixel|oneplus|realme|xiaomi|nokia|sony|smartphone",
+    "printere-og-blaek": r"blæk|bleek|toner|patron|printer|etikett|papir|ink|foto|photo|laser",
+    "luftrensere": r"luftrenser|hepa|filter|luftfugter|ion|renser|allergi|aroma|diffuser",
+    "headset": r"høretelefon|hoereboen|headset|earbud|øresnegl|airpods|buds|hovedtelefon|headphone|højttaler|speaker",
+    "spil-og-gaming": r"spil|game|playstation|xbox|nintendo|switch|pc|dlc|kode|wii|psp|ps[2-5]|360|ds|3ds|vita|move",
+}
+
 CORE_PATHS = [
     "/", "/butikker", "/tilbud", "/tilbud/mobiltelefoner", "/tilbud/printere-og-blaek",
-    "/tilbud/luftrensere", "/tilbud/hoereboen", "/tilbud/spil-og-gaming", "/guides",
+    "/tilbud/luftrensere", "/tilbud/headset", "/tilbud/spil-og-gaming", "/guides",
     "/guides/gennemskue-et-godt-tilbud", "/guides/elektroniktilbud-tjekliste",
     "/guides/sammenlign-dagligvarepriser", "/rabatkoder", "/ugens-tilbud", "/vip", "/annoncering",
 ]
-REDIRECTS = ["/produkter", "/partnere", "/en/produkter", "/en/partnere", "/ar/produkter", "/ar/partnere"]
+REDIRECTS = ["/produkter", "/partnere", "/en/produkter", "/en/partnere", "/ar/produkter", "/ar/partnere", "/tilbud/hoereboen"]
 
 failures = []
 warnings = []
@@ -102,12 +110,14 @@ def parse(html):
 
 
 # 1. Removed pages must redirect permanently to /butikker.
+REDIRECT_TARGETS = {"/tilbud/hoereboen": "/tilbud/headset"}
 for path in REDIRECTS:
     status, headers = fetch_no_redirect(path)
     location = next((v for k, v in headers.items() if k.lower() == "location"), "")
-    ok = status in (301, 308) and "/butikker" in location
+    expected_target = REDIRECT_TARGETS.get(path, "/butikker")
+    ok = status in (301, 308) and expected_target in location
     if not ok:
-        failures.append(f"redirect {path}: HTTP {status} -> {location} (expected 301/308 to /butikker)")
+        failures.append(f"redirect {path}: HTTP {status} -> {location} (expected 301/308 to {expected_target})")
 
 # 2. Sitemap URLs: status, one H1, canonical, no noindex.
 status, _, sitemap_xml, _ = fetch("/sitemap.xml")
@@ -161,6 +171,45 @@ for path in to_check:
             except ValueError:
                 pass
 
+    # Affiliate disclosure: any page with real affiliate links (not mere
+    # directory links to /butikker) must label them near the first link.
+    affiliate_href = re.search(
+        r'href="[^"]*(?:partner-ads\.com|adtraction\.com|awin1\.com|/go/)', html, re.I
+    )
+    if affiliate_href and not re.search(r"affiliate|reklamelinks|reklame:", html, re.I):
+        failures.append(f"page {path}: affiliate links without a visible disclosure")
+
+    # Category honesty: a comparison badge needs at least two stores, and no
+    # product may belong to a different category (feed misclassification).
+    if path.startswith("/tilbud/") and path != "/tilbud":
+        import html as html_mod
+        names = [html_mod.unescape(x).strip() for x in re.findall(r'class="product-name"[^>]*>([^<]*)<', html)]
+        stores = [html_mod.unescape(x).strip() for x in re.findall(r'class="product-store"[^>]*>([^<]*)<', html)]
+        if "Sammenlign priser" in html and len(set(stores)) < 2:
+            failures.append(f"page {path}: comparison badge but products come from {len(set(stores))} store(s)")
+        slug = path.split("/")[-1]
+        keyword = CATEGORY_KEYWORDS.get(slug)
+        if keyword:
+            off = [name for name in names if not re.search(keyword, name, re.I)]
+            if off:
+                failures.append(f"page {path}: off-category products: {', '.join(off[:3])}")
+
+    # Computed counts must match the rendered list (no hand-written numbers).
+    if path == "/guides":
+        m = re.search(r"(\d+) redaktionelle guides", html)
+        cards = html.count('class="guide-card"')
+        if m and int(m.group(1)) != cards:
+            failures.append(f"page /guides: says {m.group(1)} guides but renders {cards} cards")
+        if re.search(r"\b17\s+guides?\b", html, re.I):
+            failures.append("page /guides: hard-coded '17 guides' found")
+
+    # Store overview: no empty groups and no duplicated category labels.
+    if path == "/butikker":
+        if re.search(r'store-group-count">0<', html):
+            failures.append("page /butikker: empty store category group")
+        if re.search(r"([A-ZÆØÅ][\wÆØÅæøå &]+) · \1", html):
+            failures.append("page /butikker: duplicated category label")
+
 # 3. Unique titles and descriptions across sitemap pages.
 seen_t, seen_d = {}, {}
 for path, data in pages.items():
@@ -212,6 +261,43 @@ for path, data in pages.items():
             img_checked[src] = st
         if img_checked[src] >= 400:
             failures.append(f"broken image {src} on {path} (HTTP {img_checked[src]})")
+
+# 6. Danish-only phase: the English and Arabic copies must be noindexed.
+for loc in ["/en", "/ar"]:
+    st, _, html, headers = fetch(loc)
+    meta = re.search(r'<meta[^>]+name="robots"[^>]+content="([^"]*)"', html, re.I)
+    xrobots = next((v for k, v in headers.items() if k.lower() == "x-robots-tag"), "")
+    if not (meta and "noindex" in meta.group(1).lower()) and "noindex" not in xrobots.lower():
+        failures.append(f"locale {loc}: not noindexed during the Danish-only phase")
+
+# 7. Mobile layout: no overlapping weekly header and no horizontal overflow.
+try:
+    from playwright.sync_api import sync_playwright
+
+    def mobile_layout_checks():
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+            pg = ctx.new_page()
+            pg.goto(BASE + "/ugens-tilbud", wait_until="domcontentloaded", timeout=60000)
+            pg.wait_for_timeout(800)
+            link = pg.query_selector(".deals-heading a")
+            note = pg.query_selector(".deals-note")
+            if link and note:
+                a, b = link.bounding_box(), note.bounding_box()
+                if a and b and a["y"] + a["height"] > b["y"] + 1:
+                    failures.append("/ugens-tilbud: weekly link overlaps the note on mobile")
+            for path in ["/", "/butikker", "/tilbud/luftrensere", "/guides"]:
+                pg.goto(BASE + path, wait_until="domcontentloaded", timeout=60000)
+                pg.wait_for_timeout(500)
+                overflow = pg.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                if overflow:
+                    failures.append(f"mobile overflow on {path}")
+            browser.close()
+
+    mobile_layout_checks()
+except ImportError:
+    warnings.append("Playwright not available: mobile overlap check skipped")
 
 report = {
     "base": BASE,

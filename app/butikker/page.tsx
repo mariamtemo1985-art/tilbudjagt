@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import { Tag } from "lucide-react";
-import { STORES } from "@/lib/stores";
 import { INDEXABLE_STORE_SLUGS } from "@/lib/indexable-stores";
+import { DECLARED_STORES } from "@/lib/declared-stores";
 import StoreBrowser from "./store-browser";
 import AdSlot from "@/components/AdSlot";
 import SponsoredBanner from "@/components/SponsoredBanner";
@@ -20,9 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function StoresPage() {
-  const indexableStores = STORES.filter((store) =>
-    INDEXABLE_STORE_SLUGS.has(store.slug),
-  );
+  const indexableStores = DECLARED_STORES;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -66,8 +64,12 @@ export default function StoresPage() {
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_STORES} />
       </div>
       <p className="wrap stores-scope-note">
-        Vi viser de butikker, vi selv har gennemgået og skrevet en butiksside om.
-        Flere kommer til, når vi har kontrolleret deres vilkår, retur og kontaktoplysninger.
+        Her er de butikker, der leverer varer eller rabatkoder til TilbudJagt.
+        <strong> Partner</strong> betyder, at vi har en aftale og kan modtage en
+        provision, hvis du køber via vores link – din pris ændres ikke.
+        <strong> Direkte link</strong> betyder, at vi ikke har en aftale; linket
+        går direkte til butikken uden provision. Butikssider uden tilstrækkeligt
+        indhold er sat til noindex, indtil de er gennemarbejdet.
       </p>
       <StoreBrowser
         stores={indexableStores}

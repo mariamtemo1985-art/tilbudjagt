@@ -377,6 +377,41 @@ async function checkSitemap() {
   }
 }
 
+async function checkFreshness() {
+  // Product feed freshness: the category template prints the feed date.
+  try {
+    const { res, text } = await get(`${BASE}/tilbud/mobiltelefoner`);
+    const clean = htmlToText(text);
+    const match = clean.match(/Priserne blev sidst hentet (\d{1,2})\. (\w+) (\d{4})/);
+    const months = { januar: 1, februar: 2, marts: 3, april: 4, maj: 5, juni: 6, juli: 7, august: 8, september: 9, oktober: 10, november: 11, december: 12 };
+    if (res.status === 200 && match) {
+      const fetched = new Date(Date.UTC(Number(match[3]), months[match[2].toLowerCase()] - 1, Number(match[1])));
+      const days = Math.floor((Date.now() - fetched.getTime()) / 86400000);
+      if (days > 30) {
+        add('Product feed freshness', false, `Prices are ${days} days old (expected at most 7). URL: ${BASE}/tilbud/mobiltelefoner. Action: run the product feed refresh.`);
+      } else if (days > 7) {
+        warn('Product feed freshness', `Prices are ${days} days old (expected at most 7). URL: ${BASE}/tilbud/mobiltelefoner. Action: run the product feed refresh.`);
+      } else {
+        add('Product feed freshness', true, `${days} days old (expected at most 7)`);
+      }
+    } else {
+      warn('Product feed freshness', `Feed date not found on ${BASE}/tilbud/mobiltelefoner. Action: check the category template.`);
+    }
+  } catch (error) {
+    add('Product feed freshness', false, `${error.message || String(error)}. URL: ${BASE}/tilbud/mobiltelefoner. Action: check the page.`);
+  }
+
+  // Expired coupon codes: the page must never show an expired code.
+  try {
+    const { res, text } = await get(`${BASE}/rabatkoder`);
+    const clean = htmlToText(text);
+    const expired = (clean.match(/udløbet|udloebet|expired/gi) || []).length;
+    add('Coupon codes expired', res.status === 200 && expired === 0, expired === 0 ? 'no expired code shown' : `${expired} expired mentions. URL: ${BASE}/rabatkoder. Action: remove the expired codes.`);
+  } catch (error) {
+    add('Coupon codes expired', false, `${error.message || String(error)}. URL: ${BASE}/rabatkoder. Action: check the page.`);
+  }
+}
+
 (async () => {
   const started = new Date();
   await checkCorePages();
@@ -385,6 +420,7 @@ async function checkSitemap() {
   await checkDns();
   await checkPolicyFiles();
   await checkSitemap();
+  await checkFreshness();
 
   const report = `## Security, SEO and AdSense readiness report\n\nRun: ${started.toISOString()}\n\n| Status | Check | Detail |\n|---|---|---|\n${rows.join('\n')}\n`;
   fs.writeFileSync('report.md', report);

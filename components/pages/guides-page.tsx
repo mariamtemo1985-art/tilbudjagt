@@ -32,6 +32,7 @@ const COPY: Record<Locale, {
   eyebrow: string;
   title: string;
   intro: string;
+  countLabel: (count: number) => string;
   readGuide: string;
   readingTime: (minutes: number) => string;
   methodology: string;
@@ -51,6 +52,7 @@ const COPY: Record<Locale, {
     title: "Bliv klogere på tilbud",
     intro:
       "Priser og tilbud opdateres fra butikkernes egne feeds, når vi har en godkendt aftale. Vores guides hjælper dig med at vurdere dem, før du køber.",
+    countLabel: (count) => `${count} redaktionelle guides`,
     readGuide: "Læs guiden",
     readingTime: (minutes) => `${minutes} min. læsning`,
     methodology: "Sådan tjekker vi tilbud og butikker",
@@ -70,6 +72,7 @@ const COPY: Record<Locale, {
     title: "Make better sense of deals",
     intro:
       "Prices and offers are updated from the stores' own feeds when we have an approved agreement. Our guides help you judge them before you buy.",
+    countLabel: (count) => `${count} editorial guides`,
     readGuide: "Read the guide",
     readingTime: (minutes) => `${minutes} min read`,
     methodology: "How we check offers and stores",
@@ -89,6 +92,7 @@ const COPY: Record<Locale, {
     title: "افهم العروض قبل أن تشتري",
     intro:
       "تُحدَّث الأسعار والعروض من مصادر المتاجر نفسها عندما تكون لدينا اتفاقية معتمدة. وتساعدك أدلتنا على تقييمها قبل الشراء.",
+    countLabel: (count) => `${count} دليلاً تحريرياً`,
     readGuide: "اقرأ الدليل",
     readingTime: (minutes) => `${minutes} دقائق قراءة`,
     methodology: "كيف نتحقق من العروض والمتاجر",
@@ -139,6 +143,7 @@ export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
         <span className="eyebrow muted"><BookOpen size={14} /> {t.eyebrow}</span>
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
+        <p className="guides-count">{t.countLabel(guides.length)}</p>
         <a className="text-link" href="/redaktion">
           {t.methodology} <ArrowRight size={15} />
         </a>

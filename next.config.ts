@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       { source: "/partnere", destination: "/butikker", permanent: true },
       { source: "/en/partnere", destination: "/en/butikker", permanent: true },
       { source: "/ar/partnere", destination: "/ar/butikker", permanent: true },
+      // 2026-12-14: the old headphone slug was misspelled; use a clear Danish slug.
+      { source: "/tilbud/hoereboen", destination: "/tilbud/headset", permanent: true },
       // 2026-12-14: thin doorway guides were merged into the remaining
       // editorial guides; old URLs redirect instead of returning 404.
       { source: "/guides/tilbudsaviser-uden-overforbrug", destination: "/guides", permanent: true },

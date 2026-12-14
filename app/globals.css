@@ -988,3 +988,21 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
 @media (prefers-color-scheme: dark){
   .guide-sources-checked{color:var(--lime)}
 }
+
+/* Round 3: weekly header, guide disclosure, TOC, computed guide count */
+.deals-heading{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px}
+.deals-heading>div{min-width:0}
+.deals-note{margin:0 0 14px}
+.affiliate-note{font-size:12px;line-height:1.7;color:#33453a;background:#f3f8f1;border:1px solid var(--line);border-inline-start:4px solid var(--green);border-radius:0 10px 10px 0;padding:12px 14px;margin:0 0 22px}
+.affiliate-note strong{color:var(--green2)}
+.guide-toc{margin:0 0 24px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#f7faf5}
+.guide-toc strong{display:block;font:800 13px Manrope;margin-bottom:6px;color:var(--ink)}
+.guide-toc ol{margin:0;padding-inline-start:20px}
+.guide-toc li{font-size:12.5px;line-height:1.8}
+.guide-toc a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.guides-count{display:inline-block;font:800 11px Manrope;letter-spacing:.4px;color:var(--green2);background:var(--lime);border-radius:999px;padding:5px 10px;margin:2px 0 0}
+@media (prefers-color-scheme: dark){
+  .affiliate-note,.guide-toc{background:#17211b;border-color:var(--line);color:var(--muted)}
+  .affiliate-note strong,.guide-toc strong{color:var(--lime)}
+  .guides-count{color:var(--green2)}
+}

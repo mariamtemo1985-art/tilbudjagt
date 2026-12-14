@@ -1,4 +1,5 @@
 import { PRODUCTS, type Product } from "@/lib/products";
+import productsMeta from "@/content/products-meta.json";
 
 export type DealCategory = {
   slug: string;
@@ -10,6 +11,8 @@ export type DealCategory = {
   tips: { title: string; body: string }[];
   faq: { question: string; answer: string }[];
   productCategories: string[];
+  /** Only products whose name matches this pattern belong on the page. */
+  relevance?: RegExp;
   excludePattern?: RegExp;
   related: { label: string; href: string }[];
 };
@@ -84,8 +87,9 @@ export const DEAL_CATEGORIES: DealCategory[] = [
       },
     ],
     productCategories: ["Mobil"],
+    relevance: /mobil|telefon|iphone|galaxy|pixel|oneplus|realme|xiaomi|nokia|sony|smartphone/i,
     related: [
-      { label: "Høretelefoner og headsets", href: "/tilbud/hoereboen" },
+      { label: "Høretelefoner og headsets", href: "/tilbud/headset" },
       { label: "Spil og gaming", href: "/tilbud/spil-og-gaming" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "POWER", href: "/butikker/power" },
@@ -161,6 +165,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
       },
     ],
     productCategories: ["Printer & blæk"],
+    relevance: /blæk|bleek|toner|patron|printer|etikett|papir|ink|foto|photo|laser/i,
     related: [
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
       { label: "Luftrensere", href: "/tilbud/luftrensere" },
@@ -238,8 +243,10 @@ export const DEAL_CATEGORIES: DealCategory[] = [
       },
     ],
     productCategories: ["Luftrensere, HEPA Max & Aromadiffuser"],
+    relevance: /luftrenser|hepa|filter|luftfugter|renser|allergi|aroma|diffuser/i,
+    excludePattern: /gavekort|usb|oplader|vibration|massage|modstandsband|elastik/i,
     related: [
-      { label: "Høretelefoner og headsets", href: "/tilbud/hoereboen" },
+      { label: "Høretelefoner og headsets", href: "/tilbud/headset" },
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
       { label: "Dyson", href: "/butikker/dyson" },
       { label: "Proshop", href: "/butikker/proshop" },
@@ -247,7 +254,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     ],
   },
   {
-    slug: "hoereboen",
+    slug: "headset",
     h1: "Høretelefoner og headsets",
     title: "Høretelefoner og headsets – priser | TilbudJagt.dk",
     description:
@@ -320,6 +327,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
       "In Ear Headphones",
       "Headset & Høretelefoner",
     ],
+    relevance: /høretelefon|hoereboen|headset|earbud|øresnegl|airpods|buds|hovedtelefon|headphone|højttaler|speaker/i,
     excludePattern: /tips|ørepude|orepude|etui|cover|kabel|adapter/i,
     related: [
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
@@ -332,11 +340,11 @@ export const DEAL_CATEGORIES: DealCategory[] = [
   {
     slug: "spil-og-gaming",
     h1: "Spil og gaming",
-    title: "Spil og gaming – aktuelle priser | TilbudJagt.dk",
+    title: "Spil og gaming – se udvalget | TilbudJagt.dk",
     description:
-      "Find spil til PlayStation, Nintendo Switch, Xbox og PC fra godkendte partnerbutikker. Se aktuelle priser og sammenlign hos TilbudJagt.dk.",
+      "Find spil til PlayStation, Nintendo Switch, Xbox og PC fra godkendte partnerbutikker. Se udvalg og priser med dato hos TilbudJagt.dk.",
     lead:
-      "Find spil til PlayStation, Nintendo Switch, Xbox og PC fra godkendte partnerbutikker. Se aktuelle priser og sammenlign, før du køber.",
+      "Find spil til PlayStation, Nintendo Switch, Xbox og PC fra godkendte partnerbutikker. Se udvalg og priser, før du køber.",
     intro: [
       "Spil findes både som fysiske udgaver, downloadkoder og abonnementer, og prisen kan variere meget gennem året. På denne side samler vi spil fra vores godkendte partnere, så du kan sammenligne udvalget samlet.",
       "Kontroller altid platform, sprog, region og aldersgrænse på butikkens produktside. Et spil, der passer til PlayStation 5, passer ikke nødvendigvis til Nintendo Switch eller Xbox, og en downloadkode kan være bundet til en bestemt butik.",
@@ -398,8 +406,9 @@ export const DEAL_CATEGORIES: DealCategory[] = [
       },
     ],
     productCategories: ["Spil"],
+    excludePattern: /kabel|strømkabel|oplader|puzzle|brikker|kortspil|brætspil|monopoly|dukke|legetøj/i,
     related: [
-      { label: "Høretelefoner og headsets", href: "/tilbud/hoereboen" },
+      { label: "Høretelefoner og headsets", href: "/tilbud/headset" },
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "Gucca.dk", href: "/butikker/gucca" },
@@ -422,6 +431,9 @@ function matchingProducts(category: DealCategory): Product[] {
   const seen = new Set<string>();
   return PRODUCTS.filter((product) => {
     if (!category.productCategories.includes(product.category)) return false;
+    // Relevance filter: a feed can place unrelated items (gift cards, chargers,
+    // massage tools) in a category. They do not belong on a category page.
+    if (category.relevance && !category.relevance.test(product.name)) return false;
     if (category.excludePattern?.test(product.name)) return false;
     if (!(product.image && product.url && product.price > 0)) return false;
     const key = baseProductName(product.name);
@@ -447,7 +459,22 @@ export function getCategoryProducts(category: DealCategory, limit = 24): Product
  * not a price comparison across shops.
  */
 export function getCategoryStores(category: DealCategory): string[] {
-  return [...new Set(matchingProducts(category).map((product) => product.store))].sort();
+  // Base the store list on the products actually displayed (top 12), not on
+  // the whole feed. Otherwise a page can claim a comparison while every
+  // visible product comes from one store.
+  return [...new Set(getCategoryProducts(category, 12).map((product) => product.store))].sort();
+}
+
+/** True when at least one identical model is offered by two or more stores. */
+function hasSharedModel(products: Product[]): boolean {
+  const storesByModel = new Map<string, Set<string>>();
+  for (const product of products) {
+    const key = baseProductName(product.name);
+    const set = storesByModel.get(key) ?? new Set<string>();
+    set.add(product.store);
+    storesByModel.set(key, set);
+  }
+  return [...storesByModel.values()].some((stores) => stores.size >= 2);
 }
 
 export type CategoryPresentation = {
@@ -457,11 +484,16 @@ export type CategoryPresentation = {
   lead: string;
   intro: string[];
   stores: string[];
+  mode: "single" | "multi" | "comparison";
+  /** Only true when two or more stores offer the same model. */
+  comparison: boolean;
   singleStore: boolean;
 };
 
 export function getCategoryPresentation(category: DealCategory): CategoryPresentation {
   const stores = getCategoryStores(category);
+  const displayed = getCategoryProducts(category, 12);
+  const comparison = stores.length >= 2 && hasSharedModel(displayed);
   if (stores.length === 1) {
     const store = stores[0];
     return {
@@ -474,7 +506,25 @@ export function getCategoryPresentation(category: DealCategory): CategoryPresent
         `Prisen på denne side bygger kun på data fra ${store}, ikke på andre butikker. Tjek altid den endelige pris, lagerstatus og levering på butikkens egen produktside, før du køber.`,
       ],
       stores,
+      mode: "single",
+      comparison: false,
       singleStore: true,
+    };
+  }
+  if (!comparison) {
+    return {
+      title: `${category.h1} – udvalg fra flere butikker | TilbudJagt.dk`,
+      description: `Se udvalgte ${category.h1.toLowerCase()} fra flere butikker. Vi viser varer med et fungerende link, og priserne kan ændre sig.`,
+      h1: category.h1,
+      lead: `Se et udvalg af ${category.h1.toLowerCase()} fra flere butikker. Varerne er sorteret efter den laveste pris, vi har data på, og hvert link går direkte til butikken.`,
+      intro: [
+        `Denne side samler et begrænset udvalg af ${category.h1.toLowerCase()} fra ${stores.join(", ")}. Varerne kommer fra butikkernes egne produktfeeds og er sorteret efter den laveste pris, vi har data på.`,
+        "De samme modeller er ikke nødvendigvis tilgængelige hos flere af butikkerne, så priserne her dækker ikke nødvendigvis den samme vare i flere butikker. Tjek altid modelnummer, pris, lager og levering på butikkens egen produktside, før du køber.",
+      ],
+      stores,
+      mode: "multi",
+      comparison: false,
+      singleStore: false,
     };
   }
   return {
@@ -484,18 +534,27 @@ export function getCategoryPresentation(category: DealCategory): CategoryPresent
     lead: category.lead,
     intro: category.intro,
     stores,
+    mode: "comparison",
+    comparison: true,
     singleStore: false,
   };
 }
 
-// Build-time guard: a page that only shows one store must never promise a
-// comparison across shops or "current prices". The build fails instead.
+// Build-time guard: a page must never promise a comparison unless at least
+// two stores actually offer the same model. "Current prices" is only allowed
+// while the product feed is at most 48 hours old.
+const feedAgeHours = (Date.now() - new Date(productsMeta.updatedAt).getTime()) / 36e5;
 for (const category of DEAL_CATEGORIES) {
   const presentation = getCategoryPresentation(category);
   const copy = `${presentation.title} ${presentation.description} ${presentation.h1} ${presentation.lead} ${presentation.intro.join(" ")}`;
-  if (presentation.singleStore && /sammenlign|aktuelle priser/i.test(copy)) {
+  if (!presentation.comparison && /sammenlign/i.test(copy)) {
     throw new Error(
-      `Category ${category.slug} shows products from one store (${presentation.stores[0]}) but promises a comparison. Fix the copy or the product selection.`,
+      `Category ${category.slug} has no model offered by two stores but promises a comparison. Fix the copy or the product selection.`,
+    );
+  }
+  if (feedAgeHours > 48 && /aktuelle priser/i.test(copy)) {
+    throw new Error(
+      `Category ${category.slug} uses "aktuelle priser" but the product feed is ${Math.round(feedAgeHours)} hours old. Refresh the feed or remove the claim.`,
     );
   }
 }

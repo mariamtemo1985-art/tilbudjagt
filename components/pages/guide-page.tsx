@@ -7,8 +7,8 @@ import {
   getGuideCover,
   getGuideFormatLabel,
   GUIDE_AUTHOR,
-  SOURCES_CHECKED,
 } from "@/lib/guide-presentation";
+import { getGuideSources, GUIDE_SOURCES_CHECKED } from "@/lib/guide-sources";
 import { getStore, getStoreCategoryLabel } from "@/lib/stores";
 import { isIndexableStore } from "@/lib/indexable-stores";
 import { getStoreLogo } from "@/lib/store-logos";
@@ -186,6 +186,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
   const guide = localizeGuide(source, lang);
   const t = COPY[lang];
   const cover = getGuideCover(guide);
+  const guideSources = getGuideSources(guide.slug);
   const home = localePath(lang, "/");
   const guidesPath = localePath(lang, "/guides");
   const homeUrl = localeUrl(lang, "/");
@@ -310,6 +311,26 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
         <figure className="guide-cover">
           <img src={cover.src} alt={cover.alt} width={800} height={450} />
         </figure>
+        <p className="affiliate-note">
+          <strong>{lang === "ar" ? "روابط تسويقية:" : lang === "en" ? "Affiliate links:" : "Reklamelinks:"}</strong>{" "}
+          {lang === "ar"
+            ? "بعض الروابط في هذا الدليل روابط تسويقية. إذا اشتريت عبرها فقد تحصل TilbudJagt على عمولة، وسعرك لا يتغير."
+            : lang === "en"
+              ? "Some links in this guide are affiliate links. If you buy through them, TilbudJagt may receive a commission; your price stays the same."
+              : "Nogle links i denne guide er affiliate-links. Hvis du køber via dem, kan TilbudJagt modtage en provision – din pris ændres ikke."}
+        </p>
+        {guide.sections.length >= 4 && (
+          <nav className="guide-toc" aria-label="Indhold">
+            <strong>Indhold</strong>
+            <ol>
+              {guide.sections.map((section, index) => (
+                <li key={section.heading}>
+                  <a href={`#afsnit-${index + 1}`}>{section.heading}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
         <div className="guide-share">
           <ShareStoreButton
             name={guide.title}
@@ -319,8 +340,8 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
             ariaLabel={`${t.readGuide}: ${guide.title}`}
           />
         </div>
-        {guide.sections.map((section) => (
-          <section key={section.heading}>
+        {guide.sections.map((section, index) => (
+          <section key={section.heading} id={`afsnit-${index + 1}`}>
             <h2>{section.heading}</h2>
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
@@ -384,28 +405,15 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
         <section className="guide-sources">
           <h2>{t.sourcesTitle}</h2>
           <p>{t.sourcesIntro}</p>
-          <p className="guide-sources-checked">{SOURCES_CHECKED[lang]}</p>
+          <p className="guide-sources-checked">Kilder kontrolleret {GUIDE_SOURCES_CHECKED}</p>
           <ul>
-            <li>
-              <a href="https://www.forbrugerombudsmanden.dk/" target="_blank" rel="noopener noreferrer">
-                Forbrugerombudsmanden
-              </a>
-            </li>
-            <li>
-              <a href="https://taenk.dk/" target="_blank" rel="noopener noreferrer">
-                Forbrugerrådet Tænk
-              </a>
-            </li>
-            <li>
-              <a href="https://www.sikkerdigital.dk/" target="_blank" rel="noopener noreferrer">
-                Sikker Digital (Digitaliseringsstyrelsen)
-              </a>
-            </li>
-            <li>
-              <a href="https://www.emaerket.dk/" target="_blank" rel="noopener noreferrer">
-                e-mærket
-              </a>
-            </li>
+            {guideSources.map((source) => (
+              <li key={source.url}>
+                <a href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </section>
         <section className="guide-author">

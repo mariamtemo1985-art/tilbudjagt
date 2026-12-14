@@ -142,7 +142,7 @@ export default async function CategoryPage({ params }: PageProps) {
       </header>
 
       <section className="wrap category-hero">
-        <p className="eyebrow">{presentation.singleStore ? `Produkter fra ${presentation.stores[0]}` : "Priser fra partnerbutikker"}</p>
+        <p className="eyebrow">{presentation.mode === "single" ? `Produkter fra ${presentation.stores[0]}` : presentation.comparison ? "Priser fra partnerbutikker" : "Priser fra flere butikker"}</p>
         <h1>{presentation.h1}</h1>
         <p className="lead">{presentation.lead}</p>
         <p className="notice" role="note">
@@ -166,7 +166,7 @@ export default async function CategoryPage({ params }: PageProps) {
           kommer fra vores godkendte partnerfeeds og er sorteret efter den
           laveste pris, vi har data på. Det er ikke en rangliste over de bedste
           produkter, men et udgangspunkt for at vurdere modeller og
-          størrelser.{presentation.singleStore ? ` Udvalget på denne side kommer fra ${presentation.stores[0]}, så der er ingen prissammenligning på tværs af butikker her.` : " Priserne kan sammenlignes på tværs af de butikker, der leverer data til kategorien."}
+          størrelser.{presentation.mode === "single" ? ` Udvalget på denne side kommer fra ${presentation.stores[0]}, så der er ingen prissammenligning på tværs af butikker her.` : presentation.comparison ? " Priserne kan sammenlignes på tværs af de butikker, der leverer data til kategorien." : " Udvalget kommer fra flere butikker, men de samme modeller er ikke nødvendigvis tilgængelige hos dem alle."}
         </p>
         <p>
           Vi vælger ikke en vare som &quot;bedst&quot; ud fra en betalt placering.
@@ -183,12 +183,14 @@ export default async function CategoryPage({ params }: PageProps) {
         <div className="section-title">
           <div>
             <p className="eyebrow">
-              {presentation.singleStore
+              {presentation.mode === "single"
                 ? `Priser fra ${presentation.stores[0]}`
-                : "Sammenlign priser"}
+                : presentation.comparison
+                  ? "Sammenlign priser"
+                  : "Priser fra flere butikker"}
             </p>
             <h2 id="category-products">
-              {presentation.singleStore ? "Udvalgte produkter" : "Produkter i kategorien"}
+              {presentation.comparison ? "Produkter i kategorien" : "Udvalgte produkter"}
             </h2>
           </div>
           <span className="result-count">
@@ -246,7 +248,7 @@ export default async function CategoryPage({ params }: PageProps) {
           {category.tips
             .filter(
               (tip) =>
-                !presentation.singleStore ||
+                !presentation.comparison ||
                 !/sammenlign/i.test(`${tip.title} ${tip.body}`),
             )
             .map((tip) => (
@@ -262,7 +264,7 @@ export default async function CategoryPage({ params }: PageProps) {
           {category.faq
             .filter(
               (item) =>
-                !presentation.singleStore ||
+                !presentation.comparison ||
                 !/sammenlign/i.test(`${item.question} ${item.answer}`),
             )
             .map((item) => (

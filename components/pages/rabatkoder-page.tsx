@@ -67,7 +67,7 @@ const COPY: Record<Locale, {
     couponGuide: "Sådan bruger du en rabatkode",
     updated: `Opdateret ${COUPONS_CHECKED}`,
     disclosure:
-      "Vi kan modtage provision, når du handler via vores links. Det koster ikke ekstra for dig.",
+      "Reklamelinks: Vi kan modtage provision, når du handler via vores links. Det koster ikke ekstra for dig.",
     couponsTitle: "Rabatkoder",
     validUntil: "Gyldig til",
     useCode: (store) => `Brug koden hos ${store}`,
@@ -96,7 +96,7 @@ const COPY: Record<Locale, {
     couponGuide: "How to use a coupon code",
     updated: `Updated ${COUPONS_CHECKED}`,
     disclosure:
-      "We may receive a commission when you shop through our links. It costs you nothing extra.",
+      "Affiliate links: We may receive a commission when you shop through our links. It costs you nothing extra.",
     couponsTitle: "Coupon codes",
     validUntil: "Valid until",
     useCode: (store) => `Use the code at ${store}`,
@@ -125,7 +125,7 @@ const COPY: Record<Locale, {
     couponGuide: "كيف تستخدم كود الخصم",
     updated: `آخر تحديث ${COUPONS_CHECKED}`,
     disclosure:
-      "قد نحصل على عمولة عندما تتسوق عبر روابطنا. لا يكلفك ذلك أي مبلغ إضافي.",
+      "روابط تسويق بالعمولة: قد نحصل على عمولة عندما تتسوق عبر روابطنا. لا يكلفك ذلك أي مبلغ إضافي.",
     couponsTitle: "أكواد الخصم",
     validUntil: "صالح حتى",
     useCode: (store) => `استخدم الكود لدى ${store}`,
@@ -191,8 +191,9 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
         <span className="eyebrow muted"><TicketPercent size={14} /> {t.eyebrow}</span>
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
+        <p className="affiliate-note">{t.disclosure}</p>
         <p className="deals-updated">
-          <RefreshCw size={13} /> {t.updated} · <span>{t.disclosure}</span>
+          <RefreshCw size={13} /> {t.updated}
         </p>
         <a className="text-link" href={localePath(lang, "/guides/saadan-bruger-du-en-rabatkode")}>
           {t.couponGuide} <ArrowRight size={15} />

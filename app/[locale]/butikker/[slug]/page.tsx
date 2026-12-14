@@ -5,14 +5,12 @@ import StoreSeoContent from "@/components/store-seo-content";
 import { STORES, getStore } from "@/lib/stores";
 import { getStoreSeoContentAr } from "@/lib/store-seo-content-ar";
 import { getStoreSeoContentEn } from "@/lib/store-seo-content-en";
-import { hasSubstantialStoreSeo } from "@/lib/store-seo-content";
 import {
   LOCALIZED_LOCALES,
   isLocalizedLocale,
   localeUrl,
   type Locale,
 } from "@/lib/i18n";
-import { isIndexableStore } from "@/lib/indexable-stores";
 
 export const dynamicParams = false;
 
@@ -40,23 +38,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = seo?.title ?? storeTitle(store.name, locale);
   const description = seo?.description ?? store.description[locale];
   const url = localeUrl(locale, `/butikker/${store.slug}`);
-  const indexable =
-    isIndexableStore(store.slug) && hasSubstantialStoreSeo(seo);
-  const hasEnglishContent = hasSubstantialStoreSeo(
-    getStoreSeoContentEn(store.slug),
-  );
-  const hasArabicContent = hasSubstantialStoreSeo(
-    getStoreSeoContentAr(store.slug),
-  );
   const languages: Record<string, string> = {
     "da-DK": localeUrl("da", `/butikker/${store.slug}`),
     "x-default": localeUrl("da", `/butikker/${store.slug}`),
-    ...(hasEnglishContent
-      ? { en: localeUrl("en", `/butikker/${store.slug}`) }
-      : {}),
-    ...(hasArabicContent
-      ? { ar: localeUrl("ar", `/butikker/${store.slug}`) }
-      : {}),
   };
   return {
     title: seo ? { absolute: seo.title } : title,
@@ -65,9 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: url,
       languages,
     },
-    robots: indexable
-      ? { index: true, follow: true }
-      : { index: false, follow: true },
+    robots: { index: false, follow: true },
     openGraph: {
       type: "website",
       locale: locale === "ar" ? "ar_AR" : "en_US",

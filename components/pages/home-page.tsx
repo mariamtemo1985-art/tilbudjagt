@@ -474,6 +474,7 @@ export default function HomePage({
             {t.weeklyAll} <ArrowRight size={14} />
           </a>
         </div>
+        <p className="affiliate-note">{t.partnerDisclosure}</p>
         <div className="home-weekly-grid">
           {weeklyDeals.map((deal) => {
             const title =

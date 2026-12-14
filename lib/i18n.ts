@@ -47,19 +47,20 @@ export function localeUrl(locale: Locale, path: string): string {
  * x-default points to the Danish original, which is the primary market.
  */
 export function languageAlternates(path: string): Record<string, string> {
+  // Danish-only phase: the English and Arabic copies are incomplete and
+  // noindexed, so they must not receive hreflang links from Danish pages.
   return {
     "da-DK": localeUrl("da", path),
-    en: localeUrl("en", path),
-    ar: localeUrl("ar", path),
     "x-default": localeUrl("da", path),
   };
 }
 
 /** hreflang map for content that only exists in Danish and Arabic. */
 export function danishArabicAlternates(path: string): Record<string, string> {
+  // Kept as a separate helper for call sites, but Arabic is noindexed until
+  // the translation is complete, so only Danish is advertised.
   return {
     "da-DK": localeUrl("da", path),
-    ar: localeUrl("ar", path),
     "x-default": localeUrl("da", path),
   };
 }
