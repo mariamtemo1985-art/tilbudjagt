@@ -295,6 +295,28 @@ else:
     if absent:
         failures.append("declared stores missing from /butikker: " + ", ".join(absent))
 
+    # Page-level hidden-store check: every store label rendered on the
+    # homepage, offer pages or coupon page must belong to a declared store.
+    declared_names = {STORE_NAMES[slug] for slug in declared if slug in STORE_NAMES}
+    for path in ["/", "/tilbud", "/tilbud/mobiltelefoner", "/ugens-tilbud", "/rabatkoder"]:
+        pst, _, page_html, _ = fetch(path)
+        if pst != 200:
+            failures.append(f"hidden-store check {path}: HTTP {pst}")
+            continue
+        labels = [
+            re.sub(r"\s+", " ", html_mod.unescape(label)).strip()
+            for label in re.findall(
+                r'class="(?:deal-store|home-weekly-store|product-store)"[^>]*>(.*?)<',
+                page_html,
+            )
+        ]
+        hidden_labels = [label for label in labels if label and label not in declared_names]
+        if hidden_labels:
+            failures.append(
+                f"{path}: store labels missing from /butikker: "
+                + ", ".join(sorted(set(hidden_labels)))
+            )
+
     cards = len(re.findall(r'class="store-card[ "]', butikker_html))
     info_links = butikker_html.count('class="store-card-info"')
     if cards != len(declared):
