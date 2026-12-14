@@ -3,6 +3,11 @@ import CookieSettingsLink from "@/components/cookie-settings-link";
 import { ArrowRight, BookOpen, Tag } from "lucide-react";
 import { getPublishedGuides } from "@/lib/guides";
 import { localizeGuide } from "@/lib/guides-i18n";
+import {
+  getGuideCover,
+  getGuideFormatLabel,
+  GUIDE_AUTHOR,
+} from "@/lib/guide-presentation";
 import SiteNav from "@/components/site-nav";
 import { languageAlternates, localePath, type Locale } from "@/lib/i18n";
 
@@ -145,19 +150,33 @@ export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
             0,
           );
           const minutes = Math.max(1, Math.round(words / 200));
+          const cover = getGuideCover(guide);
           return (
             <article className="guide-card" id={guide.slug} key={guide.slug}>
-              <span className="eyebrow">{guide.kicker}</span>
-              <h2>
-                <a href={guideHref(lang, guide.slug)}>{guide.title}</a>
-              </h2>
-              <p className="guide-lead">{guide.lead}</p>
-              <p className="guide-card-meta">
-                {guide.updated} · {t.readingTime(minutes)}
-              </p>
-              <a className="text-link" href={guideHref(lang, guide.slug)}>
-                {t.readGuide} <ArrowRight size={15} />
+              <a
+                className="guide-card-cover"
+                href={guideHref(lang, guide.slug)}
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <img src={cover.src} alt="" width={800} height={450} loading="lazy" />
               </a>
+              <div className="guide-card-body">
+                <span className="guide-card-badges">
+                  <span className="eyebrow">{guide.kicker}</span>
+                  <span className="guide-format">{getGuideFormatLabel(guide, lang)}</span>
+                </span>
+                <h2>
+                  <a href={guideHref(lang, guide.slug)}>{guide.title}</a>
+                </h2>
+                <p className="guide-lead">{guide.lead}</p>
+                <p className="guide-card-meta">
+                  {GUIDE_AUTHOR.byline[lang]} · {guide.updated} · {t.readingTime(minutes)}
+                </p>
+                <a className="text-link" href={guideHref(lang, guide.slug)}>
+                  {t.readGuide} <ArrowRight size={15} />
+                </a>
+              </div>
             </article>
           );
         })}

@@ -81,7 +81,6 @@ const siteJsonLd = {
         "@type": "SearchAction",
         target: {
           "@type": "EntryPoint",
-          urlTemplate: `${SITE}/produkter?q={search_term_string}`,
         },
         "query-input": "required name=search_term_string",
       },

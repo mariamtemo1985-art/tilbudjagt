@@ -6,6 +6,7 @@ import CookieSettingsLink from "@/components/cookie-settings-link";
 import SiteNav from "@/components/site-nav";
 import {
   DEAL_CATEGORIES,
+  getCategoryPresentation,
   getCategoryProducts,
   getCategoryTotal,
   getDealCategory,
@@ -25,23 +26,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const category = getDealCategory(slug);
   if (!category) return { title: "Kategori ikke fundet" };
+  const presentation = getCategoryPresentation(category);
   const url = `${SITE_URL}/tilbud/${category.slug}`;
   return {
-    title: { absolute: category.title },
-    description: category.description,
+    title: { absolute: presentation.title },
+    description: presentation.lead,
     alternates: { canonical: url },
     openGraph: {
       type: "website",
       locale: "da_DK",
-      title: category.title,
-      description: category.description,
+      title: presentation.title,
+      description: presentation.description,
       url,
       images: [
         {
           url: "/og-image.png",
           width: 1200,
           height: 630,
-          alt: `${category.h1} på TilbudJagt.dk`,
+          alt: `${presentation.h1} på TilbudJagt.dk`,
         },
       ],
     },
@@ -55,6 +57,7 @@ export default async function CategoryPage({ params }: PageProps) {
 
   const products = getCategoryProducts(category, 12);
   const total = getCategoryTotal(category);
+  const presentation = getCategoryPresentation(category);
   const url = `${SITE_URL}/tilbud/${category.slug}`;
 
   const jsonLd = {
@@ -62,8 +65,8 @@ export default async function CategoryPage({ params }: PageProps) {
     "@graph": [
       {
         "@type": "CollectionPage",
-        name: category.title,
-        description: category.description,
+        name: presentation.title,
+        description: presentation.description,
         url,
         inLanguage: "da-DK",
         isPartOf: { "@type": "WebSite", name: "TilbudJagt.dk", url: SITE_URL },
@@ -126,8 +129,7 @@ export default async function CategoryPage({ params }: PageProps) {
             <small>.dk</small>
           </span>
         </a>
-        <SiteNav ariaLabel={category.h1}>
-          <a href="/produkter">Produkter</a>
+        <SiteNav ariaLabel={presentation.h1}>
           <a href="/butikker">Butikker</a>
           <a href="/guides">Guides</a>
           <a href="/about.html">Om os</a>
@@ -140,9 +142,9 @@ export default async function CategoryPage({ params }: PageProps) {
       </header>
 
       <section className="wrap category-hero">
-        <p className="eyebrow">Priser fra partnerbutikker</p>
-        <h1>{category.h1}</h1>
-        <p className="lead">{category.lead}</p>
+        <p className="eyebrow">{presentation.singleStore ? `Produkter fra ${presentation.stores[0]}` : "Priser fra partnerbutikker"}</p>
+        <h1>{presentation.h1}</h1>
+        <p className="lead">{presentation.lead}</p>
         <p className="notice" role="note">
           <strong>Reklame:</strong> Linkene på denne side er affiliate-links. Hvis
           du køber via et link, kan TilbudJagt modtage en provision – prisen for
@@ -151,7 +153,7 @@ export default async function CategoryPage({ params }: PageProps) {
       </section>
 
       <section className="wrap category-intro">
-        {category.intro.map((paragraph) => (
+        {presentation.intro.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </section>
@@ -163,8 +165,8 @@ export default async function CategoryPage({ params }: PageProps) {
           overskuelig og for at undgå et overdrevent antal produktlinks. Varerne
           kommer fra vores godkendte partnerfeeds og er sorteret efter den
           laveste pris, vi har data på. Det er ikke en rangliste over de bedste
-          produkter, men et udgangspunkt for at sammenligne modeller, størrelser
-          og butikker.
+          produkter, men et udgangspunkt for at vurdere modeller og
+          størrelser.{presentation.singleStore ? ` Udvalget på denne side kommer fra ${presentation.stores[0]}, så der er ingen prissammenligning på tværs af butikker her.` : " Priserne kan sammenlignes på tværs af de butikker, der leverer data til kategorien."}
         </p>
         <p>
           Vi vælger ikke en vare som &quot;bedst&quot; ud fra en betalt placering.
@@ -172,16 +174,22 @@ export default async function CategoryPage({ params }: PageProps) {
           godkendt aftale, viser vi det ikke i denne liste. Pris, lager og
           levering kan ændre sig, og derfor skal du altid åbne butikkens egen
           produktside, før du køber. Hvis du savner en bestemt model, kan du
-          bruge søgningen på butikkens side eller se flere kategorier i vores
-          produktoversigt.
+          bruge søgningen på butikkens side eller se flere butikker i vores
+          butiksoversigt.
         </p>
       </section>
 
       <section className="wrap category-products" aria-labelledby="category-products">
         <div className="section-title">
           <div>
-            <p className="eyebrow">Sammenlign priser</p>
-            <h2 id="category-products">Aktuelle produkter</h2>
+            <p className="eyebrow">
+              {presentation.singleStore
+                ? `Priser fra ${presentation.stores[0]}`
+                : "Sammenlign priser"}
+            </p>
+            <h2 id="category-products">
+              {presentation.singleStore ? "Udvalgte produkter" : "Produkter i kategorien"}
+            </h2>
           </div>
           <span className="result-count">
             {total > products.length
@@ -191,7 +199,7 @@ export default async function CategoryPage({ params }: PageProps) {
         </div>
         <p className="result-count">
           Sorteret efter laveste pris blandt de varer, vi har data på. Klik for
-          at se den aktuelle pris hos butikken.
+          at se den nyeste pris hos butikken.
         </p>
         <div className="product-grid">
           {products.map((product) => (
@@ -223,19 +231,25 @@ export default async function CategoryPage({ params }: PageProps) {
         </div>
         {products.length === 0 && (
           <p className="notice">
-            Der er ingen produkter i denne kategori lige nu. Prøv vores samlede
-            produktoversigt.
+            Der er ingen produkter i denne kategori lige nu. Se butiksoversigten
+            for at finde en anden butik.
           </p>
         )}
-        <a className="product-more" href="/produkter">
-          Se alle produkter <ArrowRight size={14} />
+        <a className="product-more" href="/butikker">
+          Se butiksoversigten <ArrowRight size={14} />
         </a>
       </section>
 
       <section className="wrap category-seo">
         <h2>Sådan vælger du</h2>
         <div className="category-tips">
-          {category.tips.map((tip) => (
+          {category.tips
+            .filter(
+              (tip) =>
+                !presentation.singleStore ||
+                !/sammenlign/i.test(`${tip.title} ${tip.body}`),
+            )
+            .map((tip) => (
             <div className="category-tip" key={tip.title}>
               <h3>{tip.title}</h3>
               <p>{tip.body}</p>
@@ -245,7 +259,13 @@ export default async function CategoryPage({ params }: PageProps) {
 
         <h2>Ofte stillede spørgsmål</h2>
         <div className="faq-list">
-          {category.faq.map((item) => (
+          {category.faq
+            .filter(
+              (item) =>
+                !presentation.singleStore ||
+                !/sammenlign/i.test(`${item.question} ${item.answer}`),
+            )
+            .map((item) => (
             <details key={item.question}>
               <summary>{item.question}</summary>
               <p>{item.answer}</p>
@@ -279,7 +299,7 @@ export default async function CategoryPage({ params }: PageProps) {
             </span>
           </a>
           <p className="footer-links">
-            <a href="/produkter">Produkter</a> · <a href="/butikker">Butikker</a> ·{" "}
+            <a href="/butikker">Butikker</a> ·{" "}
             <a href="/guides">Guides</a> · <a href="/annoncering">Annoncering</a> ·{" "}
             <a href="/about.html">Om os</a> · <a href="/contact.html">Kontakt</a> ·{" "}
             <a href="/privacy.html">Privatliv</a> · <a href="/vilkaar.html">Vilkår</a> ·{" "}

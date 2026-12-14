@@ -66,12 +66,14 @@ const copy = {
     ],
     methodLink: "Læs vores redaktionelle principper",
     homeStoresTitle: "Udvalgte butikker",
-    homeStoresText: "Et lille udvalg af butikker med butiksinfo og købsguide. Se hele oversigten for alle butikker og kategorier.",
+    homeStoresText: "Et lille udvalg af butikker med butiksinfo og købsguide. \"Partner\" betyder, at vi har en aftale og kan få provision; \"Direkte link\" betyder, at vi ikke har en aftale, og linket går direkte til butikken.",
     homeStoresAll: "Se alle butikker",
+    partnerBadge: "Partner",
+    directBadge: "Direkte link",
     weeklyEyebrow: "UGENS TILBUD",
     weeklyTitle: "Fire udvalgte tilbud lige nu",
     weeklyText: "Et lille, håndplukket udvalg fra partnerbutikkernes egne prisfeeds. Vi vælger få varer ad gangen og skriver, hvad du skal kontrollere, før du køber.",
-    weeklyAll: "Se ugens ti tilbud",
+    weeklyAll: "Se ugens tilbud",
     weeklyVisit: "Se hos",
     weeklyNote: "Priserne kommer fra butikkernes feeds og kan ændre sig. Tjek altid den endelige pris og lagerstatus hos butikken. Links kan give os provision.",
     editorialEyebrow: "OM REDAKTIONEN",
@@ -132,12 +134,14 @@ const copy = {
     ],
     methodLink: "Read our editorial principles",
     homeStoresTitle: "Selected stores",
-    homeStoresText: "A small selection of stores with store information and a buying guide. See the full directory for every store and category.",
+    homeStoresText: "A small selection of stores with store information and a buying guide. \"Partner\" means we have an agreement and may earn a commission; \"Direct link\" means we have no agreement and the link goes straight to the store.",
     homeStoresAll: "See all stores",
+    partnerBadge: "Partner",
+    directBadge: "Direct link",
     weeklyEyebrow: "THIS WEEK'S DEALS",
     weeklyTitle: "Four selected deals right now",
     weeklyText: "A small, hand-picked selection from the partner stores' own price feeds. We choose a few items at a time and explain what to check before you buy.",
-    weeklyAll: "See this week's ten deals",
+    weeklyAll: "See the weekly deals",
     weeklyVisit: "See at",
     weeklyNote: "Prices come from the stores' feeds and can change. Always check the final price and stock with the store. Links may earn us a commission.",
     editorialEyebrow: "ABOUT THE EDITORIAL TEAM",
@@ -198,12 +202,14 @@ const copy = {
     ],
     methodLink: "اقرأ مبادئنا التحريرية",
     homeStoresTitle: "متاجر مختارة",
-    homeStoresText: "مجموعة صغيرة من المتاجر مع معلومات ودليل شراء. شاهد الدليل الكامل لكل المتاجر والتصنيفات.",
+    homeStoresText: "مجموعة صغيرة من المتاجر مع معلومات ودليل شراء. \"شريك\" تعني أن لدينا اتفاقية وقد نحصل على عمولة، و\"رابط مباشر\" تعني أننا لا نملك اتفاقية وأن الرابط يذهب مباشرة إلى المتجر.",
     homeStoresAll: "شاهد كل المتاجر",
+    partnerBadge: "شريك",
+    directBadge: "رابط مباشر",
     weeklyEyebrow: "عروض الأسبوع",
     weeklyTitle: "أربعة عروض مختارة الآن",
     weeklyText: "مجموعة صغيرة منتقاة من مصادر أسعار المتاجر الشريكة نفسها. نختار بضعة منتجات فقط ونشرح ما يجب التحقق منه قبل الشراء.",
-    weeklyAll: "شاهد عروض الأسبوع العشرة",
+    weeklyAll: "شاهد عروض الأسبوع",
     weeklyVisit: "شاهده عند",
     weeklyNote: "الأسعار تأتي من مصادر المتاجر وقد تتغير. تحقق دائمًا من السعر النهائي والتوفر عند المتجر. قد نحصل على عمولة من الروابط.",
     editorialEyebrow: "عن فريق التحرير",
@@ -438,6 +444,15 @@ export default function HomePage({
                 <StoreLogo slug={store.slug} name={store.name} large />
                 <strong>{store.name}</strong>
                 <small>{getStoreCategoryLabel(store, lang)}</small>
+                <span
+                  className={
+                    store.status === "partner"
+                      ? "status-badge partner"
+                      : "status-badge directory"
+                  }
+                >
+                  {store.status === "partner" ? t.partnerBadge : t.directBadge}
+                </span>
               </a>
             ))}
           </div>

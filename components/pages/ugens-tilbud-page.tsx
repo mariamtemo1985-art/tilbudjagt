@@ -268,7 +268,7 @@ export default function UgensTilbudPage() {
           Du kan gemme siden som bogmærke og vende tilbage senere på ugen. Vi
           opdaterer listen med nye tilbud, når butikkernes data ændrer sig. Har
           du et bestemt produkt i tankerne, kan du også søge i vores{" "}
-          <a href="/produkter">produktoversigt</a> eller gå direkte til{" "}
+          <a href="/butikker">butiksoversigt</a> eller gå direkte til{" "}
           <a href="/butikker">butiksoversigten</a> for at se flere butikker og
           deres aktuelle tilbud.
         </p>

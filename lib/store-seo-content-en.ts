@@ -680,8 +680,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
       { label: "Proshop", href: "/en/butikker/proshop" },
       { label: "Elgiganten", href: "/en/butikker/elgiganten" },
       { label: "All stores", href: "/en/butikker" },
-      { label: "Products", href: "/en/produkter" },
-    ],
+      ],
   },
 };
 

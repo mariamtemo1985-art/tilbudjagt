@@ -356,8 +356,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
       { label: "بروشوب", href: "/ar/butikker/proshop" },
       { label: "إلجيغانتِن", href: "/ar/butikker/elgiganten" },
       { label: "كل المتاجر", href: "/ar/butikker" },
-      { label: "المنتجات", href: "/ar/produkter" },
-    ],
+      ],
   },
 };
 

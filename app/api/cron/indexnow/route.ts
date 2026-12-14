@@ -73,12 +73,12 @@ async function sitemapUrls(): Promise<string[]> {
   const urls = [
     `${SITE}/`,
     `${SITE}/butikker`,
-    `${SITE}/produkter`,
+
     `${SITE}/guides`,
     `${SITE}/ugens-tilbud`,
     `${SITE}/rabatkoder`,
     `${SITE}/tilbud`,
-    `${SITE}/partnere`,
+
     `${SITE}/annoncering`,
     `${SITE}/about.html`,
     `${SITE}/saadan-vaelger-vi-tilbud.html`,

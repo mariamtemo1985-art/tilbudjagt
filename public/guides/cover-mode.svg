@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="MODE">
+  <rect width="800" height="450" fill="#176b45"/>
+  <circle cx="700" cy="80" r="140" fill="#0e4c32" opacity="0.35"/>
+  <circle cx="90" cy="400" r="120" fill="#0e4c32" opacity="0.25"/>
+  <rect x="0" y="0" width="800" height="450" fill="none"/>
+  
+      <path d="M520 170 L555 140 L585 170 L615 140 L650 170 L630 220 L625 330 L515 330 L510 220 Z" fill="#d8f36a" stroke="#0e4c32" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M555 140 q30 40 60 0" fill="none" stroke="#0e4c32" stroke-width="8"/>
+    
+  <text x="48" y="392" font-family="Arial, sans-serif" font-size="26" font-weight="bold" letter-spacing="4" fill="#f3f6f2">MODE</text>
+  <text x="48" y="424" font-family="Arial, sans-serif" font-size="16" fill="#d8f36a">TilbudJagt.dk · redaktionel guide</text>
+</svg>

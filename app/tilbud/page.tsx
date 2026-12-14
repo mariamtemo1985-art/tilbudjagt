@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { ArrowRight, Tag } from "lucide-react";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import SiteNav from "@/components/site-nav";
-import { DEAL_CATEGORIES, getCategoryTotal } from "@/lib/deal-categories";
+import { DEAL_CATEGORIES, getCategoryPresentation, getCategoryTotal } from "@/lib/deal-categories";
 import { SITE_URL } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: { absolute: "Tilbud efter kategori – elektronik og hverdag | TilbudJagt.dk" },
   description:
-    "Find aktuelle produkter og priser efter kategori: mobiltelefoner, printertilbehør, luftrensere, høretelefoner og spil fra godkendte partnere.",
+    "Find produkter og priser efter kategori: mobiltelefoner, printertilbehør, luftrensere, høretelefoner og spil fra butikker med fungerende links.",
   alternates: { canonical: `${SITE_URL}/tilbud` },
 };
 
@@ -26,7 +26,6 @@ export default function DealCategoriesPage() {
           </span>
         </a>
         <SiteNav ariaLabel="Tilbud efter kategori">
-          <a href="/produkter">Produkter</a>
           <a href="/butikker">Butikker</a>
           <a href="/guides">Guides</a>
           <a href="/about.html">Om os</a>
@@ -39,7 +38,7 @@ export default function DealCategoriesPage() {
       </header>
 
       <section className="wrap category-hero">
-        <p className="eyebrow">Sammenlign efter behov</p>
+        <p className="eyebrow">Overblik efter behov</p>
         <h1>Tilbud efter kategori</h1>
         <p className="lead">
           Find produkter og priser samlet efter kategori. Vi viser kun varer fra
@@ -50,11 +49,12 @@ export default function DealCategoriesPage() {
       <section className="wrap category-grid" aria-label="Kategorier">
         {DEAL_CATEGORIES.map((category) => {
           const total = getCategoryTotal(category);
+          const presentation = getCategoryPresentation(category);
           return (
             <a className="category-card" href={`/tilbud/${category.slug}`} key={category.slug}>
               <span className="eyebrow">{total} varer</span>
-              <h2>{category.h1}</h2>
-              <p>{category.lead}</p>
+              <h2>{presentation.h1}</h2>
+              <p>{presentation.lead}</p>
               <span className="category-card-link">
                 Se kategorien <ArrowRight size={14} />
               </span>
@@ -67,14 +67,10 @@ export default function DealCategoriesPage() {
         <h2>Sådan bruger du kategorisiderne</h2>
         <p>
           Kategorisiderne er lavet til dig, der allerede ved, hvilken type produkt
-          du leder efter. Hvis du vil søge bredere, kan du bruge den samlede
-          produktoversigt eller gå til butiksoversigten og sammenligne hele
-          butikker.
+          du leder efter. Hvis du vil søge bredere, kan du gå til
+          butiksoversigten og se, hvilke butikker vi har et fungerende link til.
         </p>
         <div className="related-links">
-          <a href="/produkter">
-            Alle produkter <ArrowRight size={13} />
-          </a>
           <a href="/butikker">
             Alle butikker <ArrowRight size={13} />
           </a>
@@ -151,7 +147,7 @@ export default function DealCategoriesPage() {
             </span>
           </a>
           <p className="footer-links">
-            <a href="/produkter">Produkter</a> · <a href="/butikker">Butikker</a> ·{" "}
+            <a href="/butikker">Butikker</a> ·{" "}
             <a href="/guides">Guides</a> · <a href="/annoncering">Annoncering</a> ·{" "}
             <a href="/about.html">Om os</a> · <a href="/contact.html">Kontakt</a> ·{" "}
             <a href="/privacy.html">Privatliv</a> · <a href="/cookies.html">Cookies</a> ·{" "}

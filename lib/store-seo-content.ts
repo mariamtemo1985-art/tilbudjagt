@@ -634,7 +634,6 @@ const CONTENT: Record<string, StoreSeoContent> = {
       { label: "Spil og gaming", href: "/tilbud/spil-og-gaming" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "Elgiganten", href: "/butikker/elgiganten" },
-      { label: "Alle produkter", href: "/produkter" },
       { label: "Alle butikker", href: "/butikker" },
     ],
   },

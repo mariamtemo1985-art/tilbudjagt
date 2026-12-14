@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Pre-publish gate for TilbudJagt.
+
+Checks a running build (default http://localhost:3300) before anything is
+pushed live. The gate fails on broken internal links, pages that are not 200,
+missing or multiple H1s, duplicate titles/descriptions, missing canonicals,
+noindex pages inside the sitemap, broken local images and ad scripts that
+must not load before consent.
+
+Usage: python3 scripts/preflight.py [base_url]
+Exit code 0 = safe to publish, 1 = stop and fix.
+"""
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlparse
+
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3300").rstrip("/")
+ORIGIN = "https://www.tilbudjagt.dk"
+UA = {"User-Agent": "TilbudJagt-Preflight/1.0"}
+
+CORE_PATHS = [
+    "/", "/butikker", "/tilbud", "/tilbud/mobiltelefoner", "/tilbud/printere-og-blaek",
+    "/tilbud/luftrensere", "/tilbud/hoereboen", "/tilbud/spil-og-gaming", "/guides",
+    "/guides/gennemskue-et-godt-tilbud", "/guides/elektroniktilbud-tjekliste",
+    "/guides/sammenlign-dagligvarepriser", "/rabatkoder", "/ugens-tilbud", "/vip", "/annoncering",
+]
+REDIRECTS = ["/produkter", "/partnere", "/en/produkter", "/en/partnere", "/ar/produkter", "/ar/partnere"]
+
+failures = []
+warnings = []
+pages = {}
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.h1 = 0
+        self.title = ""
+        self.description = ""
+        self.canonical = ""
+        self.robots = ""
+        self.hrefs = []
+        self.imgs = []
+        self._in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "h1":
+            self.h1 += 1
+        elif tag == "title":
+            self._in_title = True
+        elif tag == "meta" and a.get("name") == "description":
+            self.description = a.get("content", "")
+        elif tag == "meta" and a.get("name") == "robots":
+            self.robots = a.get("content", "")
+        elif tag == "link" and a.get("rel") == "canonical":
+            self.canonical = a.get("href", "")
+        elif tag == "a" and a.get("href"):
+            self.hrefs.append(a["href"])
+        elif tag == "img" and a.get("src"):
+            self.imgs.append(a["src"])
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+
+
+def fetch(path, method="GET"):
+    req = urllib.request.Request(BASE + path, headers=UA, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as res:
+            return res.status, res.geturl(), res.read().decode("utf-8", "replace"), dict(res.headers)
+    except urllib.error.HTTPError as e:
+        return e.code, e.geturl() if hasattr(e, "geturl") else BASE + path, "", dict(e.headers or {})
+
+
+def fetch_no_redirect(path):
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            return None
+    opener = urllib.request.build_opener(NoRedirect)
+    req = urllib.request.Request(BASE + path, headers=UA)
+    try:
+        with opener.open(req, timeout=30) as res:
+            return res.status, dict(res.headers)
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers or {})
+
+
+def parse(html):
+    p = Page()
+    p.feed(html)
+    return p
+
+
+# 1. Removed pages must redirect permanently to /butikker.
+for path in REDIRECTS:
+    status, headers = fetch_no_redirect(path)
+    location = next((v for k, v in headers.items() if k.lower() == "location"), "")
+    ok = status in (301, 308) and "/butikker" in location
+    if not ok:
+        failures.append(f"redirect {path}: HTTP {status} -> {location} (expected 301/308 to /butikker)")
+
+# 2. Sitemap URLs: status, one H1, canonical, no noindex.
+status, _, sitemap_xml, _ = fetch("/sitemap.xml")
+if status != 200:
+    failures.append(f"sitemap: HTTP {status}")
+sitemap_paths = []
+for loc in re.findall(r"<loc>\s*([^<]+?)\s*</loc>", sitemap_xml):
+    u = urlparse(loc)
+    sitemap_paths.append(u.path or "/")
+sitemap_paths = list(dict.fromkeys(sitemap_paths))
+if not (40 <= len(sitemap_paths) <= 60):
+    warnings.append(f"sitemap has {len(sitemap_paths)} URLs (expected 40-60 after removals)")
+
+to_check = list(dict.fromkeys(CORE_PATHS + sitemap_paths))
+for path in to_check:
+    st, final, html, _ = fetch(path)
+    p = parse(html)
+    pages[path] = {"status": st, "title": p.title.strip(), "description": p.description.strip(),
+                   "canonical": p.canonical, "h1": p.h1, "hrefs": p.hrefs, "imgs": p.imgs}
+    if st != 200:
+        failures.append(f"page {path}: HTTP {st}")
+        continue
+    if p.h1 != 1:
+        failures.append(f"page {path}: {p.h1} H1 elements (expected 1)")
+    if not p.canonical:
+        failures.append(f"page {path}: missing canonical")
+    if "noindex" in p.robots.lower():
+        failures.append(f"page {path}: noindex but present in sitemap/core list")
+    if "adsbygoogle.js" in html:
+        failures.append(f"page {path}: AdSense script loaded before approval")
+    # Price freshness: a category page may only use "aktuel" language when
+    # its product data is at most 48 hours old. Older data must be presented
+    # as a dated snapshot (the single-store template does this).
+    if path.startswith("/tilbud/"):
+        import datetime
+        m = re.search(r"Priserne blev sidst hentet (\d{1,2})\. (\w+) (\d{4})", html)
+        months = {name: i for i, name in enumerate(
+            ["januar", "februar", "marts", "april", "maj", "juni", "juli",
+             "august", "september", "oktober", "november", "december"], 1)}
+        if m:
+            day, month, year = int(m.group(1)), months.get(m.group(2).lower(), 0), int(m.group(3))
+            try:
+                fetched = datetime.date(year, month, day)
+                age_hours = (datetime.date.today() - fetched).days * 24
+                text = re.sub(r"<[^>]+>", " ", html)
+                if age_hours > 48 and re.search(r"\baktuel(le)?\b", text, re.I):
+                    failures.append(
+                        f"page {path}: prices are {age_hours}h old but the copy says 'aktuel'. "
+                        "Remove the claim or refresh the product feed."
+                    )
+            except ValueError:
+                pass
+
+# 3. Unique titles and descriptions across sitemap pages.
+seen_t, seen_d = {}, {}
+for path, data in pages.items():
+    if data["status"] != 200:
+        continue
+    if data["title"]:
+        seen_t.setdefault(data["title"], []).append(path)
+    if data["description"]:
+        seen_d.setdefault(data["description"], []).append(path)
+for title, paths in seen_t.items():
+    if len(paths) > 1:
+        failures.append(f"duplicate title on {paths}: {title[:80]}")
+for desc, paths in seen_d.items():
+    if len(paths) > 1:
+        failures.append(f"duplicate description on {paths}: {desc[:80]}")
+
+# 4. Internal links: every local href must answer 200 or redirect to 200.
+checked = {}
+broken = []
+for path, data in pages.items():
+    if data["status"] != 200:
+        continue
+    for href in data["hrefs"]:
+        if href.startswith(("mailto:", "tel:", "javascript:", "#")):
+            continue
+        target = urljoin(ORIGIN + path, href)
+        parsed = urlparse(target)
+        if parsed.netloc not in ("www.tilbudjagt.dk", "tilbudjagt.dk"):
+            continue
+        local = parsed.path or "/"
+        if local.startswith("/_next/") or local.endswith((".xml", ".txt")):
+            continue
+        if local not in checked:
+            st, final, _, _ = fetch(local)
+            checked[local] = st
+        if checked[local] >= 400:
+            broken.append(f"{local} (from {path}, HTTP {checked[local]})")
+for item in sorted(set(broken)):
+    failures.append(f"broken internal link {item}")
+
+# 5. Local images must exist.
+img_checked = {}
+for path, data in pages.items():
+    for src in data["imgs"]:
+        if src.startswith(("http://", "https://", "data:")):
+            continue
+        if src not in img_checked:
+            st, _, _, _ = fetch(src)
+            img_checked[src] = st
+        if img_checked[src] >= 400:
+            failures.append(f"broken image {src} on {path} (HTTP {img_checked[src]})")
+
+report = {
+    "base": BASE,
+    "sitemap_urls": len(sitemap_paths),
+    "pages_checked": len(pages),
+    "internal_links_checked": len(checked),
+    "images_checked": len(img_checked),
+    "failures": failures,
+    "warnings": warnings,
+}
+print(json.dumps(report, ensure_ascii=False, indent=2))
+sys.exit(1 if failures else 0)

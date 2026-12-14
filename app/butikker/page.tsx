@@ -74,9 +74,6 @@ export default function StoresPage() {
         indexableSlugs={Array.from(INDEXABLE_STORE_SLUGS)}
       />
       <div className="wrap partner-table-link">
-        <a className="text-link" href="/partnere">
-          Se partnerstatus og linkdetaljer for alle butikker
-        </a>
       </div>
       <footer className="footer">
         <div className="wrap footer-inner">

@@ -20,6 +20,14 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      // 2026-12-14: the feed catalogue and the old partner list are retired;
+      // they contradicted the simplified, reviewed store overview.
+      { source: "/produkter", destination: "/butikker", permanent: true },
+      { source: "/en/produkter", destination: "/en/butikker", permanent: true },
+      { source: "/ar/produkter", destination: "/ar/butikker", permanent: true },
+      { source: "/partnere", destination: "/butikker", permanent: true },
+      { source: "/en/partnere", destination: "/en/butikker", permanent: true },
+      { source: "/ar/partnere", destination: "/ar/butikker", permanent: true },
       // 2026-12-14: thin doorway guides were merged into the remaining
       // editorial guides; old URLs redirect instead of returning 404.
       { source: "/guides/tilbudsaviser-uden-overforbrug", destination: "/guides", permanent: true },

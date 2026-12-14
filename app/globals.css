@@ -971,3 +971,20 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
   .guide-sources,.guide-author{background:#17211b;border-color:var(--line)}
   .guide-sources p,.guide-author p,.guide-sources li{color:var(--muted)}
 }
+
+/* Guide presentation: original covers, named author, format badges */
+.guide-card{padding:0;overflow:hidden}
+.guide-card-cover{display:block;background:var(--green2);aspect-ratio:16/9}
+.guide-card-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.guide-card-body{padding:20px 22px}
+.guide-card-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.guide-format{display:inline-block;font:800 10px Manrope;letter-spacing:.7px;text-transform:uppercase;color:var(--green2);background:var(--lime);border-radius:999px;padding:4px 9px;vertical-align:middle;margin-inline-start:6px}
+.guide-cover{margin:0 0 26px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--green2)}
+.guide-cover img{display:block;width:100%;height:auto}
+.guide-sources-checked{font-weight:800;color:var(--green2)}
+@media (min-width:760px){
+  .guides-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-color-scheme: dark){
+  .guide-sources-checked{color:var(--lime)}
+}

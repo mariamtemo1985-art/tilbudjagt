@@ -35,7 +35,7 @@ export default function AdvertisePage() {
           </span>
         </a>
         <SiteNav ariaLabel="Hovedmenu">
-          <a href="/produkter">Produkter</a>
+          <a href="/butikker">Butikker</a>
           <a href="/#butikker">Butikker</a>
           <a href="/guides">Guides</a>
           <a href="/annoncering" aria-current="page">Annoncering</a>

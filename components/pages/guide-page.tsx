@@ -3,6 +3,12 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, Tag } from "lucide-react";
 import { getGuide, getPublishedGuides } from "@/lib/guides";
 import { localizeGuide } from "@/lib/guides-i18n";
+import {
+  getGuideCover,
+  getGuideFormatLabel,
+  GUIDE_AUTHOR,
+  SOURCES_CHECKED,
+} from "@/lib/guide-presentation";
 import { getStore, getStoreCategoryLabel } from "@/lib/stores";
 import { isIndexableStore } from "@/lib/indexable-stores";
 import { getStoreLogo } from "@/lib/store-logos";
@@ -179,6 +185,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
   if (!source) notFound();
   const guide = localizeGuide(source, lang);
   const t = COPY[lang];
+  const cover = getGuideCover(guide);
   const home = localePath(lang, "/");
   const guidesPath = localePath(lang, "/guides");
   const homeUrl = localeUrl(lang, "/");
@@ -216,10 +223,16 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
         inLanguage: lang === "ar" ? "ar" : "da-DK",
         image: "https://www.tilbudjagt.dk/og-image.png",
         author: {
-          "@type": "Organization",
-          "@id": "https://www.tilbudjagt.dk/#organization",
-          name: "TilbudJagt.dk",
-          url: "https://www.tilbudjagt.dk/",
+          "@type": "Person",
+          name: GUIDE_AUTHOR.name,
+          jobTitle: "Redaktør",
+          url: "https://www.tilbudjagt.dk/redaktion",
+          worksFor: {
+            "@type": "Organization",
+            "@id": "https://www.tilbudjagt.dk/#organization",
+            name: "TilbudJagt.dk",
+            url: "https://www.tilbudjagt.dk/",
+          },
         },
         editor: {
           "@type": "Organization",
@@ -288,11 +301,15 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
           <ArrowLeft size={15} /> {t.allGuides}
         </a>
         <span className="eyebrow muted"><BookOpen size={14} /> {guide.kicker}</span>
+        <span className="guide-format">{getGuideFormatLabel(guide, lang)}</span>
         <h1>{guide.title}</h1>
         <p className="guide-article-lead">{guide.lead}</p>
         <p className="guide-updated">
-          <a href="/redaktion">{t.byline}</a> · {t.updated} {guide.updated}
+          <a href={GUIDE_AUTHOR.page}>{GUIDE_AUTHOR.byline[lang]}</a> · {t.updated} {guide.updated}
         </p>
+        <figure className="guide-cover">
+          <img src={cover.src} alt={cover.alt} width={800} height={450} />
+        </figure>
         <div className="guide-share">
           <ShareStoreButton
             name={guide.title}
@@ -367,6 +384,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
         <section className="guide-sources">
           <h2>{t.sourcesTitle}</h2>
           <p>{t.sourcesIntro}</p>
+          <p className="guide-sources-checked">{SOURCES_CHECKED[lang]}</p>
           <ul>
             <li>
               <a href="https://www.forbrugerombudsmanden.dk/" target="_blank" rel="noopener noreferrer">
@@ -425,14 +443,33 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
           <div className="guides-list">
             {related.map((item) => (
               <article className="guide-card" key={item.slug}>
-                <span className="eyebrow">{item.kicker}</span>
-                <h2>
-                  <a href={guideHref(lang, item.slug)}>{item.title}</a>
-                </h2>
-                <p className="guide-lead">{item.lead}</p>
-                <a className="text-link" href={guideHref(lang, item.slug)}>
-                  {t.readGuide} <ArrowRight size={15} />
+                <a
+                  className="guide-card-cover"
+                  href={guideHref(lang, item.slug)}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                >
+                  <img
+                    src={getGuideCover(item).src}
+                    alt=""
+                    width={800}
+                    height={450}
+                    loading="lazy"
+                  />
                 </a>
+                <div className="guide-card-body">
+                  <span className="guide-card-badges">
+                    <span className="eyebrow">{item.kicker}</span>
+                    <span className="guide-format">{getGuideFormatLabel(item, lang)}</span>
+                  </span>
+                  <h2>
+                    <a href={guideHref(lang, item.slug)}>{item.title}</a>
+                  </h2>
+                  <p className="guide-lead">{item.lead}</p>
+                  <a className="text-link" href={guideHref(lang, item.slug)}>
+                    {t.readGuide} <ArrowRight size={15} />
+                  </a>
+                </div>
               </article>
             ))}
           </div>

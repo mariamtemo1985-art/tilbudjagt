@@ -16,6 +16,7 @@ const BASE = 'https://www.tilbudjagt.dk';
 const UA = 'TilbudJagt-Monitor/2.0 (+https://www.tilbudjagt.dk/)';
 const ADS_LINE = 'google.com, pub-6832134002041834, DIRECT, f08c47fec0942fa0';
 const failures = [];
+const warnings = [];
 const rows = [];
 
 const add = (name, ok, detail) => {
@@ -23,15 +24,29 @@ const add = (name, ok, detail) => {
   if (!ok) failures.push(`${name}: ${detail}`);
 };
 
+/**
+ * A warning is something a human should look at, but it does not fail the run.
+ * Use it for values that are unusual rather than wrong (e.g. a smaller sitemap
+ * after pages were intentionally removed).
+ */
+const warn = (name, detail) => {
+  rows.push(`| ⚠️ | ${name} | ${String(detail).replace(/\|/g, '\\|').slice(0, 240)} |`);
+  warnings.push(`${name}: ${detail}`);
+};
+
+const info = (name, detail) => {
+  rows.push(`| ℹ️ | ${name} | ${String(detail).replace(/\|/g, '\\|').slice(0, 240)} |`);
+};
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function get(url, { timeout = 20000, retries = 2 } = {}) {
+async function get(url, { timeout = 20000, retries = 2, redirect = 'follow' } = {}) {
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     const started = Date.now();
     try {
       const res = await fetch(url, {
-        redirect: 'follow',
+        redirect,
         signal: AbortSignal.timeout(timeout),
         headers: { 'user-agent': UA, accept: 'text/html,application/xml,text/plain,*/*' },
       });
@@ -103,13 +118,39 @@ const doh = async (name, type) => {
 };
 
 async function checkCorePages() {
-  const paths = ['/', '/butikker', '/guides', '/produkter', '/rabatkoder', '/privacy.html', '/cookies.html', '/contact.html', '/about.html', '/saadan-vaelger-vi-tilbud.html', '/annoncering'];
+  const paths = ['/', '/butikker', '/guides', '/rabatkoder', '/privacy.html', '/cookies.html', '/contact.html', '/about.html', '/saadan-vaelger-vi-tilbud.html', '/annoncering'];
   for (const path of paths) {
     try {
       const result = await page(`${BASE}${path}`);
       add(`Page ${path}`, result.status === 200, `HTTP ${result.status}, ${result.ms} ms`);
     } catch (error) {
       add(`Page ${path}`, false, error.message || String(error));
+    }
+  }
+
+  // Pages that were removed on purpose must redirect (301/308) to a live page.
+  // Without this check a silent 404 or a page coming back would go unnoticed.
+  const redirects = [
+    ['/produkter', '/butikker'],
+    ['/partnere', '/butikker'],
+  ];
+  for (const [from, to] of redirects) {
+    try {
+      const res = await fetch(`${BASE}${from}`, {
+        redirect: 'manual',
+        signal: AbortSignal.timeout(15000),
+        headers: { 'user-agent': UA },
+      });
+      const location = res.headers.get('location') || '';
+      const permanent = res.status === 301 || res.status === 308;
+      const correctTarget = location.startsWith(to) || location === to;
+      add(
+        `Redirect ${from}`,
+        permanent && correctTarget,
+        `HTTP ${res.status} → ${location || 'no location'}; expected ${to}. Action: keep the permanent redirect in next.config.ts.`,
+      );
+    } catch (error) {
+      add(`Redirect ${from}`, false, `${error.message || String(error)}. Action: verify next.config.ts redirects.`);
     }
   }
 }
@@ -245,17 +286,39 @@ async function checkPolicyFiles() {
 }
 
 async function checkSitemap() {
+  // The URL count is not a pass/fail threshold by itself. Pages can be removed
+  // on purpose (catalog, partner list), so the count is compared with a
+  // configurable minimum and reported as information. Real errors are broken
+  // URLs, noindex pages, missing canonicals and pages that promise offers they
+  // do not show.
+  const expectedMin = Number.parseInt(process.env.EXPECTED_SITEMAP_MIN || '40', 10);
+  const requiredPaths = ['/', '/butikker', '/rabatkoder', '/guides'];
+  const forbiddenPaths = ['/produkter', '/partnere'];
+  const pathOf = (url) => {
+    const pathname = new URL(url).pathname.replace(/\/+$/, '');
+    return pathname || '/';
+  };
   let urls = [];
   try {
     const { res, text } = await get(`${BASE}/sitemap.xml`);
     add('Sitemap status', res.status === 200, `HTTP ${res.status}`);
     urls = [...text.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map((match) => match[1].replace(/&amp;/g, '&').trim());
     const unique = new Set(urls);
-    add('Sitemap URL count', urls.length >= 100, `${urls.length} URLs`);
+    info('Sitemap URL count', `${urls.length} URLs (expected minimum ${expectedMin}; a lower count is only a warning, not an error)`);
+    if (urls.length < expectedMin) {
+      warn(
+        'Sitemap URL count below expected minimum',
+        `${urls.length} actual vs ${expectedMin} expected. Action: check app/sitemap.ts and recent deletions; set EXPECTED_SITEMAP_MIN if pages were removed on purpose.`,
+      );
+    }
+    const missing = requiredPaths.filter((path) => !urls.some((url) => pathOf(url) === path));
+    add('Sitemap required pages', missing.length === 0, missing.length ? `Missing: ${missing.join(', ')}. Action: add them to app/sitemap.ts.` : `${requiredPaths.length}/${requiredPaths.length} present`);
+    const forbidden = urls.filter((url) => forbiddenPaths.includes(pathOf(url)));
+    add('Sitemap removed pages absent', forbidden.length === 0, forbidden.length ? `Present: ${forbidden.join(', ')}. Action: remove them from app/sitemap.ts.` : 'none of /produkter, /partnere');
     add('Sitemap no duplicates', unique.size === urls.length, `${unique.size} unique`);
     add('Sitemap same origin', urls.every((url) => url.startsWith(`${BASE}/`) || url === BASE), 'www + https');
   } catch (error) {
-    add('Sitemap', false, error.message || String(error));
+    add('Sitemap', false, `${error.message || String(error)}. Action: check https://www.tilbudjagt.dk/sitemap.xml.`);
     return;
   }
 
@@ -291,12 +354,13 @@ async function checkSitemap() {
   const empty = results.filter((item) => item.empty);
   const minWords = Math.min(...results.filter((item) => !item.error && item.status === 200).map((item) => item.words));
 
-  add('Sitemap HTTP 200', badStatus.length === 0, `${urls.length - badStatus.length}/${urls.length}`);
-  add('Sitemap thin pages', thin.length === 0, `${thin.length} below 300 words; min ${Number.isFinite(minWords) ? minWords : 'n/a'}`);
-  add('Sitemap noindex', noindex.length === 0, `${noindex.length} noindex`);
-  add('Sitemap canonical present', missingCanonical.length === 0, `${missingCanonical.length} missing`);
-  add('Sitemap canonical match', badCanonical.length === 0, `${badCanonical.length} mismatched`);
-  add('Sitemap empty-offer message', empty.length === 0, `${empty.length} found`);
+  const firstUrl = (list) => (list[0] ? ` First: ${list[0].url}` : '');
+  add('Sitemap HTTP 200', badStatus.length === 0, `${urls.length - badStatus.length}/${urls.length} live.${firstUrl(badStatus)} Action: fix or remove the URL from app/sitemap.ts.`);
+  add('Sitemap thin pages', thin.length === 0, `${thin.length} below 300 words; min ${Number.isFinite(minWords) ? minWords : 'n/a'}.${firstUrl(thin)} Action: add content or noindex the page.`);
+  add('Sitemap noindex', noindex.length === 0, `${noindex.length} noindex.${firstUrl(noindex)} Action: remove noindex or drop the URL from the sitemap.`);
+  add('Sitemap canonical present', missingCanonical.length === 0, `${missingCanonical.length} missing.${firstUrl(missingCanonical)} Action: add a canonical tag.`);
+  add('Sitemap canonical match', badCanonical.length === 0, `${badCanonical.length} mismatched.${firstUrl(badCanonical)} Action: point the canonical at the sitemap URL.`);
+  add('Sitemap empty-offer message', empty.length === 0, `${empty.length} found.${firstUrl(empty)} Action: remove the "Ingen verificerede tilbud endnu" message or the page.`);
 
   for (const [label, list] of [
     ['HTTP', badStatus],
@@ -325,6 +389,9 @@ async function checkSitemap() {
   const report = `## Security, SEO and AdSense readiness report\n\nRun: ${started.toISOString()}\n\n| Status | Check | Detail |\n|---|---|---|\n${rows.join('\n')}\n`;
   fs.writeFileSync('report.md', report);
   console.log(report);
+  if (warnings.length) {
+    console.error(`WARNINGS (${warnings.length}): ${warnings.join(' | ')}`);
+  }
   if (failures.length) {
     console.error(`FAILURES (${failures.length}): ${failures.join(' | ')}`);
     process.exit(1);

@@ -135,7 +135,7 @@ export async function GET(request: Request) {
       txtRecords("resend._domainkey.send.tilbudjagt.dk"),
     ]);
 
-  const pages = await Promise.all(["/", "/butikker", "/produkter", "/guides", "/robots.txt", "/sitemap.xml", "/ads.txt", "/app-ads.txt"].map(pageCheck));
+  const pages = await Promise.all(["/", "/butikker", "/guides", "/robots.txt", "/sitemap.xml", "/ads.txt", "/app-ads.txt"].map(pageCheck));
 
   const adminStarted = Date.now();
   let adminStatus = 0;

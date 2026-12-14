@@ -18,11 +18,11 @@ export const DEAL_CATEGORIES: DealCategory[] = [
   {
     slug: "mobiltelefoner",
     h1: "Mobiltelefoner",
-    title: "Mobiltelefoner – sammenlign priser | TilbudJagt.dk",
+    title: "Mobiltelefoner – se udvalget | TilbudJagt.dk",
     description:
       "Sammenlign mobiltelefoner fra godkendte partnerbutikker. Se priser på Samsung, OnePlus, realme og andre modeller hos TilbudJagt.dk.",
     lead:
-      "Sammenlign priser på mobiltelefoner fra godkendte partnerbutikker. Vi viser kun varer, hvor vi har en aftale og et fungerende link til butikken.",
+      "Se et begrænset udvalg af mobiltelefoner med pris og direkte link til butikken. Vi viser kun varer, hvor vi har et fungerende link.",
     intro: [
       "Mobiltelefoner udvikler sig hurtigt, og priserne kan variere meget mellem butikker, modeller og lagerstatus. På denne side samler vi de mobiltelefoner, som vi har produktdata på fra vores godkendte partnere, så du kan sammenligne udgangspunktet uden at åbne flere butikker på én gang.",
       "I det aktuelle datasæt findes blandt andet modeller fra Samsung, OnePlus og realme. Udvalget afhænger af butikkernes lager og opdateres sammen med vores produktfeed. Prisen, farven og lagerstatus skal altid bekræftes på butikkens egen produktside, før du køber.",
@@ -89,17 +89,17 @@ export const DEAL_CATEGORIES: DealCategory[] = [
       { label: "Spil og gaming", href: "/tilbud/spil-og-gaming" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "POWER", href: "/butikker/power" },
-      { label: "Alle produkter", href: "/produkter" },
+      { label: "Butiksoversigt", href: "/butikker" },
     ],
   },
   {
     slug: "printere-og-blaek",
     h1: "Blæk, toner og printertilbehør",
-    title: "Blæk, toner og printertilbehør – priser | TilbudJagt.dk",
+    title: "Blæk, toner og printertilbehør | TilbudJagt.dk",
     description:
       "Find blækpatroner, toner, etiketter og printertilbehør fra godkendte partnerbutikker. Sammenlign priser hos TilbudJagt.dk.",
     lead:
-      "Find blækpatroner, toner, etiketter og printertilbehør fra godkendte partnerbutikker. Se aktuelle priser og sammenlign, før du bestiller.",
+      "Find blækpatroner, toner, etiketter og printertilbehør fra butikker, hvor vi har et fungerende link. Se priser og vurder, hvad der passer til din printer.",
     intro: [
       "Printertilbehør er ofte dyrt i forhold til selve printeren, og det kan være svært at gennemskue, om en kompatibel patron passer til din model. På denne side samler vi blæk, toner, etiketter og andet printertilbehør fra vores godkendte partnere, så du kan se priserne samlet.",
       "Vores nuværende feed indeholder især printertilbehør fra Din printer, men udvalget kan ændre sig. Vi viser ikke en patron som et godt tilbud, medmindre den kommer fra et godkendt feed; du skal stadig kontrollere modelnummer og sideantal på butikkens produktside.",
@@ -166,17 +166,17 @@ export const DEAL_CATEGORIES: DealCategory[] = [
       { label: "Luftrensere", href: "/tilbud/luftrensere" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "Gucca.dk", href: "/butikker/gucca" },
-      { label: "Alle produkter", href: "/produkter" },
+      { label: "Butiksoversigt", href: "/butikker" },
     ],
   },
   {
     slug: "luftrensere",
     h1: "Luftrensere og HEPA-filtre",
-    title: "Luftrensere og HEPA-filtre – priser | TilbudJagt.dk",
+    title: "Luftrensere og HEPA-filtre | TilbudJagt.dk",
     description:
       "Sammenlign luftrensere og HEPA-filtre fra godkendte partnerbutikker. Se aktuelle priser og find den rette løsning til hjemmet hos TilbudJagt.dk.",
     lead:
-      "Sammenlign luftrensere og HEPA-filtre fra godkendte partnerbutikker. Se aktuelle priser og vurder, hvilken løsning der passer til dit hjem.",
+      "Se luftrensere og HEPA-filtre fra butikker, hvor vi har et fungerende link. Vurder pris, filtertype og rumstørrelse, før du vælger.",
     intro: [
       "En luftrenser kan være relevant, hvis du vil reducere støv, pollen eller andre partikler indendørs. Men pris, filtertype, støjniveau og rumstørrelse betyder mere end et flot design, og derfor bør du sammenligne flere modeller.",
       "På denne side samler vi luftrensere og filtre fra vores godkendte partnere. Udvalget er begrænset til de butikker, vi har en aftale med, og priserne skal altid bekræftes på butikkens produktside.",
@@ -243,7 +243,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
       { label: "Dyson", href: "/butikker/dyson" },
       { label: "Proshop", href: "/butikker/proshop" },
-      { label: "Alle produkter", href: "/produkter" },
+      { label: "Butiksoversigt", href: "/butikker" },
     ],
   },
   {
@@ -326,7 +326,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
       { label: "Spil og gaming", href: "/tilbud/spil-og-gaming" },
       { label: "Elgiganten", href: "/butikker/elgiganten" },
       { label: "Proshop", href: "/butikker/proshop" },
-      { label: "Alle produkter", href: "/produkter" },
+      { label: "Butiksoversigt", href: "/butikker" },
     ],
   },
   {
@@ -403,7 +403,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
       { label: "Proshop", href: "/butikker/proshop" },
       { label: "Gucca.dk", href: "/butikker/gucca" },
-      { label: "Alle produkter", href: "/produkter" },
+      { label: "Butiksoversigt", href: "/butikker" },
     ],
   },
 ];
@@ -439,4 +439,63 @@ export function getCategoryProducts(category: DealCategory, limit = 24): Product
   return matchingProducts(category)
     .sort((a, b) => a.price - b.price)
     .slice(0, limit);
+}
+
+/**
+ * The stores that actually supply the products shown in a category.
+ * Used to keep the copy honest: a category with products from one store is
+ * not a price comparison across shops.
+ */
+export function getCategoryStores(category: DealCategory): string[] {
+  return [...new Set(matchingProducts(category).map((product) => product.store))].sort();
+}
+
+export type CategoryPresentation = {
+  title: string;
+  description: string;
+  h1: string;
+  lead: string;
+  intro: string[];
+  stores: string[];
+  singleStore: boolean;
+};
+
+export function getCategoryPresentation(category: DealCategory): CategoryPresentation {
+  const stores = getCategoryStores(category);
+  if (stores.length === 1) {
+    const store = stores[0];
+    return {
+      title: `${category.h1} fra ${store} | TilbudJagt.dk`,
+      description: `Se udvalgte ${category.h1.toLowerCase()} fra ${store} med pris og direkte link til butikken. Udvalget er begrænset til varer med et fungerende link, og priserne kan ændre sig.`,
+      h1: `${category.h1} fra ${store}`,
+      lead: `Se udvalgte ${category.h1.toLowerCase()} fra ${store} med pris og direkte link til butikken. Udvalget er begrænset til varer, hvor vi har et fungerende link, og priserne kan ændre sig.`,
+      intro: [
+        `Denne side samler et begrænset udvalg af ${category.h1.toLowerCase()} fra ${store}. Varerne er sorteret efter den laveste pris, vi har data på, og kommer fra butikkens eget produktfeed.`,
+        `Prisen på denne side bygger kun på data fra ${store}, ikke på andre butikker. Tjek altid den endelige pris, lagerstatus og levering på butikkens egen produktside, før du køber.`,
+      ],
+      stores,
+      singleStore: true,
+    };
+  }
+  return {
+    title: category.title,
+    description: category.description,
+    h1: category.h1,
+    lead: category.lead,
+    intro: category.intro,
+    stores,
+    singleStore: false,
+  };
+}
+
+// Build-time guard: a page that only shows one store must never promise a
+// comparison across shops or "current prices". The build fails instead.
+for (const category of DEAL_CATEGORIES) {
+  const presentation = getCategoryPresentation(category);
+  const copy = `${presentation.title} ${presentation.description} ${presentation.h1} ${presentation.lead} ${presentation.intro.join(" ")}`;
+  if (presentation.singleStore && /sammenlign|aktuelle priser/i.test(copy)) {
+    throw new Error(
+      `Category ${category.slug} shows products from one store (${presentation.stores[0]}) but promises a comparison. Fix the copy or the product selection.`,
+    );
+  }
 }
