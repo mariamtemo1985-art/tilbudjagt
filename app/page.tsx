@@ -1,11 +1,9 @@
 import HomePage from "@/components/pages/home-page";
-import { DEAL_CATEGORIES, getCategoryTotal } from "@/lib/deal-categories";
+
+// Refresh the curated weekly deals at most hourly so campaign offers with an
+// endsAt date disappear on their own without a new deploy.
+export const revalidate = 3600;
 
 export default function Page() {
-  const categoryLinks = DEAL_CATEGORIES.map((category) => ({
-    slug: category.slug,
-    h1: category.h1,
-    count: getCategoryTotal(category),
-  }));
-  return <HomePage categoryLinks={categoryLinks} />;
+  return <HomePage />;
 }

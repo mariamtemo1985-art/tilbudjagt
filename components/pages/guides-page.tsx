@@ -28,6 +28,7 @@ const COPY: Record<Locale, {
   title: string;
   intro: string;
   readGuide: string;
+  readingTime: (minutes: number) => string;
   methodology: string;
   ctaTitle: string;
   ctaText: string;
@@ -44,8 +45,9 @@ const COPY: Record<Locale, {
     eyebrow: "GUIDES",
     title: "Bliv klogere på tilbud",
     intro:
-      "Vi viser først priser, når de kommer fra butikken selv. Indtil da kan du bruge vores guides til at vurdere, om et tilbud er værd at tage.",
+      "Priser og tilbud opdateres fra butikkernes egne feeds, når vi har en godkendt aftale. Vores guides hjælper dig med at vurdere dem, før du køber.",
     readGuide: "Læs guiden",
+    readingTime: (minutes) => `${minutes} min. læsning`,
     methodology: "Sådan tjekker vi tilbud og butikker",
     ctaTitle: "Find butikkerne bag tilbuddene",
     ctaText: "Søg på navn eller kategori og se, hvilke butikker der er godkendte partnere.",
@@ -62,8 +64,9 @@ const COPY: Record<Locale, {
     eyebrow: "GUIDES",
     title: "Make better sense of deals",
     intro:
-      "We only show prices when they come from the store itself. Until then, use our guides to judge whether an offer is worth taking.",
+      "Prices and offers are updated from the stores' own feeds when we have an approved agreement. Our guides help you judge them before you buy.",
     readGuide: "Read the guide",
+    readingTime: (minutes) => `${minutes} min read`,
     methodology: "How we check offers and stores",
     ctaTitle: "Find the stores behind the deals",
     ctaText: "Search by name or category and see which stores are approved partners.",
@@ -80,8 +83,9 @@ const COPY: Record<Locale, {
     eyebrow: "أدلة",
     title: "افهم العروض قبل أن تشتري",
     intro:
-      "لا نعرض الأسعار إلا عندما تأتي من المتجر نفسه. حتى ذلك الحين، استخدم أدلتنا لتقييم ما إذا كان العرض يستحق المتابعة.",
+      "تُحدَّث الأسعار والعروض من مصادر المتاجر نفسها عندما تكون لدينا اتفاقية معتمدة. وتساعدك أدلتنا على تقييمها قبل الشراء.",
     readGuide: "اقرأ الدليل",
+    readingTime: (minutes) => `${minutes} دقائق قراءة`,
     methodology: "كيف نتحقق من العروض والمتاجر",
     ctaTitle: "اكتشف المتاجر وراء العروض",
     ctaText: "ابحث بالاسم أو الفئة وتعرّف على المتاجر الشريكة المعتمدة.",
@@ -130,23 +134,33 @@ export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
         <span className="eyebrow muted"><BookOpen size={14} /> {t.eyebrow}</span>
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
-        <a className="text-link" href={guideHref(lang, "saadan-tjekker-vi-tilbud")}>
+        <a className="text-link" href="/redaktion">
           {t.methodology} <ArrowRight size={15} />
         </a>
       </section>
       <section className="wrap guides-list">
-        {guides.map((guide) => (
-          <article className="guide-card" id={guide.slug} key={guide.slug}>
-            <span className="eyebrow">{guide.kicker}</span>
-            <h2>
-              <a href={guideHref(lang, guide.slug)}>{guide.title}</a>
-            </h2>
-            <p className="guide-lead">{guide.lead}</p>
-            <a className="text-link" href={guideHref(lang, guide.slug)}>
-              {t.readGuide} <ArrowRight size={15} />
-            </a>
-          </article>
-        ))}
+        {guides.map((guide) => {
+          const words = guide.sections.reduce(
+            (total, section) => total + section.paragraphs.join(" ").split(/\s+/).length,
+            0,
+          );
+          const minutes = Math.max(1, Math.round(words / 200));
+          return (
+            <article className="guide-card" id={guide.slug} key={guide.slug}>
+              <span className="eyebrow">{guide.kicker}</span>
+              <h2>
+                <a href={guideHref(lang, guide.slug)}>{guide.title}</a>
+              </h2>
+              <p className="guide-lead">{guide.lead}</p>
+              <p className="guide-card-meta">
+                {guide.updated} · {t.readingTime(minutes)}
+              </p>
+              <a className="text-link" href={guideHref(lang, guide.slug)}>
+                {t.readGuide} <ArrowRight size={15} />
+              </a>
+            </article>
+          );
+        })}
       </section>
       <section className="wrap guides-cta">
         <div>

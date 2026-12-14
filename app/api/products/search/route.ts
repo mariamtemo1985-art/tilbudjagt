@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import raw from "@/content/products.json";
-import type { Product } from "@/lib/products";
+import { PRODUCTS, getProductGroup } from "@/lib/products";
 
-const ALL_PRODUCTS = raw as Product[];
+const ALL_PRODUCTS = PRODUCTS;
 
 function text(value: string | null): string {
   return (value ?? "").trim();
@@ -22,7 +21,7 @@ export async function GET(request: NextRequest) {
   const offset = number(params.get("offset"), 0, ALL_PRODUCTS.length);
 
   const filtered = ALL_PRODUCTS.filter((product) => {
-    if (category && product.category !== category) return false;
+    if (category && getProductGroup(product) !== category) return false;
     if (!query) return true;
     return (
       product.name.toLowerCase().includes(query) ||

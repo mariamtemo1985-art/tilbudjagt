@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import { Tag } from "lucide-react";
-import { PRODUCTS, PRODUCT_CATEGORIES, PRODUCTS_UPDATED } from "@/lib/products";
+import { PRODUCTS, PRODUCT_GROUPS, getShowcaseProducts, PRODUCTS_UPDATED } from "@/lib/products";
 import { DEAL_CATEGORIES, getCategoryTotal } from "@/lib/deal-categories";
 import ProductBrowser from "@/app/produkter/product-browser";
 import AdSlot from "@/components/AdSlot";
@@ -9,9 +9,9 @@ import SiteNav from "@/components/site-nav";
 import { languageAlternates, localePath, type Locale } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Produkter og priser – aktuelle varer",
+  title: "Produkter og priser – fra godkendte partnerbutikker",
   description:
-    "Se aktuelle produkter og priser fra godkendte partnerbutikker. Søg efter vare, brand eller kategori og se prisen direkte hos butikken.",
+    "Se et udvalg af produkter fra godkendte partnerbutikker, søg på vare eller brand, og tjek altid den endelige pris direkte hos butikken.",
   alternates: {
     canonical: "https://www.tilbudjagt.dk/produkter",
     languages: languageAlternates("/produkter"),
@@ -180,9 +180,9 @@ export default async function ProductsPage({ searchParams, lang = "da" }: PagePr
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_PRODUCTS} />
       </div>
       <ProductBrowser
-        initialProducts={PRODUCTS.slice(0, 48)}
+        initialProducts={getShowcaseProducts(48)}
         initialTotal={PRODUCTS.length}
-        categories={PRODUCT_CATEGORIES}
+        categories={[...PRODUCT_GROUPS]}
         initialQuery={initialQuery}
         initialLang={lang}
         forcedLang={lang !== "da"}

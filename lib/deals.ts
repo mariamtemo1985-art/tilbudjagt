@@ -12,15 +12,21 @@ export type Deal = {
   image: string;
   url: string;
   campaign?: boolean;
+  /** ISO date (YYYY-MM-DD) after which the deal is hidden automatically. */
+  endsAt?: string;
 };
 
 export const DEALS = rawDeals as Deal[];
+
+const copenhagenToday = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date());
 
 const isValidDeal = (deal: Deal) =>
   Boolean(deal.image && deal.url) &&
   Number.isFinite(deal.price) &&
   Number.isFinite(deal.oldPrice) &&
-  deal.oldPrice > deal.price;
+  deal.oldPrice > deal.price &&
+  (!deal.endsAt || deal.endsAt >= copenhagenToday());
 
 /**
  * Pick one strong current deal per partner store, then fill up with the next

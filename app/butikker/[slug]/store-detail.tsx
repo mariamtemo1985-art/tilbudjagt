@@ -51,7 +51,7 @@ const copy = {
     statusDirect: "Direkte link – ingen partneraftale",
     commissionLabel: "Provision til TilbudJagt",
     commissionValue: (rate: number) =>
-      rate > 0 ? `${rate}% af købet` : "0% – ingen provision",
+      rate > 0 ? `${rate}% af købet` : "Ingen – direkte link",
     commissionUnknown: "Partneraftale – sats ikke verificeret",
     linkTypeLabel: "Linktype",
     linkTypePartner: "Kommercielt partnerlink",
@@ -99,7 +99,7 @@ const copy = {
     statusDirect: "Direct link – no partner agreement",
     commissionLabel: "Commission to TilbudJagt",
     commissionValue: (rate: number) =>
-      rate > 0 ? `${rate}% of the purchase` : "0% – no commission",
+      rate > 0 ? `${rate}% of the purchase` : "None – direct link",
     commissionUnknown: "Partner agreement – rate not verified",
     linkTypeLabel: "Link type",
     linkTypePartner: "Commercial partner link",
@@ -147,7 +147,7 @@ const copy = {
     statusDirect: "رابط مباشر – لا توجد اتفاقية شراكة",
     commissionLabel: "العمولة إلى TilbudJagt",
     commissionValue: (rate: number) =>
-      rate > 0 ? `${rate}% من قيمة الشراء` : "0% – لا توجد عمولة",
+      rate > 0 ? `${rate}% من قيمة الشراء` : "لا توجد – رابط مباشر",
     commissionUnknown: "اتفاقية شراكة – النسبة غير موثقة",
     linkTypeLabel: "نوع الرابط",
     linkTypePartner: "رابط تسويق بالعمولة",

@@ -43,6 +43,10 @@ const COPY: Record<Locale, {
   visitStore: string;
   faqTitle: string;
   methodology: string;
+  sourcesTitle: string;
+  sourcesIntro: string;
+  authorTitle: string;
+  authorText: string;
   byline: string;
   disclaimer: string;
   footer: string;
@@ -65,6 +69,12 @@ const COPY: Record<Locale, {
     visitStore: "Se butik",
     faqTitle: "Ofte stillede spørgsmål",
     methodology: "Sådan tjekker vi tilbud",
+    sourcesTitle: "Kilder og videre læsning",
+    sourcesIntro:
+      "Guiden bygger på generel forbrugerinformation. Brug de officielle kilder nedenfor, når du skal kontrollere regler, rettigheder eller butikkens oplysninger.",
+    authorTitle: "Om redaktionen",
+    authorText:
+      "TilbudJagt-redaktionen skriver om tilbud, priser og forbrugerrettigheder. Ansvarlig udgiver er Mariam Sabri Temo. Vi retter fejl, når vi opdager dem.",
     byline: "Af TilbudJagt redaktionen",
     disclaimer:
       "Guiden er generel forbrugerinformation og ikke personlig rådgivning. Kontroller altid pris, lager og vilkår hos butikken, før du køber.",
@@ -88,6 +98,12 @@ const COPY: Record<Locale, {
     visitStore: "View store",
     faqTitle: "Frequently asked questions",
     methodology: "How we check offers",
+    sourcesTitle: "Sources and further reading",
+    sourcesIntro:
+      "This guide is general consumer information. Use the official sources below to check rules, rights or a store's own information.",
+    authorTitle: "About the editorial team",
+    authorText:
+      "The TilbudJagt editorial team writes about offers, prices and consumer rights. The responsible publisher is Mariam Sabri Temo. We correct mistakes when we find them.",
     byline: "By the TilbudJagt editorial team",
     disclaimer:
       "This guide is general consumer information, not personal advice. Always check price, stock and terms with the store before buying.",
@@ -111,6 +127,12 @@ const COPY: Record<Locale, {
     visitStore: "شاهد المتجر",
     faqTitle: "الأسئلة الشائعة",
     methodology: "كيف نتحقق من العروض",
+    sourcesTitle: "المصادر وقراءات إضافية",
+    sourcesIntro:
+      "هذا الدليل معلومات عامة للمستهلك. استخدم المصادر الرسمية أدناه للتحقق من القواعد أو الحقوق أو معلومات المتجر نفسه.",
+    authorTitle: "عن فريق التحرير",
+    authorText:
+      "يكتب فريق تحرير TilbudJagt عن العروض والأسعار وحقوق المستهلك. الناشر المسؤول هو مريم صبري تيمو. ونصحح الأخطاء عندما نكتشفها.",
     byline: "بقلم فريق تحرير TilbudJagt",
     disclaimer:
       "هذا الدليل معلومات عامة للمستهلك وليس نصيحة شخصية. تحقق دائمًا من السعر والتوفر والشروط عند المتجر قبل الشراء.",
@@ -342,6 +364,39 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
             </div>
           </section>
         )}
+        <section className="guide-sources">
+          <h2>{t.sourcesTitle}</h2>
+          <p>{t.sourcesIntro}</p>
+          <ul>
+            <li>
+              <a href="https://www.forbrugerombudsmanden.dk/" target="_blank" rel="noopener noreferrer">
+                Forbrugerombudsmanden
+              </a>
+            </li>
+            <li>
+              <a href="https://taenk.dk/" target="_blank" rel="noopener noreferrer">
+                Forbrugerrådet Tænk
+              </a>
+            </li>
+            <li>
+              <a href="https://www.sikkerdigital.dk/" target="_blank" rel="noopener noreferrer">
+                Sikker Digital (Digitaliseringsstyrelsen)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.emaerket.dk/" target="_blank" rel="noopener noreferrer">
+                e-mærket
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section className="guide-author">
+          <h2>{t.authorTitle}</h2>
+          <p>{t.authorText}</p>
+          <a className="text-link" href="/redaktion">
+            {t.methodology} <ArrowRight size={15} />
+          </a>
+        </section>
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDES} />
         <p className="guide-disclaimer">{t.disclaimer}</p>
         <div className="guide-article-cta">
@@ -354,7 +409,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
           {guide.slug !== "saadan-tjekker-vi-tilbud" && (
             <a
               className="store-card-info"
-              href={localePath(lang, "/guides/saadan-tjekker-vi-tilbud")}
+              href="/redaktion"
             >
               {t.methodology}
             </a>

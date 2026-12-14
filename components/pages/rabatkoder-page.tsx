@@ -4,7 +4,7 @@ import { ArrowRight, RefreshCw, Tag, TicketPercent } from "lucide-react";
 import SiteNav from "@/components/site-nav";
 import StoreLogo from "@/components/store-logo";
 import CopyCode from "@/components/copy-code";
-import coupons from "@/content/coupons.json";
+import { ACTIVE_COUPONS, COUPONS_CHECKED } from "@/lib/coupons";
 import deals from "@/content/deals.json";
 import { languageAlternates, localePath, type Locale } from "@/lib/i18n";
 
@@ -65,7 +65,7 @@ const COPY: Record<Locale, {
     intro:
       "Her samler vi officielle rabatkoder fra vores partnerbutikker og et udvalg af nedsatte produkter. Priserne kommer direkte fra butikkernes produktfeeds og kan ændre sig, så tjek altid den endelige pris hos butikken.",
     couponGuide: "Sådan bruger du en rabatkode",
-    updated: "Opdateret 25. november 2026",
+    updated: `Opdateret ${COUPONS_CHECKED}`,
     disclosure:
       "Vi kan modtage provision, når du handler via vores links. Det koster ikke ekstra for dig.",
     couponsTitle: "Rabatkoder",
@@ -94,7 +94,7 @@ const COPY: Record<Locale, {
     intro:
       "We collect official coupon codes from our partner stores and a selection of discounted products. Prices come directly from the stores’ product feeds and can change, so always check the final price with the store.",
     couponGuide: "How to use a coupon code",
-    updated: "Updated 25 November 2026",
+    updated: `Updated ${COUPONS_CHECKED}`,
     disclosure:
       "We may receive a commission when you shop through our links. It costs you nothing extra.",
     couponsTitle: "Coupon codes",
@@ -123,7 +123,7 @@ const COPY: Record<Locale, {
     intro:
       "نجمع هنا أكواد خصم رسمية من المتاجر الشريكة ومجموعة مختارة من المنتجات المخفّضة. تأتي الأسعار مباشرة من مصادر المتاجر وقد تتغير، لذا تحقق دائمًا من السعر النهائي عند المتجر.",
     couponGuide: "كيف تستخدم كود الخصم",
-    updated: "آخر تحديث 25 نوفمبر 2026",
+    updated: `آخر تحديث ${COUPONS_CHECKED}`,
     disclosure:
       "قد نحصل على عمولة عندما تتسوق عبر روابطنا. لا يكلفك ذلك أي مبلغ إضافي.",
     couponsTitle: "أكواد الخصم",
@@ -201,7 +201,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
       <section className="wrap deals-section">
         <h2>{t.couponsTitle}</h2>
         <div className="coupon-grid">
-          {coupons.map((coupon) => (
+          {ACTIVE_COUPONS.map((coupon) => (
             <article className="coupon-card" key={coupon.code}>
               <div className="coupon-head">
                 <StoreLogo slug={coupon.slug} name={coupon.store} />

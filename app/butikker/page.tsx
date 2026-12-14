@@ -4,7 +4,6 @@ import { Tag } from "lucide-react";
 import { STORES } from "@/lib/stores";
 import { INDEXABLE_STORE_SLUGS } from "@/lib/indexable-stores";
 import StoreBrowser from "./store-browser";
-import BlackFridayStrip from "@/components/pages/black-friday-strip";
 import AdSlot from "@/components/AdSlot";
 import SponsoredBanner from "@/components/SponsoredBanner";
 import SiteNav from "@/components/site-nav";
@@ -66,9 +65,12 @@ export default function StoresPage() {
       <div className="wrap">
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_STORES} />
       </div>
-      <BlackFridayStrip lang="da" />
+      <p className="wrap stores-scope-note">
+        Vi viser de butikker, vi selv har gennemgået og skrevet en butiksside om.
+        Flere kommer til, når vi har kontrolleret deres vilkår, retur og kontaktoplysninger.
+      </p>
       <StoreBrowser
-        stores={STORES}
+        stores={indexableStores}
         indexableSlugs={Array.from(INDEXABLE_STORE_SLUGS)}
       />
       <div className="wrap partner-table-link">

@@ -14,15 +14,11 @@ import {
 export const revalidate = 3600;
 
 const FALLBACK_DATE = new Date("2026-11-19T00:00:00+01:00");
+// Real change date for the homepage, directory, coupon page and guide index.
+const HOME_UPDATE = new Date("2026-12-14T08:00:00+01:00");
 const LEGAL_DATE = new Date("2026-12-13T00:00:00+01:00");
 const CONTENT_DATE = new Date("2026-12-13T00:00:00+01:00");
-const UPDATED_GUIDES = new Set([
-  "black-friday-tjekliste",
-  "foetex-tilbudsavis",
-  "rema-1000-tilbudsavis",
-  "spot-falske-anmeldelser",
-  "tilbudsaviser-uden-overforbrug",
-]);
+const UPDATED_GUIDES = new Set<string>([]);
 
 function safeDate(value?: string): Date {
   if (!value) return FALLBACK_DATE;
@@ -58,13 +54,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const productDate = safeDate(productsMeta.updatedAt);
   const guides = getPublishedGuides();
   const basePages = [
-    ...translatedPages("/", FALLBACK_DATE, "daily", 1, languageAlternates("/")),
-    ...translatedPages("/butikker", FALLBACK_DATE, "weekly", 0.9, languageAlternates("/butikker")),
-    ...translatedPages("/produkter", productDate, "daily", 0.9, languageAlternates("/produkter")),
-    ...translatedPages("/rabatkoder", FALLBACK_DATE, "daily", 0.9, languageAlternates("/rabatkoder")),
+    ...translatedPages("/", HOME_UPDATE, "daily", 1, languageAlternates("/")),
+    ...translatedPages("/butikker", HOME_UPDATE, "weekly", 0.9, languageAlternates("/butikker")),
+    ...translatedPages("/rabatkoder", HOME_UPDATE, "daily", 0.9, languageAlternates("/rabatkoder")),
     ...translatedPages(
       "/guides",
-      FALLBACK_DATE,
+      HOME_UPDATE,
       "weekly",
       0.8,
       danishArabicAlternates("/guides"),

@@ -103,7 +103,8 @@
     "image": "/deals/topsko-18.webp",
     "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=108195&partnerid=58143&htmlurl=https://www.topsko.dk/vare/savanna-street-sneaker/39",
     "titleAr": "أحذية رياضية بنقشة الفهد - Tempo TL13 - مقاس 39",
-    "titleEn": "Leopard-print sneakers - Tempo TL13 - 39"
+    "titleEn": "Leopard-print sneakers - Tempo TL13 - 39",
+    "endsAt": "2026-12-20"
   },
   {
     "store": "Topsko.dk",
@@ -115,7 +116,8 @@
     "image": "/deals/topsko-19.webp",
     "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=108195&partnerid=58143&htmlurl=https://www.topsko.dk/vare/dame-sneakers-hvid-med-gul-hæl/37",
     "titleAr": "أحذية رياضية بيضاء - Tempo B050 - مقاس 37",
-    "titleEn": "White sneakers - Tempo B050 - 37"
+    "titleEn": "White sneakers - Tempo B050 - 37",
+    "endsAt": "2026-12-20"
   },
   {
     "store": "Topsko.dk",
@@ -127,7 +129,8 @@
     "image": "/deals/topsko-20.webp",
     "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=108195&partnerid=58143&htmlurl=https://www.topsko.dk/vare/dame-sneakers-sort/beige/37",
     "titleAr": "أحذية رياضية سوداء - Tempo AB85 - مقاس 37",
-    "titleEn": "Black sneakers - Tempo AB85 - 37"
+    "titleEn": "Black sneakers - Tempo AB85 - 37",
+    "endsAt": "2026-12-20"
   },
   {
     "store": "Topsko.dk",
@@ -139,7 +142,8 @@
     "image": "/deals/topsko-21.webp",
     "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=108195&partnerid=58143&htmlurl=https://www.topsko.dk/vare/dame-sneakers-beige/pink_1/38",
     "titleAr": "أحذية رياضية رمادية - Apex 1234 - مقاس 38",
-    "titleEn": "Grey sneakers - Apex 1234 - 38"
+    "titleEn": "Grey sneakers - Apex 1234 - 38",
+    "endsAt": "2026-12-20"
   },
   {
     "store": "Topsko.dk",
@@ -151,7 +155,8 @@
     "image": "/deals/topsko-22.webp",
     "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=108195&partnerid=58143&htmlurl=https://www.topsko.dk/vare/dame-sneakers-sort-air/39",
     "titleAr": "أحذية رياضية سوداء - Pulse LS21 - مقاس 39",
-    "titleEn": "Black sneakers - Pulse LS21 - 39"
+    "titleEn": "Black sneakers - Pulse LS21 - 39",
+    "endsAt": "2026-12-20"
   },
   {
     "store": "Topsko.dk",
@@ -161,7 +166,8 @@
     "oldPrice": 350.0,
     "discount": 71,
     "image": "/deals/topsko-23.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=108195&partnerid=58143&htmlurl=https://www.topsko.dk/vare/dame-kilehæl-jw106-black/38"
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=108195&partnerid=58143&htmlurl=https://www.topsko.dk/vare/dame-kilehæl-jw106-black/38",
+    "endsAt": "2026-12-20"
   },
   {
     "store": "Kurvemageren.dk",
@@ -422,7 +428,8 @@
     "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=108229&partnerid=58143&htmlurl=https%3A%2F%2Fwww.topsko.dk%2Fkategori%2Ffyld-sko-skabet-3-par-for-399-kr",
     "titleAr": "3 أزواج أحذية بـ396 kr + 30 kr شحن",
     "titleEn": "3 pairs of shoes for 396 kr. + 30 kr. shipping",
-    "campaign": true
+    "campaign": true,
+    "endsAt": "2026-12-20"
   },
   {
     "title": "HappyClean SpinBrush",

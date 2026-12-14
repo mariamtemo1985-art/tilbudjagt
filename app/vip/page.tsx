@@ -74,7 +74,6 @@ export default function VipPage() {
           </span>
         </Link>
         <SiteNav ariaLabel="Hovedmenu">
-          <Link href="/produkter">Produkter</Link>
           <Link href="/butikker">Butikker</Link>
           <Link href="/guides">Guides</Link>
           <Link href="/vip" aria-current="page">Tilbudsbrev</Link>

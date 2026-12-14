@@ -3,17 +3,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import {
-  ArrowRight, Bell, BookOpen, CalendarDays, Check, Heart, ShieldCheck,
+  ArrowRight, Bell, BookOpen, Check, ShieldCheck,
   Menu, Tag, X, Zap,
 } from "lucide-react";
 import { STORES, getStoreCategoryLabel } from "@/lib/stores";
-import { isIndexableStore } from "@/lib/indexable-stores";
-import { sortStoresByCommission } from "@/lib/store-commissions";
-import AdSlot from "@/components/AdSlot";
-import SponsoredBanner from "@/components/SponsoredBanner";
+import { getFeaturedDeals } from "@/lib/deals";
 import StoreLogo from "@/components/store-logo";
-import BlackFridayStrip from "@/components/pages/black-friday-strip";
-import TopskoCampaign from "@/components/pages/topsko-campaign";
 import GuideHighlights from "@/components/pages/guide-highlights";
 
 type Language = "da" | "en" | "ar";
@@ -73,6 +68,12 @@ const copy = {
     homeStoresTitle: "Udvalgte butikker",
     homeStoresText: "Et lille udvalg af butikker med butiksinfo og købsguide. Se hele oversigten for alle butikker og kategorier.",
     homeStoresAll: "Se alle butikker",
+    weeklyEyebrow: "UGENS TILBUD",
+    weeklyTitle: "Fire udvalgte tilbud lige nu",
+    weeklyText: "Et lille, håndplukket udvalg fra partnerbutikkernes egne prisfeeds. Vi vælger få varer ad gangen og skriver, hvad du skal kontrollere, før du køber.",
+    weeklyAll: "Se ugens ti tilbud",
+    weeklyVisit: "Se hos",
+    weeklyNote: "Priserne kommer fra butikkernes feeds og kan ændre sig. Tjek altid den endelige pris og lagerstatus hos butikken. Links kan give os provision.",
     editorialEyebrow: "OM REDAKTIONEN",
     editorialTitle: "Vi forklarer, hvad du skal tjekke – før du køber.",
     editorialText: "TilbudJagt samler ikke bare links. Vi skriver guides om priser, retur, levering og de faldgruber, der gør et tilbud mindre godt, end det ser ud.",
@@ -133,6 +134,12 @@ const copy = {
     homeStoresTitle: "Selected stores",
     homeStoresText: "A small selection of stores with store information and a buying guide. See the full directory for every store and category.",
     homeStoresAll: "See all stores",
+    weeklyEyebrow: "THIS WEEK'S DEALS",
+    weeklyTitle: "Four selected deals right now",
+    weeklyText: "A small, hand-picked selection from the partner stores' own price feeds. We choose a few items at a time and explain what to check before you buy.",
+    weeklyAll: "See this week's ten deals",
+    weeklyVisit: "See at",
+    weeklyNote: "Prices come from the stores' feeds and can change. Always check the final price and stock with the store. Links may earn us a commission.",
     editorialEyebrow: "ABOUT THE EDITORIAL TEAM",
     editorialTitle: "We explain what to check before you buy.",
     editorialText: "TilbudJagt does more than collect links. We write guides about prices, returns, delivery and the pitfalls that can make an offer worse than it looks.",
@@ -193,6 +200,12 @@ const copy = {
     homeStoresTitle: "متاجر مختارة",
     homeStoresText: "مجموعة صغيرة من المتاجر مع معلومات ودليل شراء. شاهد الدليل الكامل لكل المتاجر والتصنيفات.",
     homeStoresAll: "شاهد كل المتاجر",
+    weeklyEyebrow: "عروض الأسبوع",
+    weeklyTitle: "أربعة عروض مختارة الآن",
+    weeklyText: "مجموعة صغيرة منتقاة من مصادر أسعار المتاجر الشريكة نفسها. نختار بضعة منتجات فقط ونشرح ما يجب التحقق منه قبل الشراء.",
+    weeklyAll: "شاهد عروض الأسبوع العشرة",
+    weeklyVisit: "شاهده عند",
+    weeklyNote: "الأسعار تأتي من مصادر المتاجر وقد تتغير. تحقق دائمًا من السعر النهائي والتوفر عند المتجر. قد نحصل على عمولة من الروابط.",
     editorialEyebrow: "عن فريق التحرير",
     editorialTitle: "نشرح ما يجب التحقق منه قبل الشراء.",
     editorialText: "TilbudJagt لا تجمع الروابط فقط. نكتب أدلة عن الأسعار والإرجاع والتوصيل والمزالق التي قد تجعل العرض أسوأ مما يبدو.",
@@ -202,12 +215,6 @@ const copy = {
   },
 } as const;
 
-const bazta = STORES.find((store) => store.slug === "bazta-dk")!;
-const partners = sortStoresByCommission(
-  STORES.filter(
-    (store) => store.status === "partner" && isIndexableStore(store.slug),
-  ),
-);
 const HOME_STORE_SLUGS = [
   "power",
   "elgiganten",
@@ -225,17 +232,16 @@ const HOME_STORE_SLUGS = [
 const homeStores = HOME_STORE_SLUGS.map((slug) =>
   STORES.find((store) => store.slug === slug),
 ).filter((store): store is (typeof STORES)[number] => Boolean(store));
+const weeklyDeals = getFeaturedDeals(4);
 
 type HomePageProps = {
   initialLang?: Language;
   forcedLang?: boolean;
-  categoryLinks?: { slug: string; h1: string; count: number }[];
 };
 
 export default function HomePage({
   initialLang = "da",
   forcedLang = false,
-  categoryLinks = [],
 }: HomePageProps) {
   const [lang, setLang] = useState<Language>(initialLang);
   const [langReady, setLangReady] = useState(forcedLang);
@@ -319,7 +325,6 @@ export default function HomePage({
           <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
         </a>
         <nav className={`nav${menuOpen ? " nav-open" : ""}`}>
-          <a href={localHref("/produkter")} onClick={() => setMenuOpen(false)}>{t.navProducts}</a>
           <a href={localHref("/rabatkoder")} onClick={() => setMenuOpen(false)}>Rabatkoder</a>
           {lang === "da" && (
             <a href="/ugens-tilbud" onClick={() => setMenuOpen(false)}>Ugens tilbud</a>
@@ -330,18 +335,6 @@ export default function HomePage({
           <a href="/contact.html" onClick={() => setMenuOpen(false)}>{t.navContact}</a>
         </nav>
         <div className="header-actions">
-          {!forcedLang && (
-            <select
-              aria-label={t.language}
-              className="language"
-              value={lang}
-              onChange={(event) => setLang(event.target.value as Language)}
-            >
-              <option value="da">DA</option>
-              <option value="en">EN</option>
-              <option value="ar">AR</option>
-            </select>
-          )}
           <a className="vip-btn" href="/vip">
             <Bell size={15} /> Tilbudsbrev
           </a>
@@ -423,24 +416,6 @@ export default function HomePage({
         </a>
       </section>
 
-      {lang === "da" && (
-        <section className="wrap guides-cta" aria-labelledby="weekly-deals-cta">
-          <div>
-            <span className="eyebrow muted">
-              <CalendarDays size={14} /> UGENS TILBUD
-            </span>
-            <h2 id="weekly-deals-cta">Ti udvalgte tilbud til ugen</h2>
-            <p>
-              Se ugens bedste priser fra godkendte partnere – samlet på ét
-              sted og opdateret hver uge.
-            </p>
-          </div>
-          <a className="partner-cta" href="/ugens-tilbud">
-            Se ugens tilbud <ArrowRight size={16} />
-          </a>
-        </section>
-      )}
-
       <div id="butikker">
         <section className="wrap home-stores" aria-labelledby="home-stores-title">
           <div className="section-title">
@@ -469,115 +444,128 @@ export default function HomePage({
         </section>
       </div>
 
-      <TopskoCampaign lang={lang} />
-      <BlackFridayStrip lang={lang} />
-
-      {lang === "da" && categoryLinks.length > 0 && (
-        <section className="wrap category-pills-section" aria-labelledby="home-categories">
-          <div className="section-title">
-            <div>
-              <p className="eyebrow">Sammenlign efter behov</p>
-              <h2 id="home-categories">Populære kategorier</h2>
-            </div>
-            <a className="text-link" href="/tilbud">
-              Se alle kategorier
-            </a>
+      <section
+        className="wrap home-weekly"
+        id="ugens-tilbud"
+        aria-labelledby="home-weekly-title"
+      >
+        <div className="section-title">
+          <div>
+            <p className="eyebrow">{t.weeklyEyebrow}</p>
+            <h2 id="home-weekly-title">{t.weeklyTitle}</h2>
+            <p className="home-weekly-intro">{t.weeklyText}</p>
           </div>
-          <div className="category-pills">
-            {categoryLinks.map((category) => (
-              <a className="category-pill" href={`/tilbud/${category.slug}`} key={category.slug}>
-                <strong>{category.h1}</strong>
-                <span>{category.count} varer</span>
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <SponsoredBanner />
-      <div className="wrap">
-        <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} />
-      </div>
-
-      <section className="wrap partner-section" aria-labelledby="partner-title">
-        <div className="partner-card">
-          <div className="partner-copy">
-            <span className="eyebrow muted">{t.partnerEyebrow}</span>
-            <h2 id="partner-title">{t.partnerTitle}</h2>
-            <p>{t.partnerText}</p>
-            <p className="partner-disclosure">{t.partnerDisclosure}</p>
-          </div>
-          <a
-            className="partner-cta"
-            href={bazta.affiliateUrl}
-            target="_blank"
-            rel="sponsored nofollow noopener noreferrer"
-          >
-            {t.partnerCta} <ArrowRight size={16} />
+          <a className="text-link" href="/ugens-tilbud">
+            {t.weeklyAll} <ArrowRight size={14} />
           </a>
         </div>
-        <div className="partner-strip" aria-label={t.partnerLabel}>
-          {partners.map((store) => (
-            <a
-              className="partner-chip"
-              key={store.slug}
-              href={store.affiliateUrl!}
-              target="_blank"
-              rel="sponsored nofollow noopener noreferrer"
-            >
-              <StoreLogo slug={store.slug} name={store.name} />
-              <span>{store.name}</span>
-            </a>
-          ))}
+        <div className="home-weekly-grid">
+          {weeklyDeals.map((deal) => {
+            const title =
+              lang === "ar"
+                ? deal.titleAr ?? deal.title
+                : lang === "en"
+                  ? deal.titleEn ?? deal.title
+                  : deal.title;
+            const numberFormat = new Intl.NumberFormat(
+              lang === "da" ? "da-DK" : lang === "ar" ? "ar-DK" : "en-DK",
+              { style: "currency", currency: "DKK", maximumFractionDigits: 0 },
+            );
+            return (
+              <article
+                className="home-weekly-card"
+                key={`${deal.storeSlug}-${deal.title}`}
+              >
+                <a
+                  className="home-weekly-image"
+                  href={deal.url}
+                  target="_blank"
+                  rel="sponsored nofollow noopener noreferrer"
+                  aria-label={`${title} – ${deal.store}`}
+                >
+                  <img
+                    src={deal.image}
+                    alt={title}
+                    width={320}
+                    height={320}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="home-weekly-badge" dir="ltr" aria-hidden="true">
+                    -{deal.discount}%
+                  </span>
+                </a>
+                <div className="home-weekly-body">
+                  <span className="home-weekly-store" translate="no">
+                    {deal.store}
+                  </span>
+                  <h3 translate="no">{title}</h3>
+                  <div className="home-weekly-prices">
+                    <strong>{numberFormat.format(deal.price)}</strong>
+                    <s>{numberFormat.format(deal.oldPrice)}</s>
+                  </div>
+                  <a
+                    className="home-weekly-link"
+                    href={deal.url}
+                    target="_blank"
+                    rel="sponsored nofollow noopener noreferrer"
+                  >
+                    {t.weeklyVisit} {deal.store} <ArrowRight size={13} />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
+        <p className="home-weekly-note">{t.weeklyNote}</p>
       </section>
 
-      <section className="wrap feature-row" id="vip">
-        <div className="feature-card">
-          <ShieldCheck />
-          <div>
-            <h3>{t.safe}</h3>
-            <p>{t.footer}</p>
-          </div>
+      <section
+        className="wrap home-newsletter"
+        id="vip"
+        aria-labelledby="home-newsletter-title"
+      >
+        <div className="home-newsletter-copy">
+          <span className="eyebrow">{t.vipEyebrow}</span>
+          <h2 id="home-newsletter-title">{t.vipTitle}</h2>
+          <p>{t.vipText}</p>
+          <ul>
+            {t.vipList.map((item) => (
+              <li key={item}>
+                <Check size={15} /> {item}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="feature-card">
-          <Heart />
-          <div>
-            <h3>{t.vipTitle}</h3>
-            <p>{t.vipText}</p>
-          </div>
-        </div>
-        <div className="feature-card">
-          <Bell />
-          <div>
-            <h3>{t.vipWaitlistTitle}</h3>
-            <p>{t.vipWaitlistText}</p>
-            <form onSubmit={joinVipWaitlist}>
+        <div className="home-newsletter-form">
+          <h3>{t.vipWaitlistTitle}</h3>
+          <p>{t.vipWaitlistText}</p>
+          <form onSubmit={joinVipWaitlist}>
+            <input
+              aria-label={t.emailLabel}
+              type="email"
+              value={newsletterEmail}
+              onChange={(event) => setNewsletterEmail(event.target.value)}
+              placeholder={t.emailPlaceholder}
+              required
+              disabled={newsletterSubmitting}
+            />
+            <label>
               <input
-                aria-label={t.emailLabel}
-                type="email"
-                value={newsletterEmail}
-                onChange={(event) => setNewsletterEmail(event.target.value)}
-                placeholder={t.emailPlaceholder}
+                type="checkbox"
+                checked={newsletterConsent}
+                onChange={(event) => setNewsletterConsent(event.target.checked)}
                 required
                 disabled={newsletterSubmitting}
-              />
-              <label>
-                <input
-                  type="checkbox"
-                  checked={newsletterConsent}
-                  onChange={(event) => setNewsletterConsent(event.target.checked)}
-                  required
-                  disabled={newsletterSubmitting}
-                />{" "}
-                {t.consent}
-              </label>
-              <button type="submit" disabled={newsletterSubmitting}>
-                {newsletterSubmitting ? t.sending : t.submit}
-              </button>
-              <small>{newsletterStatus}</small>
-            </form>
-          </div>
+              />{" "}
+              {t.consent}
+            </label>
+            <button type="submit" disabled={newsletterSubmitting}>
+              {newsletterSubmitting ? t.sending : t.submit}
+            </button>
+            <small>{newsletterStatus}</small>
+          </form>
+          <p className="home-newsletter-note">{t.vipModalNote}</p>
         </div>
       </section>
 
@@ -589,7 +577,7 @@ export default function HomePage({
           </a>
           <p>{t.footer}</p>
           <nav aria-label={t.footerAria}>
-            <a href={localHref("/produkter")}>{t.footerProducts}</a> · <a href={localHref("/#butikker")}>{t.footerStores}</a> · <a href={localHref("/guides")}>{t.footerGuides}</a> · <a href="/about.html">{t.footerAbout}</a> · <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> · <a href="/redaktion">Redaktion</a> ·{" "}
+            <a href={localHref("/#butikker")}>{t.footerStores}</a> · <a href={localHref("/guides")}>{t.footerGuides}</a> · <a href="/about.html">{t.footerAbout}</a> · <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> · <a href="/redaktion">Redaktion</a> ·{" "}
             <a href="/annoncering">{t.footerAds}</a> · <a href="/contact.html">{t.footerContact}</a> · <a href="/privacy.html">{t.footerPrivacy}</a> · <a href="/vilkaar.html">{t.footerTerms}</a> · <a href="/cookies.html">{t.footerCookies}</a> · <CookieSettingsLink />
           </nav>
           <span>Ansvarlig udgiver: Mariam Sabri Temo</span>

@@ -196,7 +196,9 @@ type StoreGroup = {
   stores: Store[];
 };
 
-const FEATURED_COUNT = 8;
+// The directory now shows only reviewed stores, so every store is grouped by
+// category instead of repeating the same eight logos in a featured row.
+const FEATURED_COUNT = 0;
 
 function StoreCard({
   store,

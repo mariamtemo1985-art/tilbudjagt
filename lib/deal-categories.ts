@@ -18,9 +18,9 @@ export const DEAL_CATEGORIES: DealCategory[] = [
   {
     slug: "mobiltelefoner",
     h1: "Mobiltelefoner",
-    title: "Mobiltelefoner – aktuelle priser | TilbudJagt.dk",
+    title: "Mobiltelefoner – sammenlign priser | TilbudJagt.dk",
     description:
-      "Sammenlign mobiltelefoner fra godkendte partnerbutikker. Se aktuelle priser på Samsung, OnePlus, realme og andre modeller hos TilbudJagt.dk.",
+      "Sammenlign mobiltelefoner fra godkendte partnerbutikker. Se priser på Samsung, OnePlus, realme og andre modeller hos TilbudJagt.dk.",
     lead:
       "Sammenlign aktuelle priser på mobiltelefoner fra godkendte partnerbutikker. Vi viser kun varer, hvor vi har en aftale og et fungerende link til butikken.",
     intro: [
@@ -412,13 +412,23 @@ export function getDealCategory(slug: string): DealCategory | undefined {
   return DEAL_CATEGORIES.find((category) => category.slug === slug);
 }
 
+function baseProductName(name: string): string {
+  // Feed titles add the colour after " - " (e.g. "realme 16 Pro – Master Grey").
+  // The same model in two colours is one product for a comparison list.
+  return name.split(/\s+-\s+/)[0].trim().toLowerCase();
+}
+
 function matchingProducts(category: DealCategory): Product[] {
-  return PRODUCTS.filter(
-    (product) =>
-      category.productCategories.includes(product.category) &&
-      !(category.excludePattern?.test(product.name) ?? false) &&
-      Boolean(product.image && product.url && product.price > 0),
-  );
+  const seen = new Set<string>();
+  return PRODUCTS.filter((product) => {
+    if (!category.productCategories.includes(product.category)) return false;
+    if (category.excludePattern?.test(product.name)) return false;
+    if (!(product.image && product.url && product.price > 0)) return false;
+    const key = baseProductName(product.name);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export function getCategoryTotal(category: DealCategory): number {
