@@ -11,11 +11,12 @@ Usage: python3 scripts/preflight.py [base_url]
 Exit code 0 = safe to publish, 1 = stop and fix.
 """
 import json
+import os
 import re
+import socket
+import subprocess
 import sys
 import time
-import urllib.error
-import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -24,6 +25,11 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3300").rstrip("/
 ORIGIN = "https://www.tilbudjagt.dk"
 UA = {"User-Agent": "TilbudJagt-Preflight/1.0"}
 ROOT = Path(__file__).resolve().parent.parent
+FAST = os.environ.get("PREFLIGHT_FAST") == "1"
+
+# A stalled TLS read can ignore the per-request timeout; bound every socket
+# so the live gate can never hang on one unresponsive response.
+socket.setdefaulttimeout(30)
 
 stores_data = json.loads((ROOT / "content/stores.json").read_text(encoding="utf-8"))
 deals_data = json.loads((ROOT / "content/deals.json").read_text(encoding="utf-8"))
@@ -127,12 +133,19 @@ class Page(HTMLParser):
 def fetch(path, method="GET"):
     last = (0, BASE + path, "", {})
     for attempt in range(3):
-        req = urllib.request.Request(BASE + path, headers=UA, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=30) as res:
-                return res.status, res.geturl(), res.read().decode("utf-8", "replace"), dict(res.headers)
-        except urllib.error.HTTPError as e:
-            return e.code, e.geturl() if hasattr(e, "geturl") else BASE + path, "", dict(e.headers or {})
+            marker = "\n__TJ_CURL_META__"
+            proc = subprocess.run(
+                ["curl", "-sS", "-4", "-L", "--max-time", "25", "-A", UA["User-Agent"],
+                 "-X", method, "-w", marker + "%{http_code} %{url_effective}", BASE + path],
+                capture_output=True, text=True, timeout=35,
+            )
+            out = proc.stdout
+            if marker in out:
+                body, meta = out.rsplit(marker, 1)
+                code, final = meta.strip().split(" ", 1)
+                return int(code), final.strip(), body, {}
+            raise RuntimeError((proc.stderr or "curl returned no metadata").strip()[:160])
         except Exception as e:
             last = (0, BASE + path, "", {"error": str(e)})
             if attempt < 2:
@@ -141,17 +154,15 @@ def fetch(path, method="GET"):
 
 
 def fetch_no_redirect(path):
-    class NoRedirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self, *args, **kwargs):
-            return None
-    opener = urllib.request.build_opener(NoRedirect)
-    req = urllib.request.Request(BASE + path, headers=UA)
     for attempt in range(3):
         try:
-            with opener.open(req, timeout=30) as res:
-                return res.status, dict(res.headers)
-        except urllib.error.HTTPError as e:
-            return e.code, dict(e.headers or {})
+            proc = subprocess.run(
+                ["curl", "-sS", "-4", "--max-time", "25", "-A", UA["User-Agent"],
+                 "-o", "/dev/null", "-w", "%{http_code}\n%{redirect_url}", BASE + path],
+                capture_output=True, text=True, timeout=35,
+            )
+            code, location = (proc.stdout.strip().splitlines() + [""])[:2]
+            return int(code), {"Location": location}
         except Exception:
             if attempt < 2:
                 time.sleep(3)
@@ -386,40 +397,44 @@ for desc, paths in seen_d.items():
         failures.append(f"duplicate description on {paths}: {desc[:80]}")
 
 # 4. Internal links: every local href must answer 200 or redirect to 200.
+# The full crawl is for the local build; the live fast mode checks the 48
+# sitemap pages and a separate targeted link sample instead of every asset.
 checked = {}
-broken = []
-for path, data in pages.items():
-    if data["status"] != 200:
-        continue
-    for href in data["hrefs"]:
-        if href.startswith(("mailto:", "tel:", "javascript:", "#")):
+img_checked = {}
+if not FAST:
+    broken = []
+    for path, data in pages.items():
+        if data["status"] != 200:
             continue
-        target = urljoin(ORIGIN + path, href)
-        parsed = urlparse(target)
-        if parsed.netloc not in ("www.tilbudjagt.dk", "tilbudjagt.dk"):
-            continue
-        local = parsed.path or "/"
-        if local.startswith("/_next/") or local.endswith((".xml", ".txt")):
-            continue
-        if local not in checked:
-            st, final, _, _ = fetch(local)
-            checked[local] = st
-        if checked[local] >= 400:
-            broken.append(f"{local} (from {path}, HTTP {checked[local]})")
-for item in sorted(set(broken)):
-    failures.append(f"broken internal link {item}")
+        for href in data["hrefs"]:
+            if href.startswith(("mailto:", "tel:", "javascript:", "#")):
+                continue
+            target = urljoin(ORIGIN + path, href)
+            parsed = urlparse(target)
+            if parsed.netloc not in ("www.tilbudjagt.dk", "tilbudjagt.dk"):
+                continue
+            local = parsed.path or "/"
+            if local.startswith("/_next/") or local.endswith((".xml", ".txt")):
+                continue
+            if local not in checked:
+                st, final, _, _ = fetch(local)
+                checked[local] = st
+            if checked[local] >= 400:
+                broken.append(f"{local} (from {path}, HTTP {checked[local]})")
+    for item in sorted(set(broken)):
+        failures.append(f"broken internal link {item}")
 
 # 5. Local images must exist.
-img_checked = {}
-for path, data in pages.items():
-    for src in data["imgs"]:
-        if src.startswith(("http://", "https://", "data:")):
-            continue
-        if src not in img_checked:
-            st, _, _, _ = fetch(src)
-            img_checked[src] = st
-        if img_checked[src] >= 400:
-            failures.append(f"broken image {src} on {path} (HTTP {img_checked[src]})")
+if not FAST:
+    for path, data in pages.items():
+        for src in data["imgs"]:
+            if src.startswith(("http://", "https://", "data:")):
+                continue
+            if src not in img_checked:
+                st, _, _, _ = fetch(src)
+                img_checked[src] = st
+            if img_checked[src] >= 400:
+                failures.append(f"broken image {src} on {path} (HTTP {img_checked[src]})")
 
 # 6. Danish-only phase: English and Arabic URLs must redirect permanently to
 # the Danish homepage, not merely carry a noindex header.
