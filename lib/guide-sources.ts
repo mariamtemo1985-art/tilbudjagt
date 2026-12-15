@@ -3,10 +3,8 @@ export type GuideSource = { label: string; url: string };
 /**
  * Per-guide sources. Each guide points to the authorities or consumer bodies
  * that are directly relevant to its topic, instead of one identical list on
- * every page. All links were opened and checked on 14 December 2026.
+ * every page. Each link points to an authority for that topic.
  */
-export const GUIDE_SOURCES_CHECKED = "14. december 2026";
-
 const FO = { label: "Forbrugerombudsmanden", url: "https://www.forbrugerombudsmanden.dk/" };
 const TAENK = { label: "Forbrugerrådet Tænk", url: "https://taenk.dk/" };
 const EMAERKET = { label: "e-mærket", url: "https://www.emaerket.dk/" };

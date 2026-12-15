@@ -7,6 +7,7 @@ import { getStoreSeoContent } from "@/lib/store-seo-content";
 import { getFallbackStoreSeoContent } from "@/lib/store-seo-fallback";
 import { POWER_LOCATIONS } from "@/lib/store-locations";
 import { isIndexableStore } from "@/lib/indexable-stores";
+import { getDealsByStore } from "@/lib/deals";
 import {
   getStoreDeepContent,
   mergeStoreDeepContent,
@@ -23,6 +24,7 @@ export function generateStaticParams() {
 // Any store without reviewed content has no detail route at all. This keeps
 // the published pages and the sitemap at exactly the same set of URLs.
 export const dynamicParams = false;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -78,6 +80,9 @@ export default async function StorePage({ params }: PageProps) {
   // Only stores with reviewed, substantial content get a detail page.
   if (!isIndexableStore(store.slug)) notFound();
   const url = `https://www.tilbudjagt.dk/butikker/${store.slug}`;
+  const storeDeals = getDealsByStore(store.slug, 3);
+  const dateModified =
+    storeDeals.length > 0 ? storeDeals[0].checkedAt : store.checkedAt;
   const baseSeo =
     getStoreSeoContent(store.slug) ?? getFallbackStoreSeoContent(store);
   const seo = mergeStoreDeepContent(
@@ -91,7 +96,7 @@ export default async function StorePage({ params }: PageProps) {
     description: seo.description,
     url,
     inLanguage: "da-DK",
-    dateModified: store.checkedAt,
+    dateModified,
     publisher: {
       "@type": "Organization",
       name: "TilbudJagt.dk",
@@ -186,7 +191,7 @@ export default async function StorePage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd) }}
         />
       )}
-      <StoreDetail store={store} heading={seo.h1}>
+      <StoreDetail store={store} heading={seo.h1} storeDeals={storeDeals}>
         <StoreSeoContent
           storeName={store.name}
           slug={store.slug}

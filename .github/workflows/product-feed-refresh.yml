@@ -17,7 +17,7 @@ jobs:
   refresh:
     name: Refresh approved partner feeds
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
 
     steps:
       - name: Checkout deployment branch
@@ -51,6 +51,24 @@ jobs:
             git push origin HEAD:feature/full-platform-foundation
           fi
 
+      # The generator refuses to write fewer than 10 deals from 3 stores.
+      # It stamps every row with the exact feed-read time and never invents one.
+      - name: Build dated deals from the same approved feeds
+        run: npm run build:deals
+
+      - name: Commit dated deals and local WebP images
+        shell: bash
+        run: |
+          git config user.name "TilbudJagt Bot"
+          git config user.email "support@tilbudjagt.dk"
+          git add -A content/deals.json content/deals-meta.json public/deals
+          if git diff --cached --quiet; then
+            echo "No dated deal changes today."
+          else
+            git commit -m "Refresh dated partner deals"
+            git push origin HEAD:feature/full-platform-foundation
+          fi
+
       - name: Add summary
         if: always()
         shell: bash
@@ -59,10 +77,20 @@ jobs:
             echo "## Product feed refresh"
             echo ""
             if [ -f content/products-meta.json ]; then
+              echo "### Product catalogue"
               echo '```json'
               cat content/products-meta.json
               echo '```'
             else
-              echo "No metadata file was produced."
+              echo "No product metadata file was produced."
+            fi
+            echo ""
+            if [ -f content/deals-meta.json ]; then
+              echo "### Dated deals"
+              echo '```json'
+              cat content/deals-meta.json
+              echo '```'
+            else
+              echo "No deals metadata file was produced."
             fi
           } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,91 @@
+{
+  "checkedAt": "2026-12-15T02:04:04.006Z",
+  "total": 43,
+  "stores": {
+    "beauty4me": 4,
+    "brusefilteret": 4,
+    "bymoller": 5,
+    "care-copenhagen": 4,
+    "fit-fun": 4,
+    "gucca": 4,
+    "hugcare": 4,
+    "offi": 4,
+    "okologisk-supermarked": 5,
+    "soundliving": 5
+  },
+  "feeds": {
+    "proshop": {
+      "scanned": 224,
+      "eligible": 40,
+      "error": null
+    },
+    "okologisk-supermarked": {
+      "scanned": 9079,
+      "eligible": 82,
+      "error": null
+    },
+    "offi": {
+      "scanned": 2363,
+      "eligible": 4,
+      "error": null
+    },
+    "din-printer": {
+      "scanned": 2362,
+      "eligible": 0,
+      "error": null
+    },
+    "bymoller": {
+      "scanned": 49,
+      "eligible": 11,
+      "error": null
+    },
+    "soundliving": {
+      "scanned": 92,
+      "eligible": 41,
+      "error": null
+    },
+    "beauty4me": {
+      "scanned": 8,
+      "eligible": 6,
+      "error": null
+    },
+    "care-copenhagen": {
+      "scanned": 8,
+      "eligible": 4,
+      "error": null
+    },
+    "hugcare": {
+      "scanned": 18,
+      "eligible": 5,
+      "error": null
+    },
+    "brusefilteret": {
+      "scanned": 20,
+      "eligible": 7,
+      "error": null
+    },
+    "fit-fun": {
+      "scanned": 42,
+      "eligible": 35,
+      "error": null
+    },
+    "flicks": {
+      "scanned": 15,
+      "eligible": 0,
+      "error": null
+    },
+    "gucca": {
+      "scanned": 1086,
+      "eligible": 20,
+      "error": null
+    }
+  },
+  "errors": [
+    "proshop/proshop-2222907: image HTTP 403",
+    "proshop/proshop-3482437: image HTTP 403",
+    "proshop/proshop-3149888: image HTTP 403",
+    "proshop/proshop-3410943: image HTTP 403",
+    "proshop/proshop-3076599: image HTTP 403"
+  ],
+  "generator": "scripts/build-deals-from-feeds.mjs"
+}

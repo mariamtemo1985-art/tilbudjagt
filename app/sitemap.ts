@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import productsMeta from "@/content/products-meta.json";
+import couponsMeta from "@/content/coupons-meta.json";
 import { DEAL_CATEGORIES } from "@/lib/deal-categories";
+import { getActiveDeals, latestCheckedAt } from "@/lib/deals";
 import { getPublishedGuides } from "@/lib/guides";
 import { STORES } from "@/lib/stores";
 import { isIndexableStore } from "@/lib/indexable-stores";
@@ -24,6 +26,10 @@ function safeDate(value?: string): Date {
   if (!value) return FALLBACK_DATE;
   const parsed = new Date(value);
   return Number.isNaN(parsed.getTime()) ? FALLBACK_DATE : parsed;
+}
+
+function latest(...dates: Date[]): Date {
+  return new Date(Math.max(...dates.map((date) => date.getTime())));
 }
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
@@ -53,10 +59,14 @@ function translatedPages(
 export default function sitemap(): MetadataRoute.Sitemap {
   const productDate = safeDate(productsMeta.updatedAt);
   const guides = getPublishedGuides();
+  const activeDeals = getActiveDeals();
+  const dealsChecked = latestCheckedAt(activeDeals);
+  const dealsDate = dealsChecked ? new Date(dealsChecked) : HOME_UPDATE;
+  const couponsDate = safeDate(couponsMeta.checkedAt);
   const basePages = [
-    ...translatedPages("/", HOME_UPDATE, "daily", 1, languageAlternates("/")),
+    ...translatedPages("/", latest(HOME_UPDATE, dealsDate), "daily", 1, languageAlternates("/")),
     ...translatedPages("/butikker", HOME_UPDATE, "weekly", 0.9, languageAlternates("/butikker")),
-    ...translatedPages("/rabatkoder", HOME_UPDATE, "daily", 0.9, languageAlternates("/rabatkoder")),
+    ...translatedPages("/rabatkoder", latest(HOME_UPDATE, couponsDate, dealsDate), "daily", 0.9, languageAlternates("/rabatkoder")),
     ...translatedPages(
       "/guides",
       HOME_UPDATE,
@@ -82,6 +92,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     isIndexableStore(store.slug),
   ).flatMap((store) => {
     const path = `/butikker/${store.slug}`;
+    const storeChecked = latestCheckedAt(
+      activeDeals.filter((deal) => deal.storeSlug === store.slug),
+    );
     const locales: Locale[] = ["da"];
     const languages: Record<string, string> = {
       "da-DK": localeUrl("da", path),
@@ -89,7 +102,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
     return translatedPages(
       path,
-      safeDate(store.checkedAt),
+      storeChecked ? latest(safeDate(store.checkedAt), new Date(storeChecked)) : safeDate(store.checkedAt),
       "monthly",
       0.6,
       languages,
@@ -117,12 +130,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.5,
     },
-    {
-      url: "https://www.tilbudjagt.dk/ugens-tilbud",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
+    ...(activeDeals.length
+      ? [{
+          url: "https://www.tilbudjagt.dk/ugens-tilbud",
+          lastModified: dealsDate,
+          changeFrequency: "weekly" as ChangeFrequency,
+          priority: 0.9,
+        }]
+      : []),
     {
       url: "https://www.tilbudjagt.dk/vip",
       lastModified: CONTENT_DATE,

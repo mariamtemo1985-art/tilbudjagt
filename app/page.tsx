@@ -1,9 +1,11 @@
 import HomePage from "@/components/pages/home-page";
+import { getFeaturedDeals } from "@/lib/deals";
 
-// Refresh the curated weekly deals at most hourly so campaign offers with an
-// endsAt date disappear on their own without a new deploy.
+// Refresh the dated weekly deals hourly; a deal older than 48 hours is
+// filtered out by lib/deals.ts even before the next deploy.
 export const revalidate = 3600;
 
 export default function Page() {
-  return <HomePage />;
+  const weeklyDeals = getFeaturedDeals(4);
+  return <HomePage weeklyDeals={weeklyDeals} />;
 }

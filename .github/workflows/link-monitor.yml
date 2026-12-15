@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: store-link-monitor
@@ -37,6 +38,26 @@ jobs:
         run: |
           set -o pipefail
           npm run check:links:all 2>&1 | tee link-report.txt
+
+      # Fails when content/coupons-meta.json is older than 7 days. The check
+      # never changes the date; a human must verify the codes first.
+      - name: Check coupon freshness
+        if: always()
+        run: npm run check:coupons
+
+      - name: Open or update alert issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="[Link/Coupon Monitor] Check failed"
+          BODY="A scheduled check failed on $(date -u +%Y-%m-%dT%H:%M:%SZ). See the workflow run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Expected: all store links reachable and coupon data at most 7 days old. Actual: see the job log and summary."
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+          fi
 
       - name: Add summary
         if: always()

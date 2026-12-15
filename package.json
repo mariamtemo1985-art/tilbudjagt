@@ -10,6 +10,9 @@
     "typecheck": "tsc --noEmit",
     "check:links": "node scripts/check-affiliate-links.mjs",
     "check:links:all": "node scripts/check-affiliate-links.mjs --all",
+    "check:coupons": "node scripts/check-coupon-freshness.mjs",
+    "preview:deals": "node scripts/build-deals-from-feeds.mjs --dry-run",
+    "build:deals": "node scripts/build-deals-from-feeds.mjs --write",
     "import:feeds": "node scripts/import-partner-feeds.mjs"
   },
   "dependencies": {

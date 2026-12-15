@@ -1,4 +1,7 @@
 import rawDeals from "@/content/deals.json";
+import rawMeta from "@/content/deals-meta.json";
+
+export type DealSource = "partner-ads" | "awin" | "merchant-feed" | "manual";
 
 export type Deal = {
   store: string;
@@ -14,64 +17,142 @@ export type Deal = {
   campaign?: boolean;
   /** ISO date (YYYY-MM-DD) after which the deal is hidden automatically. */
   endsAt?: string;
+  /** Exact moment the merchant feed confirmed this price and stock. */
+  checkedAt: string;
+  /** Where the price came from, not merely which store sells it. */
+  source: DealSource;
+  /** Stable feed identifier, e.g. partner-ads:feed:4459. */
+  sourceFeed: string;
 };
 
-export const DEALS = rawDeals as Deal[];
+/** Safe shape for client components: no raw feed identifiers. */
+export type DealCard = Omit<Deal, "source" | "sourceFeed">;
 
-const copenhagenToday = () =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date());
+export type DealsMeta = {
+  checkedAt: string;
+  total: number;
+  stores: Record<string, number>;
+  feeds?: Record<string, { scanned: number; eligible: number; error: string | null }>;
+  errors?: string[];
+  generator?: string;
+};
 
-const isValidDeal = (deal: Deal) =>
-  Boolean(deal.image && deal.url) &&
-  Number.isFinite(deal.price) &&
-  Number.isFinite(deal.oldPrice) &&
-  deal.oldPrice > deal.price &&
-  (!deal.endsAt || deal.endsAt >= copenhagenToday());
+export const MAX_DEAL_AGE_HOURS = 48;
+
+const DEALS = rawDeals as Deal[];
+export const DEALS_META = rawMeta as DealsMeta;
+
+const SOURCES = new Set<DealSource>([
+  "partner-ads",
+  "awin",
+  "merchant-feed",
+  "manual",
+]);
+
+const copenhagenToday = (now: Date) =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Copenhagen",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+
+export function parseDealCheckedAt(deal: Deal): Date | null {
+  if (!deal.checkedAt) return null;
+  const parsed = new Date(deal.checkedAt);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+export function isDealFresh(deal: Deal, now = new Date()): boolean {
+  const checked = parseDealCheckedAt(deal);
+  if (!checked) return false;
+  const age = now.getTime() - checked.getTime();
+  // A timestamp from the future is not a verified check.
+  if (age < 0) return false;
+  return age <= MAX_DEAL_AGE_HOURS * 60 * 60 * 1000;
+}
+
+export function isDealActive(deal: Deal, now = new Date()): boolean {
+  return (
+    Boolean(deal.store && deal.storeSlug && deal.title && deal.image && deal.url) &&
+    Number.isFinite(deal.price) &&
+    Number.isFinite(deal.oldPrice) &&
+    deal.oldPrice > deal.price &&
+    Boolean(deal.sourceFeed) &&
+    SOURCES.has(deal.source) &&
+    isDealFresh(deal, now) &&
+    (!deal.endsAt || deal.endsAt >= copenhagenToday(now))
+  );
+}
+
+export function getActiveDeals(now = new Date()): Deal[] {
+  return DEALS.filter((deal) => isDealActive(deal, now));
+}
+
+export function latestCheckedAt(deals: readonly Deal[]): string | null {
+  let latest: Date | null = null;
+  for (const deal of deals) {
+    const checked = parseDealCheckedAt(deal);
+    if (checked && (!latest || checked > latest)) latest = checked;
+  }
+  return latest ? latest.toISOString() : null;
+}
+
+/** Danish date in Copenhagen time, e.g. "15. december 2026". */
+export function formatDealCheckedAt(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("da-DK", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Copenhagen",
+  }).format(date);
+}
+
+export function toDealCard(deal: Deal): DealCard {
+  const { source: _source, sourceFeed: _sourceFeed, ...card } = deal;
+  return card;
+}
 
 /**
- * Pick one strong current deal per partner store, then fill up with the next
- * best offers. The verified coffee-machine deal stays first as the visual lead.
- * This keeps the strip varied while showing more than one screen of products.
+ * Pick one strong fresh deal per partner store, then fill up with the next
+ * best offers. Nothing older than 48 hours can reach the front page.
  */
-export function getFeaturedDeals(limit = 20): Deal[] {
+export function getFeaturedDeals(limit = 20, now = new Date()): DealCard[] {
+  const active = getActiveDeals(now).sort((a, b) => b.discount - a.discount);
   const byStore = new Map<string, Deal>();
-  const sorted = [...DEALS].sort((a, b) => b.discount - a.discount);
 
-  for (const deal of sorted) {
-    if (!isValidDeal(deal) || deal.discount < 20) continue;
+  for (const deal of active) {
+    if (deal.discount < 20) continue;
     if (!byStore.has(deal.storeSlug)) byStore.set(deal.storeSlug, deal);
   }
 
   const unique = [...byStore.values()];
   const used = new Set(unique.map((deal) => `${deal.storeSlug}|${deal.title}`));
-  const extras = sorted
+  const extras = active
     .filter(
       (deal) =>
-        isValidDeal(deal) &&
         deal.discount >= 20 &&
         !used.has(`${deal.storeSlug}|${deal.title}`),
     )
     .slice(0, Math.max(0, limit - unique.length));
-  const pool = [...unique, ...extras];
 
-  // Lead with the verified coffee-machine deal: it is the clearest visual example
-  // of the product-price strip and gives the section a strong first card.
-  const lead = pool.find((deal) => deal.storeSlug === "proshop");
-  const ordered = lead
-    ? [lead, ...pool.filter((deal) => deal !== lead)]
-    : pool;
-
-  return ordered.slice(0, limit);
+  return [...unique, ...extras].slice(0, limit).map(toDealCard);
 }
 
-export function getDealsByStore(storeSlug: string, limit = 3): Deal[] {
-  return DEALS.filter(
-    (deal) => deal.storeSlug === storeSlug && isValidDeal(deal),
-  )
+export function getDealsByStore(
+  storeSlug: string,
+  limit = 3,
+  now = new Date(),
+): DealCard[] {
+  return getActiveDeals(now)
+    .filter((deal) => deal.storeSlug === storeSlug)
     .sort(
       (a, b) =>
         Number(Boolean(b.campaign)) - Number(Boolean(a.campaign)) ||
         b.discount - a.discount,
     )
-    .slice(0, limit);
+    .slice(0, limit)
+    .map(toDealCard);
 }

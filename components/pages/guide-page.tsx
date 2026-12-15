@@ -8,7 +8,7 @@ import {
   getGuideFormatLabel,
   GUIDE_AUTHOR,
 } from "@/lib/guide-presentation";
-import { getGuideSources, GUIDE_SOURCES_CHECKED } from "@/lib/guide-sources";
+import { getGuideSources } from "@/lib/guide-sources";
 import { getStore, getStoreCategoryLabel } from "@/lib/stores";
 import { isIndexableStore } from "@/lib/indexable-stores";
 import { getStoreLogo } from "@/lib/store-logos";
@@ -405,7 +405,6 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
         <section className="guide-sources">
           <h2>{t.sourcesTitle}</h2>
           <p>{t.sourcesIntro}</p>
-          <p className="guide-sources-checked">Kilder kontrolleret {GUIDE_SOURCES_CHECKED}</p>
           <ul>
             {guideSources.map((source) => (
               <li key={source.url}>

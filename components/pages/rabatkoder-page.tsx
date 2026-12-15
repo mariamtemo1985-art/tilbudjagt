@@ -5,28 +5,21 @@ import SiteNav from "@/components/site-nav";
 import StoreLogo from "@/components/store-logo";
 import CopyCode from "@/components/copy-code";
 import { ACTIVE_COUPONS, COUPONS_CHECKED } from "@/lib/coupons";
-import deals from "@/content/deals.json";
+import {
+  DEALS_META,
+  formatDealCheckedAt,
+  getActiveDeals,
+} from "@/lib/deals";
 import { languageAlternates, localePath, type Locale } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Rabatkoder og aktuelle tilbud",
+  title: "Rabatkoder og tjekkede tilbud",
   description:
-    "Officielle rabatkoder og aktuelle nedsatte produkter fra danske partnerbutikker. Kopier koden og shop direkte hos butikken.",
+    "Officielle rabatkoder og tjekkede nedsatte produkter fra danske partnerbutikker. Hvert pristjek er dateret, så du kan se, hvor frisk prisen er.",
   alternates: {
     canonical: "https://www.tilbudjagt.dk/rabatkoder",
     languages: languageAlternates("/rabatkoder"),
   },
-};
-
-type Deal = {
-  store: string;
-  storeSlug: string;
-  title: string;
-  price: number;
-  oldPrice: number;
-  discount: number;
-  image: string;
-  url: string;
 };
 
 const COPY: Record<Locale, {
@@ -61,9 +54,9 @@ const COPY: Record<Locale, {
     navContact: "Kontakt",
     vip: "Tilbudsbrev",
     eyebrow: "RABATKODER",
-    title: "Rabatkoder og aktuelle tilbud",
+    title: "Rabatkoder og tjekkede tilbud",
     intro:
-      "Her samler vi officielle rabatkoder fra vores partnerbutikker og et udvalg af nedsatte produkter. Priserne kommer direkte fra butikkernes produktfeeds og kan ændre sig, så tjek altid den endelige pris hos butikken.",
+      "Her samler vi officielle rabatkoder fra vores partnerbutikker og et udvalg af nedsatte produkter med dato for pristjek. Priserne kommer direkte fra butikkernes produktfeeds og kan ændre sig, så tjek altid den endelige pris hos butikken.",
     couponGuide: "Sådan bruger du en rabatkode",
     updated: `Opdateret ${COUPONS_CHECKED}`,
     disclosure:
@@ -71,9 +64,9 @@ const COPY: Record<Locale, {
     couponsTitle: "Rabatkoder",
     validUntil: "Gyldig til",
     useCode: (store) => `Brug koden hos ${store}`,
-    dealsTitle: "Aktuelle tilbud fra partnerbutikker",
+    dealsTitle: "Tjekkede tilbud fra partnerbutikker",
     dealsNote:
-      "Udvalgte nedsatte produkter fra de seneste produktfeeds. Lagerstatus og pris bekræftes hos butikken.",
+      "Udvalgte nedsatte produkter fra de seneste produktfeeds. Hvert kort viser datoen for pristjek; lagerstatus og pris bekræftes hos butikken.",
     seeDeal: "Se tilbud",
     ctaTitle: "Flere butikker, flere tilbud",
     ctaText: "Søg blandt alle danske butikker og se, hvor du kan handle i dag.",
@@ -144,7 +137,8 @@ const COPY: Record<Locale, {
 };
 
 export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
-  const dealList = deals as Deal[];
+  const dealList = getActiveDeals();
+  const dealsChecked = formatDealCheckedAt(DEALS_META.checkedAt);
   const t = COPY[lang];
   const home = localePath(lang, "/");
   const stores = `${home}#butikker`;
@@ -229,6 +223,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
       <section className="wrap deals-section">
         <h2>{t.dealsTitle}</h2>
         <p className="deals-note">{t.dealsNote}</p>
+        <p className="deals-note">Priserne er tjekket {dealsChecked}.</p>
         <div className="deal-grid">
           {dealList.map((deal) => (
             <article className="deal-card" key={`${deal.storeSlug}-${deal.title}-${deal.price}`}>
@@ -244,6 +239,9 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
               </a>
               <div className="deal-body">
                 <span className="deal-store">{deal.store}</span>
+                <time className="deal-checked" dateTime={deal.checkedAt}>
+                  Tjekket {formatDealCheckedAt(deal.checkedAt)}
+                </time>
                 <h3>{deal.title}</h3>
                 <div className="deal-prices">
                   <strong>{formatter.format(deal.price)}</strong>

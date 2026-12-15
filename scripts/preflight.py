@@ -33,6 +33,7 @@ socket.setdefaulttimeout(30)
 
 stores_data = json.loads((ROOT / "content/stores.json").read_text(encoding="utf-8"))
 deals_data = json.loads((ROOT / "content/deals.json").read_text(encoding="utf-8"))
+deals_meta = json.loads((ROOT / "content/deals-meta.json").read_text(encoding="utf-8"))
 coupons_data = json.loads((ROOT / "content/coupons.json").read_text(encoding="utf-8"))
 STORE_NAMES = {s["slug"]: s["name"] for s in stores_data}
 DEAL_SLUGS = {d.get("storeSlug") for d in deals_data if d.get("storeSlug")}
@@ -409,6 +410,62 @@ else:
         if rst != 404:
             failures.append(
                 f"non-indexable store page /butikker/{slug}: HTTP {rst} (expected 404; only indexable stores may have detail pages)"
+            )
+
+# 2c. Dated deals: every record needs provenance and a fresh check timestamp.
+# The pages that present deals must render dated cards, never an empty shell
+# that still promises this week's offers.
+import datetime as dt
+
+now_utc = dt.datetime.now(dt.timezone.utc)
+if deals_meta.get("total") != len(deals_data):
+    failures.append(
+        f"deals-meta total {deals_meta.get('total')} does not match {len(deals_data)} deals"
+    )
+for index, deal in enumerate(deals_data):
+    missing = [
+        key for key in ("checkedAt", "source", "sourceFeed")
+        if not deal.get(key)
+    ]
+    if missing:
+        failures.append(
+            f"deal {index} ({deal.get('storeSlug', '?')}): missing {', '.join(missing)}"
+        )
+        continue
+    try:
+        checked = dt.datetime.fromisoformat(deal["checkedAt"].replace("Z", "+00:00"))
+        age_hours = (now_utc - checked).total_seconds() / 3600
+        if age_hours < -0.1 or age_hours > 48:
+            failures.append(
+                f"deal {index} ({deal.get('storeSlug', '?')}): checkedAt is "
+                f"{age_hours:.1f}h old (expected 0-48h)"
+            )
+    except ValueError:
+        failures.append(
+            f"deal {index} ({deal.get('storeSlug', '?')}): checkedAt is not ISO 8601"
+        )
+
+for path, card_class, minimum in [
+    ("/", "home-weekly-card", 1),
+    ("/ugens-tilbud", "deal-card", 1),
+    ("/rabatkoder", "deal-card", 1),
+]:
+    dst, _, deal_html, _ = fetch(path)
+    if dst != 200:
+        failures.append(f"dated deals {path}: HTTP {dst}")
+        continue
+    card_count = len(re.findall(rf'class="{card_class}[ "]', deal_html))
+    if card_count < minimum:
+        failures.append(
+            f"{path}: renders {card_count} dated deal cards (expected at least {minimum})"
+        )
+    if card_count and "Tjekket" not in deal_html:
+        failures.append(f"{path}: deal cards have no visible 'Tjekket' date")
+    if path == "/ugens-tilbud":
+        claimed = re.search(r"Ugens tilbud: (\d+) udvalgte tilbud", deal_html)
+        if claimed and int(claimed.group(1)) != card_count:
+            failures.append(
+                f"/ugens-tilbud: claims {claimed.group(1)} deals but renders {card_count} cards"
             )
 
 # 3. Unique titles and descriptions across sitemap pages.

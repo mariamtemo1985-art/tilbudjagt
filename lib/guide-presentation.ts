@@ -72,12 +72,6 @@ export const GUIDE_AUTHOR = {
   },
 } as const;
 
-export const SOURCES_CHECKED = {
-  da: "Kilder kontrolleret 14. december 2026",
-  en: "Sources checked on 14 December 2026",
-  ar: "تم التحقق من المصادر في 14 ديسمبر 2026",
-} as const;
-
 export function getGuideCover(guide: Guide): { src: string; alt: string } {
   const key = COVER_BY_SLUG[guide.slug] ?? "forbrug";
   return {

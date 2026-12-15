@@ -55,3 +55,12 @@ export const COUPONS_CHECKED = new Date(meta.checkedAt).toLocaleDateString(
   "da-DK",
   { day: "numeric", month: "long", year: "numeric" },
 );
+
+export const COUPONS_CHECKED_AT = meta.checkedAt;
+
+export function couponAgeDays(now = new Date()): number {
+  return (now.getTime() - new Date(COUPONS_CHECKED_AT).getTime()) / 86_400_000;
+}
+
+/** The site may say "checked" only while the coupon review is at most 7 days old. */
+export const COUPONS_ARE_FRESH = couponAgeDays() <= 7;

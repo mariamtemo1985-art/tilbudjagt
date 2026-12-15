@@ -9,24 +9,28 @@ import {
 } from "lucide-react";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import SiteNav from "@/components/site-nav";
-import { getFeaturedDeals } from "@/lib/deals";
+import {
+  DEALS_META,
+  formatDealCheckedAt,
+  getFeaturedDeals,
+} from "@/lib/deals";
 
 const SITE = "https://www.tilbudjagt.dk";
 const PAGE_PATH = "/ugens-tilbud";
 
 export const metadata: Metadata = {
-  title: "Ugens tilbud – 10 udvalgte tilbud",
+  title: "Ugens tilbud – udvalgte tilbud med pristjek",
   description:
-    "Se ugens 10 udvalgte tilbud fra danske partnerbutikker. Sammenlign pris, besparelse og levering, og gå direkte til butikken. Opdateres hver uge.",
+    "Se ugens udvalgte tilbud fra danske partnerbutikker. Hvert pristjek er dateret, så du kan se, hvornår pris og lager sidst blev kontrolleret.",
   alternates: {
     canonical: `${SITE}${PAGE_PATH}`,
   },
   openGraph: {
     type: "website",
     locale: "da_DK",
-    title: "Ugens tilbud – 10 udvalgte tilbud | TilbudJagt.dk",
+    title: "Ugens tilbud – udvalgte tilbud med pristjek | TilbudJagt.dk",
     description:
-      "Ti konkrete tilbud fra godkendte partnere, samlet ét sted. Se prisen, besparelsen og butikken – og tjek altid den endelige pris hos butikken.",
+      "Konkrete tilbud fra godkendte partnere, samlet ét sted. Se prisen, besparelsen og datoen for pristjek – og tjek altid den endelige pris hos butikken.",
     url: `${SITE}${PAGE_PATH}`,
     images: [
       {
@@ -75,13 +79,9 @@ const faq = [
 ];
 
 export default function UgensTilbudPage() {
-  const now = new Date();
+  const now = new Date(DEALS_META.checkedAt);
   const week = getIsoWeek(now);
-  const updated = new Intl.DateTimeFormat("da-DK", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(now);
+  const updated = formatDealCheckedAt(DEALS_META.checkedAt);
   const formatter = new Intl.NumberFormat("da-DK", {
     style: "currency",
     currency: "DKK",
@@ -146,16 +146,20 @@ export default function UgensTilbudPage() {
         <span className="eyebrow muted">
           <CalendarDays size={14} /> UGENS TILBUD · UGE {week}
         </span>
-        <h1>Ugens tilbud: 10 udvalgte tilbud</h1>
+        <h1>
+          {deals.length > 0
+            ? `Ugens tilbud: ${deals.length} udvalgte tilbud`
+            : "Ugens tilbud"}
+        </h1>
         <p>
-          Hver uge samler vi ti konkrete tilbud fra godkendte partnere og
+          Hver uge samler vi konkrete tilbud fra godkendte partnere og
           butikker i Danmark. Vi viser prisen, den tidligere pris og
           besparelsen, så du hurtigt kan vurdere, om tilbuddet er relevant for
           dig. Udvalget dækker både elektronik, bolig, mode, sport og
           hverdagsvarer – ikke kun de samme kategorier hver gang.
         </p>
         <p className="deals-updated">
-          <RefreshCw size={13} /> Opdateret {updated} · Uge {week} ·{" "}
+          <RefreshCw size={13} /> Priserne tjekket {updated} · Uge {week} ·{" "}
           <span>
             Vi kan modtage provision, når du handler via et partnerlink. Din
             pris ændres ikke.
@@ -170,18 +174,19 @@ export default function UgensTilbudPage() {
         <div className="deals-heading">
           <div>
             <span className="eyebrow muted">
-              <CheckCircle2 size={14} /> 10 UDVALGTE TILBUD
+              <CheckCircle2 size={14} /> {deals.length} UDVALGTE TILBUD
             </span>
             <h2 id="weekly-deals-title">Ugens udvalgte tilbud</h2>
           </div>
           <a className="text-link" href="/rabatkoder">
-            Se alle aktuelle tilbud <ArrowRight size={15} />
+            Se alle tilbud og rabatkoder <ArrowRight size={15} />
           </a>
         </div>
         <p className="deals-note">
-          Priserne er hentet fra butikkernes egne feeds. Lagerstatus,
+          Priserne er tjekket {updated} i butikkernes egne feeds. Lagerstatus,
           levering og den endelige pris bekræftes altid hos butikken.
         </p>
+        {deals.length > 0 ? (
         <div className="deal-grid">
           {deals.map((deal, index) => (
             <article
@@ -207,6 +212,9 @@ export default function UgensTilbudPage() {
               </a>
               <div className="deal-body">
                 <span className="deal-store">{deal.store}</span>
+                <time className="deal-checked" dateTime={deal.checkedAt}>
+                  Tjekket {formatDealCheckedAt(deal.checkedAt)}
+                </time>
                 <h3>{deal.title}</h3>
                 <div className="deal-prices">
                   <strong>{formatter.format(deal.price)}</strong>
@@ -224,6 +232,12 @@ export default function UgensTilbudPage() {
             </article>
           ))}
         </div>
+        ) : (
+          <p className="deals-note">
+            Der er ingen friske pristjek lige nu. Vi viser først en pris, når
+            butikken har bekræftet den.
+          </p>
+        )}
       </section>
 
       <section className="wrap deals-section" aria-labelledby="how-we-pick-title">

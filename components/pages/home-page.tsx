@@ -7,7 +7,7 @@ import {
   Menu, Tag, X, Zap,
 } from "lucide-react";
 import { STORES, getStoreCategoryLabel } from "@/lib/stores";
-import { getFeaturedDeals } from "@/lib/deals";
+import type { DealCard } from "@/lib/deals";
 import StoreLogo from "@/components/store-logo";
 import GuideHighlights from "@/components/pages/guide-highlights";
 
@@ -138,11 +138,11 @@ const copy = {
     partnerBadge: "Partner",
     directBadge: "Direct link",
     weeklyEyebrow: "THIS WEEK'S DEALS",
-    weeklyTitle: "Four selected deals right now",
-    weeklyText: "A small, hand-picked selection from the partner stores' own price feeds. We choose a few items at a time and explain what to check before you buy.",
+    weeklyTitle: "Fire udvalgte tilbud",
+    weeklyText: "Et lille, håndplukket udvalg fra partnernes egne produktfeeds. Hvert pristjek er dateret, så du kan se, hvornår vi sidst har kontrolleret pris og lager.",
     weeklyAll: "See the weekly deals",
     weeklyVisit: "See at",
-    weeklyNote: "Prices come from the stores' feeds and can change. Always check the final price and stock with the store. Links may earn us a commission.",
+    weeklyNote: "Priserne kan ændre sig. Tjek altid den endelige pris og lagerstatus hos butikken. Links kan give os en provision.",
     editorialEyebrow: "ABOUT THE EDITORIAL TEAM",
     editorialTitle: "We explain what to check before you buy.",
     editorialText: "TilbudJagt does more than collect links. We write guides about prices, returns, delivery and the pitfalls that can make an offer worse than it looks.",
@@ -237,9 +237,16 @@ const HOME_STORE_SLUGS = [
 const homeStores = HOME_STORE_SLUGS.map((slug) =>
   STORES.find((store) => store.slug === slug),
 ).filter((store): store is (typeof STORES)[number] => Boolean(store));
-const weeklyDeals = getFeaturedDeals(4);
+function formatDealDate(value: string) {
+  return new Intl.DateTimeFormat("da-DK", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Copenhagen",
+  }).format(new Date(value));
+}
 
-export default function HomePage() {
+export default function HomePage({ weeklyDeals }: { weeklyDeals: DealCard[] }) {
   const lang: Language = "da";
   const [menuOpen, setMenuOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -436,6 +443,7 @@ export default function HomePage() {
           </a>
         </div>
         <p className="affiliate-note">{t.partnerDisclosure}</p>
+        {weeklyDeals.length > 0 ? (
         <div className="home-weekly-grid">
           {weeklyDeals.map((deal) => {
             const title = deal.title;
@@ -472,6 +480,9 @@ export default function HomePage() {
                   <span className="home-weekly-store" translate="no">
                     {deal.store}
                   </span>
+                  <time className="deal-checked" dateTime={deal.checkedAt}>
+                    Tjekket {formatDealDate(deal.checkedAt)}
+                  </time>
                   <h3 translate="no">{title}</h3>
                   <div className="home-weekly-prices">
                     <strong>{numberFormat.format(deal.price)}</strong>
@@ -490,7 +501,18 @@ export default function HomePage() {
             );
           })}
         </div>
-        <p className="home-weekly-note">{t.weeklyNote}</p>
+        ) : (
+          <p className="home-weekly-empty">
+            Vi viser først en pris, når butikken har bekræftet den. Se
+            butikkerne imens.
+          </p>
+        )}
+        <p className="home-weekly-note">
+          {weeklyDeals.length > 0
+            ? `Priserne er tjekket ${formatDealDate(weeklyDeals[0].checkedAt)}. `
+            : "Der er ingen friske pristjek lige nu. "}
+          {t.weeklyNote}
+        </p>
       </section>
 
       <section

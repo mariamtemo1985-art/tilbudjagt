@@ -7,7 +7,7 @@ import StoreLogo from "@/components/store-logo";
 import AdSlot from "@/components/AdSlot";
 import SiteNav from "@/components/site-nav";
 import { getStoreCommission } from "@/lib/store-commissions";
-import { getDealsByStore } from "@/lib/deals";
+import type { DealCard } from "@/lib/deals";
 import {
   getStoreCategoryLabel,
   type Store,
@@ -172,6 +172,15 @@ function formatCheckedAt(value?: string) {
   return `${day}.${month}.${date.getUTCFullYear()}`;
 }
 
+function formatDealDate(value: string) {
+  return new Intl.DateTimeFormat("da-DK", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Copenhagen",
+  }).format(new Date(value));
+}
+
 function linkHostname(value: string) {
   try {
     return new URL(value).hostname;
@@ -183,10 +192,12 @@ function linkHostname(value: string) {
 export default function StoreDetail({
   store,
   heading,
+  storeDeals = [],
   children,
 }: {
   store: Store;
   heading?: string;
+  storeDeals?: DealCard[];
   children?: ReactNode;
 }) {
   const lang: Language = "da";
@@ -195,7 +206,6 @@ export default function StoreDetail({
   const t = copy[lang];
   const checked = formatCheckedAt(store.checkedAt);
   const commission = getStoreCommission(store.slug);
-  const storeDeals = getDealsByStore(store.slug, 3);
   const destination = linkHostname(href);
   const prefix = "";
 
@@ -365,6 +375,12 @@ export default function StoreDetail({
                       <span className="store-deal-discount">
                         -{deal.discount}%
                       </span>
+                      <time
+                        className="store-deal-checked"
+                        dateTime={deal.checkedAt}
+                      >
+                        Tjekket {formatDealDate(deal.checkedAt)}
+                      </time>
                     </a>
                   </li>
                 );
@@ -372,7 +388,15 @@ export default function StoreDetail({
             </ul>
             <p className="store-deals-note">{t.priceNote}</p>
           </section>
-        ) : null}
+        ) : (
+          <section className="store-deals-compact" aria-label={t.offersTitle}>
+            <h2>{t.offersTitle}</h2>
+            <p className="store-deals-note">
+              Der er ingen friske pristjek fra denne butik lige nu. Vi viser
+              først en pris, når butikken har bekræftet den.
+            </p>
+          </section>
+        )}
         {children}
       </section>
       <div className="wrap">
