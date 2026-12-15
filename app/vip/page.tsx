@@ -119,13 +119,13 @@ export default function VipPage() {
 
       <section className="wrap" style={{ paddingBottom: 34 }}>
         <h2 style={{ fontSize: 26, marginBottom: 12 }}>Sådan bruger du tilbudsbrevet</h2>
-        <p style={{ lineHeight: 1.7, color: "#4b5b50", maxWidth: 820 }}>
+        <p style={{ lineHeight: 1.7, color: "var(--muted)", maxWidth: 820 }}>
           Når du modtager en mail, så start med at se på datoen og de butikker, der er nævnt.
           Et tilbud kan være tidsbegrænset, og prisen kan ændre sig, før du når at købe. Klik
           videre til butikkens egen side, og tjek den endelige pris, levering og returvilkår,
           før du beslutter dig.
         </p>
-        <p style={{ lineHeight: 1.7, color: "#4b5b50", maxWidth: 820 }}>
+        <p style={{ lineHeight: 1.7, color: "var(--muted)", maxWidth: 820 }}>
           Du behøver ikke åbne hver mail eller købe noget for at være med. Brug tilbudsbrevet
           som inspiration, når du alligevel skal handle, og spring de tilbud over, der ikke
           passer til dit behov. Hvis du vil have færre mails, kan du afmelde dig og tilmelde
@@ -135,12 +135,12 @@ export default function VipPage() {
 
       <section className="wrap" style={{ paddingBottom: 34 }}>
         <h2 style={{ fontSize: 26, marginBottom: 12 }}>Hvad tilbudsbrevet ikke er</h2>
-        <p style={{ lineHeight: 1.7, color: "#4b5b50", maxWidth: 820 }}>
+        <p style={{ lineHeight: 1.7, color: "var(--muted)", maxWidth: 820 }}>
           Tilbudsbrevet er ikke en betalt rabatklub, og du får ikke adgang til hemmelige priser, fordi
           du er på listen. Vi sælger heller ikke din e-mailadresse til tredjeparter og sender
           ikke tilfældige reklamer for produkter, vi ikke selv har valgt.
         </p>
-        <p style={{ lineHeight: 1.7, color: "#4b5b50", maxWidth: 820 }}>
+        <p style={{ lineHeight: 1.7, color: "var(--muted)", maxWidth: 820 }}>
           Vi kan ikke garantere, at hver mail indeholder et tilbud, der passer til dig. Du kan
           altid svare på en mail eller skrive til support, hvis du vil have hjælp til at
           afmelde dig eller forstå, hvordan vi udvælger indhold.
@@ -161,25 +161,25 @@ export default function VipPage() {
       >
         <div>
           <h2 style={{ fontSize: 28, marginBottom: 10 }}>Tilmeld tilbudsbrevet</h2>
-          <p style={{ lineHeight: 1.7, color: "#4b5b50" }}>
+          <p style={{ lineHeight: 1.7, color: "var(--muted)" }}>
             Udfyld din e-mailadresse, og giv samtykke til, at vi må sende dig TilbudJagts gratis tilbudsbrev. Du behøver ikke oprette en konto.
             Du får en velkomstmail og derefter udvalgte tilbud og guides. Vi sælger ikke din
             e-mailadresse og sender ikke tilfældig markedsføring.
           </p>
-          <p style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: "#4b5b50" }}>
+          <p style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: "var(--muted)" }}>
             <ShieldCheck size={16} /> Gratis · uden betaling · afmeld når som helst
           </p>
         </div>
         <div
           style={{
-            background: "#f4f8f3",
-            border: "1px solid #dbe6db",
+            background: "var(--paper)",
+            border: "1px solid var(--line)",
             borderRadius: 16,
             padding: 24,
           }}
         >
           <VipWaitlistForm />
-          <p style={{ fontSize: 12, color: "#5b6b60", margin: "12px 0 0", lineHeight: 1.6 }}>
+          <p style={{ fontSize: 12, color: "var(--muted)", margin: "12px 0 0", lineHeight: 1.6 }}>
             Læs mere i vores <Link href="/privacy.html">privatlivspolitik</Link>. Du kan altid
             trække dit samtykke tilbage via afmeldingslinket i vores mails eller ved at
             kontakte <a href="mailto:support@tilbudjagt.dk">support@tilbudjagt.dk</a>.
@@ -194,8 +194,8 @@ export default function VipPage() {
             <details
               key={item.q}
               style={{
-                background: "#fff",
-                border: "1px solid #dfe7df",
+                background: "var(--white)",
+                border: "1px solid var(--line)",
                 borderRadius: 12,
                 padding: "14px 16px",
               }}

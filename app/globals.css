@@ -1061,3 +1061,57 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
 .home-compare-unit h3{margin:0;font-size:14px}
 .compare-unit-title{font-weight:800;font-size:12px;margin:10px 0 6px}
 @media(max-width:700px){.home-compare-grid{grid-template-columns:1fr}}
+
+/* 2026-12-15 contrast pass: readable on light and dark backgrounds */
+.compare-price{color:var(--green)}
+.deal-checked{color:var(--muted)}
+.home-weekly-store{color:var(--muted)}
+.home-stores-intro{color:var(--muted)}
+.guide-card-meta{color:var(--muted)}
+.vip-price small{color:var(--muted)}
+#prissammenligning{scroll-margin-top:18px}
+.home-compare .affiliate-note{margin-top:14px}
+/* product search above the comparison */
+.price-search{margin-top:16px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ps-form{display:flex;flex-direction:column;gap:8px}
+.ps-label{font:800 13px/1.4 Manrope,Arial,sans-serif;color:var(--ink)}
+.ps-row{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid #b9c6bc;border-radius:10px;padding:4px 4px 4px 11px;color:var(--muted)}
+.ps-row input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 16px/1.3 'DM Sans',Arial,sans-serif;padding:9px 0;outline:none}
+.ps-row input::placeholder{color:var(--muted);opacity:1}
+.ps-row:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #176b4533}
+.ps-row button{border:0;border-radius:8px;background:var(--green);color:#fff;font:800 13px Manrope,Arial,sans-serif;padding:10px 16px;cursor:pointer;white-space:nowrap}
+.ps-row button:disabled{opacity:.55;cursor:default}
+.ps-results{margin-top:10px}
+.ps-meta{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--muted)}
+.ps-groups,.ps-suggestions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ps-group{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.ps-group-head{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.ps-group-head h3{margin:0;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.ps-badge{align-self:flex-start;border-radius:999px;background:#e3e9e2;color:#1d2b22;font-size:10.5px;font-weight:800;padding:3px 9px}
+.ps-badge.multi{background:#d8f36a;color:#0b3d27}
+.ps-group ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ps-row-item,.ps-suggestions li{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px}
+.ps-group ul>.ps-row-item:first-child,.ps-suggestions li:first-child{border-top:0;padding-top:0}
+.ps-store{font-weight:800;font-size:12px;color:var(--ink)}
+.ps-price{font:900 16px/1 Manrope,Arial,sans-serif;color:var(--green);white-space:nowrap}
+.ps-diff{grid-column:1/3;font-size:10.5px;font-weight:700;color:var(--muted)}
+.ps-name{grid-column:1/3;font-size:12px;line-height:1.45;color:var(--ink)}
+.ps-checked{grid-column:1/3;font-size:10.5px;line-height:1.4;color:var(--muted)}
+.ps-link{grid-column:1/3;display:inline-flex;gap:4px;align-items:center;width:fit-content;font-size:12px;font-weight:800;color:var(--green);text-decoration:underline;text-underline-offset:2px}
+.ps-note{margin:10px 0 0;font-size:11px;line-height:1.6;color:var(--muted)}
+.ps-empty{margin:6px 0;font-size:13px;line-height:1.55;color:var(--ink)}
+.ps-empty-box{border:1px dashed #9fb0a4;border-radius:12px;padding:10px 12px;background:var(--paper)}
+.ps-sugg-title{margin:10px 0 6px;font-size:12.5px;font-weight:800;color:var(--ink)}
+@media(min-width:720px){.ps-form{flex-direction:row;align-items:center;gap:14px}.ps-label{flex:0 0 240px}.ps-row{flex:1}}
+@media (prefers-color-scheme: dark){
+  .compare-price{color:#d8f36a}
+  .deal-checked,.ps-checked,.ps-diff{color:#b5c8ba}
+  .ps-price{color:#9fe3bd}
+  .ps-link{color:#9fe3bd}
+  .ps-row{border-color:#3f6b52;color:var(--muted)}
+  .ps-row button{background:#7fd4a6;color:#0f1712}
+  .ps-badge{background:#1f3a2b;color:#d8f0dd}
+  .ps-badge.multi{background:#d8f36a;color:#0b3d27}
+  .ps-empty-box{border-color:#3f6b52}
+  .notfound-search button{background:#7fd4a6;color:#0f1712}
+}

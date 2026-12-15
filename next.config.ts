@@ -17,6 +17,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: { "/api/compare": ["./content/price-search.json"] },
   reactStrictMode: true,
   async redirects() {
     return [

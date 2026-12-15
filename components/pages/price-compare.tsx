@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import PriceSearch from "@/components/pages/price-search";
 import type { CrossComparison, UnitComparison } from "@/lib/price-comparisons";
 
 const kr = new Intl.NumberFormat("da-DK", {
@@ -27,7 +28,6 @@ type Props = {
 };
 
 export default function PriceCompare({ cross, unit }: Props) {
-  if (cross.length === 0 && unit.length === 0) return null;
   const money = (n: number) => (Number.isInteger(n) ? kr0.format(n) : kr.format(n));
 
   return (
@@ -35,12 +35,14 @@ export default function PriceCompare({ cross, unit }: Props) {
       <div className="section-title">
         <div>
           <p className="eyebrow">PRISSAMMENLIGNING</p>
-          <h2 id="compare-title">Samme vare, flere butikker</h2>
+          <h2 id="compare-title">Søg og sammenlign priser</h2>
           <p className="home-compare-intro">
-            Priser fra butikkernes egne feeds, tjekket i dag. Fragt og leveringstid oplyses ikke i feedet – tjek dem hos butikken.
+            Søg i priserne fra butikkernes egne feeds. Fragt og leveringstid står ikke i feedet – tjek dem hos butikken.
           </p>
         </div>
       </div>
+
+      <PriceSearch />
 
       {cross.length > 0 && (
         <div className="home-compare-grid">

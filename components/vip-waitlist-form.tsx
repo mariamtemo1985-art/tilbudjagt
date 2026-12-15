@@ -64,11 +64,12 @@ export default function VipWaitlistForm() {
           placeholder={COPY.email}
           disabled={submitting}
           style={{
-            border: "1px solid #cfd8cf",
+            border: "1px solid #9fb0a4",
             borderRadius: 10,
             padding: "13px 14px",
             font: "inherit",
-            background: "#fff",
+            background: "var(--white)",
+            color: "var(--ink)",
           }}
         />
       </label>

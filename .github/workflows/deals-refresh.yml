@@ -59,17 +59,23 @@ jobs:
           set -o pipefail
           npm run build:compare 2>&1 | tee compare-report.txt
 
-      - name: Commit dated deals and local WebP images
+      - name: Build product search index from the same feeds
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build:search 2>&1 | tee search-report.txt
+
+      - name: Commit dated deals, comparisons, search index and local WebP images
         shell: bash
         run: |
           git config user.name "TilbudJagt Bot"
           git config user.email "support@tilbudjagt.dk"
-          git add -A content/deals.json content/deals-meta.json content/price-comparisons.json public/deals
+          git add -A content/deals.json content/deals-meta.json content/price-comparisons.json content/price-search.json public/deals
           if git diff --cached --quiet; then
-            echo "No dated deal changes."
+            echo "No deal, comparison or search-index changes."
             exit 0
           fi
-          git commit -m "Refresh dated partner deals"
+          git commit -m "Refresh dated partner deals, price comparisons and search index"
           for i in 1 2 3; do
             git push origin HEAD:feature/full-platform-foundation && exit 0
             git pull --rebase origin feature/full-platform-foundation

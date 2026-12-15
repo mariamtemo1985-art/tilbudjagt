@@ -315,6 +315,7 @@ export default function HomePage({
           {lang === "da" && (
             <a href="/ugens-tilbud" onClick={() => setMenuOpen(false)}>Ugens tilbud</a>
           )}
+          <a href="/#prissammenligning" onClick={() => setMenuOpen(false)}>Prissammenligning</a>
           <a href={localHref("/#butikker")} onClick={() => setMenuOpen(false)}>{t.explore}</a>
           <a href={localHref("/guides")} onClick={() => setMenuOpen(false)}>{t.navGuides}</a>
           <a href="/about.html" onClick={() => setMenuOpen(false)}>{t.navAbout}</a>
@@ -355,6 +356,8 @@ export default function HomePage({
           </div>
         </div>
       </section>
+
+      <PriceCompare cross={comparisons.cross} unit={comparisons.unit} />
 
       <GuideHighlights lang={lang} guides={latestGuides} />
 
@@ -502,8 +505,6 @@ export default function HomePage({
           {t.weeklyNote}
         </p>
       </section>
-
-      <PriceCompare cross={comparisons.cross} unit={comparisons.unit} />
 
       <section
         className="wrap home-newsletter"
