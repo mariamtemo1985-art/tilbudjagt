@@ -237,7 +237,7 @@ for path in to_check:
         failures.append(f"page {path}: missing space in 'Om Elgiganten' heading")
     if path.startswith("/guides/") or path.startswith("/butikker/"):
         text = re.sub(r"<[^>]+>", " ", html)
-        if "Af Mariam Sabri Temo, redaktør" not in text:
+        if "Af Mariam, redaktør" not in text:
             failures.append(f"page {path}: byline is not the named editor")
         for stale in ("Af TilbudJagt redaktionen", "TilbudJagt-redaktionen", "stifter"):
             if stale in text:

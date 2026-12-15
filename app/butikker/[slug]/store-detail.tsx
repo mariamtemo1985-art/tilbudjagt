@@ -60,7 +60,7 @@ const copy = {
     checkedLabel: "Sidst kontrolleret",
     destinationLabel: "Destination",
     lastChecked: "Sidst tjekket",
-    byline: "Af Mariam Sabri Temo, redaktør",
+    byline: "Af Mariam, redaktør",
     advertising: "Annoncering",
     privacy: "Privatlivspolitik",
     language: "Sprog",
@@ -421,7 +421,7 @@ export default function StoreDetail({
             <a href="/contact.html">{t.contact}</a> ·{" "}
             <a href="/privacy.html">{t.privacy}</a>
           </nav>
-        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
+        <span>Ansvarlig redaktør: Mariam</span>
         </div>
       </footer>
     </main>

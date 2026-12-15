@@ -222,7 +222,7 @@ export default function AdvertisePage() {
             <a href="/privacy.html">Privatliv</a> · <a href="/cookies.html">Cookies</a> ·{" "}
             <a href="/contact.html">Kontakt</a>
           </nav>
-        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
+        <span>Ansvarlig redaktør: Mariam</span>
         </div>
       </footer>
     </main>

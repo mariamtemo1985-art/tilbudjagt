@@ -205,7 +205,7 @@ export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
             <a href="/contact.html">{t.navContact}</a> ·{" "}
             <a href="/privacy.html">{lang === "ar" ? "سياسة الخصوصية" : lang === "en" ? "Privacy policy" : "Privatlivspolitik"}</a> · <CookieSettingsLink />
           </nav>
-        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
+        <span>Ansvarlig redaktør: Mariam</span>
         </div>
       </footer>
     </main>

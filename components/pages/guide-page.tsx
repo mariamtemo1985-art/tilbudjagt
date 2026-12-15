@@ -80,8 +80,8 @@ const COPY: Record<Locale, {
       "Guiden bygger på generel forbrugerinformation. Brug de officielle kilder nedenfor, når du skal kontrollere regler, rettigheder eller butikkens oplysninger.",
     authorTitle: "Om redaktøren",
     authorText:
-      "Mariam Sabri Temo er redaktør og ansvarlig udgiver af TilbudJagt. Hun skriver om tilbud, priser og forbrugerrettigheder. Vi retter fejl, når vi opdager dem.",
-    byline: "Af Mariam Sabri Temo, redaktør",
+      "Mariam er redaktør og ansvarlig udgiver af TilbudJagt. Hun skriver om tilbud, priser og forbrugerrettigheder. Vi retter fejl, når vi opdager dem.",
+    byline: "Af Mariam, redaktør",
     disclaimer:
       "Guiden er generel forbrugerinformation og ikke personlig rådgivning. Kontroller altid pris, lager og vilkår hos butikken, før du køber.",
     footer: "Guiderne er generel forbrugerinformation, ikke personlig rådgivning.",
@@ -109,7 +109,7 @@ const COPY: Record<Locale, {
       "This guide is general consumer information. Use the official sources below to check rules, rights or a store's own information.",
     authorTitle: "About the editorial team",
     authorText:
-      "The TilbudJagt editorial team writes about offers, prices and consumer rights. The responsible publisher is Mariam Sabri Temo. We correct mistakes when we find them.",
+      "The TilbudJagt editorial team writes about offers, prices and consumer rights. The responsible publisher is Mariam. We correct mistakes when we find them.",
     byline: "By the TilbudJagt editorial team",
     disclaimer:
       "This guide is general consumer information, not personal advice. Always check price, stock and terms with the store before buying.",
@@ -495,7 +495,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
             <a href="/contact.html">{t.navContact}</a> ·{" "}
             <a href="/privacy.html">{lang === "ar" ? "سياسة الخصوصية" : "Privatlivspolitik"}</a>
           </nav>
-        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
+        <span>Ansvarlig redaktør: Mariam</span>
         </div>
       </footer>
     </main>

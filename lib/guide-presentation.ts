@@ -62,12 +62,12 @@ const FORMAT_LABELS: Record<Locale, Record<GuideFormat, string>> = {
 };
 
 export const GUIDE_AUTHOR = {
-  name: "Mariam Sabri Temo",
+  name: "Mariam",
   /** The editor's own presentation page on the site. */
   page: "/redaktion",
   byline: {
-    da: "Af Mariam Sabri Temo, redaktør",
-    en: "By Mariam Sabri Temo, editor",
+    da: "Af Mariam, redaktør",
+    en: "By Mariam, editor",
     ar: "بقلم مريم صبري تيمو، محررة",
   },
 } as const;

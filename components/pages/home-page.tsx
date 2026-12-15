@@ -78,7 +78,7 @@ const copy = {
     editorialEyebrow: "OM REDAKTIONEN",
     editorialTitle: "Vi forklarer, hvad du skal tjekke – før du køber.",
     editorialText: "TilbudJagt samler ikke bare links. Vi skriver guides om priser, retur, levering og de faldgruber, der gør et tilbud mindre godt, end det ser ud.",
-    editorialByline: "Ansvarlig redaktør: Mariam Sabri Temo",
+    editorialByline: "Ansvarlig redaktør: Mariam",
     editorialLink: "Læs om vores arbejde",
     editorialPoints: ["Vi skriver selv vores guides", "Vi viser dato og ansvarlig udgiver", "Vi retter fejl, når vi opdager dem"],
   },
@@ -146,7 +146,7 @@ const copy = {
     editorialEyebrow: "ABOUT THE EDITORIAL TEAM",
     editorialTitle: "We explain what to check before you buy.",
     editorialText: "TilbudJagt does more than collect links. We write guides about prices, returns, delivery and the pitfalls that can make an offer worse than it looks.",
-    editorialByline: "Publisher: Mariam Sabri Temo",
+    editorialByline: "Publisher: Mariam",
     editorialLink: "Read how we work",
     editorialPoints: ["We write our own guides", "We show the date and responsible publisher", "We correct mistakes when we find them"],
   },
@@ -575,7 +575,7 @@ export default function HomePage({ weeklyDeals }: { weeklyDeals: DealCard[] }) {
             <a href={localHref("/#butikker")}>{t.footerStores}</a> · <a href={localHref("/guides")}>{t.footerGuides}</a> · <a href="/about.html">{t.footerAbout}</a> · <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> · <a href="/redaktion">Redaktion</a> ·{" "}
             <a href="/annoncering">{t.footerAds}</a> · <a href="/contact.html">{t.footerContact}</a> · <a href="/privacy.html">{t.footerPrivacy}</a> · <a href="/vilkaar.html">{t.footerTerms}</a> · <a href="/cookies.html">{t.footerCookies}</a> · <CookieSettingsLink />
           </nav>
-          <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
+          <span>Ansvarlig redaktør: Mariam</span>
           <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
         </div>
       </footer>

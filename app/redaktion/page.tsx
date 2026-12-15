@@ -55,7 +55,7 @@ export default function RedaktionPage() {
           give os provision.
         </p>
         <p className="guide-updated">
-          Af Mariam Sabri Temo, redaktør · Sidst opdateret 14. december 2026
+          Af Mariam, redaktør · Sidst opdateret 14. december 2026
         </p>
 
         <section>
@@ -166,7 +166,7 @@ export default function RedaktionPage() {
         <section>
           <h2>Hvem står bag</h2>
           <p>
-            TilbudJagt drives af Mariam Sabri Temo i Danmark. Siden er bygget som et uafhængigt
+            TilbudJagt drives af Mariam i Danmark. Siden er bygget som et uafhængigt
             dansk tilbuds- og guideprojekt. Du kan læse mere om siden på
             <Link href="/about.html"> Om os</Link> og se, hvordan vi behandler personoplysninger i
             <Link href="/privacy.html"> privatlivspolitikken</Link>.
@@ -214,7 +214,7 @@ export default function RedaktionPage() {
             <Link href="/privacy.html">Privatliv</Link> · <Link href="/vilkaar.html">Vilkår</Link>
           </nav>
           <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
-        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
+        <span>Ansvarlig redaktør: Mariam</span>
         </div>
       </footer>
     </main>
