@@ -1,0 +1,122 @@
+"use client";
+
+import { ArrowRight } from "lucide-react";
+import type { CrossComparison, UnitComparison } from "@/lib/price-comparisons";
+
+const kr = new Intl.NumberFormat("da-DK", {
+  style: "currency",
+  currency: "DKK",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const kr0 = new Intl.NumberFormat("da-DK", {
+  style: "currency",
+  currency: "DKK",
+  maximumFractionDigits: 0,
+});
+const dateFmt = new Intl.DateTimeFormat("da-DK", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Copenhagen",
+});
+
+type Props = {
+  cross: CrossComparison[];
+  unit: UnitComparison[];
+};
+
+export default function PriceCompare({ cross, unit }: Props) {
+  if (cross.length === 0 && unit.length === 0) return null;
+  const money = (n: number) => (Number.isInteger(n) ? kr0.format(n) : kr.format(n));
+
+  return (
+    <section className="wrap home-compare" id="prissammenligning" aria-labelledby="compare-title">
+      <div className="section-title">
+        <div>
+          <p className="eyebrow">PRISSAMMENLIGNING</p>
+          <h2 id="compare-title">Samme vare, flere butikker</h2>
+          <p className="home-compare-intro">
+            Priser fra butikkernes egne feeds, tjekket i dag. Fragt og leveringstid oplyses ikke i feedet – tjek dem hos butikken.
+          </p>
+        </div>
+      </div>
+
+      {cross.length > 0 && (
+        <div className="home-compare-grid">
+          {cross.map((c) => {
+            const diff = Math.max(...c.rows.map((r) => r.price)) - Math.min(...c.rows.map((r) => r.price));
+            return (
+              <article className="compare-card" key={c.id}>
+                <h3 translate="no">{c.title}</h3>
+                <ul>
+                  {c.rows.map((r) => (
+                    <li className="compare-row" key={r.store}>
+                      <span className="compare-store" translate="no">{r.store}</span>
+                      <span className="compare-price" translate="no">{money(r.price)}</span>
+                      <a
+                        className="compare-link"
+                        href={r.url}
+                        target="_blank"
+                        rel="sponsored nofollow noopener noreferrer"
+                        aria-label={`${c.title} hos ${r.store}`}
+                      >
+                        Se hos {r.store} <ArrowRight size={12} />
+                      </a>
+                      <time className="deal-checked compare-checked" dateTime={r.checkedAt}>
+                        Tjekket {dateFmt.format(new Date(r.checkedAt))}
+                      </time>
+                    </li>
+                  ))}
+                </ul>
+                <p className="compare-diff">
+                  Forskel: <strong>{kr.format(diff)}</strong> mellem laveste og højeste pris.
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {unit.length > 0 && (
+        <div className="home-compare-unit">
+          <h3>Enhedspris – ikke et tilbud</h3>
+          <p className="compare-unit-intro">
+            Samme produkt i forskellige pakningsstørrelser hos samme butik. Ikke en sammenligning af to tilbud.
+          </p>
+          {unit.map((u) => (
+            <div className="compare-unit-card" key={u.id}>
+              <p className="compare-unit-title" translate="no">
+                {u.title} · {u.store}
+              </p>
+              <ul>
+                {u.rows.map((r) => (
+                  <li className="compare-row" key={r.label}>
+                    <span className="compare-store" translate="no">{r.label}</span>
+                    <span className="compare-price" translate="no">{money(r.price)}</span>
+                    <span className="compare-unit-price" translate="no">
+                      = {kr.format(r.unitPrice)} / {r.unitLabel}
+                    </span>
+                    <a
+                      className="compare-link"
+                      href={r.url}
+                      target="_blank"
+                      rel="sponsored nofollow noopener noreferrer"
+                      aria-label={`${u.title} ${r.label} hos ${u.store}`}
+                    >
+                      Se hos {u.store} <ArrowRight size={12} />
+                    </a>
+                    <time className="deal-checked compare-checked" dateTime={r.checkedAt}>
+                      Tjekket {dateFmt.format(new Date(r.checkedAt))}
+                    </time>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+      <p className="affiliate-note">Links kan give os provision. Din pris ændres ikke.</p>
+    </section>
+  );
+}

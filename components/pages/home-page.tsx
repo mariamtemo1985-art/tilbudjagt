@@ -10,6 +10,10 @@ import { STORES, getStoreCategoryLabel } from "@/lib/stores";
 import type { DealCard } from "@/lib/deals";
 import StoreLogo from "@/components/store-logo";
 import GuideHighlights from "@/components/pages/guide-highlights";
+import PriceCompare from "@/components/pages/price-compare";
+import type { CrossComparison, UnitComparison } from "@/lib/price-comparisons";
+
+type LatestGuide = { slug: string; kicker: string; title: string; date: string };
 
 type Language = "da" | "en" | "ar";
 
@@ -26,8 +30,8 @@ const copy = {
     howText: "Vi samler butikker og godkendte partnere. Når en butik deler sine priser med os, viser vi dem – ellers linker vi direkte uden at gætte.",
     partnerTitle: "Udvalgt partner", partnerText: "Bazta DK er vores udvalgte partner. Se alle godkendte partnere nedenfor.",
     partnerCta: "Besøg Bazta",
-    partnerDisclosure: "Reklamelinks: TilbudJagt kan modtage provision, hvis du klikker på et partnerlink og handler hos partneren. Din pris ændres ikke.",
-    vipTitle: "Gratis tilbudsbrev", vipText: "Få udvalgte tilbud, rabatkoder og guides fra danske butikker i din indbakke.",
+    partnerDisclosure: "Links kan give os provision. Din pris ændres ikke.",
+    vipTitle: "Gratis tilbudsbrev", vipText: "Få tilbud, rabatkoder og guides i din indbakke.",
     vipList: ["Udvalgte tilbud fra danske butikker", "Rabatkoder og praktiske guides", "Gratis tilmelding – afmeld når som helst"],
     close: "Luk", login: "Log ind", account: "Opret konto",
     footer: "TilbudJagt gør det lettere at finde butikker og tilbud. Tjek altid pris og vilkår hos butikken.",
@@ -39,9 +43,9 @@ const copy = {
     navProducts: "Produkter", navGuides: "Guides", navAbout: "Om os", navContact: "Kontakt",
     menu: "Menu", language: "Sprog", footerAria: "Footerlinks",
     vipWaitlistTitle: "Tilmeld tilbudsbrevet",
-    vipWaitlistText: "Skriv din e-mail, så sender vi et gratis tilbudsbrev med relevante tilbud og guides. Ingen konto, ingen betaling.",
+    vipWaitlistText: "Skriv din e-mail – gratis og uden betaling.",
     emailLabel: "E-mail", emailPlaceholder: "Din e-mailadresse",
-    consent: "Jeg accepterer at modtage TilbudJagts gratis tilbudsbrev med udvalgte tilbud, rabatkoder og guides.",
+    consent: "Jeg vil modtage det gratis tilbudsbrev. Jeg kan afmelde mig når som helst.",
     submit: "Tilmeld", sending: "Sender…", success: "Tak! Du er nu på listen. Tjek din indbakke for velkomstmailen.", already: "Du er allerede tilmeldt tilbudsbrevet.", error: "Kunne ikke sende endnu. Prøv igen senere.",
     vipEyebrow: "GRATIS TILBUDSBREV", vipCta: "Tilmeld gratis", vipPrice: "Gratis", perMonth: "",
     vipModalNote: "Tilmeldingen er gratis og uden betaling. Du kan afmelde dig når som helst.",
@@ -50,31 +54,31 @@ const copy = {
     footerTerms: "Vilkår", footerCookies: "Cookies",
     homeEyebrow: "REDAKTIONEL GUIDE",
     homeTitle: "Find et bedre tilbud – ikke bare en lavere pris.",
-    homeText: "TilbudJagt er en dansk redaktionel guide til tilbud, priser og smartere indkøb. Vi forklarer, hvad du bør kontrollere, før du køber, og viser tydeligt, når et link kan give os provision.",
+    homeText: "Dansk redaktionel guide til tilbud, priser og smartere indkøb.",
     homePrimary: "Læs vores guides",
     homeSecondary: "Se butikker",
     homeTrust: ["Dansk redaktionelt fokus", "Tydelig reklamemærkning", "Ingen opdigtede priser"],
     methodEyebrow: "SÅDAN VURDERER VI",
-    methodTitle: "Fire tjek, før et tilbud er værd at følge",
-    methodIntro: "Et nedsat prisskilt er ikke nok. Vi ser på pris, vilkår og butikkens oplysninger, før vi kalder noget et godt tilbud.",
+    methodTitle: "Sådan vurderer vi et tilbud",
+    methodIntro: "Pris, vilkår og butikkens egne oplysninger – før vi kalder noget et godt tilbud.",
     methodSteps: [
-      { title: "1. Sammenlign prisen", text: "Se på førpris, enhedspris og den pris, du faktisk kan købe varen til i dag." },
-      { title: "2. Læs vilkårene", text: "Tjek levering, lager, retur og garanti, før du lægger varen i kurven." },
-      { title: "3. Kontrollér butikken", text: "Læs butikkens egne oplysninger og find ud af, om linket giver provision." },
-      { title: "4. Køb med overblik", text: "Brug en liste, og lad et dårligt tilbud gå. Der kommer nye tilbud." },
+      { title: "1. Sammenlign prisen", text: "Førpris, enhedspris og dagens pris." },
+      { title: "2. Læs vilkårene", text: "Levering, lager, retur og garanti." },
+      { title: "3. Kontrollér butikken", text: "Butikkens egne oplysninger – og om linket giver provision." },
+      { title: "4. Køb med overblik", text: "Brug en liste – lad et dårligt tilbud gå." },
     ],
     methodLink: "Læs vores redaktionelle principper",
     homeStoresTitle: "Udvalgte butikker",
-    homeStoresText: "Et lille udvalg af butikker med butiksinfo og købsguide. \"Partner\" betyder, at vi har en aftale og kan få provision; \"Direkte link\" betyder, at vi ikke har en aftale, og linket går direkte til butikken.",
+    homeStoresText: "Partner = aftale og mulig provision. Direkte link = ingen aftale.",
     homeStoresAll: "Se alle butikker",
     partnerBadge: "Partner",
     directBadge: "Direkte link",
     weeklyEyebrow: "UGENS TILBUD",
-    weeklyTitle: "Fire udvalgte tilbud lige nu",
-    weeklyText: "Et lille, håndplukket udvalg fra partnerbutikkernes egne prisfeeds. Vi vælger få varer ad gangen og skriver, hvad du skal kontrollere, før du køber.",
+    weeklyTitle: "Udvalgte tilbud",
+    weeklyText: "Friske pristjek fra partnerbutikkernes egne feeds.",
     weeklyAll: "Se ugens tilbud",
     weeklyVisit: "Se hos",
-    weeklyNote: "Priserne kommer fra butikkernes feeds og kan ændre sig. Tjek altid den endelige pris og lagerstatus hos butikken. Links kan give os provision.",
+    weeklyNote: "Priserne kan ændre sig. Tjek slutpris og lager hos butikken.",
     editorialEyebrow: "OM REDAKTIONEN",
     editorialTitle: "Vi forklarer, hvad du skal tjekke – før du køber.",
     editorialText: "TilbudJagt samler ikke bare links. Vi skriver guides om priser, retur, levering og de faldgruber, der gør et tilbud mindre godt, end det ser ud.",
@@ -246,7 +250,15 @@ function formatDealDate(value: string) {
   }).format(new Date(value));
 }
 
-export default function HomePage({ weeklyDeals }: { weeklyDeals: DealCard[] }) {
+export default function HomePage({
+  weeklyDeals,
+  comparisons,
+  latestGuides,
+}: {
+  weeklyDeals: DealCard[];
+  comparisons: { cross: CrossComparison[]; unit: UnitComparison[] };
+  latestGuides: LatestGuide[];
+}) {
   const lang: Language = "da";
   const [menuOpen, setMenuOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -340,41 +352,17 @@ export default function HomePage({ weeklyDeals }: { weeklyDeals: DealCard[] }) {
                 {t.homeSecondary} <ArrowRight size={15} />
               </a>
             </div>
-            <div className="home-trust">
-              {t.homeTrust.map((item) => (
-                <span key={item}>
-                  <Check size={14} /> {item}
-                </span>
-              ))}
-            </div>
           </div>
-          <aside className="home-editorial-aside">
-            <span className="eyebrow">{t.editorialEyebrow}</span>
-            <h2>{t.editorialTitle}</h2>
-            <p>{t.editorialText}</p>
-            <ul>
-              {t.editorialPoints.map((item) => (
-                <li key={item}>
-                  <Check size={15} /> {item}
-                </li>
-              ))}
-            </ul>
-            <a className="text-link" href="/redaktion">
-              {t.editorialLink} <ArrowRight size={14} />
-            </a>
-            <small className="home-editorial-byline">{t.editorialByline}</small>
-          </aside>
         </div>
       </section>
 
-      <GuideHighlights lang={lang} />
+      <GuideHighlights lang={lang} guides={latestGuides} />
 
       <section className="wrap home-method" aria-labelledby="home-method-title">
         <div className="section-title">
           <div>
             <p className="eyebrow">{t.methodEyebrow}</p>
             <h2 id="home-method-title">{t.methodTitle}</h2>
-            <p className="home-method-intro">{t.methodIntro}</p>
           </div>
         </div>
         <div className="home-method-grid">
@@ -515,6 +503,8 @@ export default function HomePage({ weeklyDeals }: { weeklyDeals: DealCard[] }) {
         </p>
       </section>
 
+      <PriceCompare cross={comparisons.cross} unit={comparisons.unit} />
+
       <section
         className="wrap home-newsletter"
         id="vip"
@@ -524,13 +514,6 @@ export default function HomePage({ weeklyDeals }: { weeklyDeals: DealCard[] }) {
           <span className="eyebrow">{t.vipEyebrow}</span>
           <h2 id="home-newsletter-title">{t.vipTitle}</h2>
           <p>{t.vipText}</p>
-          <ul>
-            {t.vipList.map((item) => (
-              <li key={item}>
-                <Check size={15} /> {item}
-              </li>
-            ))}
-          </ul>
         </div>
         <div className="home-newsletter-form">
           <h3>{t.vipWaitlistTitle}</h3>

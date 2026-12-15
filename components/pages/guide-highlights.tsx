@@ -27,7 +27,7 @@ const COPY: Record<
     kicker: "GUIDES & NYHEDER",
     title: "Nye guides og nyheder",
     intro:
-      "Praktiske råd om tilbud, priser og smartere indkøb – samlet i vores guides.",
+      "Praktiske råd om tilbud, priser og smartere indkøb.",
     read: "Læs guide",
     all: "Se alle guides",
     cards: [
@@ -128,8 +128,11 @@ const COPY: Record<
   },
 };
 
-export default function GuideHighlights({ lang = "da" }: { lang?: Language }) {
+type LatestGuide = { slug: string; kicker: string; title: string; date: string };
+
+export default function GuideHighlights({ lang = "da", guides }: { lang?: Language; guides?: LatestGuide[] }) {
   const copy = COPY[lang];
+  const cards = guides && guides.length > 0 ? guides : copy.cards;
   const prefix = lang === "ar" ? "/ar" : "";
   const allHref = lang === "en" ? "/en/guides" : `${prefix}/guides`;
 
@@ -150,13 +153,13 @@ export default function GuideHighlights({ lang = "da" }: { lang?: Language }) {
         </a>
       </div>
       <div className="gh-grid">
-        {copy.cards.map((card) => (
+        {cards.map((card) => (
           <article className="gh-card" key={card.slug}>
             <span className="gh-card-kicker">{card.kicker}</span>
             <h3>
               <a href={`${prefix}/guides/${card.slug}`}>{card.title}</a>
             </h3>
-            <p>{card.description}</p>
+            {(card as { description?: string }).description ? <p>{(card as { description?: string }).description}</p> : null}
             <div className="gh-card-foot">
               <span>{card.date}</span>
               <a href={`${prefix}/guides/${card.slug}`}>

@@ -13,7 +13,8 @@
     "check:coupons": "node scripts/check-coupon-freshness.mjs",
     "preview:deals": "node scripts/build-deals-from-feeds.mjs --dry-run",
     "build:deals": "node scripts/build-deals-from-feeds.mjs --write",
-    "import:feeds": "node scripts/import-partner-feeds.mjs"
+    "import:feeds": "node scripts/import-partner-feeds.mjs",
+    "build:compare": "node scripts/build-price-comparisons.mjs --write"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

@@ -53,12 +53,18 @@ jobs:
           set -o pipefail
           npm run build:deals 2>&1 | tee deals-report.txt
 
+      - name: Build price comparisons from the same feeds
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build:compare 2>&1 | tee compare-report.txt
+
       - name: Commit dated deals and local WebP images
         shell: bash
         run: |
           git config user.name "TilbudJagt Bot"
           git config user.email "support@tilbudjagt.dk"
-          git add -A content/deals.json content/deals-meta.json public/deals
+          git add -A content/deals.json content/deals-meta.json content/price-comparisons.json public/deals
           if git diff --cached --quiet; then
             echo "No dated deal changes."
             exit 0
