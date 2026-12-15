@@ -495,6 +495,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
             <a href="/contact.html">{t.navContact}</a> ·{" "}
             <a href="/privacy.html">{lang === "ar" ? "سياسة الخصوصية" : "Privatlivspolitik"}</a>
           </nav>
+        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
         </div>
       </footer>
     </main>

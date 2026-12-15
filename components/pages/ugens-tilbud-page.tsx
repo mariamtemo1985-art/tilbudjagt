@@ -334,6 +334,7 @@ export default function UgensTilbudPage() {
             <a href="/vilkaar.html">Vilkår</a> ·{" "}
             <a href="/cookies.html">Cookies</a> · <CookieSettingsLink />
           </nav>
+        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
         </div>
       </footer>
     </main>

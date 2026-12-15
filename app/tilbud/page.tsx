@@ -153,6 +153,7 @@ export default function DealCategoriesPage() {
             <a href="/privacy.html">Privatliv</a> · <a href="/cookies.html">Cookies</a> ·{" "}
             <CookieSettingsLink />
           </p>
+        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
         </div>
       </footer>
     </main>

@@ -733,11 +733,11 @@
     "website": "https://www.gucca.dk",
     "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=9399",
     "description": {
-      "da": "Gucca.dk er et dansk online stormagasin med over 150.000 produkter inden for film, spil, elektronik, bøger og gaver. Sortimentet opdateres løbende.",
-      "en": "Gucca.dk is a Danish online department store with more than 150,000 products across films, games, electronics, books and gifts. The assortment is updated regularly.",
-      "ar": "غوكا Gucca.dk متجر شامل دنماركي عبر الإنترنت يضم أكثر من 150,000 منتج في الأفلام والألعاب والإلكترونيات والكتب والهدايا، وتُحدَّث تشكيلته باستمرار."
+      "da": "Gucca.dk er et dansk online stormagasin med base i Herning og over 150.000 varer inden for film, spil, elektronik, bøger, legetøj og hobbyartikler. Sortimentet opdateres løbende.",
+      "en": "Gucca.dk is a Danish online department store based in Herning with more than 150,000 items across films, games, electronics, books, toys and hobby products. The assortment is updated regularly.",
+      "ar": "غوكا Gucca.dk متجر شامل دنماركي عبر الإنترنت مقره هيرنينغ ويضم أكثر من 150,000 منتج في الأفلام وألعاب الفيديو والإلكترونيات والكتب والدمى وأدوات الهوايات، وتُحدَّث تشكيلته باستمرار."
     },
-    "checkedAt": "2026-11-21T00:03:44.000Z"
+    "checkedAt": "2026-12-15"
   },
   {
     "slug": "nordicnest",
@@ -1304,7 +1304,7 @@
       "en": "Original vintage football shirts from clubs and national teams worldwide.",
       "ar": "قمصان كرة قدم أصلية قديمة من أندية ومنتخبات حول العالم."
     },
-    "checkedAt": "2026-11-25"
+    "checkedAt": "2026-12-15"
   },
   {
     "slug": "mysports",

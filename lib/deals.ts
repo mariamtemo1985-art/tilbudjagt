@@ -86,7 +86,16 @@ export function isDealActive(deal: Deal, now = new Date()): boolean {
 }
 
 export function getActiveDeals(now = new Date()): Deal[] {
-  return DEALS.filter((deal) => isDealActive(deal, now));
+  const seen = new Set<string>();
+  const active: Deal[] = [];
+  for (const deal of DEALS) {
+    if (!isDealActive(deal, now)) continue;
+    const key = `${deal.storeSlug}|${deal.title}|${deal.price}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    active.push(deal);
+  }
+  return active;
 }
 
 export function latestCheckedAt(deals: readonly Deal[]): string | null {

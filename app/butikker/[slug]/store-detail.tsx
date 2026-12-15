@@ -421,6 +421,7 @@ export default function StoreDetail({
             <a href="/contact.html">{t.contact}</a> ·{" "}
             <a href="/privacy.html">{t.privacy}</a>
           </nav>
+        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
         </div>
       </footer>
     </main>

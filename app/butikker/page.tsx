@@ -100,6 +100,7 @@ export default function StoresPage() {
             <a href="/contact.html">Kontakt</a> ·{" "}
             <a href="/privacy.html">Privatlivspolitik</a> · <CookieSettingsLink />
           </nav>
+        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
         </div>
       </footer>
     </main>

@@ -224,6 +224,7 @@ export default function VipPage() {
             <Link href="/privacy.html">Privatliv</Link> · <Link href="/vilkaar.html">Vilkår</Link>
           </nav>
           <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
+        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
         </div>
       </footer>
     </main>

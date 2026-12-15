@@ -13,7 +13,9 @@ export async function GET(request: Request) {
 
   const guard = await runAdSenseGuard();
   let alertSent = false;
-  if (!guard.ok) {
+  // Local dry-run/test mode: never send an email while exercising the guard.
+  const alertsDisabled = process.env.GUARD_ALERTS_DISABLED === "1";
+  if (!guard.ok && !alertsDisabled) {
     console.error("AdSense guard failures:", guard.failures.join(" | "));
     alertSent = await sendAdSenseGuardAlert(guard);
   }

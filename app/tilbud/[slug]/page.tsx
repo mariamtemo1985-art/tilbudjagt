@@ -307,6 +307,7 @@ export default async function CategoryPage({ params }: PageProps) {
             <a href="/privacy.html">Privatliv</a> · <a href="/vilkaar.html">Vilkår</a> ·{" "}
             <a href="/cookies.html">Cookies</a> · <CookieSettingsLink />
           </p>
+        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
         </div>
       </footer>
     </main>

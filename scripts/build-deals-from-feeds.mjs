@@ -187,7 +187,12 @@ async function fetchFeed(feed) {
 
 function selectDeals(all) {
   const byStore = new Map();
+  // The same product can appear twice in a feed (duplicated rows).
+  const seen = new Set();
   for (const deal of all) {
+    const key = `${deal.storeSlug}|${deal.title}|${deal.price}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
     const list = byStore.get(deal.storeSlug) || [];
     list.push(deal);
     byStore.set(deal.storeSlug, list);

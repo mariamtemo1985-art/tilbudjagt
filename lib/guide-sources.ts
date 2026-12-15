@@ -16,6 +16,7 @@ const FOEDEVARE = { label: "Fødevarestyrelsen", url: "https://www.foedevarestyr
 const MILJO = { label: "Miljøstyrelsen", url: "https://mst.dk/" };
 const SIK = { label: "Sikkerhedsstyrelsen", url: "https://www.sik.dk/" };
 const AMW = { label: "Arbejdsmiljøweb", url: "https://www.arbejdsmiljoweb.dk/" };
+const SPILD = { label: "Stop Spild Af Mad", url: "https://stopspildafmad.dk/" };
 
 const SOURCES: Record<string, GuideSource[]> = {
   "gennemskue-et-godt-tilbud": [FO, TAENK, EMAERKET],
@@ -34,6 +35,7 @@ const SOURCES: Record<string, GuideSource[]> = {
   "baeredygtig-mode": [MILJO, TAENK, EMAERKET],
   "indretning-af-lille-lejlighed": [BOLIUS, TAENK],
   "hundefoder-og-kaeledyr": [FOEDEVARE, TAENK, EMAERKET],
+  "julemad-uden-overforbrug": [FOEDEVARE, TAENK, SPILD],
 };
 
 export function getGuideSources(slug: string): GuideSource[] {

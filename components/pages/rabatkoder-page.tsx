@@ -280,6 +280,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
             <a href="/contact.html">{t.navContact}</a> ·{" "}
             <a href="/privacy.html">{lang === "ar" ? "سياسة الخصوصية" : lang === "en" ? "Privacy policy" : "Privatlivspolitik"}</a> · <CookieSettingsLink />
           </nav>
+        <span>Ansvarlig redaktør: Mariam Sabri Temo</span>
         </div>
       </footer>
     </main>
