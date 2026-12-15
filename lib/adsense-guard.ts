@@ -238,12 +238,21 @@ export async function runAdSenseGuard(): Promise<GuardResult> {
   }
 
   // A deal card shown as current must carry its real check date.
-  for (const path of ["/", "/ugens-tilbud", "/rabatkoder"]) {
+  const dealPages: Array<[string, number]> = [
+    ["/", 4],
+    ["/ugens-tilbud", 10],
+    ["/rabatkoder", 10],
+  ];
+  for (const [path, minimum] of dealPages) {
     try {
       const { res, text } = await get(`${BASE}${path}`, 7000);
       const cards = (text.match(/class="(?:home-weekly-card|deal-card)[" ]/g) || []).length;
       const dated = (text.match(/class="deal-checked"/g) || []).length;
-      add(`dated deals ${path}`, res.status === 200 && dated >= cards, `${cards} cards, ${dated} dated`);
+      add(
+        `dated deals ${path}`,
+        res.status === 200 && cards >= minimum && dated >= cards,
+        `${cards} cards (minimum ${minimum}), ${dated} dated`,
+      );
     } catch (error) {
       add(`dated deals ${path}`, false, error instanceof Error ? error.message : String(error));
     }

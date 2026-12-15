@@ -53,6 +53,12 @@ jobs:
 
       # The generator refuses to write fewer than 10 deals from 3 stores.
       # It stamps every row with the exact feed-read time and never invents one.
+      - name: Ensure Pillow for WebP conversion
+        run: |
+          python3 -c "from PIL import Image" 2>/dev/null \
+            || python3 -m pip install --quiet --break-system-packages pillow \
+            || python3 -m pip install --quiet --user pillow
+
       - name: Build dated deals from the same approved feeds
         run: npm run build:deals
 

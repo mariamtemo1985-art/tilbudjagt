@@ -1,0 +1,104 @@
+name: Dated Deals Refresh
+
+# TilbudJagt only shows a deal for 48 hours after its feed check (see
+# lib/deals.ts). Deals must therefore be rebuilt well inside that window,
+# otherwise every offer page would fall back to an empty state.
+on:
+  schedule:
+    # 03:00 and 15:00 UTC = 04:00 and 16:00 Danish winter time, every day.
+    - cron: "0 3,15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: dated-deals-refresh
+  cancel-in-progress: false
+
+jobs:
+  deals:
+    name: Rebuild dated deals from approved partner feeds
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout deployment branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/full-platform-foundation
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Ensure Pillow for WebP conversion
+        run: |
+          python3 -c "from PIL import Image" 2>/dev/null \
+            || python3 -m pip install --quiet --break-system-packages pillow \
+            || python3 -m pip install --quiet --user pillow
+
+      # The generator refuses to write fewer than 10 deals from 3 stores,
+      # stamps every row with the real feed-read time and never invents one.
+      - name: Build dated deals
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build:deals 2>&1 | tee deals-report.txt
+
+      - name: Commit dated deals and local WebP images
+        shell: bash
+        run: |
+          git config user.name "TilbudJagt Bot"
+          git config user.email "support@tilbudjagt.dk"
+          git add -A content/deals.json content/deals-meta.json public/deals
+          if git diff --cached --quiet; then
+            echo "No dated deal changes."
+            exit 0
+          fi
+          git commit -m "Refresh dated partner deals"
+          for i in 1 2 3; do
+            git push origin HEAD:feature/full-platform-foundation && exit 0
+            git pull --rebase origin feature/full-platform-foundation
+          done
+          echo "Push failed after 3 attempts."
+          exit 1
+
+      - name: Open or update alert issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="[Deals Refresh] Rebuild failed"
+          TAIL=$(tail -n 15 deals-report.txt 2>/dev/null || echo "no report")
+          BODY=$(printf 'The dated-deals rebuild failed on %s.\nExpected: at least 10 fresh dated deals from 3 stores (the generator guard).\nActual: see the log below and %s/%s/actions/runs/%s.\nDeals older than 48 hours are hidden automatically, so this must be fixed before the current window ends.\n\n```text\n%s\n```\n' \
+            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$TAIL")
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+          fi
+
+      - name: Add summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Dated deals refresh"
+            echo ""
+            if [ -f deals-report.txt ]; then
+              echo '```text'
+              tail -n 40 deals-report.txt
+              echo '```'
+            else
+              echo "No report file was produced."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
