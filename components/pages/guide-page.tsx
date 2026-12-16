@@ -1,4 +1,9 @@
 import type { Metadata } from "next";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
+import GuidePricePicks from "@/components/guide-price-picks";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, Tag } from "lucide-react";
 import { getGuide, getPublishedGuides } from "@/lib/guides";
@@ -71,7 +76,7 @@ const COPY: Record<Locale, {
     seeStores: "Se butikker",
     seeCoupons: "Se rabatkoder",
     readMore: "Læs flere guides",
-    relatedStoresTitle: "Butikker du kan sammenligne",
+    relatedStoresTitle: "Butikker, guiden nævner",
     visitStore: "Se butik",
     faqTitle: "Ofte stillede spørgsmål",
     methodology: "Sådan tjekker vi tilbud",
@@ -161,6 +166,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!guide) return { title: "Guide ikke fundet" };
   const url = `https://www.tilbudjagt.dk/guides/${guide.slug}`;
   const published = guide.publishAt || "2026-11-19";
+  const ogPng = join(process.cwd(), "public", "guides", `og-${guide.slug}.png`);
+  const ogImage = existsSync(ogPng) ? `https://www.tilbudjagt.dk/guides/og-${guide.slug}.png` : "https://www.tilbudjagt.dk/og-image.png";
   return {
     title: guide.title,
     description: guide.description,
@@ -173,7 +180,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: guide.title,
       description: guide.description,
       url,
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: guide.title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: guide.title }],
       publishedTime: published,
       modifiedTime: published,
     },
@@ -283,20 +290,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className="header wrap">
-        <a className="brand" href={home}>
-          <span className="brand-mark"><Tag size={22} /></span>
-          <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-        </a>
-        <SiteNav ariaLabel={t.navGuides}>
-          <a href={`${home}#butikker`}>{t.navStores}</a>
-          <a href={guidesPath}>{t.navGuides}</a>
-          <a href="/contact.html">{t.navContact}</a>
-        </SiteNav>
-        <div className="header-actions">
-          <a className="vip-btn" href="/vip">{t.vip}</a>
-        </div>
-      </header>
+      <SiteHeader />
       <article className="wrap guide-article">
         <a className="text-link" href={guidesPath}>
           <ArrowLeft size={15} /> {t.allGuides}
@@ -346,6 +340,23 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
+            {guide.slug === "julegaver-under-300-kroner" && index === 3 && (
+              <GuidePricePicks
+                caption="Julegaver under 300 kroner – priser læst fra butiksfeeds"
+                picks={[
+                  { label: "LEGO 40820 Opskaleret minifigur af julemanden", query: "LEGO 40820", maxPrice: 300 },
+                  { label: "LEGO Botanicals 10374 Buket af pink roser", query: "LEGO 10374", maxPrice: 300 },
+                  { label: "Brætspil Skyjo (nordisk + engelsk)", query: "Skyjo", maxPrice: 300 },
+                  { label: "Spil Exploding Kittens Original Nordic", query: "Exploding Kittens Original", maxPrice: 300 },
+                  { label: "OBH Nordica Æbleskivepande", query: "Æbleskivepande", maxPrice: 300 },
+                  { label: "WMF Steak Knives and Forks, 12 stk.", query: "WMF Steak Knives", maxPrice: 300 },
+                  { label: "VARTA Longlife AA-batterier, 30 stk.", query: "VARTA Longlife AA", maxPrice: 300 },
+                  { label: "Kaffebønner Arabica Crema 1 kg, Mount Hagen", query: "Mount Hagen Arabica Crema", maxPrice: 300 },
+                  { label: "Philips Hue White Ambiance GU10, 2-pak", query: "Philips Hue White ambiance GU10", maxPrice: 300 },
+                  { label: "OBH Nordica badevægt BMI Scale", query: "OBH Nordica Badevægt", maxPrice: 300 },
+                ]}
+              />
+            )}
             {section.links && section.links.length > 0 && (
               <p className="guide-section-links">
                 {section.links.map((link) => (
@@ -482,22 +493,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
           </div>
         </section>
       )}
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand footer-brand" href={home}>
-            <span className="brand-mark"><Tag size={20} /></span>
-            <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-          </a>
-          <p>{t.footer}</p>
-          <nav aria-label={t.footerLinks}>
-            <a href={`${home}#butikker`}>{t.navStores}</a> · <a href="/about.html">{lang === "ar" ? "من نحن" : "Om os"}</a> ·{" "}
-            <a href="/annoncering">{lang === "ar" ? "الإعلان" : "Annoncering"}</a> ·{" "}
-            <a href="/contact.html">{t.navContact}</a> ·{" "}
-            <a href="/privacy.html">{lang === "ar" ? "سياسة الخصوصية" : "Privatlivspolitik"}</a>
-          </nav>
-        <span>Ansvarlig redaktør: Mariam</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

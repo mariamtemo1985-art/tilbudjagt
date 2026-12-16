@@ -57,6 +57,7 @@ export const COUPONS_CHECKED = new Date(meta.checkedAt).toLocaleDateString(
 );
 
 export const COUPONS_CHECKED_AT = meta.checkedAt;
+export const COUPONS_CHECKED_DATE = COUPONS_CHECKED;
 
 export function couponAgeDays(now = new Date()): number {
   return (now.getTime() - new Date(COUPONS_CHECKED_AT).getTime()) / 86_400_000;

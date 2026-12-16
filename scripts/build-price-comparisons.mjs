@@ -72,7 +72,7 @@ const decode = (v) =>
 function text(block, tag) {
   const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, "i"));
   return m
-    ? decode(m[1]).replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+    ? decode(decode(m[1])).replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
     : "";
 }
 function urlText(block, tag) {
@@ -143,16 +143,23 @@ async function fetchFeed(feed) {
 async function main() {
   const byFeed = {};
   const errors = [];
-  for (const f of FEEDS) {
-    try {
-      byFeed[f.slug] = (await fetchFeed(f)).items;
-      console.log(`${f.slug}: ${byFeed[f.slug].length} feed rows read`);
-    } catch (e) {
-      byFeed[f.slug] = [];
-      errors.push(`${f.slug}: ${e.message}`);
-      console.error(`${f.slug}: ERROR ${e.message}`);
+  // Parallel fetch (6 at a time); results keep the FEEDS order.
+  const res = new Array(FEEDS.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (next < FEEDS.length) {
+      const i = next++;
+      try {
+        res[i] = await fetchFeed(FEEDS[i]);
+        console.log(`${FEEDS[i].slug}: ${res[i].items.length} feed rows read`);
+      } catch (e) {
+        res[i] = null;
+        errors.push(`${FEEDS[i].slug}: ${e.message}`);
+        console.error(`${FEEDS[i].slug}: ERROR ${e.message}`);
+      }
     }
-  }
+  }));
+  FEEDS.forEach((f, i) => { byFeed[f.slug] = res[i]?.items ?? []; });
 
   const comparisons = [];
   for (const c of CROSS) {

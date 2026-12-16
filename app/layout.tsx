@@ -14,7 +14,7 @@ const OG_IMAGE = "/og-image.png";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "TilbudJagt.dk – Find de bedste tilbud i Danmark",
+    default: "TilbudJagt.dk – Find udvalgte tilbud fra danske butikker",
     template: "%s | TilbudJagt.dk",
   },
   description:
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "da_DK",
     siteName: "TilbudJagt.dk",
-    title: "TilbudJagt.dk – Find de bedste tilbud",
-    description: "Opdag og del aktuelle tilbud fra danske butikker.",
+    title: "TilbudJagt.dk – Tilbud, priser og rabatkoder fra danske butikker",
+    description: "Udvalgte tilbud, priser og rabatkoder fra danske butikker.",
     url: SITE,
     images: [
       {
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TilbudJagt.dk – Find de bedste tilbud",
-    description: "Opdag og del aktuelle tilbud fra danske butikker.",
+    title: "TilbudJagt.dk – Tilbud, priser og rabatkoder fra danske butikker",
+    description: "Udvalgte tilbud, priser og rabatkoder fra danske butikker.",
     images: [OG_IMAGE],
   },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION

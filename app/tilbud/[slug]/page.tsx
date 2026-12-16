@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import { notFound } from "next/navigation";
 import { ArrowRight, ExternalLink, Tag } from "lucide-react";
 import AdSlot from "@/components/AdSlot";
@@ -119,27 +121,7 @@ export default async function CategoryPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <header className="header wrap">
-        <a className="brand" href="/">
-          <span className="brand-mark">
-            <Tag size={22} />
-          </span>
-          <span>
-            Tilbud<span className="brand-accent">Jagt</span>
-            <small>.dk</small>
-          </span>
-        </a>
-        <SiteNav ariaLabel={presentation.h1}>
-          <a href="/butikker">Butikker</a>
-          <a href="/guides">Guides</a>
-          <a href="/about.html">Om os</a>
-        </SiteNav>
-        <div className="header-actions">
-          <a className="vip-btn" href="/vip">
-            Tilbudsbrev
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="wrap category-hero">
         <p className="eyebrow">{presentation.mode === "single" ? `Produkter fra ${presentation.stores[0]}` : presentation.comparison ? "Priser fra partnerbutikker" : "Priser fra flere butikker"}</p>
@@ -289,27 +271,7 @@ export default async function CategoryPage({ params }: PageProps) {
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_PRODUCTS} />
       </div>
 
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand footer-brand" href="/">
-            <span className="brand-mark">
-              <Tag size={20} />
-            </span>
-            <span>
-              Tilbud<span className="brand-accent">Jagt</span>
-              <small>.dk</small>
-            </span>
-          </a>
-          <p className="footer-links">
-            <a href="/butikker">Butikker</a> ·{" "}
-            <a href="/guides">Guides</a> · <a href="/annoncering">Annoncering</a> ·{" "}
-            <a href="/about.html">Om os</a> · <a href="/contact.html">Kontakt</a> ·{" "}
-            <a href="/privacy.html">Privatliv</a> · <a href="/vilkaar.html">Vilkår</a> ·{" "}
-            <a href="/cookies.html">Cookies</a> · <CookieSettingsLink />
-          </p>
-        <span>Ansvarlig redaktør: Mariam</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

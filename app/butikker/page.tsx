@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import { Tag } from "lucide-react";
 import { INDEXABLE_STORE_SLUGS } from "@/lib/indexable-stores";
@@ -42,25 +44,7 @@ export default function StoresPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className="header wrap">
-        <a className="brand" href="/">
-          <span className="brand-mark">
-            <Tag size={22} />
-          </span>
-          <span>
-            Tilbud<span className="brand-accent">Jagt</span>
-            <small>.dk</small>
-          </span>
-        </a>
-        <SiteNav ariaLabel="Hovedmenu">
-          <a href="/#butikker">Butikker</a>
-          <a href="/about.html">Om os</a>
-          <a href="/contact.html">Kontakt</a>
-        </SiteNav>
-        <div className="header-actions">
-          <a className="vip-btn" href="/vip">Tilbudsbrev</a>
-        </div>
-      </header>
+      <SiteHeader />
       <SponsoredBanner />
       <div className="wrap">
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_STORES} />
@@ -80,29 +64,7 @@ export default function StoresPage() {
       />
       <div className="wrap partner-table-link">
       </div>
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand footer-brand" href="/">
-            <span className="brand-mark">
-              <Tag size={20} />
-            </span>
-            <span>
-              Tilbud<span className="brand-accent">Jagt</span>
-              <small>.dk</small>
-            </span>
-          </a>
-          <p>
-            TilbudJagt viser kun tilbud og priser, når de kommer fra butikken selv.
-            Kontroller altid pris og vilkår hos butikken.
-          </p>
-          <nav aria-label="Footer links">
-            <a href="/about.html">Om os</a> · <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> · <a href="/annoncering">Annoncering</a> ·{" "}
-            <a href="/contact.html">Kontakt</a> ·{" "}
-            <a href="/privacy.html">Privatlivspolitik</a> · <CookieSettingsLink />
-          </nav>
-        <span>Ansvarlig redaktør: Mariam</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

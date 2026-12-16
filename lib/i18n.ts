@@ -71,7 +71,7 @@ export const PAGE_META: Record<
 > = {
   home: {
     da: {
-      title: "TilbudJagt.dk – Find de bedste tilbud i Danmark",
+      title: "TilbudJagt.dk – Find udvalgte tilbud fra danske butikker",
       description:
         "Find, gem og del gode tilbud fra danske butikker. Sammenlign kampagner og opdag nye besparelser på TilbudJagt.dk.",
     },

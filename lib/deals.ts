@@ -15,6 +15,8 @@ export type Deal = {
   image: string;
   url: string;
   campaign?: boolean;
+  /** Category from the merchant feed (Danish), when the feed provides it. */
+  category?: string;
   /** ISO date (YYYY-MM-DD) after which the deal is hidden automatically. */
   endsAt?: string;
   /** Exact moment the merchant feed confirmed this price and stock. */
@@ -122,6 +124,18 @@ export function formatDealCheckedAt(value: string): string {
 export function toDealCard(deal: Deal): DealCard {
   const { source: _source, sourceFeed: _sourceFeed, ...card } = deal;
   return card;
+}
+
+/**
+ * Short, honest reason why this product is in the weekly selection.
+ * Only facts from the merchant feed: the real price drop against the feed's
+ * own old price and the feed category. Nothing is invented.
+ */
+export function dealReason(deal: { discount: number; oldPrice: number; price: number; category?: string }): string {
+  const kr = new Intl.NumberFormat("da-DK", { maximumFractionDigits: 0 });
+  const save = kr.format(Math.round(deal.oldPrice - deal.price));
+  const cat = deal.category ? ` i kategorien «${deal.category}»` : "";
+  return `Valgt fordi prisen er ${deal.discount} % lavere end feedets førpris (${save} kr.)${cat}.`;
 }
 
 /**

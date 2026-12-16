@@ -45,12 +45,15 @@ type Index = {
   errors: string[];
 };
 
+const ENT: Record<string,string> = { amp:"&", lt:"<", gt:">", quot:'"', apos:"'", trade:"™", reg:"®", nbsp:" ", hellip:"…", ndash:"–", mdash:"—", rsquo:"’", lsquo:"‘", rdquo:"”", ldquo:"“", copy:"©", deg:"°", eacute:"é", times:"×" };
+const clean = (v: string) => v.replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
 let cache: Index | null = null;
 function loadIndex(): Index | null {
   if (cache) return cache;
   try {
     const raw = readFileSync(join(process.cwd(), "content", "price-search.json"), "utf8");
     cache = JSON.parse(raw) as Index;
+    cache.items = cache.items.map((it) => [it[0], clean(it[1]), ...it.slice(2)] as Index["items"][number]);
     return cache;
   } catch {
     return null;

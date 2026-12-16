@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Search, Store as StoreIcon, Tag } from "lucide-react";
+import { ArrowRight, ExternalLink, Search, Store as StoreIcon, Tag } from "lucide-react";
 import {
   STORE_CATEGORIES,
   STORE_SPECIALTIES,
@@ -24,6 +24,7 @@ const COPY: Record<
     electronicsTitle: string;
     electronicsDescription: (count: number) => string;
     visit: string;
+    external: string;
     storeInfo: string;
     share: string;
     shareCopied: string;
@@ -60,6 +61,7 @@ const COPY: Record<
     electronicsDescription: (count) =>
       `${count} elektronikbutikker samlet i ét overblik. Brug specialet på kortet til at finde den rigtige type butik.`,
     visit: "Besøg",
+    external: "Eksternt link – åbner i ny fane",
     storeInfo: "Butiksinfo",
     share: "Del",
     shareCopied: "Kopieret",
@@ -116,6 +118,7 @@ const COPY: Record<
     electronicsDescription: (count) =>
       `${count} electronics stores in one overview. Use the specialty label on each card to find the right type of store.`,
     visit: "Visit",
+    external: "External link – opens in a new tab",
     storeInfo: "Store info",
     share: "Share",
     shareCopied: "Copied",
@@ -172,6 +175,7 @@ const COPY: Record<
     electronicsDescription: (count) =>
       `${count} متجر إلكترونيات في نظرة واحدة. استخدم اختصاص المتجر الظاهر على البطاقة للعثور على النوع المناسب.`,
     visit: "زيارة",
+    external: "رابط خارجي – يفتح في تبويب جديد",
     storeInfo: "تفاصيل المتجر",
     share: "شارك",
     shareCopied: "تم النسخ",
@@ -301,8 +305,9 @@ function StoreCard({
             )}
           </span>
           <span className="store-visit">
-            {copy.visit} <ArrowRight size={12} />
+            {copy.visit} <ExternalLink size={12} aria-hidden="true" />
           </span>
+          <small className="store-external-note">{copy.external}</small>
           <span className="sr-only">
             {lang === "ar"
               ? "يفتح موقع المتجر في تبويب جديد"

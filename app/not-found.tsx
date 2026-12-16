@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import { ArrowRight, BookOpen, Search, Store, Tag } from "lucide-react";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import SiteNav from "@/components/site-nav";
@@ -19,28 +21,7 @@ const POPULAR = [
 export default function NotFound() {
   return (
     <main>
-      <header className="header wrap">
-        <a className="brand" href="/">
-          <span className="brand-mark">
-            <Tag size={22} />
-          </span>
-          <span>
-            Tilbud<span className="brand-accent">Jagt</span>
-            <small>.dk</small>
-          </span>
-        </a>
-        <SiteNav ariaLabel="Hovedmenu">
-          <a href="/#butikker">Butikker</a>
-          <a href="/guides">Guides</a>
-          <a href="/about.html">Om os</a>
-          <a href="/contact.html">Kontakt</a>
-        </SiteNav>
-        <div className="header-actions">
-          <a className="vip-btn" href="/vip">
-            Tilbudsbrev
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="wrap notfound">
         <span className="eyebrow muted">FEJL 404</span>
@@ -92,30 +73,7 @@ export default function NotFound() {
         </div>
       </section>
 
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand footer-brand" href="/">
-            <span className="brand-mark">
-              <Tag size={20} />
-            </span>
-            <span>
-              Tilbud<span className="brand-accent">Jagt</span>
-              <small>.dk</small>
-            </span>
-          </a>
-          <p>
-            TilbudJagt viser kun tilbud og priser, når de kommer fra butikken
-            selv. Kontroller altid pris og vilkår hos butikken.
-          </p>
-          <nav aria-label="Footer links">
-            <a href="/about.html">Om os</a> ·{" "}
-            <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> ·{" "}
-            <a href="/annoncering">Annoncering</a> ·{" "}
-            <a href="/contact.html">Kontakt</a> ·{" "}
-            <a href="/privacy.html">Privatlivspolitik</a> · <CookieSettingsLink />
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

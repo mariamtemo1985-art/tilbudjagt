@@ -38,7 +38,7 @@ const FEEDS = [
   { slug: "flicks", store: "Flicks", bannerid: "116302", feedid: "4256", max: 300 },
 ];
 
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", trade: "™", reg: "®", nbsp: " ", hellip: "…", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", copy: "©", deg: "°", eacute: "é", times: "×" };
 const decode = (v) =>
   v.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
@@ -47,7 +47,7 @@ const decode = (v) =>
 function text(block, tag) {
   const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, "i"));
   return m
-    ? decode(m[1]).replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+    ? decode(decode(m[1])).replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
     : "";
 }
 function urlText(block, tag) {
@@ -110,17 +110,24 @@ async function main() {
   const items = [];
   const errors = [];
   const stores = {};
-  for (const f of FEEDS) {
-    try {
-      const rows = await fetchFeed(f);
-      items.push(...rows);
-      stores[f.slug] = f.store;
-      console.log(`${f.slug}: ${rows.length} in-stock rows`);
-    } catch (e) {
-      errors.push(`${f.slug}: ${e.message}`);
-      console.error(`${f.slug}: ERROR ${e.message}`);
+  // Parallel fetch (6 at a time) so the daily refresh does not wait for
+  // slow feeds one by one. Results keep the FEEDS order.
+  const res = new Array(FEEDS.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (next < FEEDS.length) {
+      const i = next++;
+      try {
+        res[i] = await fetchFeed(FEEDS[i]);
+        console.log(`${FEEDS[i].slug}: ${res[i].length} in-stock rows`);
+      } catch (e) {
+        res[i] = null;
+        errors.push(`${FEEDS[i].slug}: ${e.message}`);
+        console.error(`${FEEDS[i].slug}: ERROR ${e.message}`);
+      }
     }
-  }
+  }));
+  FEEDS.forEach((f, i) => { if (res[i]) { items.push(...res[i]); stores[f.slug] = f.store; } });
   const distinct = new Set(items.map((r) => r[0])).size;
   if (items.length < MIN_ITEMS || distinct < MIN_STORES) {
     console.error(`Guard: only ${items.length} rows from ${distinct} stores. Nothing written.`);

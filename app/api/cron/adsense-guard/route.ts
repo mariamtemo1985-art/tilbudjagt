@@ -15,8 +15,10 @@ export async function GET(request: Request) {
   let alertSent = false;
   // Local dry-run/test mode: never send an email while exercising the guard.
   const alertsDisabled = process.env.GUARD_ALERTS_DISABLED === "1";
-  if (!guard.ok && !alertsDisabled) {
-    console.error("AdSense guard failures:", guard.failures.join(" | "));
+  // One short email only for a failure a visitor can notice. Minor SEO
+  // issues are logged in the response and summary, never emailed.
+  if (!guard.ok) console.error("AdSense guard failures:", guard.failures.join(" | "));
+  if (guard.criticalFailures.length > 0 && !alertsDisabled) {
     alertSent = await sendAdSenseGuardAlert(guard);
   }
 
@@ -26,6 +28,7 @@ export async function GET(request: Request) {
     minWords: guard.minWords,
     durationMs: guard.durationMs,
     failures: guard.failures,
+    criticalFailures: guard.criticalFailures,
     checks: guard.checks,
     alertSent,
   });

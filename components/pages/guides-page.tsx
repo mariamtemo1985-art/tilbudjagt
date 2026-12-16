@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import { ArrowRight, BookOpen, Tag } from "lucide-react";
 import { getPublishedGuides } from "@/lib/guides";
@@ -124,21 +126,7 @@ export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
 
   return (
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
-      <header className="header wrap">
-        <a className="brand" href={home}>
-          <span className="brand-mark"><Tag size={22} /></span>
-          <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-        </a>
-        <SiteNav ariaLabel={t.navGuides}>
-          <a href={stores}>{t.navStores}</a>
-          <a href={guidesPath}>{t.navGuides}</a>
-          <a href={localePath(lang, "/rabatkoder")}>{t.navCoupons}</a>
-          <a href="/contact.html">{t.navContact}</a>
-        </SiteNav>
-        <div className="header-actions">
-          <a className="vip-btn" href="/vip">{t.vip}</a>
-        </div>
-      </header>
+      <SiteHeader />
       <section className="wrap guides-hero">
         <span className="eyebrow muted"><BookOpen size={14} /> {t.eyebrow}</span>
         <h1>{t.title}</h1>
@@ -193,21 +181,7 @@ export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
         </div>
         <a className="partner-cta" href={stores}>{t.seeStores} <ArrowRight size={16} /></a>
       </section>
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand footer-brand" href={home}>
-            <span className="brand-mark"><Tag size={20} /></span>
-            <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-          </a>
-          <p>{t.footer}</p>
-          <nav aria-label={t.footerLinks}>
-            <a href={stores}>{t.navStores}</a> · <a href="/about.html">{lang === "ar" ? "من نحن" : lang === "en" ? "About us" : "Om os"}</a> ·{" "}
-            <a href="/contact.html">{t.navContact}</a> ·{" "}
-            <a href="/privacy.html">{lang === "ar" ? "سياسة الخصوصية" : lang === "en" ? "Privacy policy" : "Privatlivspolitik"}</a> · <CookieSettingsLink />
-          </nav>
-        <span>Ansvarlig redaktør: Mariam</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

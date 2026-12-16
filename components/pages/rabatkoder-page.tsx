@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import { ArrowRight, RefreshCw, Tag, TicketPercent } from "lucide-react";
 import SiteNav from "@/components/site-nav";
 import StoreLogo from "@/components/store-logo";
 import CopyCode from "@/components/copy-code";
-import { ACTIVE_COUPONS, COUPONS_CHECKED } from "@/lib/coupons";
+import { ACTIVE_COUPONS, COUPONS_CHECKED, COUPONS_CHECKED_DATE } from "@/lib/coupons";
 import {
   DEALS_META,
   formatDealCheckedAt,
@@ -69,7 +71,7 @@ const COPY: Record<Locale, {
       "Udvalgte nedsatte produkter fra de seneste produktfeeds. Hvert kort viser datoen for pristjek; lagerstatus og pris bekræftes hos butikken.",
     seeDeal: "Se tilbud",
     ctaTitle: "Flere butikker, flere tilbud",
-    ctaText: "Søg blandt alle danske butikker og se, hvor du kan handle i dag.",
+    ctaText: "Se butikkerne, hvor vi har et fungerende partnerlink. Vi dækker ikke alle danske butikker.",
     seeAllStores: "Se alle butikker",
     footer:
       "Rabatkoder og priser er indsamlet fra butikkernes egne feeds og kan ændre sig.",
@@ -98,7 +100,7 @@ const COPY: Record<Locale, {
       "Selected discounted products from recent product feeds. Stock and price are confirmed with the store.",
     seeDeal: "See deal",
     ctaTitle: "More stores, more deals",
-    ctaText: "Search all Danish stores and see where you can shop today.",
+    ctaText: "See the stores where we have a working partner link. We do not cover every Danish store.",
     seeAllStores: "See all stores",
     footer:
       "Coupon codes and prices are collected from the stores’ own feeds and can change.",
@@ -127,7 +129,7 @@ const COPY: Record<Locale, {
       "منتجات مخفّضة مختارة من أحدث مصادر المنتجات. يتم تأكيد التوفر والسعر عند المتجر.",
     seeDeal: "شاهد العرض",
     ctaTitle: "متاجر أكثر وعروض أكثر",
-    ctaText: "ابحث بين جميع المتاجر الدنماركية واكتشف أين يمكنك التسوق اليوم.",
+    ctaText: "شاهدي المتاجر التي لدينا رابط شريك فعّال معها. لا نغطي جميع المتاجر الدنماركية.",
     seeAllStores: "شاهد كل المتاجر",
     footer:
       "تم جمع أكواد الخصم والأسعار من مصادر المتاجر نفسها وقد تتغير.",
@@ -166,21 +168,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }}
       />
-      <header className="header wrap">
-        <a className="brand" href={home}>
-          <span className="brand-mark"><Tag size={22} /></span>
-          <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-        </a>
-        <SiteNav ariaLabel={t.navCoupons}>
-          <a href={localePath(lang, "/rabatkoder")}>{t.navCoupons}</a>
-          <a href={stores}>{t.navStores}</a>
-          <a href={guides}>{t.navGuides}</a>
-          <a href="/contact.html">{t.navContact}</a>
-        </SiteNav>
-        <div className="header-actions">
-          <a className="vip-btn" href="/vip">{t.vip}</a>
-        </div>
-      </header>
+      <SiteHeader />
       <section className="wrap deals-hero">
         <span className="eyebrow muted"><TicketPercent size={14} /> {t.eyebrow}</span>
         <h1>{t.title}</h1>
@@ -207,7 +195,11 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
               </div>
               <CopyCode code={coupon.code} lang={lang} />
               <p className="coupon-desc">{coupon.description}</p>
-              <p className="coupon-expiry">{t.validUntil}: {coupon.expires}</p>
+              <p className="coupon-expiry">
+                {/\d/.test(coupon.expires) ? `${t.validUntil}: ${coupon.expires}` : "Ingen udløbsdato oplyst – koden kan udløbe uden varsel"}
+              </p>
+              <p className="coupon-checked">Tjekket {COUPONS_CHECKED_DATE}</p>
+              <p className="coupon-terms">Vilkår kan variere – tjek rabatten i kurven og betingelserne hos butikken.</p>
               <a
                 className="coupon-cta"
                 href={coupon.url}
@@ -267,22 +259,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
         </div>
         <a className="partner-cta" href={stores}>{t.seeAllStores} <ArrowRight size={16} /></a>
       </section>
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand footer-brand" href={home}>
-            <span className="brand-mark"><Tag size={20} /></span>
-            <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-          </a>
-          <p>{t.footer}</p>
-          <nav aria-label={t.footerLinks}>
-            <a href={stores}>{t.navStores}</a> · <a href={guides}>{t.navGuides}</a> ·{" "}
-            <a href="/about.html">{lang === "ar" ? "من نحن" : lang === "en" ? "About us" : "Om os"}</a> ·{" "}
-            <a href="/contact.html">{t.navContact}</a> ·{" "}
-            <a href="/privacy.html">{lang === "ar" ? "سياسة الخصوصية" : lang === "en" ? "Privacy policy" : "Privatlivspolitik"}</a> · <CookieSettingsLink />
-          </nav>
-        <span>Ansvarlig redaktør: Mariam</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

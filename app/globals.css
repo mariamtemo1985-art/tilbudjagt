@@ -1115,3 +1115,40 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
   .ps-empty-box{border-color:#3f6b52}
   .notfound-search button{background:#7fd4a6;color:#0f1712}
 }
+
+/* 2026-12-16: weekly-deal reason, criteria list, coupon honesty lines */
+.deal-reason{margin:6px 0 2px;font-size:11px;line-height:1.45;color:var(--muted)}
+.home-weekly-card .deal-reason{font-size:10.5px}
+.criteria-list{margin:10px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.55;color:var(--ink)}
+.criteria-list li::marker{color:var(--green)}
+.coupon-checked{margin:4px 0 0;font-size:11px;font-weight:700;color:var(--ink)}
+.coupon-terms{margin:2px 0 0;font-size:11px;line-height:1.5;color:var(--muted)}
+@media (prefers-color-scheme: dark){
+  .deal-reason{color:#b5c8ba}
+  .coupon-checked{color:var(--ink)}
+  .coupon-terms{color:#b5c8ba}
+  .criteria-list li::marker{color:#9fe3bd}
+}
+
+/* Guide price picks (dated feed prices) */
+.guide-price-picks{margin:22px 0 6px}
+.guide-price-picks table{width:100%;border-collapse:collapse;font-size:.95rem}
+.guide-price-picks caption{text-align:left;font-weight:700;margin-bottom:8px;color:var(--ink,#18251e)}
+.guide-price-picks th,.guide-price-picks td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line,rgba(0,0,0,.14));vertical-align:top}
+.guide-price-picks th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#5d6b61)}
+.guide-price-picks a{color:var(--green,#176b45);font-weight:600}
+.guide-price-note{font-size:.85rem;color:var(--muted,#5d6b61);margin-top:8px}
+@media (max-width:640px){
+ .guide-price-picks table,.guide-price-picks tbody,.guide-price-picks tr,.guide-price-picks td{display:block;width:100%}
+ .guide-price-picks thead{display:none}
+ .guide-price-picks tr{padding:12px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.14))}
+ .guide-price-picks td{border:0;padding:3px 0;display:flex;gap:10px;justify-content:space-between}
+ .guide-price-picks td::before{content:attr(data-label);font-weight:600;color:var(--muted,#5d6b61)}
+ .guide-price-picks td[data-label="Produkt"]{display:block;font-weight:700}
+ .guide-price-picks td[data-label="Produkt"]::before{display:none}
+}
+
+/* Clear distinction: store visit button is an external link, detail page is internal */
+.store-external-note{display:block;font-size:.75rem;line-height:1.3;color:var(--muted);margin-top:2px}
+.store-visit{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700}
+.store-seo-links-all{margin-top:8px;font-size:.9rem}

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import Link from "next/link";
 import { Bell, Check, ShieldCheck, Tag } from "lucide-react";
 import SiteNav from "@/components/site-nav";
@@ -63,27 +65,7 @@ const faq = [
 export default function VipPage() {
   return (
     <main>
-      <header className="header wrap">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <Tag size={22} />
-          </span>
-          <span>
-            Tilbud<span className="brand-accent">Jagt</span>
-            <small>.dk</small>
-          </span>
-        </Link>
-        <SiteNav ariaLabel="Hovedmenu">
-          <Link href="/butikker">Butikker</Link>
-          <Link href="/guides">Guides</Link>
-          <Link href="/vip" aria-current="page">Tilbudsbrev</Link>
-        </SiteNav>
-        <div className="header-actions">
-          <Link className="vip-btn" href="/vip" aria-current="page">
-            <Bell size={15} /> Tilbudsbrev
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="wrap" style={{ paddingTop: 48, paddingBottom: 34 }}>
         <span className="eyebrow" style={{ display: "inline-flex", gap: 7, alignItems: "center" }}>
@@ -178,6 +160,9 @@ export default function VipPage() {
             padding: 24,
           }}
         >
+          <p style={{ fontSize: 12, color: "var(--muted)", margin: "0 0 12px", lineHeight: 1.6 }}>
+            Vi sender med jævne mellemrum – ikke dagligt. Afmeld når som helst via linket i hver mail.
+          </p>
           <VipWaitlistForm />
           <p style={{ fontSize: 12, color: "var(--muted)", margin: "12px 0 0", lineHeight: 1.6 }}>
             Læs mere i vores <Link href="/privacy.html">privatlivspolitik</Link>. Du kan altid
@@ -207,26 +192,7 @@ export default function VipPage() {
         </div>
       </section>
 
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <Link className="brand footer-brand" href="/">
-            <span className="brand-mark">
-              <Tag size={20} />
-            </span>
-            <span>
-              Tilbud<span className="brand-accent">Jagt</span>
-              <small>.dk</small>
-            </span>
-          </Link>
-          <p>Gratis tilbudsbrev. Ingen betaling og ingen skjulte vilkår.</p>
-          <nav aria-label="Footer">
-            <Link href="/about.html">Om os</Link> · <Link href="/contact.html">Kontakt</Link> ·{" "}
-            <Link href="/privacy.html">Privatliv</Link> · <Link href="/vilkaar.html">Vilkår</Link>
-          </nav>
-          <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
-        <span>Ansvarlig redaktør: Mariam</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

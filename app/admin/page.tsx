@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import SiteHeader from "@/components/site-header";
 import { ArrowRight, Check, KeyRound, Store as StoreIcon, Tag } from "lucide-react";
 import { STORES, STORE_CATEGORIES, type StoreCategory } from "@/lib/stores";
 import SiteNav from "@/components/site-nav";
@@ -78,16 +79,7 @@ export default function AdminPage() {
 
   return (
     <main dir="rtl">
-      <header className="header wrap">
-        <a className="brand" href="/">
-          <span className="brand-mark"><Tag size={22} /></span>
-          <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-        </a>
-        <SiteNav ariaLabel="القائمة">
-          <a href="/#butikker">المتاجر</a>
-          <a href="/">الرئيسية</a>
-        </SiteNav>
-      </header>
+      <SiteHeader />
 
       <section className="wrap admin-section">
         <span className="eyebrow muted">ADMIN</span>

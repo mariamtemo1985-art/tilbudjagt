@@ -1,3 +1,4 @@
+import { INDEXABLE_STORE_SLUGS } from "@/lib/indexable-stores";
 import type { StoreSeoContent as StoreSeoContentType } from "@/lib/store-seo-content";
 
 type Props = {
@@ -5,6 +6,9 @@ type Props = {
   slug: string;
   content: StoreSeoContentType;
 };
+
+/** Generic links are shown once under the list instead of repeating in every store. */
+const GENERIC_LINK_LABELS = new Set(["Alle butikker", "Guides"]);
 
 export default function StoreSeoContent({
   storeName,
@@ -47,14 +51,23 @@ export default function StoreSeoContent({
       </div>
 
       <div className="store-seo-block">
-        <h2>Relaterede sider</h2>
+        <h2>Relaterede butikker og kategorier</h2>
         <div className="store-seo-links">
-          {content.related.map((link) => (
-            <a key={link.href} href={link.href}>
-              {link.label}
-            </a>
-          ))}
+          {content.related
+            .filter((link) => !GENERIC_LINK_LABELS.has(link.label))
+            .filter((link) => !(link.href.startsWith("/butikker/") && !INDEXABLE_STORE_SLUGS.has(link.href.split("/")[2])))
+            .map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+                <span className="sr-only">
+                  {link.href.startsWith("/butikker/") ? " (butiksside)" : " (kategori)"}
+                </span>
+              </a>
+            ))}
         </div>
+        <p className="store-seo-links-all">
+          <a href="/butikker">Se alle butikker</a> · <a href="/guides">Se guides</a>
+        </p>
       </div>
     </section>
   );

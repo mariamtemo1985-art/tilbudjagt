@@ -121,8 +121,9 @@ export async function GET(request: Request) {
   const supabase = await pingSupabase();
   const guard = await runAdSenseGuard();
   let alertSent = false;
-  if (!guard.ok) {
-    console.error("AdSense guard failures:", guard.failures.join(" | "));
+  if (!guard.ok) console.error("AdSense guard failures:", guard.failures.join(" | "));
+  // Email only for a failure a visitor can notice; minor issues are logged.
+  if (guard.criticalFailures.length > 0) {
     alertSent = await sendAdSenseGuardAlert(guard);
   }
 

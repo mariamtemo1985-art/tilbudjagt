@@ -48,7 +48,7 @@ const FEEDS = [
 
 const BLOCKED = /\b(vin|wine|øl|beer|spiritus|whisky|vodka|rom|kondom|sex|erotik|voksen)\b/i;
 
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", trade: "™", reg: "®", nbsp: " ", hellip: "…", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", copy: "©", deg: "°", eacute: "é", times: "×" };
 
 function decodeEntities(value) {
   return value
@@ -60,7 +60,7 @@ function decodeEntities(value) {
 function text(block, tagName) {
   const match = block.match(new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)</${tagName}>`, "i"));
   if (!match) return "";
-  return decodeEntities(match[1])
+  return decodeEntities(decodeEntities(match[1]))
     .replace(/<!\[CDATA\[|\]\]>/g, "")
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
@@ -111,7 +111,7 @@ async function fetchFeed(feed) {
   const url = `https://www.partner-ads.com/dk/feed_udlaes.php?partnerid=58143&bannerid=${feed.bannerid}&feedid=${feed.feedid}`;
   const response = await fetch(url, {
     headers: { "user-agent": "TilbudJagt/1.0 (support@tilbudjagt.dk)", accept: "application/xml,text/xml,*/*" },
-    signal: AbortSignal.timeout(300_000),
+    signal: AbortSignal.timeout(240_000),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   if (!response.body) throw new Error("Feed response has no body");
@@ -167,6 +167,7 @@ async function fetchFeed(feed) {
           price: Math.round(newPrice * 100) / 100,
           oldPrice: Math.round(oldPrice * 100) / 100,
           discount,
+          category,
           merchantUrl,
           imageSource: image,
           category,
@@ -197,14 +198,37 @@ function selectDeals(all) {
     list.push(deal);
     byStore.set(deal.storeSlug, list);
   }
+  // Declared selection criteria (shown on /ugens-tilbud):
+  //  1. read from an approved feed within the last 48 hours (enforced by lib/deals.ts)
+  //  2. feed old price at least 80 kr., discount 12-80 %, in stock, not blocked
+  //  3. score: discount capped at 60 points + a small bonus for mid-priced items
+  //     (99-999 kr.) so the list is not only very cheap or very expensive goods
+  //  4. spread across stores (round-robin, max 6 per store) and across feed
+  //     categories (max 2 of the same category in every block of 8)
+  const catOf = (d) => (d.category || "ukendt").toLowerCase();
+  const score = (d) =>
+    Math.min(d.discount, 60) + (d.price >= 99 && d.price <= 999 ? 6 : 0) + (d.price <= 3000 ? 3 : 0);
   for (const list of byStore.values()) {
-    list.sort((a, b) => b.discount - a.discount || a.price - b.price);
+    list.sort((a, b) => score(b) - score(a) || a.price - b.price);
   }
   const selected = [];
-  // Round-robin across stores so the front page never becomes one shop.
+  const recent = [];
   for (let round = 0; round < MAX_PER_STORE; round += 1) {
     for (const list of byStore.values()) {
-      if (list[round]) selected.push(list[round]);
+      // Skip candidates whose category is already used twice in the last 8 picks.
+      let deal = null;
+      for (const cand of list) {
+        if (list._used && list._used.has(cand)) continue;
+        const usedCats = recent.slice(-8).filter((c) => c === catOf(cand)).length;
+        if (usedCats >= 2) continue;
+        deal = cand;
+        break;
+      }
+      if (!deal) continue;
+      list._used = list._used || new Set();
+      list._used.add(deal);
+      selected.push(deal);
+      recent.push(catOf(deal));
       if (selected.length >= MAX_TOTAL) return selected;
     }
   }
@@ -240,16 +264,34 @@ async function main() {
   const feeds = {};
   const errors = [];
 
-  for (const feed of FEEDS) {
-    try {
-      const { products, scanned } = await fetchFeed(feed);
-      all.push(...products);
-      feeds[feed.slug] = { scanned, eligible: products.length, error: null };
-      console.log(`${feed.slug}: scanned ${scanned}, eligible ${products.length}`);
-    } catch (error) {
-      feeds[feed.slug] = { scanned: 0, eligible: 0, error: String(error.message || error) };
-      errors.push(`${feed.slug}: ${error.message}`);
-      console.error(`${feed.slug}: ERROR ${error.message}`);
+  // Fetch feeds in parallel (max 6 at a time, 240s timeout each) so one slow
+  // feed cannot stretch the daily refresh to an hour. Results keep FEEDS order.
+  const results = new Array(FEEDS.length);
+  let next = 0;
+  async function worker() {
+    while (next < FEEDS.length) {
+      const i = next++;
+      const feed = FEEDS[i];
+      try {
+        const { products, scanned } = await fetchFeed(feed);
+        results[i] = { products, scanned, error: null };
+        console.log(`${feed.slug}: scanned ${scanned}, eligible ${products.length}`);
+      } catch (error) {
+        results[i] = { products: [], scanned: 0, error };
+        console.error(`${feed.slug}: ERROR ${error.message}`);
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(6, FEEDS.length) }, worker));
+  for (let i = 0; i < FEEDS.length; i++) {
+    const feed = FEEDS[i];
+    const r = results[i];
+    all.push(...r.products);
+    if (r.error) {
+      feeds[feed.slug] = { scanned: 0, eligible: 0, error: String(r.error.message || r.error) };
+      errors.push(`${feed.slug}: ${r.error.message}`);
+    } else {
+      feeds[feed.slug] = { scanned: r.scanned, eligible: r.products.length, error: null };
     }
   }
 

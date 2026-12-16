@@ -15,6 +15,12 @@ LIME = "#d8f36a"
 CREAM = "#f3f6f2"
 
 MOTIFS = {
+    "gave": """
+      <rect x="500" y="200" width="180" height="150" rx="10" fill="{lime}" stroke="{dark}" stroke-width="10"/>
+      <rect x="540" y="150" width="100" height="60" rx="10" fill="{lime}" stroke="{dark}" stroke-width="10"/>
+      <path d="M590 150 C560 90 500 110 520 150 Z M590 150 C620 90 680 110 660 150 Z" fill="{cream}" stroke="{dark}" stroke-width="8" stroke-linejoin="round"/>
+      <rect x="575" y="150" width="30" height="200" fill="{cream}" stroke="{dark}" stroke-width="6"/>
+    """,
     "forbrug": """
       <path d="M470 150 L650 120 L670 300 L490 330 Z" fill="{lime}" stroke="{dark}" stroke-width="10" stroke-linejoin="round"/>
       <circle cx="520" cy="175" r="14" fill="{dark}"/>
@@ -67,6 +73,7 @@ LABELS = {
     "pleje": "PLEJE",
     "mode": "MODE",
     "kaeledyr": "KÆLEDYR",
+    "gave": "GAVEIDEER",
 }
 
 for key, motif in MOTIFS.items():

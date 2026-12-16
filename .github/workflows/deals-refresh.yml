@@ -65,6 +65,25 @@ jobs:
           set -o pipefail
           npm run build:search 2>&1 | tee search-report.txt
 
+      # Publish blocker: bad data is never committed, so the last valid dated
+      # data stays live instead of an empty or stale page.
+      - name: Preflight content guard (blocks bad data)
+        run: node scripts/content-guard.mjs
+
+      - name: Build site (page-level checks need real HTML)
+        shell: bash
+        run: npm run build 2>&1 | tail -n 25
+
+      - name: Start production server
+        shell: bash
+        run: |
+          PORT=3100 npm start > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3100/ && exit 0; sleep 2; done
+          echo "server did not start"; cat server.log; exit 1
+
+      - name: Pre-publish page guard (nav, footer, claims, dates, coupons)
+        run: BASE_URL=http://localhost:3100 node scripts/content-guard.mjs
+
       - name: Commit dated deals, comparisons, search index and local WebP images
         shell: bash
         run: |

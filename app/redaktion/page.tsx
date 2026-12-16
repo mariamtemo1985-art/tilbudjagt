@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Check, Tag } from "lucide-react";
 import SiteNav from "@/components/site-nav";
@@ -20,26 +22,7 @@ const principles = [
 export default function RedaktionPage() {
   return (
     <main>
-      <header className="header wrap">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <Tag size={22} />
-          </span>
-          <span>
-            Tilbud<span className="brand-accent">Jagt</span>
-            <small>.dk</small>
-          </span>
-        </Link>
-        <SiteNav ariaLabel="Hovedmenu">
-          <Link href="/guides">Guides</Link>
-          <Link href="/butikker">Butikker</Link>
-          <Link href="/about.html">Om os</Link>
-          <Link href="/contact.html">Kontakt</Link>
-        </SiteNav>
-        <div className="header-actions">
-          <Link className="vip-btn" href="/vip">Tilbudsbrev</Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <article className="wrap guide-article">
         <Link className="text-link" href="/">
@@ -197,26 +180,7 @@ export default function RedaktionPage() {
         </section>
       </article>
 
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <Link className="brand footer-brand" href="/">
-            <span className="brand-mark">
-              <Tag size={20} />
-            </span>
-            <span>
-              Tilbud<span className="brand-accent">Jagt</span>
-              <small>.dk</small>
-            </span>
-          </Link>
-          <p>Redaktionelle principper, tydelige links og ingen opdigtede priser.</p>
-          <nav aria-label="Footer">
-            <Link href="/about.html">Om os</Link> · <Link href="/contact.html">Kontakt</Link> ·{" "}
-            <Link href="/privacy.html">Privatliv</Link> · <Link href="/vilkaar.html">Vilkår</Link>
-          </nav>
-          <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
-        <span>Ansvarlig redaktør: Mariam</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

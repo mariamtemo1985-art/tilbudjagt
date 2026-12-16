@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
 import {
   ArrowRight,
@@ -24,26 +26,7 @@ export default function AdvertisePage() {
 
   return (
     <main>
-      <header className="header wrap">
-        <a className="brand" href="/">
-          <span className="brand-mark">
-            <Tag size={22} />
-          </span>
-          <span>
-            Tilbud<span className="brand-accent">Jagt</span>
-            <small>.dk</small>
-          </span>
-        </a>
-        <SiteNav ariaLabel="Hovedmenu">
-          <a href="/butikker">Butikker</a>
-          <a href="/#butikker">Butikker</a>
-          <a href="/guides">Guides</a>
-          <a href="/annoncering" aria-current="page">Annoncering</a>
-        </SiteNav>
-        <div className="header-actions">
-          <a className="vip-btn" href="/vip">Tilbudsbrev</a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="wrap advertise-hero">
         <span className="eyebrow"><Megaphone size={15} /> FOR BUTIKKER OG BRANDS</span>
@@ -210,21 +193,7 @@ export default function AdvertisePage() {
         </div>
       </section>
 
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand footer-brand" href="/">
-            <span className="brand-mark"><Tag size={20} /></span>
-            <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-          </a>
-          <p>Annoncering og sponsorering mærkes altid tydeligt. Kontakt support@tilbudjagt.dk.</p>
-          <nav aria-label="Footer links">
-            <a href="/#butikker">Butikker</a> · <a href="/annoncering">Annoncering</a> ·{" "}
-            <a href="/privacy.html">Privatliv</a> · <a href="/cookies.html">Cookies</a> ·{" "}
-            <a href="/contact.html">Kontakt</a>
-          </nav>
-        <span>Ansvarlig redaktør: Mariam</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

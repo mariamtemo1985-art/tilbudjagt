@@ -10,9 +10,28 @@ export type GuardCheck = {
   detail: string;
 };
 
+/**
+ * Only failures that a visitor can notice break the site: a page that does
+ * not answer, an empty/stale deals or coupon page, or a sitemap that is down.
+ * SEO, ads.txt wording and similar issues are still returned in the result
+ * (and logged) but never trigger an email.
+ */
+export function isCriticalFailure(name: string): boolean {
+  return (
+    name.startsWith("Page ") ||
+    name === "sitemap status" ||
+    name === "sitemap" ||
+    name === "sitemap HTTP 200" ||
+    name === "sitemap empty-offer message" ||
+    name.startsWith("dated deals ") ||
+    name === "expired coupons visible"
+  );
+}
+
 export type GuardResult = {
   ok: boolean;
   checks: GuardCheck[];
+  criticalFailures: string[];
   failures: string[];
   sitemapUrls: number;
   minWords: number | null;
@@ -276,8 +295,10 @@ export async function runAdSenseGuard(): Promise<GuardResult> {
   }
 
   const failures = checks.filter((check) => !check.ok).map((check) => `${check.name}: ${check.detail}`);
+  const criticalFailures = checks.filter((check) => !check.ok && isCriticalFailure(check.name)).map((check) => `${check.name}: ${check.detail}`);
   return {
     ok: failures.length === 0,
+    criticalFailures,
     checks,
     failures,
     sitemapUrls: urls.length,
@@ -290,11 +311,11 @@ export async function sendAdSenseGuardAlert(result: GuardResult): Promise<boolea
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
   const rows = result.checks
-    .filter((check) => !check.ok)
+    .filter((check) => !check.ok && isCriticalFailure(check.name))
     .map((check) => `<tr><td style="padding:6px 8px;border-bottom:1px solid #eee">${check.name}</td><td style="padding:6px 8px;border-bottom:1px solid #eee;color:#b91c1c">${check.detail}</td></tr>`)
     .join("");
   const html = `<!doctype html><html dir="rtl" lang="ar"><body style="font-family:Arial,Tahoma,sans-serif;color:#111827">
-    <h2 style="color:#b91c1c">تنبيه: فحص TilbudJagt اليومي وجد مشكلة</h2>
+    <h2 style="color:#b91c1c">تنبيه: عطل حقيقي يؤثر على زائر TilbudJagt</h2>
     <p>الوقت: ${new Date().toISOString()} · مدة الفحص: ${result.durationMs} ms · روابط sitemap: ${result.sitemapUrls}</p>
     <table style="border-collapse:collapse;width:100%"><thead><tr><th align="right">الفحص</th><th align="right">التفصيل</th></tr></thead><tbody>${rows}</tbody></table>
     <p style="color:#6b7280;font-size:12px">هذا تنبيه تلقائي من TilbudJagt.dk. لا تشاركه علنًا.</p>
@@ -306,7 +327,7 @@ export async function sendAdSenseGuardAlert(result: GuardResult): Promise<boolea
       body: JSON.stringify({
         from: process.env.RESEND_FROM_EMAIL || "TilbudJagt <support@tilbudjagt.dk>",
         to: ["support@tilbudjagt.dk"],
-        subject: "TilbudJagt – تنبيه فحص AdSense اليومي",
+        subject: "TilbudJagt – عطل حقيقي على الموقع (يحتاج إصلاح)",
         html,
       }),
       signal: AbortSignal.timeout(9000),

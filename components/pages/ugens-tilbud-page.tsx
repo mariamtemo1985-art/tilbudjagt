@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import {
   ArrowRight,
   CalendarDays,
@@ -13,6 +15,7 @@ import {
   DEALS_META,
   formatDealCheckedAt,
   getFeaturedDeals,
+  dealReason,
 } from "@/lib/deals";
 
 const SITE = "https://www.tilbudjagt.dk";
@@ -126,21 +129,7 @@ export default function UgensTilbudPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <header className="header wrap">
-        <a className="brand" href="/">
-          <span className="brand-mark"><Tag size={22} /></span>
-          <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-        </a>
-        <SiteNav ariaLabel="Hovedmenu">
-          <a href="/ugens-tilbud">Ugens tilbud</a>
-          <a href="/rabatkoder">Rabatkoder</a>
-          <a href="/butikker">Butikker</a>
-          <a href="/guides">Guides</a>
-        </SiteNav>
-        <div className="header-actions">
-          <a className="vip-btn" href="/vip">Tilbudsbrev</a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="wrap deals-hero">
         <span className="eyebrow muted">
@@ -212,7 +201,7 @@ export default function UgensTilbudPage() {
               </a>
               <div className="deal-body">
                 <span className="deal-store">{deal.store}</span>
-                <time className="deal-checked" dateTime={deal.checkedAt}>
+                <time className="deal-checked" {...{ datetime: deal.checkedAt }}>
                   Tjekket {formatDealCheckedAt(deal.checkedAt)}
                 </time>
                 <h3>{deal.title}</h3>
@@ -220,6 +209,7 @@ export default function UgensTilbudPage() {
                   <strong>{formatter.format(deal.price)}</strong>
                   <s>{formatter.format(deal.oldPrice)}</s>
                 </div>
+                <p className="deal-reason">{dealReason(deal)}</p>
                 <a
                   className="text-link"
                   href={deal.url}
@@ -245,21 +235,13 @@ export default function UgensTilbudPage() {
           <ShieldCheck size={14} /> SÅDAN VÆLGER VI
         </span>
         <h2 id="how-we-pick-title">Sådan bliver ugens tilbud valgt</h2>
-        <p>
-          Vi starter med de nyeste priser fra butikkernes egne feeds. Derefter
-          ser vi på besparelsen, varens relevans og om tilbuddet stadig er
-          tilgængeligt. Vi fordeler bevidst tilbuddene på flere butikker og
-          kategorier, så siden både er nyttig for dig, der leder efter et
-          bestemt produkt, og for dig, der bare vil have et hurtigt overblik
-          over ugens bedste priser.
-        </p>
-        <p>
-          Vi opfinder ikke besparelser. Hvis en butik ikke leverer en
-          pålidelig førpris eller et tydeligt tilbud, kommer varen ikke med i
-          ugens liste. Alle links er markeret som reklamelinks, og du kan altid
-          se butikkens navn, før du klikker videre. Når du åbner butikken,
-          gælder butikkens egne priser, lagerstatus og leveringsvilkår.
-        </p>
+        <ul className="criteria-list">
+          <li>Prisen og lageret er læst fra butikkens egen feed inden for de seneste 48 timer. Ældre data vises ikke.</li>
+          <li>Feedets førpris skal være mindst 80 kr., og rabatten skal ligge mellem 12 og 80 %. Vi opfinder ingen førpriser.</li>
+          <li>Vi rangerer efter en samlet vurdering: rabatten tælles med, men en mellempris (99-999 kr.) og relevans for danske forbrugere vægter også. Vi sorterer ikke kun efter procent.</li>
+          <li>Listen fordeles på flere butikker (højst 6 per butik) og på flere kategorier (højst 2 af samme kategori i hvert udsnit).</li>
+          <li>Hvert produkt viser en kort begrundelse, pristjekdato og butikkens navn. Butikkens egen pris, lagerstatus og leveringsvilkår gælder ved købet.</li>
+        </ul>
         <p>
           Vil du have flere detaljer om, hvordan du vurderer et tilbud, kan du
           læse vores guide{" "}
@@ -313,30 +295,7 @@ export default function UgensTilbudPage() {
         </a>
       </section>
 
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand footer-brand" href="/">
-            <span className="brand-mark"><Tag size={20} /></span>
-            <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-          </a>
-          <p>
-            TilbudJagt samler butikker og tilbud. Tjek altid pris og vilkår hos
-            butikken.
-          </p>
-          <nav aria-label="Footerlinks">
-            <a href="/ugens-tilbud">Ugens tilbud</a> ·{" "}
-            <a href="/rabatkoder">Rabatkoder</a> ·{" "}
-            <a href="/butikker">Butikker</a> ·{" "}
-            <a href="/guides">Guides</a> ·{" "}
-            <a href="/about.html">Om os</a> ·{" "}
-            <a href="/contact.html">Kontakt</a> ·{" "}
-            <a href="/privacy.html">Privatlivspolitik</a> ·{" "}
-            <a href="/vilkaar.html">Vilkår</a> ·{" "}
-            <a href="/cookies.html">Cookies</a> · <CookieSettingsLink />
-          </nav>
-        <span>Ansvarlig redaktør: Mariam</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

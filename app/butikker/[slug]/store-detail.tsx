@@ -1,6 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import { ArrowLeft, ArrowRight, Store as StoreIcon, Tag } from "lucide-react";
 import ShareStoreButton from "@/components/ShareStoreButton";
 import StoreLogo from "@/components/store-logo";
@@ -57,6 +59,8 @@ const copy = {
     trackingLabel: "Sporingsparameter",
     trackingPartner: "Ja, via partnerlink",
     trackingDirect: "Nej – TilbudJagt tilføjer ingen sporingsparameter",
+    shipLabel: "Fragt og retur",
+    shipValue: "Vi har ikke oplysninger om fragt, leveringstid eller returvilkår i butikkens feed. Se butikkens egne vilkår før du køber.",
     checkedLabel: "Sidst kontrolleret",
     destinationLabel: "Destination",
     lastChecked: "Sidst tjekket",
@@ -105,6 +109,8 @@ const copy = {
     trackingLabel: "Tracking parameter",
     trackingPartner: "Yes, through the partner link",
     trackingDirect: "No – TilbudJagt adds no tracking parameter",
+    shipLabel: "Shipping and returns",
+    shipValue: "We have no data on shipping, delivery time or return terms in the store feed. Check the store's own terms before buying.",
     checkedLabel: "Last checked",
     destinationLabel: "Destination",
     lastChecked: "Last checked",
@@ -153,6 +159,8 @@ const copy = {
     trackingLabel: "معامل التتبع",
     trackingPartner: "نعم، عبر رابط الشراكة",
     trackingDirect: "لا – لا يضيف TilbudJagt أي معامل تتبع",
+    shipLabel: "الشحن والاسترجاع",
+    shipValue: "لا تتوفر لدينا بيانات عن الشحن أو مدة التوصيل أو شروط الاسترجاع في تغذية المتجر. راجعي شروط المتجر قبل الشراء.",
     checkedLabel: "آخر تحقق",
     destinationLabel: "وجهة الرابط",
     lastChecked: "آخر تحقق",
@@ -211,27 +219,7 @@ export default function StoreDetail({
 
   return (
     <main lang="da">
-      <header className="header wrap">
-        <a className="brand" href={prefix || "/"}>
-          <span className="brand-mark">
-            <Tag size={22} />
-          </span>
-          <span>
-            Tilbud<span className="brand-accent">Jagt</span>
-            <small>.dk</small>
-          </span>
-        </a>
-        <SiteNav ariaLabel={t.stores}>
-          <a href={`${prefix}/#butikker`}>{t.stores}</a>
-          <a href="/about.html">{t.about}</a>
-          <a href="/contact.html">{t.contact}</a>
-        </SiteNav>
-        <div className="header-actions">
-          <a className="vip-btn" href="/vip">
-            {t.vip}
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
       <section className="wrap store-detail">
         <a className="text-link" href={`${prefix}/#butikker`}>
           <ArrowLeft size={16} /> {t.allStores}
@@ -334,6 +322,10 @@ export default function StoreDetail({
                   <td>{partner ? t.trackingPartner : t.trackingDirect}</td>
                 </tr>
                 <tr>
+                  <th scope="row">{t.shipLabel}</th>
+                  <td>{t.shipValue}</td>
+                </tr>
+                <tr>
                   <th scope="row">{t.destinationLabel}</th>
                   <td>
                     <a
@@ -402,28 +394,7 @@ export default function StoreDetail({
       <div className="wrap">
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_STORE} />
       </div>
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand footer-brand" href={prefix || "/"}>
-            <span className="brand-mark">
-              <Tag size={20} />
-            </span>
-            <span>
-              Tilbud<span className="brand-accent">Jagt</span>
-              <small>.dk</small>
-            </span>
-          </a>
-          <p>© {new Date().getFullYear()} TilbudJagt.dk</p>
-          <nav aria-label="Footer links">
-            <a href="/about.html">{t.about}</a> ·{" "}
-            <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> ·{" "}
-            <a href="/annoncering">{t.advertising}</a> ·{" "}
-            <a href="/contact.html">{t.contact}</a> ·{" "}
-            <a href="/privacy.html">{t.privacy}</a>
-          </nav>
-        <span>Ansvarlig redaktør: Mariam</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

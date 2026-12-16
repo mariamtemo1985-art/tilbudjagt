@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-15T13:03:56.763Z",
-  "total": 43,
+  "checkedAt": "2026-12-16T01:42:43.393Z",
+  "total": 46,
   "stores": {
     "beauty4me": 4,
     "brusefilteret": 4,
@@ -11,6 +11,7 @@
     "hugcare": 4,
     "offi": 4,
     "okologisk-supermarked": 5,
+    "proshop": 3,
     "soundliving": 5
   },
   "feeds": {
@@ -82,10 +83,7 @@
   },
   "errors": [
     "proshop/proshop-2924638: image HTTP 403",
-    "proshop/proshop-2621143: image HTTP 403",
-    "proshop/proshop-3526520: image HTTP 403",
-    "proshop/proshop-3443004: image HTTP 403",
-    "proshop/proshop-3479544: image HTTP 403"
+    "proshop/proshop-2621143: image HTTP 403"
   ],
   "generator": "scripts/build-deals-from-feeds.mjs"
 }

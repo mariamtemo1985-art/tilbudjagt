@@ -38,6 +38,8 @@ const COVER_BY_SLUG: Record<string, string> = {
   "baeredygtig-mode": "mode",
   "indretning-af-lille-lejlighed": "bolig",
   "hundefoder-og-kaeledyr": "kaeledyr",
+  "julemad-uden-overforbrug": "dagligvarer",
+  "julegaver-under-300-kroner": "gave",
 };
 
 const FORMAT_LABELS: Record<Locale, Record<GuideFormat, string>> = {
@@ -68,7 +70,7 @@ export const GUIDE_AUTHOR = {
   byline: {
     da: "Af Mariam, redaktør",
     en: "By Mariam, editor",
-    ar: "بقلم مريم صبري تيمو، محررة",
+    ar: "بقلم مريم، محررة",
   },
 } as const;
 

@@ -5,6 +5,8 @@ export type GuideSource = { label: string; url: string };
  * that are directly relevant to its topic, instead of one identical list on
  * every page. Each link points to an authority for that topic.
  */
+const FORBRUG = { label: "Forbrug.dk (Konkurrence- og Forbrugerstyrelsen)", url: "https://forbrug.dk/" };
+const GAVEKORT = { label: "Tænk: Gavekort og tilgodebeviser", url: "https://taenk.dk/raadgivning/rettigheder/gavekort-tilgodebevis" };
 const FO = { label: "Forbrugerombudsmanden", url: "https://www.forbrugerombudsmanden.dk/" };
 const TAENK = { label: "Forbrugerrådet Tænk", url: "https://taenk.dk/" };
 const EMAERKET = { label: "e-mærket", url: "https://www.emaerket.dk/" };
@@ -36,6 +38,7 @@ const SOURCES: Record<string, GuideSource[]> = {
   "indretning-af-lille-lejlighed": [BOLIUS, TAENK],
   "hundefoder-og-kaeledyr": [FOEDEVARE, TAENK, EMAERKET],
   "julemad-uden-overforbrug": [FOEDEVARE, TAENK, SPILD],
+  "julegaver-under-300-kroner": [FORBRUG, GAVEKORT, FO],
 };
 
 export function getGuideSources(slug: string): GuideSource[] {

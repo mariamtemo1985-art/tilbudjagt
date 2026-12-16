@@ -1,13 +1,15 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import {
   ArrowRight, Bell, BookOpen, Check, ShieldCheck,
   Menu, Tag, X, Zap,
 } from "lucide-react";
 import { STORES, getStoreCategoryLabel } from "@/lib/stores";
-import type { DealCard } from "@/lib/deals";
+import { dealReason, type DealCard } from "@/lib/deals";
 import StoreLogo from "@/components/store-logo";
 import GuideHighlights from "@/components/pages/guide-highlights";
 import PriceCompare from "@/components/pages/price-compare";
@@ -19,7 +21,7 @@ type Language = "da" | "en" | "ar";
 
 const copy = {
   da: {
-    tagline: "Jagten på de bedste tilbud starter her",
+    tagline: "Jagten på gode tilbud starter her",
     search: "Søg butik, fx Netto, Elgiganten, JYSK…",
     categories: "Kategorier", storesTitle: "Butikker i oversigten",
     allStores: "Se alle butikker", safe: "Trygge og tydelige links",
@@ -44,6 +46,7 @@ const copy = {
     menu: "Menu", language: "Sprog", footerAria: "Footerlinks",
     vipWaitlistTitle: "Tilmeld tilbudsbrevet",
     vipWaitlistText: "Skriv din e-mail – gratis og uden betaling.",
+    vipFrequency: "Vi sender med jævne mellemrum – ikke dagligt. Afmeld når som helst via linket i hver mail.",
     emailLabel: "E-mail", emailPlaceholder: "Din e-mailadresse",
     consent: "Jeg vil modtage det gratis tilbudsbrev. Jeg kan afmelde mig når som helst.",
     submit: "Tilmeld", sending: "Sender…", success: "Tak! Du er nu på listen. Tjek din indbakke for velkomstmailen.", already: "Du er allerede tilmeldt tilbudsbrevet.", error: "Kunne ikke sende endnu. Prøv igen senere.",
@@ -218,7 +221,7 @@ const copy = {
     editorialEyebrow: "عن فريق التحرير",
     editorialTitle: "نشرح ما يجب التحقق منه قبل الشراء.",
     editorialText: "TilbudJagt لا تجمع الروابط فقط. نكتب أدلة عن الأسعار والإرجاع والتوصيل والمزالق التي قد تجعل العرض أسوأ مما يبدو.",
-    editorialByline: "الناشر: مريم صبري تيمو",
+    editorialByline: "الناشر: مريم",
     editorialLink: "اقرأ كيف نعمل",
     editorialPoints: ["نكتب أدلتنا بأنفسنا", "نعرض التاريخ والناشر المسؤول", "نصحح الأخطاء عندما نكتشفها"],
   },
@@ -305,37 +308,7 @@ export default function HomePage({
         <span><Zap size={14} /> {t.tagline}</span>
         <span><ShieldCheck size={14} /> {t.safe}</span>
       </div>
-      <header className="header wrap">
-        <a className="brand" href={localHref("/")}>
-          <span className="brand-mark"><Tag size={22} /></span>
-          <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-        </a>
-        <nav className={`nav${menuOpen ? " nav-open" : ""}`}>
-          <a href={localHref("/rabatkoder")} onClick={() => setMenuOpen(false)}>Rabatkoder</a>
-          {lang === "da" && (
-            <a href="/ugens-tilbud" onClick={() => setMenuOpen(false)}>Ugens tilbud</a>
-          )}
-          <a href="/#prissammenligning" onClick={() => setMenuOpen(false)}>Prissammenligning</a>
-          <a href={localHref("/#butikker")} onClick={() => setMenuOpen(false)}>{t.explore}</a>
-          <a href={localHref("/guides")} onClick={() => setMenuOpen(false)}>{t.navGuides}</a>
-          <a href="/about.html" onClick={() => setMenuOpen(false)}>{t.navAbout}</a>
-          <a href="/contact.html" onClick={() => setMenuOpen(false)}>{t.navContact}</a>
-        </nav>
-        <div className="header-actions">
-          <a className="vip-btn" href="/vip">
-            <Bell size={15} /> Tilbudsbrev
-          </a>
-          <button
-            className="menu-btn"
-            type="button"
-            aria-label={t.menu}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="home-editorial" aria-labelledby="home-title">
         <div className="wrap home-editorial-inner">
@@ -471,7 +444,7 @@ export default function HomePage({
                   <span className="home-weekly-store" translate="no">
                     {deal.store}
                   </span>
-                  <time className="deal-checked" dateTime={deal.checkedAt}>
+                  <time className="deal-checked" {...{ datetime: deal.checkedAt }}>
                     Tjekket {formatDealDate(deal.checkedAt)}
                   </time>
                   <h3 translate="no">{title}</h3>
@@ -479,6 +452,7 @@ export default function HomePage({
                     <strong>{numberFormat.format(deal.price)}</strong>
                     <s>{numberFormat.format(deal.oldPrice)}</s>
                   </div>
+                  <p className="deal-reason">{dealReason(deal)}</p>
                   <a
                     className="home-weekly-link"
                     href={deal.url}
@@ -545,24 +519,13 @@ export default function HomePage({
             <small>{newsletterStatus}</small>
           </form>
           <p className="home-newsletter-note">{t.vipModalNote}</p>
+          <p className="home-newsletter-note">
+            {t.vipFrequency} <a href="/privacy.html">Privatlivspolitik</a>
+          </p>
         </div>
       </section>
 
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand footer-brand" href={localHref("/")}>
-            <span className="brand-mark"><Tag size={20} /></span>
-            <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
-          </a>
-          <p>{t.footer}</p>
-          <nav aria-label={t.footerAria}>
-            <a href={localHref("/#butikker")}>{t.footerStores}</a> · <a href={localHref("/guides")}>{t.footerGuides}</a> · <a href="/about.html">{t.footerAbout}</a> · <a href="/saadan-vaelger-vi-tilbud.html">Sådan vælger vi tilbud</a> · <a href="/redaktion">Redaktion</a> ·{" "}
-            <a href="/annoncering">{t.footerAds}</a> · <a href="/contact.html">{t.footerContact}</a> · <a href="/privacy.html">{t.footerPrivacy}</a> · <a href="/vilkaar.html">{t.footerTerms}</a> · <a href="/cookies.html">{t.footerCookies}</a> · <CookieSettingsLink />
-          </nav>
-          <span>Ansvarlig redaktør: Mariam</span>
-          <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
-        </div>
-      </footer>
+      <SiteFooter />
 
     </main>
   );

@@ -65,7 +65,7 @@ export default function PriceCompare({ cross, unit }: Props) {
                       >
                         Se hos {r.store} <ArrowRight size={12} />
                       </a>
-                      <time className="deal-checked compare-checked" dateTime={r.checkedAt}>
+                      <time className="deal-checked compare-checked" {...{ datetime: r.checkedAt }}>
                         Tjekket {dateFmt.format(new Date(r.checkedAt))}
                       </time>
                     </li>
@@ -108,7 +108,7 @@ export default function PriceCompare({ cross, unit }: Props) {
                     >
                       Se hos {u.store} <ArrowRight size={12} />
                     </a>
-                    <time className="deal-checked compare-checked" dateTime={r.checkedAt}>
+                    <time className="deal-checked compare-checked" {...{ datetime: r.checkedAt }}>
                       Tjekket {dateFmt.format(new Date(r.checkedAt))}
                     </time>
                   </li>
