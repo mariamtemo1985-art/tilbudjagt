@@ -210,7 +210,7 @@ export default async function CategoryPage({ params }: PageProps) {
                   {product.store} <ExternalLink size={12} />
                 </span>
               </span>
-            </a>
+            <span className="tj-reklamelink">Reklamelink</span></a>
           ))}
         </div>
         {products.length === 0 && (

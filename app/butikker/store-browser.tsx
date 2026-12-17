@@ -317,7 +317,7 @@ function StoreCard({
                 : "åbner butikkens hjemmeside i ny fane"}
           </span>
         </span>
-      </a>
+      <span className="tj-reklamelink">Reklamelink</span></a>
       <div className="store-card-footer">
         {showInfo && (
           <a className="store-card-info" href={`${prefix}/butikker/${store.slug}`}>

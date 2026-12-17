@@ -9,7 +9,7 @@ import {
   Menu, Tag, X, Zap,
 } from "lucide-react";
 import { STORES, getStoreCategoryLabel } from "@/lib/stores";
-import { dealReason, type DealCard } from "@/lib/deals";
+import { dealReason, formatDealCheckedAt, type DealCard } from "@/lib/deals";
 import StoreLogo from "@/components/store-logo";
 import GuideHighlights from "@/components/pages/guide-highlights";
 import PriceCompare from "@/components/pages/price-compare";
@@ -439,13 +439,13 @@ export default function HomePage({
                   <span className="home-weekly-badge" dir="ltr" aria-hidden="true">
                     -{deal.discount}%
                   </span>
-                </a>
+                <span className="tj-reklamelink">Reklamelink</span></a>
                 <div className="home-weekly-body">
                   <span className="home-weekly-store" translate="no">
                     {deal.store}
                   </span>
                   <time className="deal-checked" {...{ datetime: deal.checkedAt }}>
-                    Tjekket {formatDealDate(deal.checkedAt)}
+                    Tjekket {formatDealCheckedAt(deal.checkedAt)}
                   </time>
                   <h3 translate="no">{title}</h3>
                   <div className="home-weekly-prices">
@@ -460,7 +460,7 @@ export default function HomePage({
                     rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
                   >
                     {t.weeklyVisit} {deal.store} <ArrowRight size={13} />
-                  </a>
+                  <span className="tj-reklamelink">Reklamelink</span></a>
                 </div>
               </article>
             );

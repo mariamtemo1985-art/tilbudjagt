@@ -34,7 +34,7 @@ export default function SponsoredBanner({ className = "" }: SponsoredBannerProps
         rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
       >
         Besøg {name} <ArrowRight size={15} />
-      </a>
+      <span className="tj-reklamelink">Reklamelink</span></a>
     </aside>
   );
 }

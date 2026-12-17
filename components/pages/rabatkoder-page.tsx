@@ -207,7 +207,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
                 rel="sponsored nofollow noopener" data-affiliate="1"
               >
                 {t.useCode(coupon.store)} <ArrowRight size={15} />
-              </a>
+              <span className="tj-reklamelink">Reklamelink</span></a>
             </article>
           ))}
         </div>
@@ -229,7 +229,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
               >
                 <img src={deal.image} alt="" loading="lazy" width={640} height={640} />
                 <span className="deal-badge">-{deal.discount}%</span>
-              </a>
+              <span className="tj-reklamelink">Reklamelink</span></a>
               <div className="deal-body">
                 <span className="deal-store">{deal.store}</span>
                 <time className="deal-checked" dateTime={deal.checkedAt}>
@@ -247,7 +247,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
                   rel="sponsored nofollow noopener" data-affiliate="1"
                 >
                   {t.seeDeal} <ArrowRight size={15} />
-                </a>
+                <span className="tj-reklamelink">Reklamelink</span></a>
               </div>
             </article>
           ))}

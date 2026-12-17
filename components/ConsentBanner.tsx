@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   OPEN_CONSENT_EVENT,
   readConsent,
@@ -88,7 +88,7 @@ function readLang(): Lang {
 
 export default function ConsentBanner() {
   const [choice, setChoice] = useState<ConsentChoice | null>(null);
-  const [ready, setReady] = useState(false);
+  const [ready] = useState(true);
   const [open, setOpen] = useState(true);
   const [expanded, setExpanded] = useState(false);
   const [analytics, setAnalytics] = useState(false);
@@ -96,6 +96,15 @@ export default function ConsentBanner() {
   const [lang, setLang] = useState<Lang>("da");
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
+
+  const openSettings = useCallback(() => {
+    const current = readConsent();
+    setChoice(current);
+    setAnalytics(current?.analytics ?? false);
+    setMarketing(current?.marketing ?? false);
+    setExpanded(true);
+    setOpen(true);
+  }, []);
 
   useEffect(() => {
     const stored = readConsent();
@@ -105,29 +114,17 @@ export default function ConsentBanner() {
       setAnalytics(stored.analytics);
       setMarketing(stored.marketing);
     }
-    // Let the hero paint first. The banner remains accessible immediately
-    // afterwards, but no longer becomes the largest late-painted element.
-    const readyTimer = window.setTimeout(() => setReady(true), stored ? 0 : 700);
     const syncLang = () => setLang(readLang());
     syncLang();
-    const openSettings = () => {
-      const current = readConsent();
-      setChoice(current);
-      setAnalytics(current?.analytics ?? false);
-      setMarketing(current?.marketing ?? false);
-      setExpanded(true);
-      setOpen(true);
-    };
     window.addEventListener("tilbudjagt:langchange", syncLang);
     window.addEventListener("storage", syncLang);
     window.addEventListener(OPEN_CONSENT_EVENT, openSettings);
     return () => {
-      window.clearTimeout(readyTimer);
       window.removeEventListener("tilbudjagt:langchange", syncLang);
       window.removeEventListener("storage", syncLang);
       window.removeEventListener(OPEN_CONSENT_EVENT, openSettings);
     };
-  }, []);
+  }, [openSettings]);
 
   useEffect(() => {
     if (!ready || !open) return;
@@ -175,7 +172,7 @@ export default function ConsentBanner() {
         className="tj-consent-fab"
         aria-label={t.settings}
         title={t.settings}
-        onClick={() => setOpen(true)}
+        onClick={openSettings}
       >
         <span aria-hidden="true">🍪</span>
       </button>

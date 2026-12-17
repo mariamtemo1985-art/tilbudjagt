@@ -198,7 +198,7 @@ export default function UgensTilbudPage() {
                   height={640}
                 />
                 <span className="deal-badge">-{deal.discount}%</span>
-              </a>
+              <span className="tj-reklamelink">Reklamelink</span></a>
               <div className="deal-body">
                 <span className="deal-store">{deal.store}</span>
                 <time className="deal-checked" {...{ datetime: deal.checkedAt }}>
@@ -218,7 +218,7 @@ export default function UgensTilbudPage() {
                   rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
                 >
                   Se tilbud hos {deal.store} <ArrowRight size={15} />
-                </a>
+                <span className="tj-reklamelink">Reklamelink</span></a>
               </div>
             </article>
           ))}
@@ -237,7 +237,7 @@ export default function UgensTilbudPage() {
         </span>
         <h2 id="how-we-pick-title">Sådan bliver ugens tilbud valgt</h2>
         <ul className="criteria-list">
-          <li>Priserne er læst fra butikkernes egne feeds. Kortene viser pristjekketiden; lager, levering og slutpris kontrolleres hos butikken. Ældre priser end 48 timer vises ikke.</li>
+          <li>Priserne er læst fra butikkernes egne feeds. Kortene viser pristjekketiden; lager, levering og slutpris kontrolleres hos butikken. Priser kan ændre sig; den angivne fædstid gælder feed-udlæsningen, ikke et nyt pristjek i butikken.</li>
           <li>Feedets førpris skal være mindst 80 kr., og rabatten skal ligge mellem 12 og 80 %. Vi opfinder ingen førpriser.</li>
           <li>Vi rangerer efter en samlet vurdering: rabatten tælles med, men en mellempris (99-999 kr.) og relevans for danske forbrugere vægter også. Vi sorterer ikke kun efter procent.</li>
           <li>Listen fordeles på flere butikker (højst 6 per butik) og på flere kategorier (højst 2 af samme kategori i hvert udsnit).</li>

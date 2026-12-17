@@ -12,7 +12,7 @@ def require(ok, message):
 def text(name): return (ROOT / name).read_text(encoding='utf-8')
 def load(name): return json.loads(text(name))
 now = datetime.now(timezone.utc)
-DATE = '17. december 2026'
+legal_dates = []
 
 # Five legal pages, one H1, one matching visible review date and readable tables.
 legal = {'privacy.html': 'Privatlivspolitik', 'cookies.html': 'Cookiepolitik',
@@ -21,7 +21,11 @@ legal = {'privacy.html': 'Privatlivspolitik', 'cookies.html': 'Cookiepolitik',
 for name, heading in legal.items():
     s = text('public/' + name)
     require(s.count('<h1') == 1 and f'<h1>{heading}</h1>' in s, f'{name}: missing/duplicate H1')
-    require(f'Senest opdateret: <time datetime="2026-12-17">{DATE}</time>' in s, f'{name}: review date missing')
+    date_match = re.search(r'Senest opdateret: <time datetime="([^"]+)">([^<]+)</time>', s)
+    require(bool(date_match), f'{name}: review date missing')
+    if date_match: legal_dates.append(date_match.groups())
+    require(s.index('</header>') < s.index('<h1>') < s.index('<section'), f'{name}: H1/date above brand header')
+    require(s.index('</header>') < s.index('<p class="tj-legal-updated">') < s.index('<section'), f'{name}: review date outside normal heading order')
     require('overflow-x:auto' in s and 'tj-legal-table-hint' in s, f'{name}: mobile table wrapper/hint missing')
     if '<table' in s:
         require('white-space:normal!important' in s and 'overflow-wrap:anywhere' in s, f'{name}: table clipping risk')
@@ -34,35 +38,36 @@ for name, heading in legal.items():
     if name == 'about.html':
         for banned in ('Jesper', 'Morten', 'Maria ', 'Christopher'):
             require(banned not in s, f'{name}: unexpected person {banned}')
-require('const LEGAL_DATE = new Date("2026-12-17T00:00:00+01:00");' in text('app/sitemap.ts'), 'sitemap legal date mismatch')
+require(len(legal_dates) == 5 and len(set(d[0] for d in legal_dates)) == 1 and all(d[1] for d in legal_dates), 'legal review dates disagree')
+require(all(d[0] in text('app/sitemap.ts') for d in legal_dates), 'sitemap legal date mismatch')
+require('cookie-ikonet' not in text('public/cookies.html'), 'phantom cookie icon promised')
 
-# All affiliate anchors must carry rel=sponsored and a link-local disclosure.
+# Every sponsored/data-affiliate anchor contains its visible disclosure.
 sponsored = 0
+inline_labels = 0
 for base in ('components', 'app'):
     for p in (ROOT / base).rglob('*.tsx'):
-        s = p.read_text()
-        for m in re.finditer(r'<a\b[^>]*>', s, re.S):
-            tag = m.group(0)
-            if 'rel="sponsored' not in tag: continue
+        source = p.read_text()
+        for m in re.finditer(r'<a\b[\s\S]*?</a>', source):
+            anchor = m.group(0)
+            opening = re.match(r'<a\b[^>]*>', anchor).group(0)
+            if 'data-affiliate' not in opening: continue
             sponsored += 1
-            require('data-affiliate="1"' in tag or 'data-affiliate={partner' in tag or 'data-affiliate={store.status' in tag,
-                    f'{p.relative_to(ROOT)}: sponsored anchor missing disclosure marker')
-            require('sponsored' in tag and 'nofollow' in tag and 'noopener' in tag,
-                    f'{p.relative_to(ROOT)}: commercial rel incomplete')
-            require('target="_blank"' in tag, f'{p.relative_to(ROOT)}: commercial link missing safe new tab')
-require(sponsored >= 14, 'affiliate link coverage unexpectedly incomplete')
+            inner = anchor[len(opening):-4]
+            require('className="tj-reklamelink"' in inner and 'Reklamelink' in inner,
+                    f'{p.relative_to(ROOT)}: disclosure not inside affiliate button')
+            if 'className="tj-reklamelink"' in inner: inline_labels += 1
+            require(all(x in opening for x in ('sponsored', 'nofollow', 'noopener', 'target="_blank"')),
+                    f'{p.relative_to(ROOT)}: commercial rel/target incomplete')
+require(sponsored >= 16 and inline_labels >= 16, 'affiliate label coverage incomplete')
 css = text('app/globals.css')
-require('content:"Reklamelink"' in css and 'a[data-affiliate="1"]::after' in css,
-        'affiliate disclosure is not visibly attached to link')
-for name in ('components/pages/home-page.tsx', 'components/pages/price-search.tsx',
-             'components/pages/ugens-tilbud-page.tsx', 'components/pages/rabatkoder-page.tsx',
-             'app/butikker/[slug]/store-detail.tsx', 'app/tilbud/[slug]/page.tsx'):
-    s = text(name)
-    for m in re.finditer(r'<a\b[^>]*>', s, re.S):
-        tag = m.group(0)
-        if re.search(r'href=\{(?:deal|coupon|product|r|row)\.url\}', tag):
-            require('sponsored' in tag and 'nofollow' in tag and 'data-affiliate' in tag,
-                    f'{name}: commercial link not labelled/noindexed')
+require('.tj-reklamelink{' in css and 'a[data-affiliate="1"]::after' not in css,
+        'affiliate disclosure still outside button bounds')
+require('.deal-image .tj-reklamelink' in css and '.home-weekly-image .tj-reklamelink' in css and 'position:absolute' in css,
+        'image-button disclosure placement missing')
+require('.text-link,.coupon-cta,.home-weekly-link{flex-wrap:wrap}' in css and
+        '.home-weekly-image{position:relative;display:block' in css,
+        'homepage disclosure can overflow its visible button')
 
 # Tracking is one network redirect, not a redirect inside a redirect.
 URL_RE = re.compile(r'https?://[^\s"<>]+')
@@ -94,16 +99,30 @@ for store in load('content/stores.json'):
 s = text('components/ConsentBanner.tsx')
 for label in ('Accepter alle', 'Afvis alle', 'Indstillinger', 'Luk cookiebanner', 'Escape', 'aria-modal="true"', 'closeRef.current?.focus()'):
     require(label in s, 'cookie consent missing ' + label)
-require('tj-consent-actions-save' in s and 'grid-template-columns:repeat(3,minmax(0,1fr))' in css,
+require('const [ready] = useState(true);' in s and 'readyTimer' not in s and 'tj-consent-actions-save' in s and 'grid-template-columns:repeat(3,minmax(0,1fr))' in css,
         'consent choices are not equal buttons')
+static_consent = text('public/js/consent-static.js')
+static_consent_css = text('public/css/consent-static.css')
+for label in ('Accepter alle', 'Afvis alle', 'Indstillinger', 'Escape', 'aria-modal="true"', 'tj-static-close").focus()', 'tilbudjagt_consent', 'tj_consent=a'):
+    require(label in static_consent, 'static-page consent missing ' + label)
+require('grid-template-columns:repeat(3,minmax(0,1fr))' in static_consent_css and
+        'min-height:44px' in static_consent_css and 'tj-consent-actions-save' in static_consent_css,
+        'static-page consent choices are not equal buttons')
+require('🍪' in static_consent and 'Cookieindstillinger' in static_consent,
+        'static-page cookie settings icon missing')
+require(not re.search(r'\b(?:fetch|XMLHttpRequest|sendBeacon)\s*\(|googletagmanager|clarity\.ms|adsbygoogle', static_consent),
+        'static-page consent contains tracking or network code')
 for name in legal:
     s = text('public/' + name)
+    require('/js/consent-static.js' in s and '/css/consent-static.css' in s,
+            f'{name}: first-visit consent banner not loaded')
     require(not re.search(r'<script\b[^>]*src=[^>]*(?:adsbygoogle|googletagmanager|clarity\.ms)', s),
             f'{name}: analytics/ad script in static page')
 analytics = text('components/AnalyticsScripts.tsx')
 require(re.search(r'if \(analytics\)\s*\{', analytics) is not None,
         'analytics is not consent-gated')
 require('before AdSense approval' in text('components/ConsentBanner.tsx'), 'AdSense activation wording missing')
+require(not re.search(r'tj-consent-fab[^}]*display\s*:\s*none', css), 'cookie settings icon is hidden on mobile')
 require('AdSense' in text('public/cookies.html') and 'AdSense' in text('public/privacy.html'),
         'AdSense policy wording missing')
 
@@ -121,7 +140,8 @@ require('COUPONS_PAGE_UPDATED' in text('components/pages/rabatkoder-page.tsx'), 
 require('COUPONS_LINK_CHECKED' in text('components/pages/rabatkoder-page.tsx'), 'coupon link-check date missing')
 require(not ('Prisen og lageret er læst' in text('components/pages/ugens-tilbud-page.tsx')), 'unverified stock guarantee remains')
 require('Lager: kontroller hos butikken.' in text('components/pages/ugens-tilbud-page.tsx'), 'stock status missing on weekly cards')
-require('<time className="deal-checked"' in text('components/pages/ugens-tilbud-page.tsx'), 'deal check time missing')
+require('<time className="deal-checked"' in text('components/pages/ugens-tilbud-page.tsx') and 'hour: "2-digit"' in text('lib/deals.ts') and 'minute: "2-digit"' in text('lib/deals.ts'), 'deal check clock time missing')
+require('Ældre priser end 48 timer vises ikke' not in text('components/pages/ugens-tilbud-page.tsx'), 'old 48h hiding claim remains')
 require('weekly' not in re.search(r'url: "https://www.tilbudjagt.dk/ugens-tilbud"[\s\S]*?priority:', text('app/sitemap.ts')).group(0),
         'weekly deal sitemap is not daily')
 require('COUPONS_CHECKED_DATE}' in text('components/pages/rabatkoder-page.tsx'), 'per-code actual check date removed')

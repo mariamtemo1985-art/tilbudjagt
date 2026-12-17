@@ -330,7 +330,7 @@ export default function StoreDetail({
                       data-affiliate={partner ? "1" : undefined}
                     >
                       {destination}
-                    </a>
+                    <span className="tj-reklamelink">Reklamelink</span></a>
                   </td>
                 </tr>
               </tbody>
@@ -363,7 +363,7 @@ export default function StoreDetail({
                       >
                         Tjekket {formatDealDate(deal.checkedAt)}
                       </time>
-                    </a>
+                    <span className="tj-reklamelink">Reklamelink</span></a>
                   </li>
                 );
               })}

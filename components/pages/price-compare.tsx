@@ -64,7 +64,7 @@ export default function PriceCompare({ cross, unit }: Props) {
                         aria-label={`${c.title} hos ${r.store}`}
                       >
                         Se hos {r.store} <ArrowRight size={12} />
-                      </a>
+                      <span className="tj-reklamelink">Reklamelink</span></a>
                       <time className="deal-checked compare-checked" {...{ datetime: r.checkedAt }}>
                         Tjekket {dateFmt.format(new Date(r.checkedAt))}
                       </time>
@@ -107,7 +107,7 @@ export default function PriceCompare({ cross, unit }: Props) {
                       aria-label={`${u.title} ${r.label} hos ${u.store}`}
                     >
                       Se hos {u.store} <ArrowRight size={12} />
-                    </a>
+                    <span className="tj-reklamelink">Reklamelink</span></a>
                     <time className="deal-checked compare-checked" {...{ datetime: r.checkedAt }}>
                       Tjekket {dateFmt.format(new Date(r.checkedAt))}
                     </time>
