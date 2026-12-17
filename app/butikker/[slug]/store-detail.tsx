@@ -333,12 +333,6 @@ export default function StoreDetail({
                     </a>
                   </td>
                 </tr>
-                {checked && (
-                  <tr>
-                    <th scope="row">{t.checkedLabel}</th>
-                    <td>{checked}</td>
-                  </tr>
-                )}
               </tbody>
             </table>
           </div>

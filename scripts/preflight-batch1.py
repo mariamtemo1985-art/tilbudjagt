@@ -125,7 +125,7 @@ require('<time className="deal-checked"' in text('components/pages/ugens-tilbud-
 require('weekly' not in re.search(r'url: "https://www.tilbudjagt.dk/ugens-tilbud"[\s\S]*?priority:', text('app/sitemap.ts')).group(0),
         'weekly deal sitemap is not daily')
 require('COUPONS_CHECKED_DATE}' in text('components/pages/rabatkoder-page.tsx'), 'per-code actual check date removed')
-require('store-checked' not in text('app/butikker/[slug]/store-detail.tsx'), 'Proshop store review date duplicated')
+require('store-checked' not in text('app/butikker/[slug]/store-detail.tsx') and text('app/butikker/[slug]/store-detail.tsx').count('<td>{checked}</td>') == 0, 'Proshop store review date duplicated')
 require('19. november 2026' not in text('public/about.html'), 'unrelated old store review date in about page')
 
 # Daily automatic refresh is real and includes search, comparison and links.
