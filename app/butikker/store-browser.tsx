@@ -274,6 +274,7 @@ function StoreCard({
             ? "sponsored nofollow noopener noreferrer"
             : "noopener noreferrer"
         }
+        data-affiliate={store.status === "partner" ? "1" : undefined}
       >
         <StoreLogo
           slug={store.slug}

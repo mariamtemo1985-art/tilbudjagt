@@ -425,7 +425,7 @@ export default function HomePage({
                   className="home-weekly-image"
                   href={deal.url}
                   target="_blank"
-                  rel="sponsored nofollow noopener noreferrer"
+                  rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
                   aria-label={`${title} – ${deal.store}`}
                 >
                   <img
@@ -457,7 +457,7 @@ export default function HomePage({
                     className="home-weekly-link"
                     href={deal.url}
                     target="_blank"
-                    rel="sponsored nofollow noopener noreferrer"
+                    rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
                   >
                     {t.weeklyVisit} {deal.store} <ArrowRight size={13} />
                   </a>

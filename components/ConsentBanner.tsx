@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   OPEN_CONSENT_EVENT,
   readConsent,
@@ -31,14 +31,14 @@ const COPY: Record<
 > = {
   da: {
     title: "Vi bruger cookies",
-    body: "Nødvendige cookies får siden til at virke. Med din tilladelse bruger vi også statistik og markedsføring.",
-    accept: "Acceptér alle",
-    necessary: "Kun nødvendige",
-    customize: "Tilpas",
+    body: "Nødvendige cookies får siden til at virke. Statistik og partnerlinks kræver dit valg. Annoncer indlæses ikke før AdSense-godkendelse og aktiv samtykkeløsning.",
+    accept: "Accepter alle",
+    necessary: "Afvis alle",
+    customize: "Indstillinger",
     analytics: "Statistik",
     analyticsDesc: "Google Analytics og Microsoft Clarity hjælper os med at forstå, hvordan siden bruges.",
     marketing: "Markedsføring",
-    marketingDesc: "Gør det muligt at måle partnerlinks og vise relevante annoncer.",
+    marketingDesc: "Bruges kun til at måle partnerlinks efter dit valg.",
     necessaryTitle: "Nødvendige",
     necessaryDesc: "Kræves for at siden og dine valg fungerer. Kan ikke slås fra.",
     save: "Gem valg",
@@ -47,14 +47,14 @@ const COPY: Record<
   },
   en: {
     title: "We use cookies",
-    body: "Necessary cookies keep the site working. With your permission we also use analytics and marketing cookies.",
-    accept: "Accept all",
-    necessary: "Necessary only",
-    customize: "Customise",
+    body: "Necessary cookies keep the site working. Analytics and partner links require your choice. Ads do not load before AdSense approval and an active consent solution.",
+    accept: "Accepter alle",
+    necessary: "Afvis alle",
+    customize: "Indstillinger",
     analytics: "Analytics",
     analyticsDesc: "Google Analytics and Microsoft Clarity help us understand how the site is used.",
     marketing: "Marketing",
-    marketingDesc: "Lets us measure partner links and show relevant ads.",
+    marketingDesc: "Used only to measure partner links after your choice.",
     necessaryTitle: "Necessary",
     necessaryDesc: "Required for the site and your choices to work. Always on.",
     save: "Save choices",
@@ -63,14 +63,14 @@ const COPY: Record<
   },
   ar: {
     title: "نستخدم ملفات تعريف الارتباط",
-    body: "الملفات الضرورية تُبقي الموقع يعمل. بموافقتك نستخدم أيضًا ملفات الإحصاء والتسويق.",
-    accept: "قبول الكل",
-    necessary: "الضروري فقط",
-    customize: "تخصيص",
+    body: "الملفات الضرورية تُبقي الموقع يعمل. الإحصاء وروابط الشركاء بحاجة إلى اختيارك. لا تُحمّل الإعلانات قبل اعتماد AdSense وتفعيل حل الموافقة.",
+    accept: "Accepter alle",
+    necessary: "Afvis alle",
+    customize: "Indstillinger",
     analytics: "الإحصاء",
     analyticsDesc: "يساعدنا Google Analytics وMicrosoft Clarity على فهم طريقة استخدام الموقع.",
     marketing: "التسويق",
-    marketingDesc: "يسمح بقياس روابط الشركاء وعرض إعلانات مناسبة.",
+    marketingDesc: "يُستخدم فقط لقياس روابط الشركاء بعد اختيارك.",
     necessaryTitle: "ضروري",
     necessaryDesc: "مطلوب لعمل الموقع وحفظ اختياراتك، ولا يمكن تعطيله.",
     save: "حفظ الاختيار",
@@ -94,6 +94,8 @@ export default function ConsentBanner() {
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [lang, setLang] = useState<Lang>("da");
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const stored = readConsent();
@@ -127,6 +129,33 @@ export default function ConsentBanner() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!ready || !open) return;
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        setExpanded(false);
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const nodes = Array.from(dialogRef.current.querySelectorAll<HTMLElement>("button:not(:disabled), a[href], input:not(:disabled)"));
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [ready, open, expanded]);
+
   if (!ready) return null;
 
   const t = COPY[lang];
@@ -155,11 +184,13 @@ export default function ConsentBanner() {
 
   return (
     <section
+      ref={dialogRef}
       className="tj-consent"
       role="dialog"
-      aria-modal="false"
+      aria-modal="true"
       aria-label={t.title}
     >
+      <button ref={closeRef} type="button" className="tj-consent-close" aria-label="Luk cookiebanner" title="Luk" onClick={() => { setOpen(false); setExpanded(false); }}>×</button>
       <h2 className="tj-consent-title">{t.title}</h2>
       <p className="tj-consent-body">
         {t.body}{" "}
@@ -204,7 +235,7 @@ export default function ConsentBanner() {
         </div>
       )}
 
-      <div className="tj-consent-actions">
+      <div className={`tj-consent-actions${expanded ? " tj-consent-actions-save" : ""}`}>
         {expanded ? (
           <button
             type="button"
@@ -231,7 +262,7 @@ export default function ConsentBanner() {
             </button>
             <button
               type="button"
-              className="tj-consent-btn tj-consent-btn-ghost"
+              className="tj-consent-btn"
               onClick={() => setExpanded(true)}
             >
               {t.customize}

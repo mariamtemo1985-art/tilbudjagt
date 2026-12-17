@@ -11,6 +11,8 @@
     "check:links": "node scripts/check-affiliate-links.mjs",
     "check:links:all": "node scripts/check-affiliate-links.mjs --all",
     "check:coupons": "node scripts/check-coupon-freshness.mjs",
+    "check:coupons:links": "node scripts/check-coupon-links.mjs",
+    "preflight:batch1": "python3 scripts/preflight-batch1.py",
     "preview:deals": "node scripts/build-deals-from-feeds.mjs --dry-run",
     "build:deals": "node scripts/build-deals-from-feeds.mjs --write",
     "import:feeds": "node scripts/import-partner-feeds.mjs",

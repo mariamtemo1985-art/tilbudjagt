@@ -36,7 +36,7 @@ export default function GuidePricePicks({ picks, caption }: { picks: PricePick[]
               <td data-label="Butik">{row ? row.store : "Ikke i vores feeds lige nu"}</td>
               <td data-label="Pris">{row ? money(row.price) : "–"}</td>
               <td data-label="Tjekket">{row ? <time {...{ datetime: row.checkedAt }}>{dk(row.checkedAt)}</time> : "–"}</td>
-              <td data-label="Link">{row ? <a href={row.url} rel="sponsored nofollow noopener" target="_blank">Se hos {row.store}</a> : "–"}</td>
+              <td data-label="Link">{row ? <a href={row.url} rel="sponsored nofollow noopener" data-affiliate="1" target="_blank">Se hos {row.store}</a> : "–"}</td>
             </tr>
           ))}
         </tbody>

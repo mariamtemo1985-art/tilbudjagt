@@ -82,10 +82,10 @@ export default function PriceSearch() {
       className="ps-link"
       href={r.url}
       target="_blank"
-      rel="sponsored nofollow noopener noreferrer"
-      aria-label={`${label} hos ${r.store}`}
+      rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
+      aria-label={`${label} hos ${r.store} – Reklamelink`}
     >
-      Se hos {r.store} <ArrowRight size={12} />
+      Se hos {r.store} <span className="tj-reklamelink">Reklamelink</span> <ArrowRight size={12} />
     </a>
   );
 

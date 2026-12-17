@@ -20,6 +20,8 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
+      - name: Batch 1 legal and data gate
+        run: npm run preflight:batch1
       - name: Type-check
         run: npm run typecheck
       - name: Build production app

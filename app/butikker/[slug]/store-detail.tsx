@@ -250,11 +250,6 @@ export default function StoreDetail({
                 </>
               )}
             </span>
-            {checked && (
-              <small className="store-checked">
-                {t.lastChecked}: {checked}
-              </small>
-            )}
           </div>
         </div>
         <div className="store-detail-actions">
@@ -332,6 +327,7 @@ export default function StoreDetail({
                       href={href}
                       target="_blank"
                       rel={partner ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}
+                      data-affiliate={partner ? "1" : undefined}
                     >
                       {destination}
                     </a>
@@ -358,7 +354,7 @@ export default function StoreDetail({
                     <a
                       href={deal.url}
                       target="_blank"
-                      rel="sponsored nofollow noopener noreferrer"
+                      rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
                     >
                       <span className="store-deal-title">{title}</span>
                       <span className="store-deal-price">

@@ -69,6 +69,18 @@ export default function AffiliateLinkGuard() {
   const [lang, setLang] = useState<Lang>("da");
 
   useEffect(() => {
+    const markLinks = () => {
+      document.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((anchor) => {
+        if (!isAffiliate(anchor)) return;
+        anchor.dataset.affiliate = "1";
+        if (!anchor.getAttribute("aria-label")) {
+          anchor.setAttribute("aria-label", `${anchor.textContent?.trim() || "Partnerlink"} – Reklamelink`);
+        }
+      });
+    };
+    markLinks();
+    const mutations = new MutationObserver(markLinks);
+    mutations.observe(document.body, { childList: true, subtree: true });
     const syncLang = () => setLang(readLang());
     syncLang();
     window.addEventListener("tilbudjagt:langchange", syncLang);
@@ -86,6 +98,7 @@ export default function AffiliateLinkGuard() {
 
     document.addEventListener("click", onClick, true);
     return () => {
+      mutations.disconnect();
       document.removeEventListener("click", onClick, true);
       window.removeEventListener("tilbudjagt:langchange", syncLang);
     };

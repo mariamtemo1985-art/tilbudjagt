@@ -6,7 +6,7 @@ import { ArrowRight, RefreshCw, Tag, TicketPercent } from "lucide-react";
 import SiteNav from "@/components/site-nav";
 import StoreLogo from "@/components/store-logo";
 import CopyCode from "@/components/copy-code";
-import { ACTIVE_COUPONS, COUPONS_CHECKED, COUPONS_CHECKED_DATE } from "@/lib/coupons";
+import { ACTIVE_COUPONS, COUPONS_CHECKED, COUPONS_CHECKED_DATE, COUPONS_PAGE_UPDATED, COUPONS_LINK_CHECKED } from "@/lib/coupons";
 import {
   DEALS_META,
   formatDealCheckedAt,
@@ -60,7 +60,7 @@ const COPY: Record<Locale, {
     intro:
       "Her samler vi officielle rabatkoder fra vores partnerbutikker og et udvalg af nedsatte produkter med dato for pristjek. Priserne kommer direkte fra butikkernes produktfeeds og kan ændre sig, så tjek altid den endelige pris hos butikken.",
     couponGuide: "Sådan bruger du en rabatkode",
-    updated: `Opdateret ${COUPONS_CHECKED}`,
+    updated: `Opdateret ${COUPONS_PAGE_UPDATED}`,
     disclosure:
       "Reklamelinks: Vi kan modtage provision, når du handler via vores links. Det koster ikke ekstra for dig.",
     couponsTitle: "Rabatkoder",
@@ -89,7 +89,7 @@ const COPY: Record<Locale, {
     intro:
       "We collect official coupon codes from our partner stores and a selection of discounted products. Prices come directly from the stores’ product feeds and can change, so always check the final price with the store.",
     couponGuide: "How to use a coupon code",
-    updated: `Updated ${COUPONS_CHECKED}`,
+    updated: `Opdateret ${COUPONS_PAGE_UPDATED}`,
     disclosure:
       "Affiliate links: We may receive a commission when you shop through our links. It costs you nothing extra.",
     couponsTitle: "Coupon codes",
@@ -118,7 +118,7 @@ const COPY: Record<Locale, {
     intro:
       "نجمع هنا أكواد خصم رسمية من المتاجر الشريكة ومجموعة مختارة من المنتجات المخفّضة. تأتي الأسعار مباشرة من مصادر المتاجر وقد تتغير، لذا تحقق دائمًا من السعر النهائي عند المتجر.",
     couponGuide: "كيف تستخدم كود الخصم",
-    updated: `آخر تحديث ${COUPONS_CHECKED}`,
+    updated: `Opdateret ${COUPONS_PAGE_UPDATED}`,
     disclosure:
       "روابط تسويق بالعمولة: قد نحصل على عمولة عندما تتسوق عبر روابطنا. لا يكلفك ذلك أي مبلغ إضافي.",
     couponsTitle: "أكواد الخصم",
@@ -204,7 +204,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
                 className="coupon-cta"
                 href={coupon.url}
                 target="_blank"
-                rel="sponsored nofollow noopener"
+                rel="sponsored nofollow noopener" data-affiliate="1"
               >
                 {t.useCode(coupon.store)} <ArrowRight size={15} />
               </a>
@@ -216,6 +216,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
         <h2>{t.dealsTitle}</h2>
         <p className="deals-note">{t.dealsNote}</p>
         <p className="deals-note">Priserne er tjekket {dealsChecked}.</p>
+        <p className="deals-note">Koder gennemgået {COUPONS_CHECKED}. Udløbne koder fjernes automatisk. {COUPONS_LINK_CHECKED ? `Links kontrolleret ${COUPONS_LINK_CHECKED}; det bekræfter ikke koden.` : "Koderne kræver stadig butikkens bekræftelse."}</p>
         <div className="deal-grid">
           {dealList.map((deal) => (
             <article className="deal-card" key={`${deal.storeSlug}-${deal.title}-${deal.price}`}>
@@ -223,7 +224,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
                 className="deal-image"
                 href={deal.url}
                 target="_blank"
-                rel="sponsored nofollow noopener"
+                rel="sponsored nofollow noopener" data-affiliate="1"
                 aria-label={`${t.seeDeal}: ${deal.title} – ${deal.store} -${deal.discount}%`}
               >
                 <img src={deal.image} alt="" loading="lazy" width={640} height={640} />
@@ -243,7 +244,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
                   className="text-link"
                   href={deal.url}
                   target="_blank"
-                  rel="sponsored nofollow noopener"
+                  rel="sponsored nofollow noopener" data-affiliate="1"
                 >
                   {t.seeDeal} <ArrowRight size={15} />
                 </a>

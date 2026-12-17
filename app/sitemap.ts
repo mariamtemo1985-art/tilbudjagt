@@ -18,8 +18,9 @@ export const revalidate = 3600;
 const FALLBACK_DATE = new Date("2026-11-19T00:00:00+01:00");
 // Real change date for the homepage, directory, coupon page and guide index.
 const HOME_UPDATE = new Date("2026-12-14T05:00:00+01:00");
-const LEGAL_DATE = new Date("2026-12-13T00:00:00+01:00");
+const LEGAL_DATE = new Date("2026-12-17T00:00:00+01:00");
 const CONTENT_DATE = new Date("2026-12-13T00:00:00+01:00");
+const GUIDES_INDEX_DATE = new Date("2026-11-28T00:00:00+01:00");
 const UPDATED_GUIDES = new Set<string>([]);
 
 function safeDate(value?: string): Date {
@@ -69,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...translatedPages("/rabatkoder", latest(HOME_UPDATE, couponsDate, dealsDate), "daily", 0.9, languageAlternates("/rabatkoder")),
     ...translatedPages(
       "/guides",
-      HOME_UPDATE,
+      GUIDES_INDEX_DATE,
       "weekly",
       0.8,
       danishArabicAlternates("/guides"),
@@ -134,7 +135,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [{
           url: "https://www.tilbudjagt.dk/ugens-tilbud",
           lastModified: dealsDate,
-          changeFrequency: "weekly" as ChangeFrequency,
+          changeFrequency: "daily" as ChangeFrequency,
           priority: 0.9,
         }]
       : []),

@@ -1,5 +1,6 @@
 import raw from "@/content/coupons.json";
 import meta from "@/content/coupons-meta.json";
+import dealsMeta from "@/content/deals-meta.json";
 
 export type Coupon = {
   store: string;
@@ -65,3 +66,6 @@ export function couponAgeDays(now = new Date()): number {
 
 /** The site may say "checked" only while the coupon review is at most 7 days old. */
 export const COUPONS_ARE_FRESH = couponAgeDays() <= 7;
+
+export const COUPONS_PAGE_UPDATED = new Date(Math.max(new Date(COUPONS_CHECKED_AT).getTime(), new Date(dealsMeta.checkedAt).getTime())).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" });
+export const COUPONS_LINK_CHECKED = meta.linksCheckedAt ? new Date(meta.linksCheckedAt).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" }) : null;

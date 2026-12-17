@@ -192,7 +192,7 @@ export default async function CategoryPage({ params }: PageProps) {
               className="product-card"
               href={product.url}
               target="_blank"
-              rel="sponsored nofollow noopener noreferrer"
+              rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
             >
               <span className="product-img">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

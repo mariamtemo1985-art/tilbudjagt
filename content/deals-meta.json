@@ -1,29 +1,27 @@
 {
-  "checkedAt": "2026-12-16T01:42:43.393Z",
-  "total": 46,
+  "checkedAt": "2026-12-17T17:13:59.582Z",
+  "total": 42,
   "stores": {
-    "beauty4me": 4,
-    "brusefilteret": 4,
+    "beauty4me": 5,
+    "brusefilteret": 5,
     "bymoller": 5,
-    "care-copenhagen": 4,
-    "fit-fun": 4,
-    "gucca": 4,
-    "hugcare": 4,
+    "care-copenhagen": 3,
+    "fit-fun": 5,
+    "gucca": 5,
+    "hugcare": 5,
     "offi": 4,
-    "okologisk-supermarked": 5,
-    "proshop": 3,
     "soundliving": 5
   },
   "feeds": {
     "proshop": {
-      "scanned": 261,
+      "scanned": 534,
       "eligible": 40,
       "error": null
     },
     "okologisk-supermarked": {
-      "scanned": 9039,
-      "eligible": 83,
-      "error": null
+      "scanned": 0,
+      "eligible": 0,
+      "error": "The operation was aborted due to timeout"
     },
     "offi": {
       "scanned": 2363,
@@ -36,23 +34,23 @@
       "error": null
     },
     "bymoller": {
-      "scanned": 49,
+      "scanned": 52,
       "eligible": 9,
       "error": null
     },
     "soundliving": {
-      "scanned": 92,
-      "eligible": 39,
+      "scanned": 83,
+      "eligible": 30,
       "error": null
     },
     "beauty4me": {
-      "scanned": 8,
+      "scanned": 7,
       "eligible": 6,
       "error": null
     },
     "care-copenhagen": {
-      "scanned": 8,
-      "eligible": 5,
+      "scanned": 9,
+      "eligible": 4,
       "error": null
     },
     "hugcare": {
@@ -76,14 +74,19 @@
       "error": null
     },
     "gucca": {
-      "scanned": 1114,
+      "scanned": 1078,
       "eligible": 20,
       "error": null
     }
   },
   "errors": [
+    "okologisk-supermarked: The operation was aborted due to timeout",
     "proshop/proshop-2924638: image HTTP 403",
-    "proshop/proshop-2621143: image HTTP 403"
+    "proshop/proshop-3153023: image HTTP 403",
+    "proshop/proshop-2889492: image HTTP 403",
+    "proshop/proshop-2621143: image HTTP 403",
+    "proshop/proshop-3483038: image HTTP 403",
+    "proshop/proshop-3483041: image HTTP 403"
   ],
   "generator": "scripts/build-deals-from-feeds.mjs"
 }

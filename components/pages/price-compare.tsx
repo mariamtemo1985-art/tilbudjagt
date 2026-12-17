@@ -60,7 +60,7 @@ export default function PriceCompare({ cross, unit }: Props) {
                         className="compare-link"
                         href={r.url}
                         target="_blank"
-                        rel="sponsored nofollow noopener noreferrer"
+                        rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
                         aria-label={`${c.title} hos ${r.store}`}
                       >
                         Se hos {r.store} <ArrowRight size={12} />
@@ -103,7 +103,7 @@ export default function PriceCompare({ cross, unit }: Props) {
                       className="compare-link"
                       href={r.url}
                       target="_blank"
-                      rel="sponsored nofollow noopener noreferrer"
+                      rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
                       aria-label={`${u.title} ${r.label} hos ${u.store}`}
                     >
                       Se hos {u.store} <ArrowRight size={12} />

@@ -187,7 +187,7 @@ export default function UgensTilbudPage() {
                 className="deal-image"
                 href={deal.url}
                 target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
+                rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
                 aria-label={`Se tilbud: ${deal.title} – ${deal.store} -${deal.discount}%`}
               >
                 <img
@@ -210,11 +210,12 @@ export default function UgensTilbudPage() {
                   <s>{formatter.format(deal.oldPrice)}</s>
                 </div>
                 <p className="deal-reason">{dealReason(deal)}</p>
+                <p className="deal-stock">Lager: kontroller hos butikken.</p>
                 <a
                   className="text-link"
                   href={deal.url}
                   target="_blank"
-                  rel="sponsored nofollow noopener noreferrer"
+                  rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
                 >
                   Se tilbud hos {deal.store} <ArrowRight size={15} />
                 </a>
@@ -236,7 +237,7 @@ export default function UgensTilbudPage() {
         </span>
         <h2 id="how-we-pick-title">Sådan bliver ugens tilbud valgt</h2>
         <ul className="criteria-list">
-          <li>Prisen og lageret er læst fra butikkens egen feed inden for de seneste 48 timer. Ældre data vises ikke.</li>
+          <li>Priserne er læst fra butikkernes egne feeds. Kortene viser pristjekketiden; lager, levering og slutpris kontrolleres hos butikken. Ældre priser end 48 timer vises ikke.</li>
           <li>Feedets førpris skal være mindst 80 kr., og rabatten skal ligge mellem 12 og 80 %. Vi opfinder ingen førpriser.</li>
           <li>Vi rangerer efter en samlet vurdering: rabatten tælles med, men en mellempris (99-999 kr.) og relevans for danske forbrugere vægter også. Vi sorterer ikke kun efter procent.</li>
           <li>Listen fordeles på flere butikker (højst 6 per butik) og på flere kategorier (højst 2 af samme kategori i hvert udsnit).</li>

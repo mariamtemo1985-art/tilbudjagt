@@ -2,8 +2,8 @@ name: Product Feed Refresh
 
 on:
   schedule:
-    # Every Monday at 04:00 UTC, before the link monitor and weekly report.
-    - cron: "0 4 * * 1"
+    # Daily: 04:00 and 16:00 Danish winter time (03/15 UTC).
+    - cron: "0 3,15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -38,12 +38,20 @@ jobs:
       - name: Import approved partner feeds
         run: npm run import:feeds
 
+      - name: Rebuild price-search and comparison indexes
+        run: |
+          npm run build:search
+          npm run build:compare
+
+      - name: Check coupon links without claiming a new code review
+        run: npm run check:coupons:links
+
       - name: Commit updated products
         shell: bash
         run: |
           git config user.name "TilbudJagt Bot"
           git config user.email "support@tilbudjagt.dk"
-          git add content/products.json content/products-meta.json
+          git add content/products.json content/products-meta.json content/price-search.json content/price-comparisons.json content/coupons-meta.json
           if git diff --cached --quiet; then
             echo "No product changes today."
           else
