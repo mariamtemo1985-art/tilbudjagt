@@ -62,7 +62,7 @@ const faq = [
   {
     question: "Hvordan vælger I ugens tilbud?",
     answer:
-      "Vi tager udgangspunkt i de nyeste priser fra butikkernes egne produktfeeds og vælger et bredt udvalg med en tydelig besparelse. Vi prioriterer forskellige butikker og kategorier, så siden ikke blot viser de samme varer hver uge.",
+      "Vi begynder med de friske produkter, der sparer flest kroner mod feedets førpris. Derefter fordeler vi udvalget på flere butikker; samme butik kan højst bidrage med to. Vi gentjekker ikke lager eller slutpris.",
   },
   {
     question: "Er priserne altid opdaterede?",
@@ -140,13 +140,7 @@ export default function UgensTilbudPage() {
             ? `Ugens tilbud: ${deals.length} udvalgte tilbud`
             : "Ugens tilbud"}
         </h1>
-        <p>
-          Hver uge samler vi konkrete tilbud fra godkendte partnere og
-          butikker i Danmark. Vi viser prisen, den tidligere pris og
-          besparelsen, så du hurtigt kan vurdere, om tilbuddet er relevant for
-          dig. Udvalget dækker både elektronik, bolig, mode, sport og
-          hverdagsvarer – ikke kun de samme kategorier hver gang.
-        </p>
+        <p>Her ser du ti produkter fra friske feedudlæsninger. Vi begynder med den største besparelse i kroner og fordeler derefter kandidaterne på butikkerne. Feedets førpris og den viste læsetid kan ændres hos butikken; lager og fragt er ikke bekræftet af os.</p>
         <p className="deals-updated">
           <RefreshCw size={13} /> Priserne tjekket {updated} · Uge {week} ·{" "}
           <span>
@@ -207,12 +201,12 @@ export default function UgensTilbudPage() {
                 <h3>{deal.title}</h3>
                 <div className="deal-prices">
                   <strong>{formatter.format(deal.price)}</strong>
-                  <s>{formatter.format(deal.oldPrice)}</s>
+                  <span className="deal-old-price">Feedets førpris <s>{formatter.format(deal.oldPrice)}</s></span><span className="deal-saving">Spar {formatter.format(deal.oldPrice - deal.price)} mod feedets førpris</span>
                 </div>
                 <p className="deal-reason">{dealReason(deal)}</p>
                 <p className="deal-stock">Lager: kontroller hos butikken.</p>
                 <a
-                  className="text-link"
+                  className="text-link tj-affiliate-cta"
                   href={deal.url}
                   target="_blank"
                   rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
@@ -237,11 +231,11 @@ export default function UgensTilbudPage() {
         </span>
         <h2 id="how-we-pick-title">Sådan bliver ugens tilbud valgt</h2>
         <ul className="criteria-list">
-          <li>Priserne er læst fra butikkernes egne feeds. Kortene viser pristjekketiden; lager, levering og slutpris kontrolleres hos butikken. Priser kan ændre sig; den angivne fædstid gælder feed-udlæsningen, ikke et nyt pristjek i butikken.</li>
-          <li>Feedets førpris skal være mindst 80 kr., og rabatten skal ligge mellem 12 og 80 %. Vi opfinder ingen førpriser.</li>
-          <li>Vi rangerer efter en samlet vurdering: rabatten tælles med, men en mellempris (99-999 kr.) og relevans for danske forbrugere vægter også. Vi sorterer ikke kun efter procent.</li>
-          <li>Listen fordeles på flere butikker (højst 6 per butik) og på flere kategorier (højst 2 af samme kategori i hvert udsnit).</li>
-          <li>Hvert produkt viser en kort begrundelse, pristjekdato og butikkens navn. Butikkens egen pris, lagerstatus og leveringsvilkår gælder ved købet.</li>
+          <li>Vi læser pris, lagerfelt og førpris fra butikkernes feeds. Tiden på kortet er feedudlæsningstiden, ikke en ny kontrol i butikken.</li>
+          <li>Feedets førpris skal være mindst 80 kr.; rabatten skal være 12–80 %. Vi opfinder ingen førpriser.</li>
+          <li>Vi starter med højeste besparelse i kroner, ikke højeste rabatprocent. Ved lige besparelse vægter vi rabatten. Vi anvender ingen prispulje eller sport-/modetest. Hvis kategorien mangler i feedet, tilskriver vi den ikke efter gæt.</li>
+          <li>Højst to produkter fra samme butik. Hvis feedet faktisk har kategorioplysninger, kan samme kategori højst bidrage med to. Mangler kategorien, opfinder vi den ikke.</li>
+          <li>Hvert kort viser den faktiske besparelse i kroner, pristjekdato og butikkens navn. Lager og slutpris skal bekræftes hos butikken.</li>
         </ul>
         <p>
           Vil du have flere detaljer om, hvordan du vurderer et tilbud, kan du
@@ -263,11 +257,9 @@ export default function UgensTilbudPage() {
         </p>
         <p>
           Du kan gemme siden som bogmærke og vende tilbage senere på ugen. Vi
-          opdaterer listen med nye tilbud, når butikkernes data ændrer sig. Har
-          du et bestemt produkt i tankerne, kan du også søge i vores{" "}
-          <a href="/butikker">butiksoversigt</a> eller gå direkte til{" "}
-          <a href="/butikker">butiksoversigten</a> for at se flere butikker og
-          deres aktuelle tilbud.
+          opdaterer listen med nye tilbud, når butikkernes data ændrer sig. Har du et bestemt produkt i tankerne, kan du søge i vores{" "}
+          <a href="/#prissammenligning">prissammenligning</a> eller se{" "}
+          <a href="/butikker">butiksoversigten</a> for flere butikker og deres aktuelle tilbud.
         </p>
       </section>
 

@@ -4,9 +4,6 @@ name: Dated Deals Refresh
 # lib/deals.ts). Deals must therefore be rebuilt well inside that window,
 # otherwise every offer page would fall back to an empty state.
 on:
-  schedule:
-    # 03:00 and 15:00 UTC = 04:00 and 16:00 Danish winter time, every day.
-    - cron: "0 3,15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -101,22 +98,6 @@ jobs:
           done
           echo "Push failed after 3 attempts."
           exit 1
-
-      - name: Open or update alert issue
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TITLE="[Deals Refresh] Rebuild failed"
-          TAIL=$(tail -n 15 deals-report.txt 2>/dev/null || echo "no report")
-          BODY=$(printf 'The dated-deals rebuild failed on %s.\nExpected: at least 10 fresh dated deals from 3 stores (the generator guard).\nActual: see the log below and %s/%s/actions/runs/%s.\nDeals older than 48 hours are hidden automatically, so this must be fixed before the current window ends.\n\n```text\n%s\n```\n' \
-            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$TAIL")
-          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
-          if [ -n "$NUM" ]; then
-            gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$BODY"
-          else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
-          fi
 
       - name: Add summary
         if: always()

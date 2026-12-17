@@ -18,7 +18,8 @@
     "import:feeds": "node scripts/import-partner-feeds.mjs",
     "build:compare": "node scripts/build-price-comparisons.mjs --write",
     "build:search": "node scripts/build-price-search-index.mjs --write",
-    "guard": "node scripts/content-guard.mjs"
+    "guard": "node scripts/content-guard.mjs",
+    "preflight:batch2": "python3 scripts/preflight-batch2.py"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

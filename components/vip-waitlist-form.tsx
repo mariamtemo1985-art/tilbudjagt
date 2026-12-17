@@ -5,10 +5,10 @@ import { FormEvent, useRef, useState } from "react";
 const COPY = {
   email: "Din e-mailadresse",
   consent:
-    "Jeg accepterer at modtage TilbudJagts gratis tilbudsbrev med udvalgte tilbud, rabatkoder og guides. Tilmelingen kræver ingen konto, er gratis, og jeg kan afmelde mig når som helst.",
-  submit: "Tilmeld gratis",
+    "Jeg accepterer at modtage TilbudJagts gratis tilbudsbrev med udvalgte tilbud, rabatkoder og guides. Tilmeldingen kræver ingen konto. Afmeld via linket i hver mail.",
+  submit: "Tilmeld",
   sending: "Sender…",
-  success: "Tak! Du er nu på listen. Tjek din indbakke for velkomstmailen.",
+  success: "Din e-mail er gemt til tilbudsbrevet.",
   already: "Du er allerede tilmeldt TilbudJagts tilbudsbrev.",
   error: "Tilmeldingen kunne ikke gennemføres. Prøv igen om et øjeblik.",
 };
@@ -39,7 +39,7 @@ export default function VipWaitlistForm() {
           ? data?.alreadySubscribed
             ? COPY.already
             : COPY.success
-          : COPY.error,
+          : data?.subscriptionSaved ? "Tilmeldingen er gemt, men velkomstmailen kunne ikke sendes." : COPY.error,
       );
       if (response.ok) setEmail("");
     } catch {

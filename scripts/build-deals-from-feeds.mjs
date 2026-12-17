@@ -17,6 +17,7 @@ import { mkdir, readdir, unlink, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
+import { isBlockedProduct } from "./product-policy.mjs";
 import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
@@ -45,8 +46,6 @@ const FEEDS = [
   { slug: "flicks", store: "Flicks", bannerid: "116302", feedid: "4256", max: 300 },
   { slug: "gucca", store: "Gucca.dk", bannerid: "94931", feedid: "2573", max: 20 },
 ];
-
-const BLOCKED = /\b(vin|wine|øl|beer|spiritus|whisky|vodka|rom|kondom|sex|erotik|voksen)\b/i;
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", trade: "™", reg: "®", nbsp: " ", hellip: "…", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", copy: "©", deg: "°", eacute: "é", times: "×" };
 
@@ -108,6 +107,7 @@ function stockAvailable(value) {
 }
 
 async function fetchFeed(feed) {
+  feed.readAt = new Date().toISOString();
   const url = `https://www.partner-ads.com/dk/feed_udlaes.php?partnerid=58143&bannerid=${feed.bannerid}&feedid=${feed.feedid}`;
   const response = await fetch(url, {
     headers: { "user-agent": "TilbudJagt/1.0 (support@tilbudjagt.dk)", accept: "application/xml,text/xml,*/*" },
@@ -153,7 +153,7 @@ async function fetchFeed(feed) {
         const discount = Math.round(((oldPrice - newPrice) / oldPrice) * 100);
         if (discount < 12 || discount > 80) continue;
         if (!stockAvailable(stock)) continue;
-        if (BLOCKED.test(`${name} ${category}`)) continue;
+        if (isBlockedProduct({ name, category })) continue;
 
         const id = `${feed.slug}-${cleanId(rawId)}`;
         if (seen.has(id)) continue;
@@ -167,12 +167,11 @@ async function fetchFeed(feed) {
           price: Math.round(newPrice * 100) / 100,
           oldPrice: Math.round(oldPrice * 100) / 100,
           discount,
-          category,
+          category: category || undefined,
           merchantUrl,
           imageSource: image,
-          category,
           stock,
-          checkedAt: new Date().toISOString(),
+          checkedAt: feed.readAt,
           source: "partner-ads",
           sourceFeed: `partner-ads:feed:${feed.feedid}`,
           trackingUrl: trackingUrlFor(feed, merchantUrl),
@@ -295,6 +294,11 @@ async function main() {
     }
   }
 
+  if (errors.length === FEEDS.length || all.length === 0) {
+    console.error("No successful feed snapshots. Nothing written; old prices are not promoted.");
+    process.exitCode = 1;
+    return;
+  }
   const selected = selectDeals(all);
   const storeCounts = {};
   for (const deal of selected) storeCounts[deal.storeSlug] = (storeCounts[deal.storeSlug] || 0) + 1;
@@ -356,10 +360,11 @@ async function main() {
     return;
   }
 
-  const checkedAt = new Date().toISOString();
-  for (const deal of deals) deal.checkedAt = checkedAt;
+  const checkedAt = deals.map(deal => deal.checkedAt).sort().reverse()[0];
+  const completedAt = new Date().toISOString();
   const meta = {
     checkedAt,
+    completedAt,
     total: deals.length,
     stores: Object.fromEntries(
       Object.entries(deals.reduce((acc, deal) => {

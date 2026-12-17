@@ -2,6 +2,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { MAX_DEAL_AGE_HOURS } from "@/lib/deals";
+import { isBlockedProduct } from "../scripts/product-policy.mjs";
 
 /**
  * Product search over the real Partner-ads feed index
@@ -41,7 +42,7 @@ export type SearchResult = {
 type Index = {
   checkedAt: string;
   stores: Record<string, string>;
-  items: [string, string, number, string, string, string][];
+  items: [string, string, number, string, string, string, string?][];
   errors: string[];
 };
 
@@ -60,7 +61,8 @@ function loadIndex(): Index | null {
   }
 }
 
-const STOP = new Set(["og", "til", "med", "i", "for", "en", "et", "den", "det", "de", "hos", "fra", "af", "på", "eller", "uden", "med", "har"]);
+const STOP = new Set(["og", "til", "med", "i", "for", "en", "et", "den", "det", "de", "hos", "fra", "af", "på", "eller", "uden", "har"]);
+const ACCESSORY = new Set(["etui", "cover", "covers", "case", "kabel", "kabler", "ladekabel", "opladning", "oplader", "adapter", "reserve", "refill", "refills", "patroner", "patron", "blek", "blæk", "toner", "filament", "filamenter", "skærmbeskyttelse", "skærmbeskyttelsesglas", "holder", "holdere", "stativ", "batteri", "batterier", "tastatur", "mus", "taske", "bære", "væske", "rengøring", "polish", "filter", "filtre", "tilbehør", "tilbehoer"]);
 const GENERIC = new Set(["dvd", "bluray", "film", "bog", "spil", "brætspil", "sæt", "pakke", "1pk", "stk", "styk", "pk", "og"]);
 const UNITS = new Set(["ml", "cl", "dl", "l", "g", "gram", "kg", "mg", "m", "mm", "cm", "km", "stk", "styk", "pk", "x", "s", "sek", "t", "timer", "w", "watt", "v", "hz", "mah", "gb", "tb", "mb", "farver", "farve", "sider", "ark", "pakke", "par", "liter", "pct", "%"]);
 
@@ -100,7 +102,9 @@ function keyOf(name: string): string[] {
   return Array.from(new Set(toks)).sort();
 }
 
-const subset = (a: string[], b: string[]) => a.every((t) => b.includes(t));
+function accessory(name: string, category = ""): boolean {
+  return [...norm(name + " " + category).split(" ")].some((t) => ACCESSORY.has(t));
+}
 
 function rowOf(slug: string, store: string, item: Index["items"][number]): SearchRow {
   return { store, storeSlug: slug, name: item[1], price: item[2], url: item[3], checkedAt: item[4] };
@@ -117,7 +121,7 @@ export function searchPrices(query: string, now = new Date()): SearchResult {
   const maxAge = MAX_DEAL_AGE_HOURS * 60 * 60 * 1000;
   const items = idx.items.filter((it) => {
     const t = new Date(it[4]).getTime();
-    return Number.isFinite(t) && now.getTime() - t >= 0 && now.getTime() - t <= maxAge;
+    return Number.isFinite(t) && now.getTime() - t >= 0 && now.getTime() - t <= maxAge && !isBlockedProduct({ name: it[1], category: it[6] || "Katalog" });
   });
   const stores = new Set(items.map((i) => i[0]));
   const checkedAt = items.length ? items.map((i) => i[4]).sort().reverse()[0] : null;
@@ -143,24 +147,18 @@ export function searchPrices(query: string, now = new Date()): SearchResult {
     if (sugHit > 0) partial.push({ it, toks, key: keyOf(it[1]), hit: sugHit });
   }
 
-  // Cluster same product across stores: one token key is a subset of the other
-  // (after removing pack sizes) and they share at least two tokens.
-  const clusters: Cand[][] = [];
+  // Only identical normalized product identities are compared. No subset
+  // matching: a different model, colour, pack size or accessory is a separate row.
+  const qAccessory = qtoks.some((t) => ACCESSORY.has(t));
+  const clusters = new Map<string, Cand[]>();
   for (const c of direct) {
-    let placed = false;
-    for (const cl of clusters) {
-      const k0 = cl[0].key;
-      const shared = c.key.filter((t) => k0.includes(t)).length;
-      if (shared >= 2 && (subset(c.key, k0) || subset(k0, c.key))) {
-        cl.push(c);
-        placed = true;
-        break;
-      }
-    }
-    if (!placed) clusters.push([c]);
+    if (!c.key.length || (!qAccessory && accessory(c.it[1]))) continue;
+    const key = c.key.join("|");
+    const cluster = clusters.get(key) || [];
+    cluster.push(c);
+    clusters.set(key, cluster);
   }
-
-  const groups: SearchGroup[] = clusters.map((cl) => {
+  const groups: SearchGroup[] = [...clusters.values()].map((cl) => {
     const byStore = new Map<string, Cand>();
     for (const c of cl) {
       const prev = byStore.get(c.it[0]);
@@ -169,17 +167,15 @@ export function searchPrices(query: string, now = new Date()): SearchResult {
     const rows = Array.from(byStore.values())
       .map((c) => rowOf(c.it[0], idx.stores[c.it[0]] ?? c.it[0], c.it))
       .sort((a, b) => a.price - b.price);
-    // Title: the name whose token set is the shortest, so the title is the
-    // plainest real feed name in the cluster.
     const title = cl.map((c) => c.it[1]).sort((a, b) => a.length - b.length)[0];
     return { key: cl[0].key.join("-"), title, storeCount: rows.length, rows };
   });
   groups.sort((a, b) => a.rows[0].price - b.rows[0].price || b.storeCount - a.storeCount);
-  res.groups = groups.slice(0, 12);
-
+  res.groups = groups.slice(0, 60);
   if (!groups.length) {
     const seen = new Set<string>();
     const sugg = partial
+      .filter((c) => !(!qAccessory && accessory(c.it[1])))
       .sort((a, b) => b.hit - a.hit || a.it[2] - b.it[2])
       .map((c) => rowOf(c.it[0], idx.stores[c.it[0]] ?? c.it[0], c.it))
       .filter((r) => {

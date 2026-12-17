@@ -28,7 +28,7 @@ export default function SponsoredBanner({ className = "" }: SponsoredBannerProps
         <p>{text}</p>
       </div>
       <a
-        className="tj-sponsored__cta"
+        className="tj-sponsored__cta tj-affiliate-cta"
         href={url}
         target="_blank"
         rel="sponsored nofollow noopener noreferrer" data-affiliate="1"

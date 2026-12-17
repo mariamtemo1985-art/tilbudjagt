@@ -189,7 +189,7 @@ export default async function CategoryPage({ params }: PageProps) {
           {products.map((product) => (
             <a
               key={product.id}
-              className="product-card"
+              className="product-card tj-affiliate-cta"
               href={product.url}
               target="_blank"
               rel="sponsored nofollow noopener noreferrer" data-affiliate="1"

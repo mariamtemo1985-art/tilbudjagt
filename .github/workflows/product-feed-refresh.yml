@@ -2,8 +2,8 @@ name: Product Feed Refresh
 
 on:
   schedule:
-    # Daily: 04:00 and 16:00 Danish winter time (03/15 UTC).
-    - cron: "0 3,15 * * *"
+    # Gate on Europe/Copenhagen local time: 04 and 16 every day, all seasons.
+    - cron: "0 2-17 * * *"
   workflow_dispatch:
 
 permissions:
@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: product-feed-refresh
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -20,33 +20,54 @@ jobs:
     timeout-minutes: 50
 
     steps:
-      - name: Checkout deployment branch
+      - name: Copenhagen 04 or 16 local-time gate
+        id: gate
+        shell: bash
+        run: |
+          hour=$(TZ=Europe/Copenhagen date +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
+          elif [ "$hour" != "04" ] && [ "$hour" != "16" ]; then
+            echo "refresh=false" >> "$GITHUB_OUTPUT"
+            echo "Local refresh gate: $hour is not 04 or 16. No feed fetch."
+          else
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
+            echo "Europe/Copenhagen local refresh at $(date '+%Y-%m-%d %H:%M %Z')"
+          fi
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Checkout deployment branch
         uses: actions/checkout@v4
         with:
           ref: feature/full-platform-foundation
           fetch-depth: 0
 
-      - name: Set up Node.js
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
 
-      - name: Install dependencies
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Import approved partner feeds
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Import approved partner feeds
         run: npm run import:feeds
 
-      - name: Rebuild price-search and comparison indexes
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Rebuild price-search and comparison indexes
         run: |
           npm run build:search
           npm run build:compare
 
-      - name: Check coupon links without claiming a new code review
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Check coupon links without claiming a new code review
         run: npm run check:coupons:links
 
-      - name: Commit updated products
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Commit updated products
         shell: bash
         run: |
           git config user.name "TilbudJagt Bot"
@@ -61,16 +82,19 @@ jobs:
 
       # The generator refuses to write fewer than 10 deals from 3 stores.
       # It stamps every row with the exact feed-read time and never invents one.
-      - name: Ensure Pillow for WebP conversion
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Ensure Pillow for WebP conversion
         run: |
           python3 -c "from PIL import Image" 2>/dev/null \
             || python3 -m pip install --quiet --break-system-packages pillow \
             || python3 -m pip install --quiet --user pillow
 
-      - name: Build dated deals from the same approved feeds
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Build dated deals from the same approved feeds
         run: npm run build:deals
 
-      - name: Commit dated deals and local WebP images
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Commit dated deals and local WebP images
         shell: bash
         run: |
           git config user.name "TilbudJagt Bot"
@@ -83,7 +107,8 @@ jobs:
             git push origin HEAD:feature/full-platform-foundation
           fi
 
-      - name: Add summary
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Add summary
         if: always()
         shell: bash
         run: |

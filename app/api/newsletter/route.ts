@@ -87,11 +87,17 @@ export async function POST(request: NextRequest) {
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !key) {
+      return NextResponse.json({ error: "Subscription store is not configured." }, { status: 503 });
+    }
     let inserted = false;
     let reactivated = false;
     let previousConsentAt: string | null = null;
     if (url && key) {
       const existing = await subscriberState(url, key, email);
+      if (!existing) {
+        return NextResponse.json({ error: "Could not read subscription storage." }, { status: 502 });
+      }
       if (existing?.exists) {
         const lastConsent = existing.consentAt ? Date.parse(existing.consentAt) : Number.NaN;
         if (Number.isFinite(lastConsent) && Date.now() - lastConsent < 10 * 60 * 1000) {
@@ -118,8 +124,8 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({ error: "Could not save subscription." }, { status: 502 });
         }
         const updatedRows = await updated.json().catch(() => null);
-        if (Array.isArray(updatedRows) && updatedRows.length === 0) {
-          return NextResponse.json({ ok: true, alreadySubscribed: true });
+        if (!Array.isArray(updatedRows) || updatedRows.length === 0) {
+          return NextResponse.json({ error: "Could not confirm subscription storage." }, { status: 502 });
         }
         reactivated = true;
       } else {
@@ -145,10 +151,10 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({ error: "Could not save subscription." }, { status: 502 });
         }
         const savedRows = await saved.json().catch(() => null);
-        if (Array.isArray(savedRows) && savedRows.length === 0) {
-          return NextResponse.json({ ok: true, alreadySubscribed: true });
+        if (!Array.isArray(savedRows) || savedRows.length === 0) {
+          return NextResponse.json({ error: "Could not confirm subscription storage." }, { status: 502 });
         }
-        inserted = Array.isArray(savedRows) ? savedRows.length > 0 : true;
+        inserted = true;
       }
     }
 
@@ -168,25 +174,9 @@ export async function POST(request: NextRequest) {
       }),
     });
     if (!sent.ok) {
-      if (inserted && url && key) {
-        await fetch(`${url}/rest/v1/newsletter_subscribers?email=eq.${encodeURIComponent(email)}`, {
-          method: "DELETE",
-          headers: { apikey: key, Authorization: `Bearer ${key}` },
-        }).catch(() => undefined);
-      } else if (reactivated && url && key) {
-        await fetch(`${url}/rest/v1/newsletter_subscribers?email=eq.${encodeURIComponent(email)}`, {
-          method: "PATCH",
-          headers: {
-            apikey: key,
-            Authorization: `Bearer ${key}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ consent_at: previousConsentAt || "1970-01-01T00:00:00.000Z" }),
-        }).catch(() => undefined);
-      }
-      return NextResponse.json({ error: "The welcome email could not be sent." }, { status: 502 });
+      return NextResponse.json({ ok: false, subscriptionSaved: true, welcomeSent: false }, { status: 502 });
     }
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, subscriptionSaved: true, welcomeSent: true });
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }

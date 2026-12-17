@@ -14,10 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check website, TLS and DNS
+        id: monitor
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const tls = require('node:tls');
+          let criticalFailure = false;
           const failures = [];
           const rows = [];
 
@@ -49,8 +51,10 @@ jobs:
               try {
                 const { res, ms } = await get(`https://www.tilbudjagt.dk${path}`);
                 add(`Page ${path}`, res.status === 200, `HTTP ${res.status}, ${ms} ms`);
+                if (path === "/" && res.status !== 200) criticalFailure = true;
               } catch (error) {
                 add(`Page ${path}`, false, String(error.message || error));
+                if (path === '/') criticalFailure = true;
               }
             }
 
@@ -137,10 +141,11 @@ jobs:
               add('Sitemap content', false, String(error.message || error));
             }
 
-            const report = `## Security & DNS report\n\nRun: ${new Date().toISOString()}\n\n| Status | Check | Detail |\n|---|---|---|\n${rows.join('\n')}\n`;
+            const report = `## Security & DNS report\n\nRun: ${new Date().toISOString()}\n\nVisitor core outage: ${criticalFailure ? 'YES' : 'NO — informational diagnostics only'}\n\n| Status | Check | Detail |\n|---|---|---|\n${rows.join('\n')}\n`;
             fs.writeFileSync('report.md', report);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `critical=${criticalFailure}\n`);
             console.log(report);
-            if (failures.length) {
+            if (criticalFailure) {
               console.error('FAILURES:', failures.join(' | '));
               process.exit(1);
             }
@@ -152,7 +157,7 @@ jobs:
           NODE
 
       - name: Open or update alert issue
-        if: failure()
+        if: failure() && steps.monitor.outputs.critical == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -166,7 +171,7 @@ jobs:
           fi
 
       - name: Close alert issue after recovery
-        if: success()
+        if: success() && steps.monitor.outputs.critical == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

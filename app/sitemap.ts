@@ -20,7 +20,7 @@ const FALLBACK_DATE = new Date("2026-11-19T00:00:00+01:00");
 const HOME_UPDATE = new Date("2026-12-14T05:00:00+01:00");
 const LEGAL_DATE = new Date("2026-12-17T00:00:00+01:00");
 const CONTENT_DATE = new Date("2026-12-13T00:00:00+01:00");
-const GUIDES_INDEX_DATE = new Date("2026-11-28T00:00:00+01:00");
+const GUIDES_INDEX_DATE = () => new Date(Math.max(...getPublishedGuides().map((guide) => new Date(`${guide.publishAt ?? "2026-11-19"}T00:00:00+01:00`).getTime())));
 const UPDATED_GUIDES = new Set<string>([]);
 
 function safeDate(value?: string): Date {
@@ -70,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...translatedPages("/rabatkoder", latest(HOME_UPDATE, couponsDate, dealsDate), "daily", 0.9, languageAlternates("/rabatkoder")),
     ...translatedPages(
       "/guides",
-      GUIDES_INDEX_DATE,
+      GUIDES_INDEX_DATE(),
       "weekly",
       0.8,
       danishArabicAlternates("/guides"),
@@ -80,8 +80,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const guidePages = guides.flatMap((guide) =>
     translatedPages(
       `/guides/${guide.slug}`,
-      UPDATED_GUIDES.has(guide.slug)
-        ? CONTENT_DATE
+      guide.slug === "julegaver-under-300-kroner"
+        ? new Date("2026-12-17T00:00:00+01:00")
         : safeDate(guide.publishAt),
       "monthly",
       0.6,
@@ -140,19 +140,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         }]
       : []),
     {
-      url: "https://www.tilbudjagt.dk/vip",
-      lastModified: CONTENT_DATE,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: "https://www.tilbudjagt.dk/annoncering",
-      lastModified: CONTENT_DATE,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: "https://www.tilbudjagt.dk/about.html",
+      url: "https://www.tilbudjagt.dk/about",
       lastModified: LEGAL_DATE,
       changeFrequency: "monthly",
       priority: 0.4,
@@ -164,25 +152,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
-      url: "https://www.tilbudjagt.dk/contact.html",
+      url: "https://www.tilbudjagt.dk/contact",
       lastModified: LEGAL_DATE,
       changeFrequency: "monthly",
       priority: 0.3,
     },
     {
-      url: "https://www.tilbudjagt.dk/privacy.html",
+      url: "https://www.tilbudjagt.dk/privacy",
       lastModified: LEGAL_DATE,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: "https://www.tilbudjagt.dk/vilkaar.html",
+      url: "https://www.tilbudjagt.dk/vilkaar",
       lastModified: LEGAL_DATE,
       changeFrequency: "yearly",
       priority: 0.4,
     },
     {
-      url: "https://www.tilbudjagt.dk/cookies.html",
+      url: "https://www.tilbudjagt.dk/cookies",
       lastModified: LEGAL_DATE,
       changeFrequency: "yearly",
       priority: 0.4,

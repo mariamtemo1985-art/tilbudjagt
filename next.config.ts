@@ -21,6 +21,12 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      { source: "/privatliv", destination: "/privacy", permanent: true },
+      { source: "/privacy", destination: "/privacy.html", permanent: false },
+      { source: "/cookies", destination: "/cookies.html", permanent: false },
+      { source: "/vilkaar", destination: "/vilkaar.html", permanent: false },
+      { source: "/about", destination: "/about.html", permanent: false },
+      { source: "/contact", destination: "/contact.html", permanent: false },
       // 2026-12-14: Danish only. The half-finished English and Arabic copies
       // are retired with permanent redirects, not just a noindex header.
       { source: "/en", destination: "/", permanent: true },

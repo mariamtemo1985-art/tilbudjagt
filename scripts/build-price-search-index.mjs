@@ -14,6 +14,7 @@
 import { writeFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isBlockedProduct, normalizeCategory } from "./product-policy.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const WRITE = process.argv.includes("--write");
@@ -90,13 +91,14 @@ async function fetchFeed(feed) {
         const b = m[0];
         const name = text(b, "produktnavn");
         const p = price(text(b, "nypris"));
+        const category = normalizeCategory(text(b, "kategorinavn"));
         const merchant = urlText(b, "vareurl");
-        if (!name || p <= 0 || !merchant.startsWith("https://")) continue;
+        if (!name || p <= 0 || !merchant.startsWith("https://") || isBlockedProduct({ name, category })) continue;
         if (!stockOk(text(b, "lagerantal"))) continue;
         const tracking = /partner-ads\.com\/dk\/klikbanner\.php/i.test(merchant)
           ? merchant
           : `https://www.partner-ads.com/dk/klikbanner.php?bannerid=${feed.bannerid}&partnerid=${PARTNER}&htmlurl=${encodeURIComponent(merchant)}`;
-        rows.push([feed.slug, name.slice(0, 160), p, tracking, checkedAt, `partner-ads:feed:${feed.feedid}`]);
+        rows.push([feed.slug, name.slice(0, 160), p, tracking, checkedAt, `partner-ads:feed:${feed.feedid}`, category]);
       }
       if (buf.length > 2_000_000) buf = buf.slice(-200_000);
     }
@@ -127,7 +129,8 @@ async function main() {
       }
     }
   }));
-  FEEDS.forEach((f, i) => { if (res[i]) { items.push(...res[i]); stores[f.slug] = f.store; } });
+  if (errors.length === FEEDS.length) { console.error("No successful feed snapshots. Nothing written."); process.exitCode = 1; return; }
+  FEEDS.forEach((f, i) => { if (!res[i]) return;  if (res[i]) { items.push(...res[i]); stores[f.slug] = f.store; } });
   const distinct = new Set(items.map((r) => r[0])).size;
   if (items.length < MIN_ITEMS || distinct < MIN_STORES) {
     console.error(`Guard: only ${items.length} rows from ${distinct} stores. Nothing written.`);
@@ -141,7 +144,7 @@ async function main() {
     generator: "scripts/build-price-search-index.mjs",
     stores,
     note: "Priser fra butikkernes feeds. Fragt indgår ikke.",
-    // [storeSlug, name, price, trackingUrl, checkedAt, sourceFeed]
+    // [storeSlug, name, price, trackingUrl, checkedAt, sourceFeed, category]
     items,
     errors,
   };

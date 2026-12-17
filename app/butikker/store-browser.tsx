@@ -59,7 +59,7 @@ const COPY: Record<
     electronicsKicker: "ELEKTRONIK",
     electronicsTitle: "Elektronik",
     electronicsDescription: (count) =>
-      `${count} elektronikbutikker samlet i ét overblik. Brug specialet på kortet til at finde den rigtige type butik.`,
+      `${count} ${count === 1 ? "elektronikbutik" : "elektronikbutikker"} samlet i ét overblik. Brug specialet på kortet til at finde den rigtige type butik.`,
     visit: "Besøg",
     external: "Eksternt link – åbner i ny fane",
     storeInfo: "Butiksinfo",

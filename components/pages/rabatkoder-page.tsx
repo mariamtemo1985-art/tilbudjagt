@@ -4,6 +4,7 @@ import SiteFooter from "@/components/site-footer";
 import CookieSettingsLink from "@/components/cookie-settings-link";
 import { ArrowRight, RefreshCw, Tag, TicketPercent } from "lucide-react";
 import SiteNav from "@/components/site-nav";
+import CouponDirectory from "@/components/coupon-directory";
 import StoreLogo from "@/components/store-logo";
 import CopyCode from "@/components/copy-code";
 import { ACTIVE_COUPONS, COUPONS_CHECKED, COUPONS_CHECKED_DATE, COUPONS_PAGE_UPDATED, COUPONS_LINK_CHECKED } from "@/lib/coupons";
@@ -183,34 +184,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
       </section>
       <section className="wrap deals-section">
         <h2>{t.couponsTitle}</h2>
-        <div className="coupon-grid">
-          {ACTIVE_COUPONS.map((coupon) => (
-            <article className="coupon-card" key={coupon.code}>
-              <div className="coupon-head">
-                <StoreLogo slug={coupon.slug} name={coupon.store} />
-                <div>
-                  <strong>{coupon.store}</strong>
-                  <p>{coupon.title}</p>
-                </div>
-              </div>
-              <CopyCode code={coupon.code} lang={lang} />
-              <p className="coupon-desc">{coupon.description}</p>
-              <p className="coupon-expiry">
-                {/\d/.test(coupon.expires) ? `${t.validUntil}: ${coupon.expires}` : "Ingen udløbsdato oplyst – koden kan udløbe uden varsel"}
-              </p>
-              <p className="coupon-checked">Tjekket {COUPONS_CHECKED_DATE}</p>
-              <p className="coupon-terms">Vilkår kan variere – tjek rabatten i kurven og betingelserne hos butikken.</p>
-              <a
-                className="coupon-cta"
-                href={coupon.url}
-                target="_blank"
-                rel="sponsored nofollow noopener" data-affiliate="1"
-              >
-                {t.useCode(coupon.store)} <ArrowRight size={15} />
-              <span className="tj-reklamelink">Reklamelink</span></a>
-            </article>
-          ))}
-        </div>
+        <CouponDirectory lang={lang} />
       </section>
       <section className="wrap deals-section">
         <h2>{t.dealsTitle}</h2>
@@ -241,7 +215,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
                   <s>{formatter.format(deal.oldPrice)}</s>
                 </div>
                 <a
-                  className="text-link"
+                  className="text-link tj-affiliate-cta"
                   href={deal.url}
                   target="_blank"
                   rel="sponsored nofollow noopener" data-affiliate="1"

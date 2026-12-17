@@ -128,42 +128,45 @@ export function toDealCard(deal: Deal): DealCard {
   return card;
 }
 
-/**
- * Short, honest reason why this product is in the weekly selection.
- * Only facts from the merchant feed: the real price drop against the feed's
- * own old price and the feed category. Nothing is invented.
- */
+/** Feed facts only: savings in kroner, never a false before-price label. */
 export function dealReason(deal: { discount: number; oldPrice: number; price: number; category?: string }): string {
-  const kr = new Intl.NumberFormat("da-DK", { maximumFractionDigits: 0 });
-  const save = kr.format(Math.round(deal.oldPrice - deal.price));
-  const cat = deal.category ? ` i kategorien «${deal.category}»` : "";
-  return `Valgt fordi prisen er ${deal.discount} % lavere end feedets førpris (${save} kr.)${cat}.`;
+  const save = new Intl.NumberFormat("da-DK", { maximumFractionDigits: 0 }).format(Math.round(deal.oldPrice - deal.price));
+  return `Spar ${save} kr. mod feedets førpris${deal.category ? `; feedkategori: «${deal.category}»` : ""}.`;
 }
 
 /**
- * Pick one strong fresh deal per partner store, then fill up with the next
- * best offers. Nothing older than 48 hours can reach the front page.
+ * Selection starts with the absolute saving in kroner, not discount percentage.
+ * Round-robin across stores; no invented categories or price tiers. Real feed
+ * categories, when present, are capped at two per category. Max two per store.
  */
 export function getFeaturedDeals(limit = 20, now = new Date()): DealCard[] {
-  const active = getActiveDeals(now).sort((a, b) => b.discount - a.discount);
-  const byStore = new Map<string, Deal>();
-
-  for (const deal of active) {
-    if (deal.discount < 20) continue;
-    if (!byStore.has(deal.storeSlug)) byStore.set(deal.storeSlug, deal);
+  const candidates = getActiveDeals(now)
+    .filter((deal) => deal.oldPrice >= 80 && deal.discount >= 12 && deal.discount <= 80)
+    .sort((a, b) => (b.oldPrice - b.price) - (a.oldPrice - a.price) || b.discount - a.discount);
+  const groups = new Map<string, Deal[]>();
+  for (const deal of candidates) {
+    const list = groups.get(deal.storeSlug) || [];
+    list.push(deal);
+    groups.set(deal.storeSlug, list);
   }
-
-  const unique = [...byStore.values()];
-  const used = new Set(unique.map((deal) => `${deal.storeSlug}|${deal.title}`));
-  const extras = active
-    .filter(
-      (deal) =>
-        deal.discount >= 20 &&
-        !used.has(`${deal.storeSlug}|${deal.title}`),
-    )
-    .slice(0, Math.max(0, limit - unique.length));
-
-  return [...unique, ...extras].slice(0, limit).map(toDealCard);
+  const selected: Deal[] = [];
+  const storeCounts = new Map<string, number>();
+  const categoryCounts = new Map<string, number>();
+  const hasCategories = candidates.some((deal) => Boolean(deal.category));
+  for (let round = 0; round < 2 && selected.length < limit; round += 1) {
+    for (const list of groups.values()) {
+      const deal = list[0];
+      if (!deal || (storeCounts.get(deal.storeSlug) || 0) >= 2) continue;
+      const category = deal.category ? deal.category.toLowerCase() : "";
+      if (hasCategories && category && (categoryCounts.get(category) || 0) >= 2) continue;
+      selected.push(deal);
+      list.shift();
+      storeCounts.set(deal.storeSlug, (storeCounts.get(deal.storeSlug) || 0) + 1);
+      if (category) categoryCounts.set(category, (categoryCounts.get(category) || 0) + 1);
+      if (selected.length >= limit) break;
+    }
+  }
+  return selected.slice(0, limit).map(toDealCard);
 }
 
 export function getDealsByStore(

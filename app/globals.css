@@ -563,8 +563,8 @@
 .tj-consent-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tj-consent-actions-save{grid-template-columns:1fr}.tj-consent-close{position:absolute;top:5px;right:5px;width:44px;height:44px;border:0;background:transparent;color:#41534a;font-size:25px;line-height:1;cursor:pointer}
 .tj-consent-btn{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;border:1px solid #cfdccd;background:#f4f8f2;color:#176b45;border-radius:8px;padding:8px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
 .tj-consent-btn:hover{border-color:#9fc29f}
-.tj-consent-btn-primary{background:#176b45;border-color:#176b45;color:#fff}
-.tj-consent-btn-primary:hover{background:#125538}
+.tj-consent-btn-primary{background:#f4f8f2;border-color:#cfdccd;color:#176b45}
+.tj-consent-btn-primary:hover{border-color:#9fc29f}
 .tj-consent-btn-ghost{background:transparent;border-color:transparent;text-decoration:underline;padding-left:4px;padding-right:4px}
 .tj-consent-fab{position:fixed;left:12px;bottom:12px;z-index:999;width:38px;height:38px;border-radius:50%;border:1px solid #dfe8de;background:#fff;box-shadow:0 4px 14px #10241a1f;font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:.85}
 .tj-consent-fab:hover{opacity:1}
@@ -1157,3 +1157,36 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
 .text-link,.coupon-cta,.home-weekly-link{flex-wrap:wrap}
 .deal-image .tj-reklamelink,.home-weekly-image .tj-reklamelink,.store-card-main .tj-reklamelink{position:absolute;right:8px;bottom:8px;z-index:3;color:#243b2c;background:#fff;margin:0}
 .store-card-main{position:relative}
+
+/* Search: readable controls, never browser search-result strike-through. */
+.ps-row input[type="search"]{appearance:none;-webkit-appearance:none;text-decoration:none!important}
+.ps-row input[type="search"]::-webkit-search-decoration{display:none}
+.ps-row input[type="search"]::-webkit-search-cancel-button{display:none}
+.ps-row-item>.tj-affiliate-cta,.ps-suggestions>.ps-row-item>.tj-affiliate-cta{max-width:100%;width:100%;gap:5px}
+.ps-controls{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+.ps-controls label{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 150px;font-size:11px;font-weight:800;color:var(--ink)}
+.ps-controls select{min-height:44px;min-width:0;width:100%;border:1px solid #9fb0a4;border-radius:8px;background:var(--white);color:var(--ink);padding:8px;font:inherit;font-weight:500}
+.ps-reset{min-height:44px;align-self:flex-end;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--green);padding:8px 12px;font:inherit;font-weight:800}
+.ps-price-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.ps-price-wrap small{font-size:9px;color:var(--muted)}
+.ps-variant{overflow-wrap:anywhere}.deal-old-price{display:block;font-size:10px;color:var(--muted)}.deal-saving{display:block;font-size:11px;font-weight:700;color:var(--ink)}
+a.tj-affiliate-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:#edf4e9;border:1px solid #a8c1ad;border-radius:10px;color:#125538;padding:9px 12px;font-size:12px;font-weight:800;text-decoration:none}
+.menu-btn span{font-size:11px;margin-inline-start:3px}.menu-btn{width:auto;gap:3px;padding:8px 10px}
+.guide-sources a::after{content:" ↗";font-size:11px}.footer a,.footer-cookie-btn{text-decoration:underline;text-underline-offset:3px}
+.home-newsletter-note a{color:#fff;font-size:12px;font-weight:800;text-decoration:underline}.home-newsletter-note{font-size:11px;line-height:1.65}
+.home-store-card{min-height:150px;justify-content:center}.home-store-card .store-avatar{width:76px;height:56px}.store-card{min-height:190px}
+.tj-legal-page h1,.tj-legal-hero h1,.legal-hero h1{padding-inline-start:4px}
+/* Batch 2: a commercial CTA is one visible control, not a naked text link. */
+a.tj-affiliate-cta{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:fit-content;max-width:100%;min-height:44px;padding:9px 12px;margin:8px 0 0;background:#edf4e9;border:1px solid #a8c1ad;border-radius:10px;color:#125538;font-size:12px;font-weight:800;line-height:1.35;text-decoration:none;white-space:normal}
+a.tj-affiliate-cta:hover{background:#e3eedc;border-color:#7d9e84;text-decoration:none}
+.tj-affiliate-cta .tj-reklamelink{background:#fff;color:#183e29;border-color:#a8c1ad;margin-inline-start:2px}
+.deal-image .tj-reklamelink,.home-weekly-image .tj-reklamelink,.store-card-main .tj-reklamelink{left:0;right:0;bottom:0;justify-content:center;padding:7px 8px;border:0;border-top:1px solid #bfd0ba;border-radius:0 0 10px 10px;background:#fff;color:#183e29}
+
+/* Coupon search: same 44px control size on phones. */
+.coupon-directory .coupon-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.coupon-controls label{display:flex;flex-direction:column;gap:5px;flex:1 1 220px;font-size:12px;font-weight:800;color:var(--ink)}
+.coupon-controls input,.coupon-controls select{width:100%;min-height:44px;border:1px solid #9fb0a4;border-radius:8px;background:var(--paper);color:var(--ink);padding:10px;font:500 14px Arial,sans-serif}
+.coupon-controls button{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;color:var(--green);font:800 12px Arial,sans-serif;padding:10px 12px;cursor:pointer}
+.coupon-result-count{margin:0 0 12px;font-size:12px;color:var(--muted)}.coupon-card{min-width:0}.coupon-head{min-width:0}.coupon-head strong,.coupon-head p{overflow-wrap:anywhere}
+@media(max-width:560px){.coupon-controls label{flex:1 1 100%}.coupon-result-count{font-size:11px}.coupon-card{padding:14px}}
+
+.header .menu-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:80px;white-space:nowrap}

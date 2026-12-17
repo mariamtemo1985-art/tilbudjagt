@@ -11,19 +11,23 @@ export type Product = {
   url: string;
   store: string;
   description?: string;
+  checkedAt?: string | null;
 };
 
 // AdSense-safe catalogue: no adult products and no alcohol. The stores still
 // exist as shops, but their adult/alcohol items are not listed or linked here.
 const ADULT_PATTERN =
-  /(\bintim\b|intimlegetøj|voksen\s*legetøj|glidecreme|kondom|\bham\b|stimulans|sexlegetøj|dildo|vibrator|anal|bdsm|erotisk)/i;
+  /(\bintim\b|intimlegetøj|voksen\s*legetøj|glidecreme|kondom|\bham\b|stimulans|sexlegetøj|dildo|vibrator|anal|bdsm|erotisk)/iu;
 const ALCOHOL_PATTERN =
-  /(\bvin\b|\bvins\b|vin & cocktail|\bcocktail\b|\bøl\b|\bøllen\b|spiritus|whisky|vodka|prosecco|champagne|\bcider\b|likør|snaps|\brom\b|\bgin\b|averna|campari)/i;
+  /((?<![\p{L}\p{N}])vin(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])vins(?![\p{L}\p{N}])|vin & cocktail|cocktail|(?<![\p{L}\p{N}])øl(?![\p{L}\p{N}])|øllen|spiritus|whisky|vodka|prosecco|champagne|\bcider\b|likør|snaps|(?<![\p{L}\p{N}])rom(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])gin(?![\p{L}\p{N}])|averna|campari)/iu;
 
 function isSafeProduct(product: Product): boolean {
   const haystack = `${product.category} ${product.name}`;
   if (ADULT_PATTERN.test(haystack)) return false;
   if (ALCOHOL_PATTERN.test(haystack)) return false;
+  if (!product.category || product.category === "None") return false;
+  const read = product.checkedAt ? Date.parse(product.checkedAt) : Number.NaN;
+  if (!Number.isFinite(read) || Date.now() - read > 48 * 60 * 60 * 1000) return false;
   return Boolean(product.name && product.price > 0 && product.url);
 }
 

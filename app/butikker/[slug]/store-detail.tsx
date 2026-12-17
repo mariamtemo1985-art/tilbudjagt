@@ -328,6 +328,7 @@ export default function StoreDetail({
                       target="_blank"
                       rel={partner ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}
                       data-affiliate={partner ? "1" : undefined}
+                      className="tj-affiliate-cta"
                     >
                       {destination}
                     <span className="tj-reklamelink">Reklamelink</span></a>
@@ -349,6 +350,7 @@ export default function StoreDetail({
                       href={deal.url}
                       target="_blank"
                       rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
+                      className="store-deal-link tj-affiliate-cta"
                     >
                       <span className="store-deal-title">{title}</span>
                       <span className="store-deal-price">

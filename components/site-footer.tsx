@@ -1,5 +1,5 @@
 import CookieSettingsLink from "@/components/cookie-settings-link";
-import { Tag } from "lucide-react";
+import { Tag, ExternalLink } from "lucide-react";
 
 export const FOOTER_LINKS: { href: string; label: string }[] = [
   { href: "/rabatkoder", label: "Rabatkoder" },
@@ -7,14 +7,14 @@ export const FOOTER_LINKS: { href: string; label: string }[] = [
   { href: "/#prissammenligning", label: "Prissammenligning" },
   { href: "/guides", label: "Guides" },
   { href: "/butikker", label: "Butikker" },
-  { href: "/about.html", label: "Om os" },
+  { href: "/about", label: "Om os" },
   { href: "/saadan-vaelger-vi-tilbud.html", label: "Sådan vælger vi tilbud" },
   { href: "/redaktion", label: "Redaktion" },
   { href: "/annoncering", label: "Annoncering" },
-  { href: "/contact.html", label: "Kontakt" },
-  { href: "/privacy.html", label: "Privatlivspolitik" },
-  { href: "/vilkaar.html", label: "Vilkår" },
-  { href: "/cookies.html", label: "Cookies" },
+  { href: "/contact", label: "Kontakt" },
+  { href: "/privacy", label: "Privatlivspolitik" },
+  { href: "/vilkaar", label: "Vilkår" },
+  { href: "/cookies", label: "Cookies" },
 ];
 
 /** One footer for every page: same links, same disclosure, same editor line. */
@@ -34,9 +34,11 @@ export default function SiteFooter() {
           {FOOTER_LINKS.map((l) => (
             <span key={l.href}><a href={l.href}>{l.label}</a> · </span>
           ))}
+          <span><a href="/sitemap.xml">Sitemap</a></span>
           <CookieSettingsLink />
         </nav>
-        <span>Ansvarlig redaktør: Mariam · support@tilbudjagt.dk</span>
+        <span>Ansvarlig redaktør: Mariam · <a href="mailto:support@tilbudjagt.dk">support@tilbudjagt.dk</a></span>
+        <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
       </div>
     </footer>
   );

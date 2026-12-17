@@ -33,8 +33,8 @@ const copy = {
     partnerTitle: "Udvalgt partner", partnerText: "Bazta DK er vores udvalgte partner. Se alle godkendte partnere nedenfor.",
     partnerCta: "Besøg Bazta",
     partnerDisclosure: "Links kan give os provision. Din pris ændres ikke.",
-    vipTitle: "Gratis tilbudsbrev", vipText: "Få tilbud, rabatkoder og guides i din indbakke.",
-    vipList: ["Udvalgte tilbud fra danske butikker", "Rabatkoder og praktiske guides", "Gratis tilmelding – afmeld når som helst"],
+    vipTitle: "Tilbudsbrevet", vipText: "Få tilbud, rabatkoder og guides i din indbakke.",
+    vipList: ["Udvalgte tilbud fra danske butikker", "Rabatkoder og praktiske guides", "Afmeld via linket i hver mail"],
     close: "Luk", login: "Log ind", account: "Opret konto",
     footer: "TilbudJagt gør det lettere at finde butikker og tilbud. Tjek altid pris og vilkår hos butikken.",
     partnerLabel: "Godkendt partner", directoryLabel: "Direkte link",
@@ -45,13 +45,13 @@ const copy = {
     navProducts: "Produkter", navGuides: "Guides", navAbout: "Om os", navContact: "Kontakt",
     menu: "Menu", language: "Sprog", footerAria: "Footerlinks",
     vipWaitlistTitle: "Tilmeld tilbudsbrevet",
-    vipWaitlistText: "Skriv din e-mail – gratis og uden betaling.",
+    vipWaitlistText: "Skriv din e-mailadresse. Ingen konto og ingen betaling.",
     vipFrequency: "Vi sender med jævne mellemrum – ikke dagligt. Afmeld når som helst via linket i hver mail.",
     emailLabel: "E-mail", emailPlaceholder: "Din e-mailadresse",
-    consent: "Jeg vil modtage det gratis tilbudsbrev. Jeg kan afmelde mig når som helst.",
-    submit: "Tilmeld", sending: "Sender…", success: "Tak! Du er nu på listen. Tjek din indbakke for velkomstmailen.", already: "Du er allerede tilmeldt tilbudsbrevet.", error: "Kunne ikke sende endnu. Prøv igen senere.",
-    vipEyebrow: "GRATIS TILBUDSBREV", vipCta: "Tilmeld gratis", vipPrice: "Gratis", perMonth: "",
-    vipModalNote: "Tilmeldingen er gratis og uden betaling. Du kan afmelde dig når som helst.",
+    consent: "Jeg accepterer at modtage TilbudJagts tilbudsbrev. Tilmeldingen er gratis; afmelding sker via linket i hver mail.",
+    submit: "Tilmeld", sending: "Sender…", success: "Tak. Din e-mail er gemt til tilbudsbrevet. Velkomstmailen indeholder afmeldingslinket.", already: "Du er allerede tilmeldt tilbudsbrevet.", error: "Kunne ikke sende endnu. Prøv igen senere.",
+    vipEyebrow: "TILBUDSBREV", vipCta: "Tilmeld", vipPrice: "Ingen betaling", perMonth: "",
+    vipModalNote: "Ingen konto kræves. Afmeld via linket i hver mail.",
     footerProducts: "Produkter", footerStores: "Butikker", footerGuides: "Guides", footerAbout: "Om os",
     footerAds: "Annoncering", footerContact: "Kontakt", footerPrivacy: "Privatlivspolitik",
     footerTerms: "Vilkår", footerCookies: "Cookies",
@@ -291,7 +291,7 @@ export default function HomePage({
           ? data?.alreadySubscribed
             ? copy[lang].already
             : copy[lang].success
-          : copy[lang].error,
+          : data?.subscriptionSaved ? "Tilmeldingen er gemt, men velkomstmailen kunne ikke sendes. Kontakt support@tilbudjagt.dk for afmelding." : copy[lang].error,
       );
       if (response.ok) setNewsletterEmail("");
     } catch {
@@ -450,11 +450,11 @@ export default function HomePage({
                   <h3 translate="no">{title}</h3>
                   <div className="home-weekly-prices">
                     <strong>{numberFormat.format(deal.price)}</strong>
-                    <s>{numberFormat.format(deal.oldPrice)}</s>
+                    <span className="deal-old-price">Feedets førpris <s>{numberFormat.format(deal.oldPrice)}</s></span><span className="deal-saving">Spar {numberFormat.format(deal.oldPrice - deal.price)} mod feedets førpris</span>
                   </div>
                   <p className="deal-reason">{dealReason(deal)}</p>
                   <a
-                    className="home-weekly-link"
+                    className="home-weekly-link tj-affiliate-cta"
                     href={deal.url}
                     target="_blank"
                     rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
@@ -520,7 +520,7 @@ export default function HomePage({
           </form>
           <p className="home-newsletter-note">{t.vipModalNote}</p>
           <p className="home-newsletter-note">
-            {t.vipFrequency} <a href="/privacy.html">Privatlivspolitik</a>
+            {t.vipFrequency} <a href="/privacy">Privatlivspolitik</a>
           </p>
         </div>
       </section>

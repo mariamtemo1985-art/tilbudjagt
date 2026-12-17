@@ -144,13 +144,13 @@ require('<time className="deal-checked"' in text('components/pages/ugens-tilbud-
 require('Ældre priser end 48 timer vises ikke' not in text('components/pages/ugens-tilbud-page.tsx'), 'old 48h hiding claim remains')
 require('weekly' not in re.search(r'url: "https://www.tilbudjagt.dk/ugens-tilbud"[\s\S]*?priority:', text('app/sitemap.ts')).group(0),
         'weekly deal sitemap is not daily')
-require('COUPONS_CHECKED_DATE}' in text('components/pages/rabatkoder-page.tsx'), 'per-code actual check date removed')
+require('COUPONS_CHECKED_DATE}' in text('components/coupon-directory.tsx'), 'per-code actual check date removed')
 require('store-checked' not in text('app/butikker/[slug]/store-detail.tsx') and text('app/butikker/[slug]/store-detail.tsx').count('<td>{checked}</td>') == 0, 'Proshop store review date duplicated')
 require('19. november 2026' not in text('public/about.html'), 'unrelated old store review date in about page')
 
 # Daily automatic refresh is real and includes search, comparison and links.
 workflow = text('.github/workflows/product-feed-refresh.yml')
-require('cron: "0 3,15 * * *"' in workflow, 'feed refresh is not daily')
+require('cron: "0 2-17 * * *"' in workflow and 'TZ=Europe/Copenhagen' in workflow and 'refresh=true' in workflow, 'feed refresh is not daily Copenhagen-time gated')
 for step in ('npm run import:feeds', 'npm run build:deals', 'npm run build:search', 'npm run build:compare', 'npm run check:coupons:links'):
     require(step in workflow, 'daily workflow missing ' + step)
 require('permissions:\n  contents: write' in workflow, 'daily workflow changed repository permissions')
@@ -161,7 +161,7 @@ for base in ('components', 'app', 'public'):
     for p in paths:
         s = p.read_text()
         for link in re.findall(r'href="(/[^"]*(?:vilkaar|terms)[^"]*)"', s):
-            require(link == '/vilkaar.html', f'{p.relative_to(ROOT)}: broken terms footer link {link}')
+            require(link in ('/vilkaar.html', '/vilkaar'), f'{p.relative_to(ROOT)}: broken terms footer link {link}')
 require('<h1>Vilkår for brug</h1>' in text('public/vilkaar.html'), 'terms page missing H1')
 
 if errors:

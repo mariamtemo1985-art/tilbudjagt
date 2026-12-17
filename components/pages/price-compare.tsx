@@ -57,7 +57,7 @@ export default function PriceCompare({ cross, unit }: Props) {
                       <span className="compare-store" translate="no">{r.store}</span>
                       <span className="compare-price" translate="no">{money(r.price)}</span>
                       <a
-                        className="compare-link"
+                        className="compare-link tj-affiliate-cta"
                         href={r.url}
                         target="_blank"
                         rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
@@ -100,7 +100,7 @@ export default function PriceCompare({ cross, unit }: Props) {
                       = {kr.format(r.unitPrice)} / {r.unitLabel}
                     </span>
                     <a
-                      className="compare-link"
+                      className="compare-link tj-affiliate-cta"
                       href={r.url}
                       target="_blank"
                       rel="sponsored nofollow noopener noreferrer" data-affiliate="1"

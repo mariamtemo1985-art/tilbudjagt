@@ -8,20 +8,19 @@ of the site. Run after editing them: python3 scripts/inject-static-nav.py
 """
 import re, pathlib
 
-NAV = [("/rabatkoder","Rabatkoder"),("/ugens-tilbud","Ugens tilbud"),("/#prissammenligning","Prissammenligning"),("/butikker","Se butikker"),("/guides","Guides"),("/about.html","Om os"),("/contact.html","Kontakt")]
-FOOT = [("/rabatkoder","Rabatkoder"),("/ugens-tilbud","Ugens tilbud"),("/#prissammenligning","Prissammenligning"),("/guides","Guides"),("/butikker","Butikker"),("/about.html","Om os"),("/saadan-vaelger-vi-tilbud.html","Sådan vælger vi tilbud"),("/redaktion","Redaktion"),("/annoncering","Annoncering"),("/contact.html","Kontakt"),("/privacy.html","Privatlivspolitik"),("/vilkaar.html","Vilkår"),("/cookies.html","Cookies")]
+NAV = [("/rabatkoder","Rabatkoder"),("/ugens-tilbud","Ugens tilbud"),("/#prissammenligning","Prissammenligning"),("/butikker","Se butikker"),("/guides","Guides"),("/about","Om os"),("/contact","Kontakt")]
+FOOT = [("/rabatkoder","Rabatkoder"),("/ugens-tilbud","Ugens tilbud"),("/#prissammenligning","Prissammenligning"),("/guides","Guides"),("/butikker","Butikker"),("/about","Om os"),("/saadan-vaelger-vi-tilbud.html","Sådan vælger vi tilbud"),("/redaktion","Redaktion"),("/annoncering","Annoncering"),("/contact","Kontakt"),("/privacy","Privatlivspolitik"),("/vilkaar","Vilkår"),("/cookies","Cookies")]
 
 HEADER = ('<header class="header wrap" data-site-header="1">'
  '<a class="brand" href="/"><span class="brand-mark">◆</span><span>Tilbud<span class="brand-accent">Jagt</span><small>.dk</small></span></a>'
- '<nav class="nav" aria-label="Hovedmenu" data-site-nav="1">' + ''.join(f'<a href="{h}">{t}</a>' for h,t in NAV) + '</nav>'
+ '<nav class="nav" aria-label="Hovedmenu" data-site-nav="1">' + ''.join(f'<a href="{h}">{t}</a>' for h,t in NAV) + '<span><a href="/sitemap.xml">Sitemap</a></span></nav>'
  '<div class="header-actions"><a class="vip-btn" href="/vip">Tilbudsbrev</a>'
- '<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=document.querySelector(\'.site-static .nav\');var o=n.classList.toggle(\'nav-open\');this.setAttribute(\'aria-expanded\',o)">☰</button></div>'
- '</header>')
+ '<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=document.querySelector(\'.site-static .nav\');var o=n.classList.toggle(\'nav-open\');this.setAttribute(\'aria-expanded\',o)">Menu</button></div></header>')
 FOOTER = ('<footer class="footer" data-site-footer="1"><div class="wrap footer-inner">'
  '<a class="brand footer-brand" href="/"><span class="brand-mark">◆</span><span>Tilbud<span class="brand-accent">Jagt</span><small>.dk</small></span></a>'
  '<p>TilbudJagt gør det lettere at finde butikker og tilbud. Links kan give os provision. Din pris ændres ikke. Tjek altid pris og vilkår hos butikken.</p>'
  '<nav aria-label="Footerlinks" data-site-footer-links="1">' + ''.join(f'<span><a href="{h}">{t}</a> · </span>' for h,t in FOOT) + '<a href="#" onclick="window.dispatchEvent(new Event(\'tilbudjagt:openconsent\'));return false;">Cookieindstillinger</a></nav>'
- '<span>Ansvarlig redaktør: Mariam · support@tilbudjagt.dk</span></div></footer>')
+ '<span>Ansvarlig redaktør: Mariam · <a href="mailto:support@tilbudjagt.dk">support@tilbudjagt.dk</a></span><span>© 2026 TilbudJagt.dk</span></div></footer>')
 CSS = ('<style>.site-static .header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0}'
  '.site-static .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#0b3d2e;text-decoration:none}.site-static .brand-mark{width:34px;height:34px;border-radius:10px;background:#0b3d2e;color:#d8f36a;display:grid;place-items:center;font-size:15px}.site-static .brand-accent{color:#176b45}.site-static .brand small{font-weight:600;color:#5d6b61}'
  '.site-static .nav{display:flex;gap:18px;flex-wrap:wrap}.site-static .nav a{color:#18251e;font-weight:700;text-decoration:none;padding:10px 2px}.site-static .header-actions{display:flex;gap:10px;align-items:center}'
@@ -36,11 +35,11 @@ for f in files:
     p = root / f
     if not p.exists(): print("skip", f); continue
     s = p.read_text(encoding="utf8")
-    if 'data-site-header="1"' in s: print("already", f); continue
     if not re.search(r'<header[\s>]', s) or '<footer' not in s:
         print("no header/footer", f); continue
     s = re.sub(r'<header[\s\S]*?</header>', HEADER, s, count=1)
     s = re.sub(r'<footer[\s\S]*?</footer>', FOOTER, s, count=1)
     s = s.replace('<body', '<body class="site-static"', 1)
-    s = s.replace('</head>', CSS + '</head>', 1)
+    s = re.sub(r'<style>\.site-static \.header[\s\S]*?</style>', CSS, s, count=1)
+    s = re.sub(r'<link rel="canonical" href="https://www.tilbudjagt.dk/[^"]+">', f'<link rel="canonical" href="https://www.tilbudjagt.dk/{f[:-5]}">', s, count=1)
     p.write_text(s, encoding="utf8"); print("ok", f)

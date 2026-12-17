@@ -165,7 +165,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const guide = getGuide(slug);
   if (!guide) return { title: "Guide ikke fundet" };
   const url = `https://www.tilbudjagt.dk/guides/${guide.slug}`;
-  const published = guide.publishAt || "2026-11-19";
+  const published = guide.publishAt;
   const ogPng = join(process.cwd(), "public", "guides", `og-${guide.slug}.png`);
   const ogImage = existsSync(ogPng) ? `https://www.tilbudjagt.dk/guides/og-${guide.slug}.png` : "https://www.tilbudjagt.dk/og-image.png";
   return {
@@ -181,8 +181,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: guide.description,
       url,
       images: [{ url: ogImage, width: 1200, height: 630, alt: guide.title }],
-      publishedTime: published,
-      modifiedTime: published,
+      ...(published ? { publishedTime: published } : {}),
+      
     },
   };
 }
@@ -199,7 +199,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
   const homeUrl = localeUrl(lang, "/");
   const guidesUrl = localeUrl(lang, "/guides");
   const url = localeUrl(lang, `/guides/${guide.slug}`);
-  const published = guide.publishAt || "2026-11-19";
+  const published = guide.publishAt;
   const related = getPublishedGuides()
     .filter((item) => item.slug !== guide.slug)
     .slice(0, 3)
@@ -227,9 +227,9 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
         headline: guide.title,
         description: guide.description,
         datePublished: published,
-        dateModified: published,
+
         inLanguage: lang === "ar" ? "ar" : "da-DK",
-        image: "https://www.tilbudjagt.dk/og-image.png",
+        image: `https://www.tilbudjagt.dk${cover.src}`,
         author: {
           "@type": "Person",
           name: GUIDE_AUTHOR.name,
@@ -342,7 +342,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
             ))}
             {guide.slug === "julegaver-under-300-kroner" && index === 3 && (
               <GuidePricePicks
-                caption="Julegaver under 300 kroner – priser læst fra butiksfeeds"
+                caption="Julegaver op til 300 kroner – priser læst fra butiksfeeds"
                 picks={[
                   { label: "LEGO 40820 Opskaleret minifigur af julemanden", query: "LEGO 40820", maxPrice: 300 },
                   { label: "LEGO Botanicals 10374 Buket af pink roser", query: "LEGO 10374", maxPrice: 300 },
@@ -419,7 +419,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
           <ul>
             {guideSources.map((source) => (
               <li key={source.url}>
-                <a href={source.url} target="_blank" rel="noopener noreferrer">
+                <a href={source.url} target="_blank" rel="noopener noreferrer" aria-label={`${source.label} – ekstern kilde, åbnes i ny fane`}>
                   {source.label}
                 </a>
               </li>

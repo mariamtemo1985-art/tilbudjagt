@@ -1,22 +1,24 @@
 {
   "updatedAt": "2026-12-17T17:08:33.875Z",
-  "total": 6862,
+  "total": 6772,
   "stores": {
-    "proshop": 1500,
-    "okologisk-supermarked": 643,
+    "proshop": 1499,
+    "okologisk-supermarked": 639,
     "offi": 800,
     "din-printer": 800,
     "bymoller": 52,
-    "soundliving": 53,
+    "soundliving": 36,
     "beauty4me": 7,
     "care-copenhagen": 7,
     "hugcare": 18,
     "brusefilteret": 20,
     "fit-fun": 42,
     "flicks": 13,
-    "gucca": 1500,
+    "gucca": 1598,
     "dyson": 109,
-    "bazta-dk": 1200
+    "bazta-dk": 0
   },
-  "errors": []
+  "errors": [],
+  "filteredAt": "2026-12-17T19:58:24.834Z",
+  "policy": "Exclude empty/None, adult and alcohol categories and products."
 }

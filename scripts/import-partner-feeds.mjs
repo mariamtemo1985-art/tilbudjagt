@@ -8,6 +8,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isBlockedProduct } from "./product-policy.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
@@ -184,7 +185,7 @@ function cleanId(value) {
     .slice(0, 90);
 }
 
-function parseBlock(block, feed, seen) {
+function parseBlock(block, feed, seen, checkedAt) {
   const name = text(block, "produktnavn");
   const url = urlText(block, "vareurl");
   const image = urlText(block, "billedurl");
@@ -196,9 +197,6 @@ function parseBlock(block, feed, seen) {
   if (stock === "0" || stock.includes("out of stock") || stock.includes("udsolgt")) return null;
 
   const id = `${feed.slug}-${cleanId(rawId)}`;
-  const key = `${id}|${url}`;
-  if (seen.has(key)) return null;
-  seen.add(key);
 
   const category = feed.category
     ? feed.category(text(block, "kategorinavn"))
@@ -206,7 +204,7 @@ function parseBlock(block, feed, seen) {
   const brand = text(block, "brand") || feed.store;
   const description = text(block, "beskrivelse").slice(0, 220);
 
-  return {
+  return acceptProduct({
     id,
     name,
     brand,
@@ -216,10 +214,20 @@ function parseBlock(block, feed, seen) {
     url,
     store: feed.store,
     ...(description ? { description } : {}),
-  };
+  }, feed, seen);
+}
+
+// Kept separate from parsing so new catalogue filters also run on preserved feeds.
+function acceptProduct(product, feed, seen) {
+  if (isBlockedProduct(product)) return null;
+  const key = `${product.id}|${product.url}`;
+  if (seen.has(key)) return null;
+  seen.add(key);
+  return product;
 }
 
 async function fetchFeed(feed) {
+  feed.readAt = new Date().toISOString();
   const response = await fetch(feed.url, {
     headers: {
       "user-agent": "TilbudJagt/1.0 (support@tilbudjagt.dk)",
@@ -256,7 +264,7 @@ async function fetchFeed(feed) {
         const end = buffer.indexOf(match[0]) + match[0].length;
         buffer = buffer.slice(end);
         const product = parseBlock(match[0], feed, seen);
-        if (product) products.push(product);
+        if (product) products.push({ ...product, checkedAt: feed.readAt });
       }
 
       // Keep only the tail when a chunk contains a very large non-product header.
@@ -315,7 +323,7 @@ async function main() {
     );
     if (preserved.length) {
       const existingIds = new Set(products.map((product) => product.id));
-      for (const product of preserved) {
+      for (const product of preserved.filter((product) => !isBlockedProduct(product))) {
         if (!existingIds.has(product.id)) {
           products.push(product);
           existingIds.add(product.id);
@@ -335,6 +343,7 @@ async function main() {
     throw new Error(`Only ${products.length} products imported; refusing to overwrite data.`);
   }
 
+  if (errors.length === FEEDS.length) throw new Error("No successful feed snapshots. Refusing publication.");
   const updatedAt = new Date().toISOString();
   await writeFile(resolve(root, "content/products.json"), `${JSON.stringify(products)}\n`);
   await writeFile(

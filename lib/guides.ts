@@ -506,7 +506,7 @@ export function isGuidePublished(guide: Guide, now = new Date()): boolean {
 }
 
 export function getPublishedGuides(now = new Date()): Guide[] {
-  return GUIDES.filter((guide) => isGuidePublished(guide, now));
+  return GUIDES.filter((guide) => isGuidePublished(guide, now)).sort((a, b) => new Date(b.publishAt ?? "2026-11-19").getTime() - new Date(a.publishAt ?? "2026-11-19").getTime());
 }
 
 export function getGuide(slug: string, now = new Date()): Guide | undefined {

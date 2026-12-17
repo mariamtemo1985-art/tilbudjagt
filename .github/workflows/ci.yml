@@ -22,6 +22,9 @@ jobs:
         run: npm install
       - name: Batch 1 legal and data gate
         run: npm run preflight:batch1
+      - name: Batch 2 regressions and publish gate
+        run: npm run preflight:batch2
+
       - name: Type-check
         run: npm run typecheck
       - name: Build production app
