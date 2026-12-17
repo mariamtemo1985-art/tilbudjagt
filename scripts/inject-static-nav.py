@@ -9,7 +9,7 @@ of the site. Run after editing them: python3 scripts/inject-static-nav.py
 import re, pathlib
 
 NAV = [("/rabatkoder","Rabatkoder"),("/ugens-tilbud","Ugens tilbud"),("/#prissammenligning","Prissammenligning"),("/butikker","Se butikker"),("/guides","Guides"),("/about","Om os"),("/contact","Kontakt")]
-FOOT = [("/rabatkoder","Rabatkoder"),("/ugens-tilbud","Ugens tilbud"),("/#prissammenligning","Prissammenligning"),("/guides","Guides"),("/butikker","Butikker"),("/about","Om os"),("/saadan-vaelger-vi-tilbud.html","Sådan vælger vi tilbud"),("/redaktion","Redaktion"),("/annoncering","Annoncering"),("/contact","Kontakt"),("/privacy","Privatlivspolitik"),("/vilkaar","Vilkår"),("/cookies","Cookies")]
+FOOT = [("/rabatkoder","Rabatkoder"),("/ugens-tilbud","Ugens tilbud"),("/#prissammenligning","Prissammenligning"),("/guides","Guides"),("/butikker","Butikker"),("/about","Om os"),("/saadan-vaelger-vi-tilbud.html","Sådan vælger vi tilbud"),("/redaktion","Redaktion"),("/annoncering","Annoncering"),("/contact","Kontakt"),("/privacy","Privatlivspolitik"),("/vilkaar","Vilkår"),("/cookies","Cookies"),("/sitemap.xml","Sitemap")]
 
 HEADER = ('<header class="header wrap" data-site-header="1">'
  '<a class="brand" href="/"><span class="brand-mark">◆</span><span>Tilbud<span class="brand-accent">Jagt</span><small>.dk</small></span></a>'
