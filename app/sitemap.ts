@@ -140,7 +140,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         }]
       : []),
     {
-      url: "https://www.tilbudjagt.dk/about",
+      url: "https://www.tilbudjagt.dk/about.html",
       lastModified: LEGAL_DATE,
       changeFrequency: "monthly",
       priority: 0.4,
@@ -152,25 +152,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
-      url: "https://www.tilbudjagt.dk/contact",
+      url: "https://www.tilbudjagt.dk/contact.html",
       lastModified: LEGAL_DATE,
       changeFrequency: "monthly",
       priority: 0.3,
     },
     {
-      url: "https://www.tilbudjagt.dk/privacy",
+      url: "https://www.tilbudjagt.dk/privacy.html",
       lastModified: LEGAL_DATE,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: "https://www.tilbudjagt.dk/vilkaar",
+      url: "https://www.tilbudjagt.dk/vilkaar.html",
       lastModified: LEGAL_DATE,
       changeFrequency: "yearly",
       priority: 0.4,
     },
     {
-      url: "https://www.tilbudjagt.dk/cookies",
+      url: "https://www.tilbudjagt.dk/cookies.html",
       lastModified: LEGAL_DATE,
       changeFrequency: "yearly",
       priority: 0.4,

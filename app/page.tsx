@@ -1,5 +1,5 @@
 import HomePage from "@/components/pages/home-page";
-import { getFeaturedDeals } from "@/lib/deals";
+import { getDealsBySaving } from "@/lib/deals";
 import { getPublishedGuides } from "@/lib/guides";
 import { getPriceComparisons } from "@/lib/price-comparisons";
 
@@ -15,7 +15,7 @@ const guideDate = new Intl.DateTimeFormat("da-DK", {
 });
 
 export default function Page() {
-  const weeklyDeals = getFeaturedDeals(4);
+  const weeklyDeals = getDealsBySaving(4);
   const comparisons = getPriceComparisons();
   const latestGuides = getPublishedGuides()
     .sort((a, b) => (b.publishAt ?? "").localeCompare(a.publishAt ?? ""))

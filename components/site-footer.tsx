@@ -7,14 +7,14 @@ export const FOOTER_LINKS: { href: string; label: string }[] = [
   { href: "/#prissammenligning", label: "Prissammenligning" },
   { href: "/guides", label: "Guides" },
   { href: "/butikker", label: "Butikker" },
-  { href: "/about", label: "Om os" },
+  { href: "/about.html", label: "Om os" },
   { href: "/saadan-vaelger-vi-tilbud.html", label: "Sådan vælger vi tilbud" },
   { href: "/redaktion", label: "Redaktion" },
   { href: "/annoncering", label: "Annoncering" },
-  { href: "/contact", label: "Kontakt" },
-  { href: "/privacy", label: "Privatlivspolitik" },
-  { href: "/vilkaar", label: "Vilkår" },
-  { href: "/cookies", label: "Cookies" },
+  { href: "/contact.html", label: "Kontakt" },
+  { href: "/privacy.html", label: "Privatlivspolitik" },
+  { href: "/vilkaar.html", label: "Vilkår" },
+  { href: "/cookies.html", label: "Cookies" },
 ];
 
 /** One footer for every page: same links, same disclosure, same editor line. */

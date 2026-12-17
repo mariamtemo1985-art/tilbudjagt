@@ -14,7 +14,7 @@ import SiteNav from "@/components/site-nav";
 import {
   DEALS_META,
   formatDealCheckedAt,
-  getFeaturedDeals,
+  getDealsBySaving,
   dealReason,
 } from "@/lib/deals";
 
@@ -22,18 +22,18 @@ const SITE = "https://www.tilbudjagt.dk";
 const PAGE_PATH = "/ugens-tilbud";
 
 export const metadata: Metadata = {
-  title: "Ugens tilbud – udvalgte tilbud med pristjek",
+  title: "Ugens tilbud – friske tilbud med pristjek",
   description:
-    "Se ugens udvalgte tilbud fra danske partnerbutikker. Hvert pristjek er dateret, så du kan se, hvornår pris og lager sidst blev kontrolleret.",
+    "Se alle ugens friske tilbud fra danske partnerbutikker, sorteret efter største besparelse i kroner. Hvert pristjek er dateret, så du kan se, hvornår pris og lager sidst blev kontrolleret.",
   alternates: {
     canonical: `${SITE}${PAGE_PATH}`,
   },
   openGraph: {
     type: "website",
     locale: "da_DK",
-    title: "Ugens tilbud – udvalgte tilbud med pristjek | TilbudJagt.dk",
+    title: "Ugens tilbud – friske tilbud med pristjek | TilbudJagt.dk",
     description:
-      "Konkrete tilbud fra godkendte partnere, samlet ét sted. Se prisen, besparelsen og datoen for pristjek – og tjek altid den endelige pris hos butikken.",
+      "Alle friske tilbud fra godkendte partnere, sorteret efter største besparelse. Se prisen, besparelsen og datoen for pristjek – og tjek altid den endelige pris hos butikken.",
     url: `${SITE}${PAGE_PATH}`,
     images: [
       {
@@ -62,7 +62,7 @@ const faq = [
   {
     question: "Hvordan vælger I ugens tilbud?",
     answer:
-      "Vi begynder med de friske produkter, der sparer flest kroner mod feedets førpris. Derefter fordeler vi udvalget på flere butikker; samme butik kan højst bidrage med to. Vi gentjekker ikke lager eller slutpris.",
+      "Vi viser alle friske produkter og sorterer dem efter, hvor mange kroner de sparer mod feedets førpris – største besparelse først. Vi skærer ikke listen ned til et fast antal og udelader ikke butikker; vi gentjekker ikke lager eller slutpris.",
   },
   {
     question: "Er priserne altid opdaterede?",
@@ -90,7 +90,7 @@ export default function UgensTilbudPage() {
     currency: "DKK",
     maximumFractionDigits: 0,
   });
-  const deals = getFeaturedDeals(10);
+  const deals = getDealsBySaving();
 
   const itemList = {
     "@context": "https://schema.org",
@@ -137,10 +137,10 @@ export default function UgensTilbudPage() {
         </span>
         <h1>
           {deals.length > 0
-            ? `Ugens tilbud: ${deals.length} udvalgte tilbud`
+            ? `Ugens tilbud: ${deals.length} friske tilbud`
             : "Ugens tilbud"}
         </h1>
-        <p>Her ser du ti produkter fra friske feedudlæsninger. Vi begynder med den største besparelse i kroner og fordeler derefter kandidaterne på butikkerne. Feedets førpris og den viste læsetid kan ændres hos butikken; lager og fragt er ikke bekræftet af os.</p>
+        <p>Her ser du alle friske tilbud fra partnerbutikkernes feedudlæsninger, sorteret efter største besparelse i kroner. Vi viser ikke et fast antal, og ingen butik er udeladt. Feedets førpris og den viste læsetid kan ændres hos butikken; lager og fragt er ikke bekræftet af os.</p>
         <p className="deals-updated">
           <RefreshCw size={13} /> Priserne tjekket {updated} · Uge {week} ·{" "}
           <span>
@@ -157,9 +157,9 @@ export default function UgensTilbudPage() {
         <div className="deals-heading">
           <div>
             <span className="eyebrow muted">
-              <CheckCircle2 size={14} /> {deals.length} UDVALGTE TILBUD
+              <CheckCircle2 size={14} /> {deals.length} FRISKE TILBUD
             </span>
-            <h2 id="weekly-deals-title">Ugens udvalgte tilbud</h2>
+            <h2 id="weekly-deals-title">Ugens friske tilbud</h2>
           </div>
           <a className="text-link" href="/rabatkoder">
             Se alle tilbud og rabatkoder <ArrowRight size={15} />
@@ -233,8 +233,8 @@ export default function UgensTilbudPage() {
         <ul className="criteria-list">
           <li>Vi læser pris, lagerfelt og førpris fra butikkernes feeds. Tiden på kortet er feedudlæsningstiden, ikke en ny kontrol i butikken.</li>
           <li>Feedets førpris skal være mindst 80 kr.; rabatten skal være 12–80 %. Vi opfinder ingen førpriser.</li>
-          <li>Vi starter med højeste besparelse i kroner, ikke højeste rabatprocent. Ved lige besparelse vægter vi rabatten. Vi anvender ingen prispulje eller sport-/modetest. Hvis kategorien mangler i feedet, tilskriver vi den ikke efter gæt.</li>
-          <li>Højst to produkter fra samme butik. Hvis feedet faktisk har kategorioplysninger, kan samme kategori højst bidrage med to. Mangler kategorien, opfinder vi den ikke.</li>
+          <li>Vi sorterer efter højeste besparelse i kroner, ikke højeste rabatprocent. Ved lige besparelse vægter vi rabatten. Vi anvender ingen prispulje eller sport-/modetest. Hvis kategorien mangler i feedet, tilskriver vi den ikke efter gæt.</li>
+          <li>Listen er ikke afkortet og har ingen grænse for, hvor mange tilbud samme butik kan have. Mangler kategorien i feedet, opfinder vi den ikke.</li>
           <li>Hvert kort viser den faktiske besparelse i kroner, pristjekdato og butikkens navn. Lager og slutpris skal bekræftes hos butikken.</li>
         </ul>
         <p>

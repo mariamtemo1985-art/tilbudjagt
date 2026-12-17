@@ -23,6 +23,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { titleIssue } from "./product-policy.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => JSON.parse(readFileSync(join(ROOT, "content", f), "utf8"));
@@ -55,6 +56,8 @@ function checkData() {
     if (/[&?]u=/.test(u)) warn.push(`deal URL has redirect wrapper: ${id}`);
     if (seen.has(id)) fail(`duplicate deal: ${id}`); else seen.set(id, 1);
     if (d.title && d.title.length > 120) fail(`truncated/overlong deal title (${d.title.length}): ${id}`);
+    const issue = titleIssue(d.title || "");
+    if (issue) fail(`unclean feed title (${issue}): ${id} – run scripts/clean-feed-titles.mjs`);
   }
   if (new Set(deals.map((d) => d.storeSlug)).size < 3) fail("deals from fewer than 3 stores");
   const meta = read("deals-meta.json");
@@ -79,7 +82,16 @@ function checkData() {
   const idx = read("price-search.json");
   if (!idx.items || idx.items.length < 100) fail(`price-search.json too small (${idx.items?.length ?? 0})`);
   if (!idx.checkedAt || ageH(idx.checkedAt) > MAX_AGE_H) fail(`price-search checkedAt older than 48h (${idx.checkedAt})`);
-  for (const it of idx.items) if (ENT_RE.test(it[1])) { fail(`raw HTML entity in search index: ${it[1]}`); break; }
+  for (const it of idx.items) {
+    if (ENT_RE.test(it[1])) { fail(`raw HTML entity in search index: ${it[1]}`); break; }
+    const issue = titleIssue(it[1]);
+    if (issue) { fail(`unclean feed title in search index (${issue}): ${it[1]}`); break; }
+  }
+  const products = read("products.json");
+  for (const product of products) {
+    const issue = titleIssue(product.name || "");
+    if (issue) { fail(`unclean feed title in catalogue (${issue}): ${product.name}`); break; }
+  }
 
   const guides = read("guides-2026-q4.json");
   const gs = new Set();

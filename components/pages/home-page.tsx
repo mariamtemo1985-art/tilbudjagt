@@ -520,7 +520,7 @@ export default function HomePage({
           </form>
           <p className="home-newsletter-note">{t.vipModalNote}</p>
           <p className="home-newsletter-note">
-            {t.vipFrequency} <a href="/privacy">Privatlivspolitik</a>
+            {t.vipFrequency} <a href="/privacy.html">Privatlivspolitik</a>
           </p>
         </div>
       </section>

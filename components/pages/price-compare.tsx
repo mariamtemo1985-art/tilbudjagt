@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import PriceSearch from "@/components/pages/price-search";
 import type { CrossComparison, UnitComparison } from "@/lib/price-comparisons";
@@ -28,6 +29,7 @@ type Props = {
 };
 
 export default function PriceCompare({ cross, unit }: Props) {
+  const [searchActive, setSearchActive] = useState(false);
   const money = (n: number) => (Number.isInteger(n) ? kr0.format(n) : kr.format(n));
 
   return (
@@ -42,9 +44,9 @@ export default function PriceCompare({ cross, unit }: Props) {
         </div>
       </div>
 
-      <PriceSearch />
+      <PriceSearch onActiveChange={setSearchActive} />
 
-      {cross.length > 0 && (
+      {!searchActive && cross.length > 0 && (
         <div className="home-compare-grid">
           {cross.map((c) => {
             const diff = Math.max(...c.rows.map((r) => r.price)) - Math.min(...c.rows.map((r) => r.price));
@@ -80,7 +82,7 @@ export default function PriceCompare({ cross, unit }: Props) {
         </div>
       )}
 
-      {unit.length > 0 && (
+      {!searchActive && unit.length > 0 && (
         <div className="home-compare-unit">
           <h3>Enhedspris – ikke et tilbud</h3>
           <p className="compare-unit-intro">

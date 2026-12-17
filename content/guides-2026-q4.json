@@ -953,8 +953,7 @@
       {
         "heading": "6. Brugt, genbrug og oplevelser",
         "paragraphs": [
-          "En brugt bog, et genbrugt legetøj eller en gennemtænkt oplevelse kan være en bedre gave end noget nyt. Køber du brugt, så spørg til stand, mangler og om emballagen findes. Gem annoncen, så du kan dokumentere, hvad der blev lovet. For oplevelser skal modtageren kunne bruge gaven inden for kort tid, ellers risikerer du at betale for noget, der aldrig bliver brugt.",
-          "Vi nævner ikke butikker eller priser uden at have set dem i feeds. Er et produkt ikke i vores feeds, skriver vi det ærligt i stedet for at gætte."
+          "En brugt bog, et genbrugt legetøj eller en gennemtænkt oplevelse kan være en bedre gave end noget nyt. Køber du brugt, så spørg til stand, mangler og om emballagen findes. Gem annoncen, så du kan dokumentere, hvad der blev lovet. For oplevelser skal modtageren kunne bruge gaven inden for kort tid, ellers risikerer du at betale for noget, der aldrig bliver brugt."
         ]
       }
     ],
@@ -976,10 +975,6 @@
         "answer": "Køb fra lande uden for EU kan medføre told, moms og håndteringsgebyr. Kontrollér de aktuelle regler hos toldmyndigheden, før du køber; vi oplyser ingen fast eurotakst."
       }
     ],
-    "relatedStores": [
-      "proshop",
-      "gucca",
-      "netto"
-    ]
+    "relatedStores": []
   }
 ]

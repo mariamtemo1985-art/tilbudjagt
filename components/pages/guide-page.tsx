@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
-import GuidePricePicks from "@/components/guide-price-picks";
+import GuidePricePicks, { JULEGAVE_PICKS, pricePickStores } from "@/components/guide-price-picks";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { notFound } from "next/navigation";
@@ -204,6 +204,15 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
     .filter((item) => item.slug !== guide.slug)
     .slice(0, 3)
     .map((item) => localizeGuide(item, lang));
+  // The gift guide's store box must name only stores the guide shows: its
+  // price table is feed-driven, so the slugs come from the same picks.
+  const relatedStoreSlugs = Array.from(
+    new Set(
+      guide.slug === "julegaver-under-300-kroner"
+        ? pricePickStores(JULEGAVE_PICKS)
+        : (guide.relatedStores ?? []),
+    ),
+  );
   const faqJsonLd = guide.faq?.length
     ? [
         {
@@ -343,18 +352,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
             {guide.slug === "julegaver-under-300-kroner" && index === 3 && (
               <GuidePricePicks
                 caption="Julegaver op til 300 kroner – priser læst fra butiksfeeds"
-                picks={[
-                  { label: "LEGO 40820 Opskaleret minifigur af julemanden", query: "LEGO 40820", maxPrice: 300 },
-                  { label: "LEGO Botanicals 10374 Buket af pink roser", query: "LEGO 10374", maxPrice: 300 },
-                  { label: "Brætspil Skyjo (nordisk + engelsk)", query: "Skyjo", maxPrice: 300 },
-                  { label: "Spil Exploding Kittens Original Nordic", query: "Exploding Kittens Original", maxPrice: 300 },
-                  { label: "OBH Nordica Æbleskivepande", query: "Æbleskivepande", maxPrice: 300 },
-                  { label: "WMF Steak Knives and Forks, 12 stk.", query: "WMF Steak Knives", maxPrice: 300 },
-                  { label: "VARTA Longlife AA-batterier, 30 stk.", query: "VARTA Longlife AA", maxPrice: 300 },
-                  { label: "Kaffebønner Arabica Crema 1 kg, Mount Hagen", query: "Mount Hagen Arabica Crema", maxPrice: 300 },
-                  { label: "Philips Hue White Ambiance GU10, 2-pak", query: "Philips Hue White ambiance GU10", maxPrice: 300 },
-                  { label: "OBH Nordica badevægt BMI Scale", query: "OBH Nordica Badevægt", maxPrice: 300 },
-                ]}
+                picks={JULEGAVE_PICKS}
               />
             )}
             {section.links && section.links.length > 0 && (
@@ -379,19 +377,28 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
             ))}
           </section>
         )}
-        {guide.relatedStores && guide.relatedStores.length > 0 && (
+        {relatedStoreSlugs.length > 0 && (
           <section className="guide-related-stores">
             <h2>{t.relatedStoresTitle}</h2>
             <div className="store-grid">
-              {guide.relatedStores.map((storeSlug) => {
+              {relatedStoreSlugs.map((storeSlug) => {
                 const store = getStore(storeSlug);
-                if (!store || !isIndexableStore(storeSlug)) return null;
+                if (!store) return null;
                 const logo = getStoreLogo(storeSlug);
+                const detailPage = isIndexableStore(storeSlug);
+                const affiliate = !detailPage && store.status === "partner" && Boolean(store.affiliateUrl);
+                const href = detailPage
+                  ? localePath(lang, `/butikker/${store.slug}`)
+                  : store.affiliateUrl || store.website;
                 return (
                   <a
                     className="store-card"
-                    href={localePath(lang, `/butikker/${store.slug}`)}
+                    href={href}
                     key={storeSlug}
+                    {...(detailPage
+                      ? {}
+                      : { target: "_blank", rel: affiliate ? "sponsored nofollow noopener noreferrer" : "nofollow noopener noreferrer" })}
+                    {...(affiliate ? { "data-affiliate": "1" } : {})}
                   >
                     <span className="store-card-main">
                       <span className={logo ? "store-avatar store-avatar-logo" : "store-avatar"}>
@@ -406,7 +413,10 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
                         <small>{getStoreCategoryLabel(store, lang)}</small>
                       </span>
                     </span>
-                    <span className="store-card-info">{t.visitStore}</span>
+                    <span className="store-card-info">
+                      {t.visitStore}
+                      {affiliate ? <span className="tj-reklamelink">Reklamelink</span> : null}
+                    </span>
                   </a>
                 );
               })}

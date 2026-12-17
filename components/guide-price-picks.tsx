@@ -8,14 +8,47 @@ import { searchPrices, type SearchRow } from "@/lib/price-search";
  */
 export type PricePick = { label: string; query: string; maxPrice?: number };
 
+/** One place for the gift-guide picks: the table and the "stores" box use it. */
+export const JULEGAVE_PICKS: PricePick[] = [
+  { label: "LEGO 40820 Opskaleret minifigur af julemanden", query: "LEGO 40820", maxPrice: 300 },
+  { label: "LEGO Botanicals 10374 Buket af pink roser", query: "LEGO 10374", maxPrice: 300 },
+  { label: "Brætspil Skyjo (nordisk + engelsk)", query: "Skyjo", maxPrice: 300 },
+  { label: "Spil Exploding Kittens Original Nordic", query: "Exploding Kittens Original", maxPrice: 300 },
+  { label: "OBH Nordica Æbleskivepande", query: "Æbleskivepande", maxPrice: 300 },
+  { label: "WMF Steak Knives and Forks, 12 stk.", query: "WMF Steak Knives", maxPrice: 300 },
+  { label: "VARTA Longlife AA-batterier, 30 stk.", query: "VARTA Longlife AA", maxPrice: 300 },
+  { label: "Kaffebønner Arabica Crema 1 kg, Mount Hagen", query: "Mount Hagen Arabica Crema", maxPrice: 300 },
+  { label: "Philips Hue White Ambiance GU10, 2-pak", query: "Philips Hue White ambiance GU10", maxPrice: 300 },
+  { label: "OBH Nordica badevægt BMI Scale", query: "OBH Nordica Badevægt", maxPrice: 300 },
+];
+
+function pickRow(pick: PricePick, now: Date): SearchRow | undefined {
+  const res = searchPrices(pick.query, now);
+  return res.groups
+    .flatMap((group) => group.rows)
+    .filter((row) => (pick.maxPrice ? row.price <= pick.maxPrice : true))
+    .sort((a, b) => a.price - b.price)[0];
+}
+
+/**
+ * Stores the guide actually shows in its price table (in table order). The
+ * "Butikker, guiden nævner" box uses this instead of a hand-written list, so
+ * it cannot name a store the guide never mentions.
+ */
+export function pricePickStores(picks: PricePick[], now = new Date()): string[] {
+  const slugs: string[] = [];
+  for (const pick of picks) {
+    const row = pickRow(pick, now);
+    if (row && !slugs.includes(row.storeSlug)) slugs.push(row.storeSlug);
+  }
+  return slugs;
+}
+
 export default function GuidePricePicks({ picks, caption }: { picks: PricePick[]; caption: string }) {
   const now = new Date();
   const rows = picks.map((pick) => {
-    const res = searchPrices(pick.query, now);
-    const row: SearchRow | undefined = res.groups.flatMap((g) => g.rows)
-      .filter((r) => (pick.maxPrice ? r.price <= pick.maxPrice : true))
-      .sort((a, b) => a.price - b.price)[0];
-    return { pick, row, fresh: res.fresh };
+    const row = pickRow(pick, now);
+    return { pick, row, fresh: Boolean(row) };
   });
   const fresh = rows.filter((r) => r.row);
   if (!fresh.length) return null;

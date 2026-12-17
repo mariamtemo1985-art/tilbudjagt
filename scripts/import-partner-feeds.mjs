@@ -8,7 +8,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isBlockedProduct } from "./product-policy.mjs";
+import { cleanFeedTitle, isBlockedProduct, titleIssue } from "./product-policy.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
@@ -186,7 +186,8 @@ function cleanId(value) {
 }
 
 function parseBlock(block, feed, seen, checkedAt) {
-  const name = text(block, "produktnavn");
+  const rawName = text(block, "produktnavn");
+  const name = cleanFeedTitle(rawName);
   const url = urlText(block, "vareurl");
   const image = urlText(block, "billedurl");
   const currentPrice = price(text(block, "nypris"));
@@ -194,6 +195,7 @@ function parseBlock(block, feed, seen, checkedAt) {
   const stock = text(block, "lagerantal").toLowerCase();
 
   if (!name || !url || !image || currentPrice <= 0) return null;
+  if (titleIssue(name)) return null; // repeated or conflicting part codes are never published
   if (stock === "0" || stock.includes("out of stock") || stock.includes("udsolgt")) return null;
 
   const id = `${feed.slug}-${cleanId(rawId)}`;

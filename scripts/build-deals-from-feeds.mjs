@@ -17,7 +17,7 @@ import { mkdir, readdir, unlink, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
-import { isBlockedProduct } from "./product-policy.mjs";
+import { cleanFeedTitle, isBlockedProduct, titleIssue } from "./product-policy.mjs";
 import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
@@ -137,7 +137,8 @@ async function fetchFeed(feed) {
         scanned += 1;
         const block = match[0];
 
-        const name = text(block, "produktnavn");
+        const rawName = text(block, "produktnavn");
+        const name = cleanFeedTitle(rawName);
         const merchantUrl = absoluteUrl(urlText(block, "vareurl"));
         const image = absoluteUrl(urlText(block, "billedurl"));
         const newPrice = price(text(block, "nypris"));
@@ -147,6 +148,7 @@ async function fetchFeed(feed) {
         const rawId = text(block, "produktid") || name;
 
         if (!name || name.length < 3 || name.length > 160) continue;
+        if (titleIssue(name)) continue; // repeated or conflicting part codes never enter the deals
         if (!merchantUrl.startsWith("https://") || !image.startsWith("https://")) continue;
         if (!Number.isFinite(newPrice) || !Number.isFinite(oldPrice)) continue;
         if (oldPrice < 80 || newPrice <= 0 || oldPrice <= newPrice) continue;

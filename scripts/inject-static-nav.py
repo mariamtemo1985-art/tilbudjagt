@@ -8,8 +8,8 @@ of the site. Run after editing them: python3 scripts/inject-static-nav.py
 """
 import re, pathlib
 
-NAV = [("/rabatkoder","Rabatkoder"),("/ugens-tilbud","Ugens tilbud"),("/#prissammenligning","Prissammenligning"),("/butikker","Se butikker"),("/guides","Guides"),("/about","Om os"),("/contact","Kontakt")]
-FOOT = [("/rabatkoder","Rabatkoder"),("/ugens-tilbud","Ugens tilbud"),("/#prissammenligning","Prissammenligning"),("/guides","Guides"),("/butikker","Butikker"),("/about","Om os"),("/saadan-vaelger-vi-tilbud.html","Sådan vælger vi tilbud"),("/redaktion","Redaktion"),("/annoncering","Annoncering"),("/contact","Kontakt"),("/privacy","Privatlivspolitik"),("/vilkaar","Vilkår"),("/cookies","Cookies"),("/sitemap.xml","Sitemap")]
+NAV = [("/rabatkoder","Rabatkoder"),("/ugens-tilbud","Ugens tilbud"),("/#prissammenligning","Prissammenligning"),("/butikker","Se butikker"),("/guides","Guides"),("/about.html","Om os"),("/contact.html","Kontakt")]
+FOOT = [("/rabatkoder","Rabatkoder"),("/ugens-tilbud","Ugens tilbud"),("/#prissammenligning","Prissammenligning"),("/guides","Guides"),("/butikker","Butikker"),("/about.html","Om os"),("/saadan-vaelger-vi-tilbud.html","Sådan vælger vi tilbud"),("/redaktion","Redaktion"),("/annoncering","Annoncering"),("/contact.html","Kontakt"),("/privacy.html","Privatlivspolitik"),("/vilkaar.html","Vilkår"),("/cookies.html","Cookies"),("/sitemap.xml","Sitemap")]
 
 HEADER = ('<header class="header wrap" data-site-header="1">'
  '<a class="brand" href="/"><span class="brand-mark">◆</span><span>Tilbud<span class="brand-accent">Jagt</span><small>.dk</small></span></a>'
@@ -39,7 +39,10 @@ for f in files:
         print("no header/footer", f); continue
     s = re.sub(r'<header[\s\S]*?</header>', HEADER, s, count=1)
     s = re.sub(r'<footer[\s\S]*?</footer>', FOOTER, s, count=1)
-    s = s.replace('<body', '<body class="site-static"', 1)
+    # Idempotent: repeated runs must not stack duplicate class attributes.
+    s = re.sub(r'<body[^>]*>', '<body class="site-static">', s, count=1)
     s = re.sub(r'<style>\.site-static \.header[\s\S]*?</style>', CSS, s, count=1)
-    s = re.sub(r'<link rel="canonical" href="https://www.tilbudjagt.dk/[^"]+">', f'<link rel="canonical" href="https://www.tilbudjagt.dk/{f[:-5]}">', s, count=1)
+    # The .html file is the served URL; its canonical must point to itself,
+    # not to the /privacy -> /privacy.html redirect.
+    s = re.sub(r'<link rel="canonical" href="https://www.tilbudjagt.dk/[^"]+">', f'<link rel="canonical" href="https://www.tilbudjagt.dk/{f}">', s, count=1)
     p.write_text(s, encoding="utf8"); print("ok", f)

@@ -3,19 +3,22 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isBlockedProduct, normalizeCategory } from "./product-policy.mjs";
+import { cleanFeedTitle, isBlockedProduct, normalizeCategory, titleIssue } from "./product-policy.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 async function json(file) { return JSON.parse(await readFile(resolve(root, file), "utf8")); }
 const products = await json("content/products.json");
 const meta = await json("content/products-meta.json");
 const index = await json("content/price-search.json");
-const cleanProducts = products.filter((product) => !isBlockedProduct(product));
+const cleanProducts = products
+  .filter((product) => !isBlockedProduct(product))
+  .map((product) => ({ ...product, name: cleanFeedTitle(product.name) }))
+  .filter((product) => !titleIssue(product.name));
 const lookup = new Map();
 for (const product of products) {
   lookup.set(`${product.store}|${product.name}|${product.price}`, normalizeCategory(product.category));
 }
-const cleanItems = index.items.filter((item) => {
+const cleanItems = index.items.map((item) => [item[0], cleanFeedTitle(item[1]), ...item.slice(2)]).filter((item) => !titleIssue(item[1])).filter((item) => {
   const category = item[6] || lookup.get(`${index.stores[item[0]] || item[0]}|${item[1]}|${item[2]}`) || "Katalog";
   return !isBlockedProduct({ name: item[1], category });
 }).map((item) => {

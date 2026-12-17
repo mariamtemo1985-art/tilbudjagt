@@ -14,6 +14,8 @@ const stamp = new Intl.DateTimeFormat("da-DK", { day: "numeric", month: "long", 
 const money = (n: number) => (Number.isInteger(n) ? kr0.format(n) : kr.format(n));
 const cleanName = (n: string) => n.replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const normalize = (n: string) => cleanName(n).toLocaleLowerCase("da-DK").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+/** Danish plurals for counts shown in the result text ("1 butik", "3 butikker"). */
+const stores = (n: number) => `${n} ${n === 1 ? "butik" : "butikker"}`;
 function updateQueryUrl(query: string) {
   const url = new URL(window.location.href);
   if (query.trim().length >= 2) url.searchParams.set("q", query.trim());
@@ -21,7 +23,7 @@ function updateQueryUrl(query: string) {
   window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
-export default function PriceSearch() {
+export default function PriceSearch({ onActiveChange }: { onActiveChange?: (active: boolean) => void }) {
   const [q, setQ] = useState("");
   const [data, setData] = useState<Result | null>(null);
   const [busy, setBusy] = useState(false);
@@ -32,6 +34,33 @@ export default function PriceSearch() {
   const seq = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hydrated = useRef(false);
+  const baseTitle = useRef("");
+  const active = q.trim().length >= 2;
+
+  useEffect(() => {
+    baseTitle.current = document.title;
+  }, []);
+
+  useEffect(() => {
+    onActiveChange?.(active);
+  }, [active, onActiveChange]);
+
+  // React re-applies the hoisted Next.js <title> once right after hydration,
+  // which would wipe a title set from an effect on first load (/?q=…). While a
+  // search is active, keep the result title in sync with the <title> element.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (!active) {
+      if (baseTitle.current) document.title = baseTitle.current;
+      return;
+    }
+    const want = `Søgeresultater for «${q.trim()}» | TilbudJagt.dk`;
+    const apply = () => { if (document.title !== want) document.title = want; };
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(document.head, { childList: true, characterData: true, subtree: true });
+    return () => observer.disconnect();
+  }, [active, q]);
 
   const runQuery = useCallback(async (query: string) => {
     const text = query.trim();
@@ -112,7 +141,8 @@ export default function PriceSearch() {
         {data && !data.ok && <p className="ps-empty">Prisdata er ældre end 48 timer og vises ikke som aktuelle. Vi venter på en ny feedudlæsning.</p>}
         {data && data.ok && groups.length > 0 && (
           <>
-            <p className="ps-meta">Søgt i produktfeeds fra {data.storesChecked} butikker. {matchedItems} prissvar fra {matchedStores} butikker matcher «{cleanName(data.query)}». Ikke alle danske butikker er med.</p>
+            <h3 className="ps-title">Resultater for «{cleanName(data.query)}»</h3>
+            <p className="ps-meta">Søgt i produktfeeds fra {stores(data.storesChecked)}. {matchedItems} prissvar fra {stores(matchedStores)} matcher «{cleanName(data.query)}». Ikke alle danske butikker er med.</p>
             <div className="ps-controls" aria-label="Sortér og filtrer resultater">
               <label>Butik<select value={store} onChange={(event) => setStore(event.target.value)}><option value="all">Alle resultatbutikker</option>{storeOptions.map(([slug, name]) => <option key={slug} value={slug}>{name}</option>)}</select></label>
               <label>Højeste pris<select value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)}><option value="all">Alle</option><option value="250">250 kr.</option><option value="500">500 kr.</option><option value="1000">1.000 kr.</option><option value="2000">2.000 kr.</option></select></label>
@@ -146,7 +176,8 @@ export default function PriceSearch() {
         )}
         {data && data.ok && groups.length === 0 && (
           <div className="ps-empty-box">
-            <p className="ps-empty">Ingen matchende produktfeeds for «{cleanName(data.query)}» hos vores {data.storesChecked} butikker{(store !== "all" || maxPrice !== "all") ? " med de valgte filtre" : ""}. Prøv et kortere produktnavn eller nulstil filtre.</p>
+            <h3 className="ps-title">Ingen resultater for «{cleanName(data.query)}»</h3>
+            <p className="ps-empty">Ingen matchende produktfeeds hos vores {stores(data.storesChecked)}{(store !== "all" || maxPrice !== "all") ? " med de valgte filtre" : ""}. Prøv et kortere produktnavn eller nulstil filtre.</p>
             {data.suggestions.length > 0 && <p className="ps-sugg-title">Nære forslag fra vores feeds – ikke et bekræftet match:</p>}
             {suggestions.length > 0 ? (
               <ul className="ps-suggestions">

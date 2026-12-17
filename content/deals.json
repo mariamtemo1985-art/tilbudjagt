@@ -119,7 +119,7 @@
   {
     "store": "Offi",
     "storeSlug": "offi",
-    "title": "Xerox 108R01124 gul tromle 60.000 108R01124 - Kompatibel",
+    "title": "Xerox 108R01124 gul tromle 60.000 - Kompatibel",
     "price": 853,
     "oldPrice": 1101,
     "discount": 23,
@@ -234,19 +234,6 @@
     "sourceFeed": "partner-ads:feed:2573"
   },
   {
-    "store": "Offi",
-    "storeSlug": "offi",
-    "title": "Xerox 108R01122 magenta tromle 60.000 108R01123 - Kompatibel",
-    "price": 853,
-    "oldPrice": 1101,
-    "discount": 23,
-    "image": "/deals/feed-offi-22.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=118192&partnerid=58143&htmlurl=https://offi.dk/shop/xerox/xerox-versalink/xerox-versalink-c400/xerox-108r01122-magenta-tromle-60-000-108r01123-kompatibel/",
-    "checkedAt": "2026-12-17T17:13:59.582Z",
-    "source": "partner-ads",
-    "sourceFeed": "partner-ads:feed:4459"
-  },
-  {
     "store": "ByMøller",
     "storeSlug": "bymoller",
     "title": "Træningspakken",
@@ -353,7 +340,7 @@
   {
     "store": "Offi",
     "storeSlug": "offi",
-    "title": "Xerox 108R01122 cyan tromle 60.000 108R01122 - Kompatibel",
+    "title": "Xerox 108R01122 cyan tromle 60.000 - Kompatibel",
     "price": 853,
     "oldPrice": 1101,
     "discount": 23,

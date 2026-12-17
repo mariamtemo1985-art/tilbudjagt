@@ -135,38 +135,23 @@ export function dealReason(deal: { discount: number; oldPrice: number; price: nu
 }
 
 /**
- * Selection starts with the absolute saving in kroner, not discount percentage.
- * Round-robin across stores; no invented categories or price tiers. Real feed
- * categories, when present, are capped at two per category. Max two per store.
+ * Weekly deals: every fresh, eligible deal sorted by the absolute saving in
+ * kroner, largest first (tie-break: higher discount). No per-store or
+ * per-category cap and no cut-off — the list is complete. It only shrinks
+ * when a deal ages out after 48 hours, disappears from the merchant feed or
+ * is removed by the merchant. `limit` is only for teasers (homepage).
  */
-export function getFeaturedDeals(limit = 20, now = new Date()): DealCard[] {
-  const candidates = getActiveDeals(now)
+export function getDealsBySaving(limit = Number.POSITIVE_INFINITY, now = new Date()): DealCard[] {
+  return getActiveDeals(now)
     .filter((deal) => deal.oldPrice >= 80 && deal.discount >= 12 && deal.discount <= 80)
-    .sort((a, b) => (b.oldPrice - b.price) - (a.oldPrice - a.price) || b.discount - a.discount);
-  const groups = new Map<string, Deal[]>();
-  for (const deal of candidates) {
-    const list = groups.get(deal.storeSlug) || [];
-    list.push(deal);
-    groups.set(deal.storeSlug, list);
-  }
-  const selected: Deal[] = [];
-  const storeCounts = new Map<string, number>();
-  const categoryCounts = new Map<string, number>();
-  const hasCategories = candidates.some((deal) => Boolean(deal.category));
-  for (let round = 0; round < 2 && selected.length < limit; round += 1) {
-    for (const list of groups.values()) {
-      const deal = list[0];
-      if (!deal || (storeCounts.get(deal.storeSlug) || 0) >= 2) continue;
-      const category = deal.category ? deal.category.toLowerCase() : "";
-      if (hasCategories && category && (categoryCounts.get(category) || 0) >= 2) continue;
-      selected.push(deal);
-      list.shift();
-      storeCounts.set(deal.storeSlug, (storeCounts.get(deal.storeSlug) || 0) + 1);
-      if (category) categoryCounts.set(category, (categoryCounts.get(category) || 0) + 1);
-      if (selected.length >= limit) break;
-    }
-  }
-  return selected.slice(0, limit).map(toDealCard);
+    .sort(
+      (a, b) =>
+        (b.oldPrice - b.price) - (a.oldPrice - a.price) ||
+        b.discount - a.discount ||
+        a.price - b.price,
+    )
+    .slice(0, limit)
+    .map(toDealCard);
 }
 
 export function getDealsByStore(

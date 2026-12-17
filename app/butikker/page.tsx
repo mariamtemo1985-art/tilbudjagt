@@ -5,6 +5,7 @@ import CookieSettingsLink from "@/components/cookie-settings-link";
 import { Tag } from "lucide-react";
 import { INDEXABLE_STORE_SLUGS } from "@/lib/indexable-stores";
 import { DECLARED_STORES } from "@/lib/declared-stores";
+import { getFeedStoreCount } from "@/lib/feed-stores";
 import StoreBrowser from "./store-browser";
 import AdSlot from "@/components/AdSlot";
 import SponsoredBanner from "@/components/SponsoredBanner";
@@ -23,6 +24,9 @@ export const metadata: Metadata = {
 
 export default function StoresPage() {
   const indexableStores = DECLARED_STORES;
+  const partnerCount = indexableStores.filter((store) => store.status === "partner").length;
+  const directCount = indexableStores.length - partnerCount;
+  const feedStoreCount = getFeedStoreCount();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -51,12 +55,20 @@ export default function StoresPage() {
       </div>
       <p className="wrap stores-scope-note">
         Her er alle {indexableStores.length} butikker, der optræder med varer,
-        rabatkoder eller links på TilbudJagt. {INDEXABLE_STORE_SLUGS.size} har en
+        rabatkoder eller links på TilbudJagt: {partnerCount} godkendte partnere og{" "}
+        {directCount} direkte links. {INDEXABLE_STORE_SLUGS.size} har en
         uddybende butiksside; de øvrige kort går direkte til butikken.
         <strong> Partner</strong> betyder, at vi har en aftale og kan modtage en
         provision, hvis du køber via vores link – din pris ændres ikke.
         <strong> Direkte link</strong> betyder, at vi ikke har en aftale, og at
         linket går direkte til butikken uden provision.
+      </p>
+      <p className="wrap stores-scope-note stores-scope-note-secondary">
+        Tællingen her dækker kun de butikker, der vises på TilbudJagt. Vores
+        butiksdatabase indeholder flere butikker, men en butik optræder først i
+        oversigten, når den har varer, rabatkoder eller links. Prissøgningen på
+        forsiden dækker kun de {feedStoreCount} butikker, vi har produktfeeds
+        fra – ikke alle danske butikker.
       </p>
       <StoreBrowser
         stores={indexableStores}
