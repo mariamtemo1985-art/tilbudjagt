@@ -183,7 +183,7 @@
     "title": "Køb brugt elektronik sikkert: tjekliste til telefon, computer og tablet",
     "description": "Sådan vurderer du batteri, lås, IMEI, garanti og sælger, før du køber brugt elektronik – og betaler sikkert.",
     "lead": "En brugt telefon, computer eller tablet kan være et godt køb, men en lav pris hjælper ikke, hvis enheden er låst, batteriet er slidt, eller sælgeren forsvinder efter betalingen. Brug derfor lidt tid på at kontrollere både produktet og den person, der sælger det. Denne guide hjælper dig med at stille de rigtige spørgsmål, teste udstyret og gennemføre handlen på en måde, der mindsker risikoen for ubehagelige overraskelser.",
-    "updated": "12. december 2026",
+    "updated": "18. december 2026",
     "publishAt": "2026-12-12",
     "sections": [
       {
@@ -227,6 +227,51 @@
           "Spørg, om der stadig er garanti eller anden dækning, og få dokumentation for køb og eventuelle reparationer. Vilkår kan afhænge af, hvor og hvordan varen oprindeligt blev købt, og en garanti følger ikke nødvendigvis med på den måde, man forventer. Køb fra en privatperson og køb fra en virksomhed er heller ikke det samme. Læs derfor vilkårene, og få sælgerens status afklaret, hvis den ikke fremgår tydeligt.",
           "Ved personlig handel er det sikrest at undersøge varen først og betale bagefter, eksempelvis med en sporbar betalingsmetode. Undgå gavekort, kryptovaluta, ukendte betalingslinks og overførsler til andre end sælgeren. Ved forsendelse skal du bruge en løsning med tydelige handelsvilkår og holde kommunikationen på platformen. Få en enkel kvittering med dato, beløb, model, serienummer eller IMEI og sælgerens bekræftelse på, hvad der er solgt."
         ]
+      },
+      {
+        "heading": "6. Dine rettigheder som privat køber",
+        "paragraphs": [
+          "Forbrugerrådet Tænk skriver (siden blev besøgt 18. december 2026), at du som udgangspunkt har to års reklamationsret, når du køber af en privat, ligesom når du køber af en virksomhed. Det gælder kun, hvis I ikke har aftalt andet. Sælgeren kan afskrive reklamationsretten med formuleringer som »købt som beset« eller »uden reklamationsret«. Har du købt varen »som beset«, kan du som udgangspunkt ikke klage, hvis den ikke virker, når du kommer hjem.",
+          "Du har ingen fortrydelsesret, når du køber af en privat, medmindre I har lavet en særskilt aftale. Banken kan ikke tilbageføre dine penge, hvis du betaler med MobilePay eller bankoverførsel. Det gælder også kontant. Du må altså selv dække tabet, hvis varen ikke kommer, eller den er i stykker.",
+          "Tænk påpeger også, at sælgeren kan være en erhvervsdrivende, selvom annoncen ligner en privat. En sælger kan regnes som virksomhed, hvis vedkommende gentagne gange sælger samme type varer, og der kræves ikke CVR-nummer for det. Køber du via en markedsplads, hvor du bruger platformens betalingssystem, har du som udgangspunkt to års reklamationsret, så læs betingelserne, før du handler."
+        ]
+      },
+      {
+        "heading": "7. Tjekliste i lommen: før du siger ja",
+        "paragraphs": [
+          "Tag listen med, når du mødes med sælgeren. Noter serienummer og model, og sammenlign med annoncen. Tjek, at enheden starter, at skærm og tastatur virker, og at den kan nulstilles uden den tidligere ejers konto. Kontroller, at oplader og eventuelle tilbehør er med, og at der ikke er skjulte fejl som en defekt højttaler eller et batteri, der lukker ned under pres.",
+          "Bed om en skriftlig bekræftelse på, hvad du køber, hvilke fejl sælgeren kender, og om der er reklamationsret. Gem annoncen og beskederne. Hvis du køber af en virksomhed, bed om faktura. Skriv prisen ned, og sammenlign med ny pris, før du betaler.",
+          "Hvis sælgeren presser på for hurtig betaling, vil flytte samtalen væk fra platformen eller ikke vil møde dig, så stop. Det er ikke et tegn på, at handlen er god."
+        ]
+      },
+      {
+        "heading": "8. Budget: regn tilbehør med",
+        "paragraphs": [
+          "En brugt telefon kommer ofte uden oplader eller strømbank, og en brugt computer kan mangle mus og strømadapter. Regn det med, før du sammenligner med ny pris. Tabellen nedenfor viser strømbanker og strømudstyr, der findes i vores feeds lige nu, med det præcise tidspunkt, hvor prisen blev læst.",
+          "Når du sammenligner, så se på totalen: pris plus tilbehør plus fragt. En brugt enhed med højere pris, men med tilbehør og kvittering, kan ende billigere end den, der ser billigst ud i annoncen.",
+          "Priserne kommer fra feeds og kan ændre sig. Butikkerne kan give os provision, hvis du køber via et link, men prisen ændres ikke."
+        ]
+      },
+      {
+        "heading": "9. Sådan sammenligner du med ny pris",
+        "paragraphs": [
+          "Skriv model, lagerplads og stand ned, og find samme model som ny i prissammenligningen på vores forside. Brug varenavnet og den fulde modelbetegnelse, for forskellige modeller kan ligne hinanden. Tjek, at butikken har varen på lager, og læs fragt og leveringstid, før du beslutter dig.",
+          "Hvis ny pris ligger tæt på brugt pris, og den brugte ikke har reklamationsret eller kvittering, så køb den nye. Det er vores redaktionelle vurdering, ikke en regel fra myndighederne. Tabellen i afsnit 8 viser, hvad tilbehør koster i feeds lige nu, så du kan regne det med."
+        ],
+        "links": [
+          {
+            "label": "Se ugens tilbud",
+            "href": "/ugens-tilbud"
+          },
+          {
+            "label": "Sammenlign priser på forsiden",
+            "href": "/#prissammenligning"
+          },
+          {
+            "label": "Læs om fortrydelsesret og retur",
+            "href": "/guides/fortrydelsesret-og-retur"
+          }
+        ]
       }
     ],
     "faq": [
@@ -245,6 +290,14 @@
       {
         "question": "Er et batteri med lav kapacitet altid en grund til at sige nej?",
         "answer": "Ikke nødvendigvis, hvis tilstanden er tydeligt oplyst, og prisen passer til det. Men få afklaret, om batteriet kan udskiftes, hvad sælgeren ved om dets historik, og om der er tegn på varme, hævelse eller pludselige nedlukninger. Hævelse bør få dig til at afstå."
+      },
+      {
+        "question": "Hvad betyder »købt som beset«?",
+        "answer": "Det betyder, at du som køber accepterer varen, som den er, og som udgangspunkt ikke kan klage over fejl, du kunne se eller burde opdage. Bed sælgeren skrive det, hvis det gælder, og overvej, om prisen er lav nok til risikoen. Kilde: Forbrugerrådet Tænk, besøgt 18. december 2026."
+      },
+      {
+        "question": "Gælder reklamationsret, hvis sælgeren sælger mange telefoner?",
+        "answer": "Hvis sælgeren gentagne gange sælger samme type varer, kan vedkommende regnes som virksomhed, selvom der ikke er CVR-nummer, og så gælder købelovens regler. Tjek sælgerens profil og læs platformens betingelser. Kilde: Forbrugerrådet Tænk, besøgt 18. december 2026."
       }
     ],
     "relatedStores": [
@@ -252,6 +305,29 @@
       "elgiganten",
       "proshop",
       "komplett"
+    ],
+    "pricePicks": [
+      {
+        "caption": "Ny pris på strømbanker fra butiksfeedene – læst med tidspunkt",
+        "afterSection": 7,
+        "picks": [
+          {
+            "label": "Sandberg Magnet Powerbank 5000 Saver – 5 Ah",
+            "query": "Sandberg Magnet Powerbank 5000",
+            "maxPrice": 300
+          },
+          {
+            "label": "Sandberg Saver Powerbank 20000 mAh",
+            "query": "Sandberg Saver Powerbank 20000",
+            "maxPrice": 300
+          },
+          {
+            "label": "Sandberg Powerbank USB-C PD 20W 20000 mAh",
+            "query": "Sandberg Powerbank USB-C PD 20W",
+            "maxPrice": 300
+          }
+        ]
+      }
     ]
   },
   {
@@ -510,7 +586,7 @@
     "title": "En enkel hudplejerutine på budget: det du har brug for, og det du kan springe over",
     "description": "Få styr på en enkel hudplejerutine med rens, fugt og solbeskyttelse. Læs, hvordan du vælger efter hudtype, bruger produkterne rigtigt og undgår unødige køb.",
     "lead": "En hudplejerutine behøver hverken bestå af mange trin eller koste en formue. For de fleste er en mild rens, en fugtighedscreme og solbeskyttelse om dagen et fornuftigt udgangspunkt. Resten afhænger af din hud og dine behov – og nogle populære produkter kan du sagtens undvære. Her får du en enkel guide til at vælge, bruge og opbevare hudpleje uden at købe mere end nødvendigt.",
-    "updated": "12. december 2026",
+    "updated": "18. december 2026",
     "publishAt": "2026-12-12",
     "sections": [
       {
@@ -554,6 +630,52 @@
           "Mere produkt giver ikke nødvendigvis bedre effekt. Brug nok rens til at fordele den over ansigtet, og påfør fugtighedscreme i et jævnt lag. Solcreme er undtagelsen, hvor mange bruger for lidt: Følg emballagens doseringsråd, og sørg for at dække alle udsatte områder. Hvis du bruger makeup ovenpå, så lad solcremen lægge sig først, og undgå at gnide lagene unødigt sammen.",
           "Tjek emballagen for holdbarhed efter åbning og eventuelle opbevaringsråd. Symbolet med en åben krukke angiver typisk, hvor længe produktet kan bruges efter åbning. Skriv eventuelt åbningsdatoen på emballagen, hvis du har svært ved at huske den. Smid produkter ud, hvis de ændrer lugt, farve eller konsistens, eller hvis emballagen er beskadiget. Køb ikke store mængder på tilbud, hvis du næppe når at bruge dem, før de bør kasseres."
         ]
+      },
+      {
+        "heading": "7. Tjek kemien med Kemiluppen, før du køber dyrt",
+        "paragraphs": [
+          "Forbrugerrådet Tænks app Kemiluppen giver en kemivurdering af kosmetik, pleje, vask og rengøring. Du vender stregkoden opad og scanner produktet. Produktet får en A-, B- eller C-kolbe, og vurderingen bygger på ingredienslisten, ikke på et laboratorieforsøg. Tænk skriver, at ingredienslister kan ændre sig, så sammenlign altid med den fysiske emballage.",
+          "Kæmpen i tal, som Tænk selv oplyser på siden (besøgt 18. december 2026): 43.910 produkter er vurderet, og appen har rundet én million downloads i december 2025. For dig betyder det, at de fleste hverdagsprodukter kan tjekkes på sekunder, før du køber dem.",
+          "A-kolben betyder uden en række problematiske stoffer. B-kolben betyder fri for en række af dem, men for eksempel med parfume, som kan give allergi. C-kolben betyder, at produktet indeholder stoffer, der er mistænkt for at være hormonforstyrrende. Tænk understreger, at et enkelt C-produkt ikke i sig selv er farligt, men bidrager til din samlede udsættelse. Vurderingen er en hjælp til at vælge, ikke en diagnose."
+        ]
+      },
+      {
+        "heading": "8. Hvad en test af ansigtscremer viser – og hvad den ikke viser",
+        "paragraphs": [
+          "Tænk Kemi offentliggjorde den 12. december 2024 en test af 62 almindelige ansigtscremer, der kan købes i butikker og webshops i Danmark (siden blev besøgt 18. december 2026). 35 fik A-kolben, 15 fik B-kolben og 12 fik C-kolben. I to cremer fandt Tænk PFAS, og tre cremer indeholder A-vitamin i form af retinol.",
+          "Det er vigtigt at læse, hvad testen ikke er. Tænk skriver selv, at cremerne ikke er analyseret i et laboratorium og ikke testet for, hvor godt de fugter eller plejer huden. Testen ser på ingredienslisten, så du ikke kan bruge den til at vælge den creme, der fugter din hud bedst. Den hjælper dig med at sortere stoffer fra, du hellere vil undgå.",
+          "Vi nævner ingen mærker her som gode eller dårlige. Prisen og mærket siger ikke, hvilken kolbe produktet får. Slå selv op i Kemiluppen eller på tænk.dk og brug vurderingen sammen med din egen erfaring med din hud."
+        ]
+      },
+      {
+        "heading": "9. Hvad en enkel rutine koster i vores feeds lige nu",
+        "paragraphs": [
+          "Tabellen nedenfor viser fire produkter, der lige nu findes i butiksfeedene vi sammenligner. Hver række har det præcise tidspunkt, hvor prisen blev læst, og hvor mange kroner produktet koster pr. milliliter eller gram. Vi regner selv enhedsprisen ud af pris og størrelse, og du kan derfor sammenligne en 40 ml creme med en 454 g krukke på samme skala.",
+          "Til orientering: en lille, dyr creme kan have højere enhedspris end en stor krukke. Det er ikke et argument for at købe den store krukke, hvis du ikke når at bruge den, før holdbarheden løber ud. Se afsnit 6 om holdbarhed.",
+          "Priserne kommer fra feeds og kan ændre sig. Fragt er ikke med, og en butik kan have udsolgt, uden at feedet er opdateret. Butikkerne kan give os provision, hvis du køber via et link, men prisen ændres ikke."
+        ]
+      },
+      {
+        "heading": "10. Rutinen i vinterhalvåret: hold fast i det simple",
+        "paragraphs": [
+          "Kulde og tør indeluft kan gøre huden mere tør og stram. Vælg en fugtighedscreme med færre stoffer frem for at tilføje flere produkter, og giv den tid til at virke, før du lægger solcreme ovenpå. Hvis huden svier eller bliver rød, så stop det produkt, der er nyt, og skriv ned hvilket det er. Vi kan ikke afgøre, hvad der passer din hud, men vi kan hjælpe dig med at holde øje.",
+          "Det samme gælder om sommeren. Højere sol, solcreme og vand skifter, hvor meget du har brug for. Brug en solcreme med bred beskyttelse, og forny den efter anvisningen på pakken, især når du sveder eller bader.",
+          "En enkel rutine med færre produkter er nemmere at holde styr på, lettere at sammenligne og billigere at skifte ud, når noget ikke passer."
+        ],
+        "links": [
+          {
+            "label": "Læs vores guide om energibesparelse derhjemme",
+            "href": "/guides/energibesparelse-derhjemme"
+          },
+          {
+            "label": "Se ugens tilbud",
+            "href": "/ugens-tilbud"
+          },
+          {
+            "label": "Find rabatkoder",
+            "href": "/rabatkoder"
+          }
+        ]
       }
     ],
     "faq": [
@@ -572,6 +694,14 @@
       {
         "question": "Hvad gør jeg, hvis et nyt produkt irriterer huden?",
         "answer": "Stop med at bruge produktet, og hold rutinen enkel, indtil huden falder til ro. Undgå at tilføje andre nye produkter imens. Søg råd hos læge eller apotek, hvis irritationen er kraftig, vedvarende eller bekymrende."
+      },
+      {
+        "question": "Hvad betyder A-, B- og C-kolben i Kemiluppen?",
+        "answer": "A er uden en række problematiske stoffer. B er fri for en række af dem, men for eksempel med parfume. C indeholder stoffer, der er mistænkt for at være hormonforstyrrende. Tænk understreger, at vurderingen bygger på ingredienslisten, og at et enkelt C-produkt ikke i sig selv er en risiko. Kilder: Tænk Kemi, besøgt 18. december 2026."
+      },
+      {
+        "question": "Har jeg brug for serum, toner og maske?",
+        "answer": "Nej, en grundrutine med rens, fugt og solcreme er nok for de fleste. Tilføj kun et nyt produkt, når du har et konkret behov, og giv det nogle uger, før du vurderer det. Vores erfaring som redaktion er, at færre produkter er lettere at bruge korrekt."
       }
     ],
     "relatedStores": [
@@ -579,6 +709,34 @@
       "normal",
       "beautycos",
       "skns"
+    ],
+    "pricePicks": [
+      {
+        "caption": "Eksempler fra butiksfeedene – priser læst med tidspunkt",
+        "afterSection": 8,
+        "picks": [
+          {
+            "label": "CeraVe Hydrating Cleanser 437 ml – Normal to Dry Skin",
+            "query": "CeraVe Hydrating Cleanser",
+            "maxPrice": 200
+          },
+          {
+            "label": "CeraVe Moisturising Cream 454 g",
+            "query": "CeraVe Moisturising Cream",
+            "maxPrice": 200
+          },
+          {
+            "label": "La Roche-Posay Toleriane Dermallergo Day Cream 40 ml",
+            "query": "Toleriane Dermallergo",
+            "maxPrice": 250
+          },
+          {
+            "label": "Beauty of Joseon Dynasty Cream 100 ml",
+            "query": "Beauty of Joseon Dynasty",
+            "maxPrice": 250
+          }
+        ]
+      }
     ]
   },
   {
@@ -899,7 +1057,7 @@
     "title": "Julegaver under 300 kroner: vælg med budget, regler og reelle priser",
     "description": "Sådan finder du julegaver under 300 kroner med et fast budget, styr på returret, gavekort og toldregler. Med priser, der er tjekket i vores butiksfeeds, og tydelige kilder.",
     "lead": "En julegave behøver ikke koste meget for at være den rigtige. Med et fast budget pr. person, kendskab til reglerne for bytte, gavekort og told og et kig på reelle priser kan du undgå både overkøb og overraskelser. Guiden viser, hvordan vi gør det, og hvilke regler der gælder i december 2026.",
-    "updated": "17. december 2026",
+    "updated": "18. december 2026",
     "publishAt": "2026-12-16",
     "sections": [
       {
@@ -955,6 +1113,42 @@
         "paragraphs": [
           "En brugt bog, et genbrugt legetøj eller en gennemtænkt oplevelse kan være en bedre gave end noget nyt. Køber du brugt, så spørg til stand, mangler og om emballagen findes. Gem annoncen, så du kan dokumentere, hvad der blev lovet. For oplevelser skal modtageren kunne bruge gaven inden for kort tid, ellers risikerer du at betale for noget, der aldrig bliver brugt."
         ]
+      },
+      {
+        "heading": "7. Gavekort og oplevelsesgaver: reglerne, før du køber",
+        "paragraphs": [
+          "Forbrug.dk oplyser (siden blev besøgt 18. december 2026), at et gavekort har en gyldighed på tre år, medmindre der er aftalt en kortere frist, og at fristen ikke må være urimelig kort. Hvis butikken nægter at indløse et gavekort, der er udløbet inden den almindelige treårige forældelse, kan du klage til Mæglingsteamet for Forbrugerklager.",
+          "Et elektronisk gavekort kan som udgangspunkt indløses til kontanter, hvis modtageren ikke vil bruge det. Butikken kan kræve et gebyr, men det skal være aftalt og svare til de faktiske omkostninger. Forbrug.dk skriver, at et gebyr på 25 kroner efter Forbrugerombudsmandens opfattelse næppe er i strid med betalingsloven, hvis det svarer til omkostningerne. Er gavekortet ikke elektronisk, kan modtageren som udgangspunkt ikke forlange pengene retur.",
+          "Hvis butikken lukker eller skifter ejer, kan værdien gå tabt. Forbrug.dk anbefaler at bruge beviset så hurtigt som muligt. Et oplevelsesgavekort kan have en kort frist for selve oplevelsen, men værdien skal stadig bevares i en rimelig periode. Tænk på, om modtageren kan bytte eller få pengene tilbage, før du køber."
+        ]
+      },
+      {
+        "heading": "8. Teknik og strøm under 300 kroner",
+        "paragraphs": [
+          "Strømbanker er en gave, der passer til mange, og de findes i vores feeds lige nu til under 300 kroner. Tabellen nedenfor viser tre modeller med det præcise tidspunkt, hvor prisen blev læst. Vælg efter kapacitet og pris, og vær opmærksom på, at de forskellige modeller har forskellig størrelse og vægt.",
+          "Priserne kommer fra feeds og kan ændre sig. Fragt er ikke med, og butikken kan have udsolgt. Butikkerne kan give os provision, hvis du køber via et link, men prisen ændres ikke."
+        ]
+      },
+      {
+        "heading": "9. Sammenlign pris pr. styk, ikke bare pakken",
+        "paragraphs": [
+          "En pakke med 30 batterier ser billig ud, men prisen pr. styk er det, der gør pakker sammenlignelige. Brug enhedsprisen i vores prissammenligning, og tjek, at pakken har den størrelse og type, modtageren faktisk bruger. En stor pakke er kun en besparelse, hvis indholdet bliver brugt.",
+          "Vi viser eksempler med mærke, type og pris, fordi vi vil have, at du kan tjekke dem selv. Læs altid varebetegnelsen på butikkens side, før du køber."
+        ],
+        "links": [
+          {
+            "label": "Læs guiden om hudpleje på budget",
+            "href": "/guides/hudpleje-rutine"
+          },
+          {
+            "label": "Læs guiden om brugt elektronik",
+            "href": "/guides/brugt-elektronik-sikkert"
+          },
+          {
+            "label": "Find rabatkoder",
+            "href": "/rabatkoder"
+          }
+        ]
       }
     ],
     "faq": [
@@ -973,8 +1167,212 @@
       {
         "question": "Skal jeg betale told på gaver fra uden for EU?",
         "answer": "Køb fra lande uden for EU kan medføre told, moms og håndteringsgebyr. Kontrollér de aktuelle regler hos toldmyndigheden, før du køber; vi oplyser ingen fast eurotakst."
+      },
+      {
+        "question": "Skal et gavekort være elektronisk for at få pengene tilbage?",
+        "answer": "Som udgangspunkt kan modtageren kun kræve pengene retur for et elektronisk gavekort. Et fysisk kort uden elektronisk aflæsning giver normalt ikke ret til kontanter. Butikken kan kræve et gebyr, der svarer til omkostningerne. Kilde: Forbrug.dk, besøgt 18. december 2026."
       }
     ],
-    "relatedStores": []
+    "relatedStores": [],
+    "pricePicks": [
+      {
+        "caption": "Julegaver op til 300 kroner – priser læst fra butiksfeeds",
+        "afterSection": 3,
+        "picks": [
+          {
+            "label": "LEGO 40820 Opskaleret minifigur af julemanden",
+            "query": "LEGO 40820",
+            "maxPrice": 300
+          },
+          {
+            "label": "LEGO Botanicals 10374 Buket af pink roser",
+            "query": "LEGO 10374",
+            "maxPrice": 300
+          },
+          {
+            "label": "Brætspil Skyjo (nordisk + engelsk)",
+            "query": "Skyjo",
+            "maxPrice": 300
+          },
+          {
+            "label": "Spil Exploding Kittens Original Nordic",
+            "query": "Exploding Kittens Original",
+            "maxPrice": 300
+          },
+          {
+            "label": "OBH Nordica Æbleskivepande",
+            "query": "Æbleskivepande",
+            "maxPrice": 300
+          },
+          {
+            "label": "WMF Steak Knives and Forks, 12 stk.",
+            "query": "WMF Steak Knives",
+            "maxPrice": 300
+          },
+          {
+            "label": "VARTA Longlife AA-batterier, 30 stk.",
+            "query": "VARTA Longlife AA",
+            "maxPrice": 300
+          },
+          {
+            "label": "Kaffebønner Arabica Crema 1 kg, Mount Hagen",
+            "query": "Mount Hagen Arabica Crema",
+            "maxPrice": 300
+          },
+          {
+            "label": "Philips Hue White Ambiance GU10, 2-pak",
+            "query": "Philips Hue White ambiance GU10",
+            "maxPrice": 300
+          },
+          {
+            "label": "OBH Nordica badevægt BMI Scale",
+            "query": "OBH Nordica Badevægt",
+            "maxPrice": 300
+          }
+        ]
+      },
+      {
+        "caption": "Strømbanker til under 300 kroner fra butiksfeedene – læst med tidspunkt",
+        "afterSection": 7,
+        "picks": [
+          {
+            "label": "Sandberg Magnet Powerbank 5000 Saver – 5 Ah",
+            "query": "Sandberg Magnet Powerbank 5000",
+            "maxPrice": 300
+          },
+          {
+            "label": "Sandberg Saver Powerbank 20000 mAh",
+            "query": "Sandberg Saver Powerbank 20000",
+            "maxPrice": 300
+          },
+          {
+            "label": "Sandberg Powerbank USB-C PD 20W 20000 mAh",
+            "query": "Sandberg Powerbank USB-C PD 20W",
+            "maxPrice": 300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "vask-og-toerring-paa-budget",
+    "kicker": "Hjem",
+    "title": "Vask og tørring på budget: sådan får du tøjet rent med mindre strøm, vand og sæbe",
+    "description": "En praktisk guide til at vaske og tørre tøj billigere: fyld maskinen, vælg temperaturen, spring forvask over, tør udendørs og vælg sæbe, der passer til vandet – med kilder og daterede priser fra butiksfeedene.",
+    "lead": "Vaskemaskine og tørretumbler er blandt de største strømbrugere i hjemmet. Med nogle få ændringer i vanerne kan du vaske rent, tørre tøjet og bruge mindre strøm, vand og sæbe – uden at købe nyt.",
+    "updated": "18. december 2026",
+    "publishAt": "2026-12-18",
+    "sections": [
+      {
+        "heading": "1. Fyld maskinen helt",
+        "paragraphs": [
+          "SparEnergi (siden blev besøgt 18. december 2026) skriver, at fyldte vaskemaskiner bruger mindst energi pr. kilo tøj. Selv nye maskiner, der tilpasser vandmængden efter vasketøjet, er en fyldt maskine det mest energibesparende. Tjek i manualen, hvor mange kilo tøj programmerne er beregnet til, og prøv at veje tøjet.",
+          "Den halve maskine er dyrest pr. kilo. Vælg en maskine, der passer til din husstand, og køb ikke en større, end du kan fylde op hver gang. SparEnergi advarer mod for store maskiner, fordi du så har tendens til ikke at fylde dem."
+        ]
+      },
+      {
+        "heading": "2. Vaske ved lavere temperatur",
+        "paragraphs": [
+          "Det sparer energi at vaske ved lavere temperatur, og det meste tøj kan sagtens blive rent ved 20 °C eller 30 °C, skriver SparEnergi. Brug et vaskepulver, der virker ved lavere temperaturer, og se på pakken, hvad det er lavet til. Læs altid vaskeanvisningen i tøjet, før du vælger temperatur.",
+          "Kogevask af tøj er kun sjældent nødvendigt. Det kan være relevant ved særlige hygiejnehensyn, fx ved sygdom i hjemmet eller ved arbejdstøj, hvor varemærket anbefaler det. For almindeligt hverdagstøj er lav temperatur ofte nok, og det slider mindre på tøjet."
+        ]
+      },
+      {
+        "heading": "3. Brug eco-program og spring forvask over",
+        "paragraphs": [
+          "Brug maskinens eco-program, når du vasker fulde maskiner, og tøjet er snavset, anbefaler SparEnergi. Er tøjet kun let snavset, kan et kort program være et alternativ. Se el- og vandforbruget for programmerne i manualen, så du kan sammenligne.",
+          "Drop forvask, hvis tøjet ikke er meget snavset. Forvask bruger ekstra vand og strøm. Hvis du har meget snavset tøj, kan det være nødvendigt, men for de fleste hverdagvaske er det ikke. Overvej også, om tøjet egentlig trænger til en vask. Luft det en gang imellem, så sparer du en vask og slider mindre på tøjet."
+        ]
+      },
+      {
+        "heading": "4. Tørring: udendørs først",
+        "paragraphs": [
+          "Tørretumbleren er en af de store strømslugere i hjemmet. SparEnergi skriver, at det koster ca. 9 kr. at tørre tøj i en tørretumbler med energimærke C, og ca. 2,2 kr. i en A+++-mærket tumbler, pr. gang. Brug tørresnoren eller tørretøj udendørs, når det er muligt.",
+          "En typisk vask fordamper over 2 liter vand, når tøjet tørrer indendørs. Det kan gå ud over indeklimaet, blandt andet ved at øge risikoen for skimmel, så luft ud, hvis du tørrer indendørs. Når du bruger tumbleren: centrifuger grundigt, overfyld den ikke, rens fnugfiltret, og sorter efter tekstiltype. Foldet tøj i tumbleren forlænger tørretiden."
+        ]
+      },
+      {
+        "heading": "5. Vask og tør, når strømmen er billigst",
+        "paragraphs": [
+          "Du kan spare penge ved at vaske, når strømmen er billig. SparEnergi anbefaler at undgå timerne mellem kl. 17 og 21, hvor du som regel betaler mest for strøm. Det gælder både vask og tørring. Brug maskinens udsatte start, hvis den har det.",
+          "SparEnergi svarer på myten om, at udsat start ikke kan betale sig på grund af standby. Maskinen bruger højst 4 watt i standby, mens den venter, så det kan sagtens betale sig. Lad være med at lade tumbleren køre om natten, hvis du ikke er hjemme eller sover, medmindre du har en røgalarm og er tryg ved det."
+        ]
+      },
+      {
+        "heading": "6. Vælg sæbe efter behov, ikke efter annoncen",
+        "paragraphs": [
+          "Miljøstyrelsen skriver (siden blev besøgt 18. december 2026), at det i langt de fleste tilfælde er unødvendigt med desinfektionsmidler for at holde hjemmet rent. Almindelig rengøring, god hygiejne og sund fornuft er tilstrækkeligt. Brug almindelige svanemærkede rengøringsmidler, og vær opmærksom på, at ord som »antibakterielt« eller »bakteriehæmmende« på et produkt kan være tegn på, at det indeholder et desinficerende stof.",
+          "Doser efter pakkens anvisning og efter, hvor snavset tøjet er. Mere sæbe giver ikke nødvendigvis renere tøj. Vælg et vaskemiddel, der passer til temperaturen og til tekstilen, fx et uld-/silkevaskemiddel til uld og silke, og et almindeligt flydende eller pulvervaskemiddel til bomuld og syntetiske tekstiler."
+        ]
+      },
+      {
+        "heading": "7. Eksempler fra butiksfeedene lige nu",
+        "paragraphs": [
+          "Tabellen nedenfor viser vaskemidler og opvaskemidler, der findes i butiksfeedene vi sammenligner. Hver række viser det præcise tidspunkt, hvor prisen blev læst, og prisen pr. liter eller kilo, hvor størrelsen står på pakken. Du kan selv sammenligne en 2 liters dunk med en 1 liters dunk på samme skala.",
+          "Priserne kommer fra feeds og kan ændre sig. Fragt er ikke med, og butikken kan have udsolgt. Butikkerne kan give os provision, hvis du køber via et link, men prisen ændres ikke."
+        ]
+      },
+      {
+        "heading": "8. Ugens vask: en enkel tjekliste",
+        "paragraphs": [
+          "Skriv ned, hvad der skal vaskes, og sorter efter farve og tekstil. Fyld maskinen, vælg lav temperatur og eco-program, drop forvask, og brug doseringsanvisningen. Tør tøjet udendørs, hvis du kan. Rens fnugfiltret efter hver tørring, og tjek filteret ved kondensatoren jævnligt efter manualen.",
+          "Planlæg vask og tørring, når strømmen er billig, og undgå 17–21. Hvis du har brug for en ny maskine, så se på energimærke og vandforbrug og vælg ikke større, end du kan fylde. Det er de råd, SparEnergi og Miljøstyrelsen giver, og vi har samlet dem her, så du kan bruge dem i hverdagen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Kan jeg vaske alt ved 30 °C?",
+        "answer": "Det meste tøj kan blive rent ved 20 °C eller 30 °C, hvis du bruger vaskemiddel, der virker ved lavere temperaturer. Undtagelser er arbejdstøj, sygdom i hjemmet og tekstiler, hvor varemærket anbefaler en højere temperatur. Læs altid vaskeanvisningen. Kilde: SparEnergi, besøgt 18. december 2026."
+      },
+      {
+        "question": "Er det dyrere at vaske om natten?",
+        "answer": "Nej. Ifølge SparEnergi bruger maskinen højst 4 watt i standby, mens den venter på udsat start, så du sparer penge ved at vaske, når strømmen er billig. Kilde: SparEnergi, besøgt 18. december 2026."
+      },
+      {
+        "question": "Skal jeg bruge desinfektionsmiddel til vask og rengøring?",
+        "answer": "I langt de fleste tilfælde er det unødvendigt. Miljøstyrelsen anbefaler almindelige svanemærkede rengøringsmidler og peger på, at ord som »antibakterielt« kan være tegn på desinficerende stoffer. Hvis du vil desinficere køkkenredskaber og skærebrætter, kan du skolde dem med kogende vand. Kilde: Miljøstyrelsen, besøgt 18. december 2026."
+      },
+      {
+        "question": "Koster tørretumbling meget?",
+        "answer": "SparEnergi angiver ca. 9 kr. pr. gang i en tørretumbler med energimærke C og ca. 2,2 kr. i en A+++-mærket tumbler, udregnet for tromler med kapacitet på op til 8 kg. Tørresnoren er billigere. Kilde: SparEnergi, besøgt 18. december 2026."
+      }
+    ],
+    "relatedStores": [
+      "okologisk-supermarked"
+    ],
+    "pricePicks": [
+      {
+        "caption": "Vaskemidler og opvaskemidler fra butiksfeedene – læst med tidspunkt",
+        "afterSection": 6,
+        "picks": [
+          {
+            "label": "Sonett Vaskemiddel flydende neutral 2 l",
+            "query": "Sonett Vaskemiddel flydende neutral 2 ltr",
+            "maxPrice": 150
+          },
+          {
+            "label": "Sonett Vaskemiddel flydende lavendel 2 liter",
+            "query": "Sonett Vaskemiddel flydende lavendel 2 liter",
+            "maxPrice": 150
+          },
+          {
+            "label": "Sonett Vaskepulver 2,4 kg",
+            "query": "Sonett Vaskepulver",
+            "maxPrice": 150
+          },
+          {
+            "label": "Sonett Vaskemiddel uld/silke oliven neutral 1 l",
+            "query": "Sonett Vaskemiddel uld/silke oliven neutral",
+            "maxPrice": 100
+          },
+          {
+            "label": "Sonett Opvaskemiddel citron 1 l",
+            "query": "Sonett Opvaskemiddel citron 1 ltr",
+            "maxPrice": 60
+          }
+        ]
+      }
+    ]
   }
 ]

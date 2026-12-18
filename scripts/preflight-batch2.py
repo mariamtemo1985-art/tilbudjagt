@@ -73,7 +73,7 @@ require('Lager: kontroller hos butikken.' in weekly and 'hour: "2-digit"' in dea
 
 require('3 euro' not in text('content/guides-2026-q4.json') and '2 euro' not in text('content/guides-2026-q4.json'), 'unverified customs rate claim returned')
 require('16. december 2026' not in text('content/guides-2026-q4.json'), 'hardcoded stale guide-price date returned')
-require('op til 300 kroner' in text('components/pages/guide-page.tsx'), 'price-bound wording excludes or overclaims the limit')
+require('op til 300 kroner' in text('content/guides-2026-q4.json'), 'price-bound wording excludes or overclaims the limit')
 guide = text('components/pages/guide-page.tsx')
 require('rel="noopener noreferrer"' in guide and 'ekstern kilde' in guide and 'dateModified: published' not in guide, 'external source or date provenance missing')
 require('Article.image' not in guide and 'image: `https://www.tilbudjagt.dk${cover.src}`' in guide, 'Article image does not match unique OG cover')

@@ -1,0 +1,198 @@
+{
+  "sources": {
+    "forbrug": {
+      "label": "Forbrug.dk (Konkurrence- og Forbrugerstyrelsen)",
+      "url": "https://forbrug.dk/"
+    },
+    "gavekort": {
+      "label": "Tænk: Gavekort og tilgodebeviser",
+      "url": "https://taenk.dk/raadgivning/rettigheder/gavekort-tilgodebevis"
+    },
+    "fo": {
+      "label": "Forbrugerombudsmanden",
+      "url": "https://www.forbrugerombudsmanden.dk/"
+    },
+    "taenk": {
+      "label": "Forbrugerrådet Tænk",
+      "url": "https://taenk.dk/",
+      "visited": "2026-12-18"
+    },
+    "emaerket": {
+      "label": "e-mærket",
+      "url": "https://www.emaerket.dk/"
+    },
+    "sikker": {
+      "label": "Sikker Digital (Digitaliseringsstyrelsen)",
+      "url": "https://www.sikkerdigital.dk/"
+    },
+    "kfst": {
+      "label": "Konkurrence- og Forbrugerstyrelsen",
+      "url": "https://kfst.dk/"
+    },
+    "sparenergi": {
+      "label": "Energistyrelsen – SparEnergi",
+      "url": "https://sparenergi.dk/"
+    },
+    "bolius": {
+      "label": "Bolius – Boligejernes Videncenter",
+      "url": "https://www.bolius.dk/"
+    },
+    "foedevare": {
+      "label": "Fødevarestyrelsen",
+      "url": "https://www.foedevarestyrelsen.dk/"
+    },
+    "miljo": {
+      "label": "Miljøstyrelsen",
+      "url": "https://mst.dk/"
+    },
+    "sik": {
+      "label": "Sikkerhedsstyrelsen",
+      "url": "https://www.sik.dk/"
+    },
+    "amw": {
+      "label": "Arbejdsmiljøweb",
+      "url": "https://www.arbejdsmiljoweb.dk/"
+    },
+    "spild": {
+      "label": "Stop Spild Af Mad",
+      "url": "https://stopspildafmad.dk/"
+    },
+    "forbrug_gavekort": {
+      "label": "Forbrug.dk: Regler for gavekort og tilgodebeviser",
+      "url": "https://forbrug.dk/regler/regler-gavekort",
+      "visited": "2026-12-18"
+    },
+    "taenk_gavekort": {
+      "label": "Tænk: Gavekort og tilgodebeviser – her er dine rettigheder",
+      "url": "https://taenk.dk/raadgivning/rettigheder/gavekort-tilgodebevis",
+      "visited": "2026-12-18"
+    },
+    "taenk_kemiluppen": {
+      "label": "Tænk Kemi: Kemiluppen – tjek dine produkter",
+      "url": "https://taenk.dk/kemi/plejeprodukter-og-kosmetik/kemiluppen-tjek-din-personlige-pleje-uoensket-kemi",
+      "visited": "2026-12-18"
+    },
+    "taenk_cremer": {
+      "label": "Tænk Kemi: Kemitest af ansigtscremer",
+      "url": "https://taenk.dk/test/kemitest-ansigtscremer",
+      "visited": "2026-12-18"
+    },
+    "taenk_private": {
+      "label": "Tænk: Køb brugt af private – dine rettigheder",
+      "url": "https://taenk.dk/raadgivning/rettigheder/koeb-af-private-her-er-dine-rettigheder",
+      "visited": "2026-12-18"
+    },
+    "sparenergi_vask": {
+      "label": "SparEnergi: Spar energi, når du vasker tøj",
+      "url": "https://sparenergi.dk/privat/spar-energi-i-hverdagen/spar-energi-naar-du-vasker-toej",
+      "visited": "2026-12-18"
+    },
+    "sparenergi_toer": {
+      "label": "SparEnergi: Spar energi, når du tørrer tøj",
+      "url": "https://sparenergi.dk/privat/spar-energi-i-hverdagen/spar-energi-naar-du-toerrer-toej",
+      "visited": "2026-12-18"
+    },
+    "mst_desinfektion": {
+      "label": "Miljøstyrelsen: Desinfektionsmidler",
+      "url": "https://mst.dk/borger/hjem-og-have/rengoering/desinfektionsmidler",
+      "visited": "2026-12-18"
+    },
+    "taenk_personlig": {
+      "label": "Tænk Kemi: 120 problematiske stoffer i personlig pleje",
+      "url": "https://taenk.dk/kemi/plejeprodukter-og-kosmetik/personlig-pleje-se-efter-disse-stoffer",
+      "visited": "2026-12-18"
+    }
+  },
+  "byGuide": {
+    "gennemskue-et-godt-tilbud": [
+      "fo",
+      "taenk",
+      "emaerket"
+    ],
+    "sammenlign-dagligvarepriser": [
+      "taenk",
+      "foedevare",
+      "emaerket"
+    ],
+    "elektroniktilbud-tjekliste": [
+      "sikker",
+      "sparenergi",
+      "taenk"
+    ],
+    "affiliate-links-forklaret": [
+      "fo",
+      "emaerket"
+    ],
+    "fortrydelsesret-og-retur": [
+      "fo",
+      "kfst",
+      "emaerket"
+    ],
+    "saadan-bruger-du-en-rabatkode": [
+      "fo",
+      "emaerket"
+    ],
+    "mobilabonnement-sammenlign": [
+      "taenk",
+      "fo",
+      "kfst"
+    ],
+    "brugt-elektronik-sikkert": [
+      "taenk_private",
+      "taenk"
+    ],
+    "energibesparelse-derhjemme": [
+      "sparenergi",
+      "bolius",
+      "taenk"
+    ],
+    "hjemmekontor-paa-budget": [
+      "amw",
+      "taenk",
+      "emaerket"
+    ],
+    "sportstoej-og-sko": [
+      "taenk",
+      "emaerket",
+      "fo"
+    ],
+    "hudpleje-rutine": [
+      "taenk_kemiluppen",
+      "taenk_cremer",
+      "taenk_personlig"
+    ],
+    "legetoej-i-hverdagen": [
+      "sik",
+      "taenk",
+      "emaerket"
+    ],
+    "baeredygtig-mode": [
+      "miljo",
+      "taenk",
+      "emaerket"
+    ],
+    "indretning-af-lille-lejlighed": [
+      "bolius",
+      "taenk"
+    ],
+    "hundefoder-og-kaeledyr": [
+      "foedevare",
+      "taenk",
+      "emaerket"
+    ],
+    "julemad-uden-overforbrug": [
+      "foedevare",
+      "taenk",
+      "spild"
+    ],
+    "julegaver-under-300-kroner": [
+      "forbrug_gavekort",
+      "taenk_gavekort"
+    ],
+    "vask-og-toerring-paa-budget": [
+      "sparenergi_vask",
+      "sparenergi_toer",
+      "mst_desinfektion"
+    ]
+  }
+}

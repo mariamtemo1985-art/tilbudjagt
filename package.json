@@ -25,7 +25,9 @@
     "check:schedule": "node scripts/check-refresh-schedule.mjs",
     "refresh:window": "node scripts/refresh-window.mjs",
     "refresh:verify": "node scripts/refresh-verify.mjs",
-    "check:disclosure": "node scripts/affiliate-disclosure-gate.mjs"
+    "check:disclosure": "node scripts/affiliate-disclosure-gate.mjs",
+    "check:guides": "node scripts/guide-gate.mjs",
+    "check:guides:count": "node scripts/guide-count-gate.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
-import GuidePricePicks, { JULEGAVE_PICKS, pricePickStores } from "@/components/guide-price-picks";
+import GuidePricePicks, { pricePickStores } from "@/components/guide-price-picks";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { notFound } from "next/navigation";
@@ -211,8 +211,8 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
   // price table is feed-driven, so the slugs come from the same picks.
   const relatedStoreSlugs = Array.from(
     new Set(
-      guide.slug === "julegaver-under-300-kroner"
-        ? pricePickStores(JULEGAVE_PICKS)
+      guide.pricePicks?.length
+        ? pricePickStores(guide.pricePicks.flatMap((table) => table.picks))
         : (guide.relatedStores ?? []),
     ),
   );
@@ -352,12 +352,11 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
-            {guide.slug === "julegaver-under-300-kroner" && index === 3 && (
-              <GuidePricePicks
-                caption="Julegaver op til 300 kroner – priser læst fra butiksfeeds"
-                picks={JULEGAVE_PICKS}
-              />
-            )}
+            {(guide.pricePicks ?? [])
+              .filter((table) => table.afterSection === index)
+              .map((table) => (
+                <GuidePricePicks key={table.caption} caption={table.caption} picks={table.picks} />
+              ))}
             {section.links && section.links.length > 0 && (
               <p className="guide-section-links">
                 {section.links.map((link) => (
@@ -435,6 +434,11 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
                 <a href={source.url} target="_blank" rel="noopener noreferrer" aria-label={`${source.label} – ekstern kilde, åbnes i ny fane`}>
                   {source.label}
                 </a>
+                {source.visited ? (
+                  <span className="guide-source-visited" data-source-visited={source.visited}>
+                    {" "}· Kilde besøgt {new Date(source.visited + "T12:00:00+01:00").toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" })}
+                  </span>
+                ) : null}
               </li>
             ))}
           </ul>

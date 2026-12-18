@@ -40,6 +40,7 @@ const COVER_BY_SLUG: Record<string, string> = {
   "hundefoder-og-kaeledyr": "kaeledyr",
   "julemad-uden-overforbrug": "dagligvarer",
   "julegaver-under-300-kroner": "gave",
+  "vask-og-toerring-paa-budget": "bolig",
 };
 
 const FORMAT_LABELS: Record<Locale, Record<GuideFormat, string>> = {

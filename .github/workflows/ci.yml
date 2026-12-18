@@ -34,6 +34,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run check:schedule
 
+      # Guides: sources with visit dates, dated prices, no unproven claims,
+      # no duplicate headings, guide links exist.
+      - name: Guide quality gate
+        run: npm run check:guides
+
       - name: Type-check
         run: npm run typecheck
       - name: Build production app
@@ -42,3 +47,6 @@ jobs:
       # the visible "Reklamelink" label inside the anchor.
       - name: Affiliate disclosure gate
         run: npm run check:disclosure
+      # Visible guide count == index list == sitemap == data file.
+      - name: Guide count gate
+        run: npm run check:guides:count
