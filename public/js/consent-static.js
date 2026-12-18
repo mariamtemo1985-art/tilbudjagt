@@ -60,7 +60,7 @@
 
   function render() {
     if (!state.open) {
-      root.innerHTML = `<button type="button" class="tj-consent-fab" aria-label="Cookieindstillinger" title="Cookieindstillinger"><span aria-hidden="true">🍪</span></button>`;
+      root.innerHTML = `<button type="button" class="tj-consent-fab" aria-label="Cookieindstillinger" title="Cookieindstillinger"><span class="tj-consent-fab-text" aria-hidden="true">Cookie</span></button>`;
       root.querySelector("button").addEventListener("click", openSettings);
       return;
     }

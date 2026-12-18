@@ -19,7 +19,8 @@
     "build:compare": "node scripts/build-price-comparisons.mjs --write",
     "build:search": "node scripts/build-price-search-index.mjs --write",
     "guard": "node scripts/content-guard.mjs",
-    "preflight:batch2": "python3 scripts/preflight-batch2.py"
+    "preflight:batch2": "python3 scripts/preflight-batch2.py",
+    "guard:visual": "node scripts/visual-guard.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

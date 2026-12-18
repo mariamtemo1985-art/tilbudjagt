@@ -156,6 +156,9 @@ function guideHref(lang: Locale, slug: string) {
   return lang === "da" ? `/guides/${slug}` : localePath(lang, `/guides/${slug}`);
 }
 function contentHref(lang: Locale, href: string) {
+  // Absolute URLs (external sources), mailto/tel links and in-page anchors are used as-is;
+  // only site-internal paths may get the locale prefix.
+  if (/^(?:https?:)?\/\//i.test(href) || /^(?:mailto:|tel:|#)/i.test(href)) return href;
   if (href.endsWith(".html")) return href;
   return localePath(lang, href);
 }

@@ -20,7 +20,7 @@
  * never published and the last valid dated data stays live. Page checks run
  * after `next build` + `next start`.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { titleIssue } from "./product-policy.mjs";
@@ -127,6 +127,37 @@ const FOOT = ["/rabatkoder", "/ugens-tilbud", "#prissammenligning", "/guides", "
 const INDEXABLE = new Set((readFileSync(join(ROOT, "lib", "indexable-stores.ts"), "utf8").match(/Set\(\[([\s\S]*?)\]\)/) || [,""])[1].match(/"[a-z0-9-]+"/g)?.map((x) => x.slice(1, -1)) || []);
 const SKIP_LINK = /^(\/api|\/go|\/_next|\/feed|\/sitemap|\/robots|\/ads|https?:|mailto:|tel:|#)/;
 
+/* ---------- regression pins (round 6): cookie FAB, search examples, guide links, stray email text ---------- */
+const PUBLIC_HTML = readdirSync(join(ROOT, "public")).filter((f) => f.endsWith(".html"));
+const GUIDE_GIFT = "julegaver-under-300-kroner";
+const GIFT_SOURCES = [
+  "https://forbrug.dk/pressemeddelelser/2026/20261104-klar-til-julehandlen-2026-kend-dine-forbrugerrettigheder",
+  "https://taenk.dk/raadgivning/rettigheder/gavekort-tilgodebevis",
+];
+
+function checkStaticPins() {
+  for (const f of PUBLIC_HTML) {
+    const s = readFileSync(join(ROOT, "public", f), "utf8");
+    if (/content="[^"]*<a /i.test(s)) fail(`${f}: markup inside an HTML attribute (stray text before the header)`);
+    if (/"email":\s*"<a/i.test(s)) fail(`${f}: markup inside JSON-LD email`);
+    if (/<a [^>]*><a /i.test(s)) fail(`${f}: nested <a> anchors`);
+    if (/href="\/(?:https?:)?\/\//i.test(s)) fail(`${f}: broken "/https://" link`);
+  }
+  const guide = readFileSync(join(ROOT, "components", "pages", "guide-page.tsx"), "utf8");
+  if (!/function contentHref\([\s\S]{0,400}https\?:/.test(guide)) fail("guide-page.tsx: contentHref must pass absolute URLs through unchanged");
+  const compare = readFileSync(join(ROOT, "components", "pages", "price-compare.tsx"), "utf8");
+  if (!compare.includes("compare-example-badge") || !compare.includes("compare-examples-note")) fail("price-compare.tsx: default examples must be labelled (Eksempel)");
+  for (const css of ["app/globals.css", "public/css/consent-static.css"]) {
+    const c = readFileSync(join(ROOT, css), "utf8");
+    const fab = c.match(/\.tj-consent-fab\{([^}]*)\}/);
+    if (!fab) { fail(`${css}: .tj-consent-fab rule missing`); continue; }
+    if (!/left:0;/.test(fab[1]) || !/width:14px/.test(fab[1])) fail(`${css}: cookie FAB must be the 14px edge tab (no text overlap)`);
+  }
+  for (const f of [join("components", "ConsentBanner.tsx"), join("public", "js", "consent-static.js")]) {
+    if (!readFileSync(join(ROOT, f), "utf8").includes("tj-consent-fab-text")) fail(`${f}: FAB label missing`);
+  }
+}
+
 async function checkPages(base) {
   const linkStatus = new Map();
   const sm = await get(`${base}/sitemap.xml`);
@@ -156,6 +187,21 @@ async function checkPages(base) {
       if (!/<footer[^>]*data-site-footer/i.test(html)) fail(`${p}: missing unified footer (data-site-footer)`);
       for (const l of NAV) if (!html.includes(`href="/${l}"`) && !html.includes(`href="${l}"`)) fail(`${p}: nav link ${l} missing`);
       for (const l of FOOT) if (!html.includes(`href="/${l}"`) && !html.includes(`href="${l}"`)) fail(`${p}: footer link ${l} missing`);
+      if (/href="\/(?:https?:)?\/\//i.test(html)) fail(`${p}: broken "/https://" link in rendered HTML`);
+      if (p === "/privacy.html") {
+        const beforeH1 = html.slice(html.indexOf("<body"), html.search(/<h1[\s>]/i)).replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ");
+        if (/support@|">/.test(beforeH1)) fail(`${p}: stray text above the page header`);
+      }
+      if (p === "/" && /class="home-compare-grid"/.test(html)) {
+        const cards = (html.match(/class="compare-card"/g) || []).length;
+        const badges = (html.match(/class="compare-example-badge"/g) || []).length;
+        if (!html.includes('class="compare-examples-note"')) fail(`${p}: default comparison examples lack the "Eksempler" note`);
+        if (badges < cards) fail(`${p}: ${cards} default comparison cards but only ${badges} "Eksempel" badges`);
+        if (/class="home-compare-unit"/.test(html) && !html.includes("compare-example-badge")) fail(`${p}: unit-price block lacks the "Eksempel" badge`);
+      }
+      if (p === `/guides/${GUIDE_GIFT}`) {
+        for (const u of GIFT_SOURCES) if (!html.includes(`href="${u}"`)) fail(`${p}: source link ${u} missing or malformed`);
+      }
       const text = html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'");
       for (const re of CLAIMS) { const m = text.match(re); if (!m) continue; const before = text.slice(Math.max(0, m.index - 12), m.index).toLowerCase(); if (before.includes("ikke")) continue; fail(`${p}: unprovable claim "${m[0]}"`); }
       const ent = text.match(ENT_RE); if (ent) fail(`${p}: raw HTML entity "${ent[0]}"`);
@@ -201,6 +247,7 @@ async function checkPages(base) {
 }
 
 /* ---------- run ---------- */
+try { checkStaticPins(); } catch (e) { fail(`static pin check error: ${e.message}`); }
 try { checkData(); } catch (e) { fail(`data read error: ${e.message}`); }
 if (process.env.BASE_URL) { try { await checkPages(process.env.BASE_URL); } catch (e) { fail(`page check error: ${e.message}`); } }
 for (const w of warn) console.warn("WARN ", w);

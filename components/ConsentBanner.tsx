@@ -174,7 +174,7 @@ export default function ConsentBanner() {
         title={t.settings}
         onClick={openSettings}
       >
-        <span aria-hidden="true">🍪</span>
+        <span className="tj-consent-fab-text" aria-hidden="true">Cookie</span>
       </button>
     );
   }

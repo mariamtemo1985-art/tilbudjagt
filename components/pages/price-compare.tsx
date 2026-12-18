@@ -46,13 +46,19 @@ export default function PriceCompare({ cross, unit }: Props) {
 
       <PriceSearch onActiveChange={setSearchActive} />
 
+      {!searchActive && (cross.length > 0 || unit.length > 0) && (
+        <p className="compare-examples-note">
+          <strong>Eksempler</strong> fra vores feeds – søg efter et produkt for at se dine egne resultater.
+        </p>
+      )}
+
       {!searchActive && cross.length > 0 && (
         <div className="home-compare-grid">
           {cross.map((c) => {
             const diff = Math.max(...c.rows.map((r) => r.price)) - Math.min(...c.rows.map((r) => r.price));
             return (
               <article className="compare-card" key={c.id}>
-                <h3 translate="no">{c.title}</h3>
+                <h3 translate="no">{c.title} <span className="compare-example-badge">Eksempel</span></h3>
                 <ul>
                   {c.rows.map((r) => (
                     <li className="compare-row" key={r.store}>
@@ -84,7 +90,7 @@ export default function PriceCompare({ cross, unit }: Props) {
 
       {!searchActive && unit.length > 0 && (
         <div className="home-compare-unit">
-          <h3>Enhedspris – ikke et tilbud</h3>
+          <h3>Enhedspris – ikke et tilbud <span className="compare-example-badge">Eksempel</span></h3>
           <p className="compare-unit-intro">
             Samme produkt i forskellige pakningsstørrelser hos samme butik. Ikke en sammenligning af to tilbud.
           </p>
