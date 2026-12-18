@@ -82,15 +82,21 @@ const faq = [
 ];
 
 export default function UgensTilbudPage() {
-  const now = new Date(DEALS_META.checkedAt);
-  const week = getIsoWeek(now);
+  // The week label follows the real calendar, not the last feed read: after a
+  // missed scheduled refresh the page must not look like it belongs to last week.
+  const week = getIsoWeek(new Date());
   const updated = formatDealCheckedAt(DEALS_META.checkedAt);
+  const latestRead = DEALS_META.checkedAt ? new Date(DEALS_META.checkedAt) : null;
+  const latestReadIsFresh = latestRead
+    ? Date.now() - latestRead.getTime() >= 0 && Date.now() - latestRead.getTime() <= 48 * 60 * 60 * 1000
+    : false;
   const formatter = new Intl.NumberFormat("da-DK", {
     style: "currency",
     currency: "DKK",
     maximumFractionDigits: 0,
   });
   const deals = getDealsBySaving();
+  const hasFreshDeals = deals.length > 0;
 
   const itemList = {
     "@context": "https://schema.org",
@@ -141,15 +147,21 @@ export default function UgensTilbudPage() {
             : "Ugens tilbud"}
         </h1>
         <p>Her ser du alle friske tilbud fra partnerbutikkernes feedudlæsninger, sorteret efter største besparelse i kroner. Vi viser ikke et fast antal, og ingen butik er udeladt. Feedets førpris og den viste læsetid kan ændres hos butikken; lager og fragt er ikke bekræftet af os.</p>
-        <p className="deals-updated">
-          <RefreshCw size={13} /> Priserne tjekket {updated} · Uge {week} ·{" "}
+        <p className="deals-updated" data-weekly-status={hasFreshDeals ? "fresh" : "stale"}>
+          <RefreshCw size={13} />{" "}
+          {hasFreshDeals
+            ? `Priserne tjekket ${updated}`
+            : latestReadIsFresh
+              ? `Ingen friske pristjek lige nu`
+              : `Ingen friske pristjek lige nu – seneste læsning var ${updated}, den vises ikke som aktuel`}{" "}
+          · Uge {week} ·{" "}
           <span>
             Vi kan modtage provision, når du handler via et partnerlink. Din
             pris ændres ikke.
           </span>
         </p>
-        <a className="text-link" href="/guides/levering-for-jul-2026">
-          Planlægger du julegaver? Se leveringstider <ArrowRight size={15} />
+        <a className="text-link" href="/guides">
+          Se vores guides til smartere indkøb <ArrowRight size={15} />
         </a>
       </section>
 

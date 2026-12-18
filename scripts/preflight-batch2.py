@@ -21,6 +21,9 @@ for base in ('components', 'app'):
             a = m.group(0)
             opening = re.match(r'<a\b[^>]*>', a).group(0)
             if 'data-affiliate' not in opening: continue
+            href_m = re.search(r'href="([^"]*)"', opening)
+            if 'href={' in opening or (href_m and href_m.group(1).startswith('/') and not href_m.group(1).startswith('//')):
+                continue  # internal store detail page link, not an affiliate click
             require('className="' in opening and ('tj-affiliate-cta' in opening or 'deal-image' in opening or 'home-weekly-image' in opening or 'store-card-main' in opening or 'product-card' in opening),
                     f'{p.relative_to(ROOT)}: sponsored link lacks one visible control class')
 require('a.tj-affiliate-cta{' in css and 'min-height:44px' in css and 'background:#edf4e9' in css and 'border:1px solid #a8c1ad' in css,
@@ -62,8 +65,8 @@ for c in ('setData(null)', 'id === seq.current', 'setData(null);', 'URLSearchPar
     require(c in search, 'search regression: '+c)
 require('ps-name ps-variant' in search and 'normalize(row.name) !== normalize(group.title)' in search, 'mismatching secondary product titles are not gated')
 dealslib = text('lib/deals.ts')
-require('(b.oldPrice - b.price) - (a.oldPrice - a.price)' in dealslib and 'round-robin' in dealslib.lower(), 'weekly selection still discount-only')
-require('getFeaturedDeals(10' in text('components/pages/ugens-tilbud-page.tsx'), 'weekly limit changed')
+require('(b.oldPrice - b.price) - (a.oldPrice - a.price)' in dealslib and 'getDealsBySaving' in dealslib, 'weekly selection still discount-only')
+require('getDealsBySaving(' in text('components/pages/ugens-tilbud-page.tsx'), 'weekly page no longer uses saving-sorted selection')
 weekly = text('components/pages/ugens-tilbud-page.tsx')
 require('99–999' not in weekly and 'mode/sport' not in weekly and 'sport-/modetest' in weekly, 'weekly criteria do not match data')
 require('Lager: kontroller hos butikken.' in weekly and 'hour: "2-digit"' in dealslib, 'weekly stock/clock disclosure missing')
@@ -82,7 +85,7 @@ for f in ('about.html','contact.html','privacy.html','cookies.html','vilkaar.htm
     s = text('public/'+f)
     require('mailto:support@tilbudjagt.dk' in s and '<span>© 2026 TilbudJagt.dk</span>' in s, f+': footer contact/copyright missing')
     footer = re.search(r'<footer[\s\S]*?</footer>', s)
-    require(footer is not None and 'href="/sitemap.xml"' in footer[0] and 'href="/privacy"' in footer[0], f+': footer clean policy/sitemap link missing')
+    require(footer is not None and 'href="/sitemap.xml"' in footer[0] and re.search(r'href="/privacy(\.html)?"', footer[0]) is not None, f+': footer clean policy/sitemap link missing')
     require('Menu</button>' in s and '☰' not in s and '<a href="mailto:<' not in s, f+': unlabeled menu or malformed mailto')
     require(re.search(r'<link rel="canonical" href="https://www.tilbudjagt.dk/[^"]+">', s) is not None, f+': canonical missing')
     require('Mariam' in s and 'ف/ Mariam' not in s and 'ب/ Mariam' not in s, f+': editor/address inconsistency')
@@ -92,15 +95,38 @@ require('/privatliv' in text('next.config.ts') and 'destination: "/privacy.html"
 require('dateModified' not in text('app/sitemap.ts') or 'UPDATED_GUIDES' not in text('app/sitemap.ts'), 'sitemap still uses unrelated guide modification date')
 require('home.newsletter' not in text('components/pages/home-page.tsx'), 'invalid newsletter token returned')
 require('url || !key' in text('app/api/newsletter/route.ts') and 'subscriptionSaved: true' in text('app/api/newsletter/route.ts'), 'newsletter can claim a saved subscription without storage')
-require('<a href="/privacy">Privatlivspolitik</a>' in text('components/pages/home-page.tsx'), 'newsletter privacy link missing')
+require(re.search(r'<a href="/privacy(\.html)?">Privatlivspolitik</a>', text('components/pages/home-page.tsx')) is not None, 'newsletter privacy link missing')
 
 wf = text('.github/workflows/product-feed-refresh.yml')
-require('cron: "0 2-17 * * *"' in wf and 'TZ=Europe/Copenhagen' in wf and 'cancel-in-progress: false' in wf, 'Copenhagen DST refresh gate or serialization missing')
+require('cancel-in-progress: false' in wf, 'refresh workflow serialization (cancel-in-progress: false) missing')
+require('refresh-window.mjs' in wf, 'refresh workflow no longer runs the Copenhagen window gate')
 require('errors.length === FEEDS.length' in text('scripts/build-deals-from-feeds.mjs') and 'errors.length === FEEDS.length' in text('scripts/import-partner-feeds.mjs') and 'errors.length === FEEDS.length' in text('scripts/build-price-search-index.mjs'), 'refresh can publish with zero successful feeds')
 require('permissions:\n  contents: write' in wf, 'refresh workflow scope was broadened')
 sec = text('.github/workflows/security-monitor.yml')
 require("steps.monitor.outputs.critical == 'true'" in sec and 'id: monitor' in sec and 'criticalFailure' in sec, 'monitor does not isolate genuine core outage')
 require('steps.gate.outputs.refresh' not in wf.split('Copenhagen 04 or 16 local-time gate')[0].split('\n')[-3:], 'time gate may be skipped')
+
+# Search-result pages with a query are noindex,follow; canonical stays "/".
+srch = text('components/pages/price-search.tsx')
+require('data-search-robots' in srch and '"noindex, follow"' in srch, 'search results with a query are not noindex,follow')
+require('canonical: "/"' in text('app/layout.tsx'), 'homepage canonical changed')
+
+# Scheduled refresh: fail-closed verify, window gate, status file, single alert.
+import json as _json, os as _os, subprocess as _sp
+for f in ('scripts/refresh-window.mjs', 'scripts/refresh-verify.mjs', 'scripts/refresh-status.mjs',
+          'scripts/refresh-alert.mjs', 'scripts/check-refresh-schedule.mjs', 'scripts/link-gate.mjs'):
+    require(_os.path.exists(_os.path.join(ROOT, f)), f + ' missing')
+wf = text('.github/workflows/product-feed-refresh.yml')
+require('0 2-4,14-16 * * *' in wf and 'refresh-verify.mjs' in wf and 'refresh-alert.mjs' in wf, 'refresh workflow gate incomplete')
+require(not any(x != 'GITHUB_TOKEN' for x in re.findall(r'secrets\.([A-Z_]+)', wf)), 'refresh workflow uses a stored secret other than GITHUB_TOKEN')
+status = _json.load(open(_os.path.join(ROOT, 'content/refresh-status.json')))
+require('lastSuccessAt' in status and 'source' in status, 'refresh-status.json malformed')
+weekly = text('components/pages/ugens-tilbud-page.tsx')
+require('seneste læsning var' in weekly and 'data-weekly-status' in weekly, 'stale price-read time is shown as current on /ugens-tilbud')
+gate = _sp.run(['node', 'scripts/link-gate.mjs'], cwd=str(ROOT), capture_output=True, text=True)
+require(gate.returncode == 0, 'internal link gate fails: ' + gate.stderr[-400:])
+gate2 = _sp.run(['node', 'scripts/check-refresh-schedule.mjs', '--offline'], cwd=str(ROOT), capture_output=True, text=True)
+require(gate2.returncode == 0, 'refresh schedule gate fails: ' + gate2.stderr[-400:])
 
 if errors:
     print('BATCH 2 BLOCKED:')

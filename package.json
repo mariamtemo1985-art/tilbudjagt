@@ -20,7 +20,12 @@
     "build:search": "node scripts/build-price-search-index.mjs --write",
     "guard": "node scripts/content-guard.mjs",
     "preflight:batch2": "python3 scripts/preflight-batch2.py",
-    "guard:visual": "node scripts/visual-guard.mjs"
+    "guard:visual": "node scripts/visual-guard.mjs",
+    "check:links:internal": "node scripts/link-gate.mjs",
+    "check:schedule": "node scripts/check-refresh-schedule.mjs",
+    "refresh:window": "node scripts/refresh-window.mjs",
+    "refresh:verify": "node scripts/refresh-verify.mjs",
+    "check:disclosure": "node scripts/affiliate-disclosure-gate.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

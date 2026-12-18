@@ -24,8 +24,21 @@ jobs:
         run: npm run preflight:batch1
       - name: Batch 2 regressions and publish gate
         run: npm run preflight:batch2
+      - name: Internal link gate
+        run: npm run check:links:internal
+
+      # Fails when the scheduled refresh regressed or the copy on the default
+      # branch (which is the only one GitHub schedules) differs from this one.
+      - name: Scheduled refresh gate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run check:schedule
 
       - name: Type-check
         run: npm run typecheck
       - name: Build production app
         run: npm run build
+      # Every external commercial link rendered in out/ must carry rel+target and
+      # the visible "Reklamelink" label inside the anchor.
+      - name: Affiliate disclosure gate
+        run: npm run check:disclosure

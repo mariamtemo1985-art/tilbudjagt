@@ -62,6 +62,26 @@ export default function PriceSearch({ onActiveChange }: { onActiveChange?: (acti
     return () => observer.disconnect();
   }, [active, q]);
 
+  // Search-result pages with a query are thin and must not be indexed:
+  // noindex,follow while a search is active, restored afterwards. The
+  // canonical stays the clean homepage URL (app/layout.tsx), so there is no
+  // canonical/robots conflict and no redirect loop.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    let meta = document.querySelector('meta[name="robots"][data-search-robots]') as HTMLMetaElement | null;
+    if (active) {
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.setAttribute("name", "robots");
+        meta.setAttribute("data-search-robots", "1");
+        document.head.appendChild(meta);
+      }
+      meta.content = "noindex, follow";
+    } else if (meta) {
+      meta.remove();
+    }
+  }, [active]);
+
   const runQuery = useCallback(async (query: string) => {
     const text = query.trim();
     if (timer.current) clearTimeout(timer.current);
