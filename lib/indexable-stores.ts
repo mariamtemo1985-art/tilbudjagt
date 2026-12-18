@@ -8,18 +8,23 @@ import {
 } from "@/lib/store-seo-content";
 
 export const INDEXABLE_STORE_SLUGS = new Set([
+  "beauty4me",
   "boozt",
+  "bymoller",
   "dyson",
   "elgiganten",
+  "fit-fun",
   "global-urban-jewelry",
   "goldi",
   "gucca",
   "jysk",
   "matas",
   "netto",
+  "okologisk-supermarked",
   "power",
   "proshop",
   "sephora",
+  "soundliving",
   "topsko",
 ]);
 

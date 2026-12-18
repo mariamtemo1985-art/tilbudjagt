@@ -45,6 +45,11 @@ jobs:
         run: npm run build
       # Every external commercial link rendered in out/ must carry rel+target and
       # the visible "Reklamelink" label inside the anchor.
+      # Reviewed store pages: unique dated content, proven partner status,
+      # resolving links and one detail-page count in list, label and build.
+      - name: Store pages gate
+        run: npm run check:stores
+
       - name: Retired affiliate programs and products gate
         run: npm run check:retired
       - name: Affiliate disclosure gate

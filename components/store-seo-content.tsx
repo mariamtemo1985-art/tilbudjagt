@@ -10,6 +10,17 @@ type Props = {
 /** Generic links are shown once under the list instead of repeating in every store. */
 const GENERIC_LINK_LABELS = new Set(["Alle butikker", "Guides"]);
 
+function formatVisited(value: string) {
+  const date = new Date(`${value}T12:00:00Z`);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("da-DK", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
 export default function StoreSeoContent({
   storeName,
   slug,
@@ -49,6 +60,27 @@ export default function StoreSeoContent({
           ))}
         </div>
       </div>
+
+      {content.sources && content.sources.length > 0 && (
+        <div className="store-seo-block">
+          <h2>Kilder</h2>
+          <p>
+            Oplysningerne om levering, fragt, betaling og garanti er læst på
+            butikkens egen side. Datoen viser, hvornår vi besøgte siden.
+          </p>
+          <ul className="store-seo-list">
+            {content.sources.map((source) => (
+              <li key={source.url}>
+                {source.label}:{" "}
+                <a href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                </a>{" "}
+                <time dateTime={source.visited}>besøgt {formatVisited(source.visited)}</time>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="store-seo-block">
         <h2>Relaterede butikker og kategorier</h2>

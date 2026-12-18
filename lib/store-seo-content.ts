@@ -1,3 +1,5 @@
+import storePages from "@/content/store-pages.json";
+
 export type StoreSeoContent = {
   title: string;
   description: string;
@@ -6,6 +8,8 @@ export type StoreSeoContent = {
   sections: { heading: string; body: string; bullets?: string[] }[];
   faq: { question: string; answer: string }[];
   related: { label: string; href: string }[];
+  /** Facts read on the store's own page, with the date they were read. */
+  sources?: { label: string; url: string; visited: string }[];
 };
 
 export const MIN_STORE_SEO_WORDS = 200;
@@ -1141,59 +1145,6 @@ const CONTENT: Record<string, StoreSeoContent> = {
       { label: "Guides", href: "/guides" },
     ],
   },
-  soundliving: {
-    title: "Soundliving højttalere og butiksinfo 2026 | TilbudJagt.dk",
-    description:
-      "Se butiksinfo om Soundliving, et dansk lydbrand med designhøjttalere og høretelefoner til hjemmet, og læs hvad du bør overveje før køb.",
-    intro:
-      "Soundliving er et dansk lydbrand med designhøjttalere og høretelefoner til hjemmet. Produkterne henvender sig til kunder, der vil kombinere lydoplevelse og indretning. Her samler vi den praktiske butiksinfo, du bør kende, før du vælger lydudstyr.",
-    sections: [
-      {
-        heading: "Hvad finder du hos Soundliving?",
-        body:
-          "Sortimentet omfatter designhøjttalere og høretelefoner til hjemmet. Det konkrete udvalg kan ændre sig, så tjek altid model, tilslutning og størrelse hos butikken.",
-        bullets: [
-          "Designhøjttalere til hjemmet",
-          "Høretelefoner",
-          "Lydudstyr til daglig brug",
-          "Produktinformation og tilslutningsmuligheder",
-        ],
-      },
-      {
-        heading: "Sådan vælger du lydudstyr",
-        body:
-          "Overvej, hvor udstyret skal bruges, og om det skal passe til en bestemt indretning. Sammenlign tilslutningsmuligheder, størrelse og betjening, og læs butikkens produktbeskrivelse. Lydoplevelse er personlig, så brug anmeldelser og specifikationer som støtte frem for at vælge alene efter design.",
-      },
-      {
-        heading: "Sådan bruger du siden",
-        body:
-          "TilbudJagt viser butiksinfo og et link videre til Soundliving. Vi opfinder ikke priser eller tekniske specifikationer. Kontroller altid den aktuelle pris, lagerstatus og leveringsvilkår direkte hos butikken.",
-      },
-    ],
-    faq: [
-      {
-        question: "Hvilke produkter sælger Soundliving?",
-        answer:
-          "Soundliving beskrives som et dansk lydbrand med designhøjttalere og høretelefoner til hjemmet. Se butikkens aktuelle sortiment for modeller og detaljer.",
-      },
-      {
-        question: "Hvordan sammenligner jeg lydudstyr?",
-        answer:
-          "Sammenlign tilslutningsmuligheder, størrelse, betjening og anmeldelser. Kontroller også, om produktet passer til dit rum og din øvrige udstyr.",
-      },
-      {
-        question: "Kan jeg se priser på Soundliving her?",
-        answer:
-          "Vi viser kun priser, når de kommer fra et godkendt partnerfeed. Ellers skal du kontrollere den aktuelle pris og lagerstatus direkte hos Soundliving.",
-      },
-    ],
-    related: [
-      { label: "Proshop", href: "/butikker/proshop" },
-      { label: "POWER", href: "/butikker/power" },
-      { label: "Høretelefoner og headsets", href: "/tilbud/headset" },
-      { label: "Alle butikker", href: "/butikker" },
-    ],
-  },
   dyson: {
     title: "Dyson støvsugere og luftrensere 2026 | TilbudJagt.dk",
     description:
@@ -1361,6 +1312,21 @@ const CONTENT: Record<string, StoreSeoContent> = {
   },
 };
 
+/**
+ * Pages reviewed for this batch (content/store-pages.json). They follow the
+ * same shape, so scripts/store-pages-gate.mjs can read them without the
+ * TypeScript file and the renderer treats them identically.
+ */
+const REVIEWED_PAGES = storePages as unknown as (StoreSeoContent & {
+  slug: string;
+  feedCategories?: string[];
+})[];
+const MERGED: Record<string, StoreSeoContent> = { ...CONTENT };
+for (const page of REVIEWED_PAGES) {
+  const { slug, feedCategories: _feedCategories, ...content } = page;
+  MERGED[slug] = content;
+}
+
 export function getStoreSeoContent(slug: string): StoreSeoContent | undefined {
-  return CONTENT[slug];
+  return MERGED[slug];
 }
