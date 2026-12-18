@@ -107,7 +107,7 @@
     "title": "Sådan sammenligner du mobilabonnementer i Danmark uden at betale for meget",
     "description": "Få styr på dataforbrug, dækning, binding, roaming og gebyrer, før du vælger mobilabonnement. Her er en praktisk guide til at finde et abonnement, der passer til dit forbrug.",
     "lead": "Et billigt mobilabonnement er ikke nødvendigvis det bedste køb. Hvis der mangler data sidst på måneden, dækningen er dårlig derhjemme, eller regningen vokser med ekstra gebyrer, kan besparelsen hurtigt forsvinde. Sammenlign derfor mere end månedsprisen: Se på dit faktiske forbrug, netværket dér hvor du bruger mobilen, vilkårene for opsigelse og hvad abonnementet dækker i udlandet. Med et par enkle tjek kan du vælge en løsning, der passer til din hverdag uden at betale for funktioner, du sjældent bruger.",
-    "updated": "12. december 2026",
+    "updated": "18. december 2026",
     "publishAt": "2026-12-12",
     "sections": [
       {
@@ -151,6 +151,33 @@
           "Læs prislisten og abonnementsvilkårene med blik for situationer, der kan udløse ekstra betaling. Det kan være overforbrug, opkald til særlige numre, brug uden for de inkluderede områder eller betaling for ekstra simkort. Tjek også, om abonnementet har en forbrugsgrænse, og hvad der sker, hvis du når den. Så ved du, om forbindelsen bliver begrænset, eller om du kan fortsætte mod betaling.",
           "Undersøg de praktiske detaljer, du faktisk har brug for: adgang til telefonsvarer, mulighed for at dele data mellem simkort eller brug af mobilen som internetforbindelse til andre enheder. Ikke alle funktioner er nødvendige for alle, men begrænsninger kan være afgørende i din hverdag. Når du sammenligner to muligheder, så skriv pris, datamængde, dækning, roaming, binding og gebyrer ned i samme oversigt. Det gør forskellene tydelige og hjælper dig med at vælge efter behov frem for reklamebudskaber."
         ]
+      },
+      {
+        "heading": "Hvor meget data bruger danskerne faktisk?",
+        "paragraphs": [
+          "Forbrugerrådet Tænk offentliggjorde den 17. september 2026 en test af 188 mobilabonnementer fra 23 teleselskaber. Testens hovedkonklusion er, at de ti bedste abonnementer alle koster under 100 kr. om måneden, og at den største årsag til, at mange betaler for meget, er, at de køber langt mere data, end de bruger. Blandt 610 medlemmer, som oplyste deres faktiske forbrug, lå gennemsnittet på 18 GB om måneden.",
+          "Det er et godt udgangspunkt, men dit eget forbrug er det, der tæller. Tjek mobilens dataoversigt for de seneste tre måneder, og læg mærke til de måneder med ferie og streaming på farten. Kilden: Forbrugerrådet Tænk, besøgt 18. december 2026."
+        ]
+      },
+      {
+        "heading": "Binding og mindstepris: det tal du skal sammenligne",
+        "paragraphs": [
+          "Som forbruger kan du højst være bundet i seks måneder, og efter fem måneder kan du opsige abonnementet med en måneds varsel. Forbrug.dk skriver, at sælgeren altid skal oplyse »mindsteprisen i bindingsperioden«: alle udgifter til telefon og abonnement, som du ikke kan undgå, fx afdrag, oprettelsesgebyr og abonnementet i bindingstiden. Det er det tal, du skal bruge, når du sammenligner en telefon med abonnement.",
+          "Læs også, om der er månedlige gebyrer, fx administrations- eller fakturagebyrer, og om der findes en betalingsmåde uden gebyr. Køb på nettet giver 14 dages fortrydelsesret, men for en tjeneste, du tager i brug med det samme, kan fortrydelsesretten ophøre. Kilden: Forbrug.dk, besøgt 18. december 2026."
+        ]
+      },
+      {
+        "heading": "Flyt nummeret uden dobbeltbetaling",
+        "paragraphs": [
+          "Skal du beholde dit nummer, kontakter du det nye selskab, og så flytter de nummeret og opsiger dit gamle abonnement for dig. Opsig ikke selv først. Ifølge Forbrug.dk skal nummeret være flyttet senest ved udgangen af næstfølgende arbejdsdag efter anmodningen, men mange selskaber har en opsigelsesfrist på 30 dage, så du kan i en periode betale til det gamle selskab.",
+          "Teleindustrien skriver, at du har ret til at flytte nummeret uanset binding og opsigelse, og at et skift kan ske på én arbejdsdag, hvis I aftaler det. Skifter du før bindingen eller opsigelsesfristen er udløbet (ønskeportering), skal du betale dig ud af resten, og det nye selskab skal oplyse dig tydeligt om det. Bliver portering forsinket, har du ret til kompensation efter selskabets vilkår, og du kan klage til Teleankenævnet. Kilder: Forbrug.dk og Teleindustrien, besøgt 18. december 2026."
+        ]
+      },
+      {
+        "heading": "Telefonpriser i feeds: sammenlign før du binder dig",
+        "paragraphs": [
+          "Skal du have ny telefon, så køb den og et abonnement som to poster, du kan regne sammen. Nogle tilbud samler telefon og abonnement, og der er mindsteprisen det tal, du skal bruge. Tabellen nedenfor viser, hvad tre populære telefoner koster hos butikkerne i vores feeds lige nu, med det præcise tidspunkt prisen blev læst. Priser kan ændre sig, og fejl udsolgt kan forekomme. Links kan give TilbudJagt en provision, men din pris ændres ikke."
+        ]
       }
     ],
     "faq": [
@@ -169,12 +196,44 @@
       {
         "question": "Kan jeg bruge hele min datapakke på ferie?",
         "answer": "Ikke nødvendigvis. Roaming kan have egne lande, datagrænser og priser. Kontrollér vilkårene for destinationen, og undersøg, hvordan du følger forbruget, før du bruger mobildata i udlandet."
+      },
+      {
+        "question": "Hvor lang må bindingstiden være?",
+        "answer": "Højst seks måneder. Efter fem måneder kan du opsige med en måneds varsel. Sælgeren skal oplyse mindsteprisen i bindingsperioden. Kilde: Forbrug.dk, besøgt 18. december 2026."
+      },
+      {
+        "question": "Kan jeg flytte mit nummer, selv om jeg er bundet?",
+        "answer": "Ja. Du kan flytte nummeret uanset binding og opsigelse, men skifter du før bindingen er udløbet, skal du betale dig ud af resten. Det nye selskab skal oplyse dig om det. Kilde: Teleindustrien, besøgt 18. december 2026."
+      },
+      {
+        "question": "Kan mit barn tegne et mobilabonnement?",
+        "answer": "Nej. Børn og unge under 18 kan ikke tegne abonnementer, og hvis det alligevel sker, er aftalen ikke bindende for den unge. Står abonnementet i en forælders navn, hæfter forælderen. Sæt gerne saldokontrol op. Kilde: Forbrug.dk, besøgt 18. december 2026."
       }
     ],
     "relatedStores": [
       "elgiganten",
       "power",
       "proshop"
+    ],
+    "pricePicks": [
+      {
+        "caption": "Eksempler: telefonpriser fra butiksfeedene – læst med tidspunkt",
+        "afterSection": 9,
+        "picks": [
+          {
+            "label": "Samsung Galaxy A56 5G 128GB/8GB",
+            "query": "Samsung Galaxy A56 5G"
+          },
+          {
+            "label": "Samsung Galaxy A37 5G 256GB/8GB",
+            "query": "Samsung Galaxy A37"
+          },
+          {
+            "label": "Apple iPhone 17 256GB",
+            "query": "Apple iPhone 17 256GB"
+          }
+        ]
+      }
     ]
   },
   {
@@ -745,7 +804,7 @@
     "title": "Legetøj i hverdagen: sådan vælger du holdbart legetøj til børn",
     "description": "Få praktiske råd til at vælge legetøj efter alder, sikkerhed og materialer – og til at få det til at holde længere med god opbevaring og genbrug.",
     "lead": "Det bedste legetøj er ikke nødvendigvis det, der fylder mest på ønskelisten. I en travl hverdag skal det kunne tåle leg, passe til barnets udvikling og være til at rydde op igen. Her får du en praktisk guide til at vælge legetøj med omtanke – fra alder og sikkerhed til materialer, læring, vedligeholdelse og genbrug.",
-    "updated": "12. december 2026",
+    "updated": "18. december 2026",
     "publishAt": "2026-12-12",
     "sections": [
       {
@@ -789,6 +848,38 @@
           "En fast og overskuelig plads gør det lettere for barnet at finde legetøjet og hjælpe med oprydningen. Brug kasser eller kurve, der passer til rummets størrelse, og sortér efter type frem for at blande alt sammen. Små dele kan samles i poser eller beholdere, men opbevar dem uden for små børns rækkevidde, hvis de udgør en risiko. Undgå at fylde kasserne så meget, at låg og dele bliver mast.",
           "Når noget går i stykker, så undersøg først, om det kan repareres sikkert med en ny skrue, en udskiftelig del eller en grundig rengøring. Legetøj, barnet er vokset fra, kan gives videre, hvis det er rent, komplet nok til brug og uden skader. Tjek det grundigt, før andre børn får det, og send vejledninger eller manglende dele med, hvis de er nødvendige. Sortér ud fra lokale anvisninger, når legetøjet ikke længere kan bruges."
         ]
+      },
+      {
+        "heading": "Aldersmærkning: to forskellige slags mærker",
+        "paragraphs": [
+          "Der findes faktisk to typer aldersmærkning på legetøj, og de betyder ikke det samme. Sikkerhedsstyrelsen (siden januar 2026 en del af Erhvervsstyrelsen) skriver, at legetøj, der kan være farligt for børn under tre år, skal være mærket med en advarsel som »Ikke egnet for børn under tre år« eller et advarselssymbol. Den særlige fare skal desuden beskrives, for eksempel i brugsvejledningen.",
+          "Den anden type er legeværdimærkningen, fx »3+« eller »2-5 år«. Ifølge Sikkerhedsstyrelsen har den intet med sikkerhed at gøre og er kun producentens anbefaling af, hvilken aldersgruppe legetøjet kan være interessant for. Det er derfor en dårlig idé at give en lille bil eller figur uden advarselsmærkning til en toårig, bare fordi pakken siger »3+«. Kilden: Sikkerhedsstyrelsen, besøgt 18. december 2026."
+        ]
+      },
+      {
+        "heading": "Kemi i legetøj: tjek før og efter køb",
+        "paragraphs": [
+          "Forbrugerrådet Tænk Kemi anbefaler at lugte til legetøjet før køb og at lade være, hvis det lugter kemisk eller parfumeret. Lugter det først efter åbning, kan du lade det dampe af udenfor, og klage til forhandleren, hvis lugten varer ved. Stoflegetøj kan som regel vaskes, og andre produkter kan tørres af med en fugtig klud før brug.",
+          "Vær ekstra kritisk over for viralt legetøj og kopiprodukter. Tænk fraråder køb uden for EU, fx på Wish, Amazon.com, Alibaba og Temu, fordi de samme kemikaliekrav ikke gælder dér. Lakeret træ er ikke automatisk bedre: Tænks test af 11 slags trælegetøj fandt blandt andet stoffer i lim, lak og maling på nogle produkter. Arvet legetøj i blød plastik fra før 2007 bør efter Tænks råd ikke gå i arv. Kilden: Forbrugerrådet Tænk, besøgt 18. december 2026.",
+          "Hvis du mener, at et produkt er usikkert, eller dit barn får udslæt af det, kan du selv anmelde det til Miljøstyrelsen, skriver Tænk. Det er en konkret handling, du kan tage, hvis en forhandler ikke reagerer."
+        ],
+        "links": [
+          {
+            "label": "Julegaver under 300 kroner – vælg med budget og regler",
+            "href": "/guides/julegaver-under-300-kroner"
+          },
+          {
+            "label": "Hundefoder og kæledyrsudstyr – legetøj til hunden",
+            "href": "/guides/hundefoder-og-kaeledyr"
+          }
+        ]
+      },
+      {
+        "heading": "Prisen pr. leg: sådan vurderer du værdien",
+        "paragraphs": [
+          "Et dyrt sæt er ikke billigt, hvis barnet leger med det to gange, og et billigt sæt er ikke dyrt, hvis det bruges hver dag i et år. Skriv produktnavn, pris og den alder, du regner med at bruge det i, ned, når du sammenligner. Så bliver det tydeligt, om forskellen skyldes flere dele, en kendt serie eller bare et nyt design.",
+          "Tabellen nedenfor viser konkrete produkter, som findes i butikkernes feeds lige nu, med butik, pris og det præcise tidspunkt, prisen blev læst. Sammenlign altid prisen før køb, da feeds kan ændre sig flere gange om dagen. Links til butikkerne kan give TilbudJagt en provision, men din pris ændres ikke."
+        ]
       }
     ],
     "faq": [
@@ -807,12 +898,52 @@
       {
         "question": "Hvordan får vi styr på legetøjet derhjemme?",
         "answer": "Giv forskellige typer legetøj faste pladser i lette kasser eller kurve. Gennemgå samlingen indimellem, og læg legetøj væk, som barnet ikke bruger, eller som kræver reparation."
+      },
+      {
+        "question": "Er CE-mærket en garanti for, at legetøjet er sikkert?",
+        "answer": "Nej, CE-mærket betyder, at producenten erklærer, at produktet opfylder de relevante EU-krav. Tjek også navn og adresse på producenten eller importøren i EU, advarselsmærkning og brugsvejledning. Kilde: Sikkerhedsstyrelsen, besøgt 18. december 2026."
+      },
+      {
+        "question": "Kan vi give arvet plastiklegetøj videre?",
+        "answer": "Blødt plastiklegetøj, som fx dukker og badeænder, købt før 2007, bør helst ikke gå i arv på grund af ftalater. Overvej også at smide det ud, hvis det lugter kemisk eller har en klistret overflade. Kilde: Forbrugerrådet Tænk, besøgt 18. december 2026."
       }
     ],
     "relatedStores": [
       "ikea",
       "bilka",
       "salling"
+    ],
+    "pricePicks": [
+      {
+        "caption": "Eksempler fra butiksfeedene – priser læst med tidspunkt",
+        "afterSection": 8,
+        "picks": [
+          {
+            "label": "LEGO DUPLO 10914 Luksuskasse med klodser",
+            "query": "LEGO DUPLO 10914"
+          },
+          {
+            "label": "LEGO DUPLO 10460 Grøn byggeplade",
+            "query": "LEGO DUPLO 10460"
+          },
+          {
+            "label": "Brio 33884 Batteridrevet damptog",
+            "query": "Brio 33884"
+          },
+          {
+            "label": "Schleich Helvedeshund",
+            "query": "Schleich Helvedeshund"
+          },
+          {
+            "label": "LEGO City 60485 Hotrod-bil",
+            "query": "LEGO City 60485"
+          },
+          {
+            "label": "LEGO Friends 42697 Kreativ dukkehuskuffert",
+            "query": "LEGO Friends 42697"
+          }
+        ]
+      }
     ]
   },
   {
@@ -981,7 +1112,7 @@
     "title": "Hundefoder og kæledyrsudstyr: sådan vælger du godt uden at betale for meget",
     "description": "Få styr på hundens næringsbehov, foderportioner, allergi og opbevaring – og vælg legetøj og udstyr, der passer til både hunden og budgettet.",
     "lead": "En sæk hundefoder med en lav kilopris er ikke nødvendigvis det bedste køb, hvis hunden ikke trives med indholdet, eller foderet ender i skraldespanden. Omvendt behøver god kvalitet ikke betyde, at du skal vælge den dyreste variant. Det vigtigste er at tage udgangspunkt i hundens alder, størrelse, aktivitetsniveau og eventuelle helbredsproblemer – og sammenligne produkter på mere end forsiden af emballagen. Her får du en praktisk guide til at vælge foder, styre portionerne og købe udstyr, der kan holde til hverdagen.",
-    "updated": "12. december 2026",
+    "updated": "18. december 2026",
     "publishAt": "2026-12-12",
     "sections": [
       {
@@ -1025,6 +1156,38 @@
           "Vælg legetøj, der passer til hundens størrelse, tyggekraft og måde at lege på. Små dele, snore og løse øjne kan blive bidt af og slugt, mens et meget hårdt tyggeprodukt kan være uhensigtsmæssigt for tænderne. Tjek mærkning og brugsanvisning, og lad især hunde, der ødelægger legetøj hurtigt, være under opsyn. Fjern ting, der revner, flosser eller får dele til at løsne sig.",
           "Du behøver ikke købe en stor samling. Et par robuste ting til tygning, apport eller aktivering kan række langt, hvis hunden faktisk bruger dem. En seng bør kunne vaskes eller rengøres og have en størrelse, hvor hunden kan ligge udstrakt. Se efter solide syninger og materialer, der passer til hjemmets brug. Til halsbånd, sele og line er pasform vigtigere end pynt: udstyret skal sidde sikkert uden at gnave eller begrænse bevægelsen."
         ]
+      },
+      {
+        "heading": "Hvor mange måltider? Følg hundens alder",
+        "paragraphs": [
+          "En hvalp, der flytter ind omkring de otte uger, bør have mad mellem tre og fire gange om dagen. Ved fire-fem måneders alderen kan du gå ned til to måltider, og nogle voksne hunde ender med et enkelt måltid, ofte om aftenen, skriver Dyrenes Beskyttelse. Kig på hunden, ikke kun på posen: Begynder den at se tyk ud, så giv lidt mindre, og er den for tynd, så justér op. Er du i tvivl om vægten, kan dyrlægen vejlede og veje hunden. Kilde: Dyrenes Beskyttelse, besøgt 18. december 2026."
+        ]
+      },
+      {
+        "heading": "Snacks og rester: små mængder, nye ting langsomt",
+        "paragraphs": [
+          "Du behøver ikke købe dyre godbidder for at forkæle hunden. Dyrenes Beskyttelse nævner agurk, banan, gulerod, brombær og blåbær som eksempler på sunde snacks fra køkkenet. Banan bør gives i moderate mængder på grund af sukkerindholdet, og nye fødevarer skal altid introduceres langsomt og i små mængder, så du kan se, om hunden reagerer.",
+          "Husk, at godbidder tælles med i dagens samlede mad. Kilde: Dyrenes Beskyttelse, besøgt 18. december 2026."
+        ]
+      },
+      {
+        "heading": "Salmonella i godbidder: hygiejne i køkkenet",
+        "paragraphs": [
+          "Både dyr og ejere kan blive syge med salmonella fra kæledyrsfoder. Fødevarestyrelsen skrev i april 2025, at godbidder som tyggeben og grisetryner kan være inficeret, og at salmonella især kan være farligt for ældre og børn. Myndigheden anbefaler at rense madskålen jævnligt og at vaske hænder, når du har rørt ved dyrefoder. Er du i den lokale dyrehandel og bruger foderbuffetten til bland-selv-foder, brug handsker og ske ligesom ved bland-selv-slik. Kilde: Fødevarestyrelsen, besøgt 18. december 2026."
+        ]
+      },
+      {
+        "heading": "Udstyr og få feedpriser: sådan læser du tabellen",
+        "paragraphs": [
+          "Kæledyrsvarer er et lille område i butikkernes feeds lige nu. Tabellen nedenfor viser derfor kun de produkter, der faktisk findes i feeds på det viste tidspunkt, og ikke en rangliste over det bedste foder. Kig især på, om produktet er fuldfoder eller et tilskud. Et fodermiddel med en lille pakke kan ikke sammenlignes med en sæk fuldfoder pr. kilo, og en hundesnor eller en beskyttelsesmåtte til bilen er udstyr, ikke mad.",
+          "Priser kan ændre sig, og fejl udsolgt kan forekomme. Links kan give TilbudJagt en provision, men din pris ændres ikke."
+        ],
+        "links": [
+          {
+            "label": "Legetøj i hverdagen – også når der er børn i huset",
+            "href": "/guides/legetoej-i-hverdagen"
+          }
+        ]
       }
     ],
     "faq": [
@@ -1043,12 +1206,44 @@
       {
         "question": "Hvordan ved jeg, om legetøjet er sikkert?",
         "answer": "Vælg en størrelse og type, der passer til hunden, og undersøg legetøjet jævnligt for løse eller ødelagte dele. Hold opsyn, hvis hunden tygger kraftigt, og fjern legetøj, der går i stykker."
+      },
+      {
+        "question": "Hvor tit skal en hvalp have mad?",
+        "answer": "Ved omkring otte uger bør en hvalp have mad tre til fire gange om dagen. Ved fire-fem måneder kan du gå ned til to måltider. Kilde: Dyrenes Beskyttelse, besøgt 18. december 2026."
+      },
+      {
+        "question": "Kan hunden få grøntsager og frugt som godbid?",
+        "answer": "Ja, små mængder af fx gulerod, agurk og blåbær kan fungere som sunde godbidder. Giv banan i moderate mængder, og introducer nye ting langsomt. Kilde: Dyrenes Beskyttelse, besøgt 18. december 2026."
+      },
+      {
+        "question": "Hvordan undgår vi salmonella fra hundefoder?",
+        "answer": "Rens madskålen jævnligt, vask hænder efter kontakt med dyrefoder, og brug handsker og ske ved bland-selv-foderbuffetter i dyrehandlen. Kilde: Fødevarestyrelsen, besøgt 18. december 2026."
       }
     ],
     "relatedStores": [
       "bilka",
       "foetex",
       "jysk"
+    ],
+    "pricePicks": [
+      {
+        "caption": "Eksempler fra butiksfeedene – priser læst med tidspunkt",
+        "afterSection": 9,
+        "picks": [
+          {
+            "label": "Fodermiddel til hund, 150 g – LitoVet",
+            "query": "Fodermiddel til hund"
+          },
+          {
+            "label": "Udtrækkelig hundesnor 6-i-1 Compet",
+            "query": "Udtrækkelig hundesnor"
+          },
+          {
+            "label": "Beskyttelsesmåtte til kæledyr i bilen",
+            "query": "Beskyttelsesmåtte"
+          }
+        ]
+      }
     ]
   },
   {
@@ -1370,6 +1565,123 @@
             "label": "Sonett Opvaskemiddel citron 1 l",
             "query": "Sonett Opvaskemiddel citron 1 ltr",
             "maxPrice": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "indeklima-om-vinteren-paa-budget",
+    "kicker": "Bolig",
+    "title": "Indeklima om vinteren: fugt, skimmel og radon – uden at købe for meget",
+    "description": "Sådan får du et sundere indeklima i fyringssæsonen: luft ud, find fugtkilden, håndter skimmel og mål radon. Med råd fra Sundhedsstyrelsen og Bolius og konkrete feedpriser.",
+    "lead": "Når det er koldt ude, lufter vi mindre ud, og fugten fra mad, bad og tøj samler sig på kolde vægge og vinduer. Det kan give skimmel, og i nogle huse stiger radonniveauet i fyringssæsonen. Du løser ikke det med en luftrenser alene. Her får du en praktisk guide til at prioritere udluftning, fugt og måling før indkøb – med konkrete priser fra butikkernes feeds.",
+    "updated": "18. december 2026",
+    "publishAt": "2026-12-18",
+    "sections": [
+      {
+        "heading": "1. Luft ud med gennemtræk, også når det er koldt",
+        "paragraphs": [
+          "Videncentret Bolius anbefaler at lufte ud med gennemtræk tre gange dagligt i fem til ti minutter ad gangen. Kort og kraftig udluftning fjerner fugtig indeluft uden at køle væggene ned i timer. Ifølge Bolius viser Bolius’ og Realdanias årlige rapport »Danskerne i det byggede miljø«, at færre sørger for at lufte ud på daglig basis.",
+          "Bolius peger på en uheldig kombination: en våd vinter, køligere boliger og mindre udluftning. Fugt fra madlavning og bad kondenserer på kolde overflader, og så har skimmelsvamp gode vilkår. Kilde: Bolius, besøgt 18. december 2026."
+        ]
+      },
+      {
+        "heading": "2. Find fugtkilden før du køber en affugter",
+        "paragraphs": [
+          "Bolius råder til at tørre tøj udenfor eller i et rum, der egner sig til det, fx i bryggerset eller på badeværelset. Hold døren til badeværelset lukket efter bad og lad vindue eller ventilation klare fugten dér, og tænd emhætten eller luft ekstra godt ud, når du laver mad.",
+          "I ældre boliger med kolde ydervægge bør du heller ikke stille sofaer eller store, tunge gardiner direkte foran væggene. Tørretumbler og tørrestativ i stuen er blandt de mest oversete fugtkilder om vinteren. Kilden: Bolius, besøgt 18. december 2026."
+        ],
+        "links": [
+          {
+            "label": "Vask og tørring på budget – sådan undgår du fugt fra tøj",
+            "href": "/guides/vask-og-toerring-paa-budget"
+          }
+        ]
+      },
+      {
+        "heading": "3. Skimmel: hvad kan du selv fjerne?",
+        "paragraphs": [
+          "Bolius’ råd er at starte med at finde årsagen til skimmelsvampen: Er det en skade på boligen, eller skyldes det vanerne? Er området ikke større end 20 gange 20 centimeter, kan du efter Bolius ofte klare det med vand, sæbe og eventuelt et rengøringsmiddel med skimmeldesinficerende effekt. Er området større, eller begynder der at gro grøn mug, bør du få en byggerådgiver eller et firma til at vurdere det. Skimmel kan give allergiske reaktioner og være tegn på fugt eller råd i konstruktionen. Kilde: Bolius, besøgt 18. december 2026."
+        ]
+      },
+      {
+        "heading": "4. Radon: mål om vinteren, ikke om sommeren",
+        "paragraphs": [
+          "Radon kan hverken ses, lugtes eller smages, og det kan kun påvises ved måling. Sundhedsstyrelsen skriver, at den største kilde er jorden under boligen, og at radonkoncentrationen er højest i fyringssæsonen fra oktober til april, hvor vi opvarmer huset og lufter mindre ud. Derfor bør en måling vare mindst to måneder i fyringssæsonen, og sporfilmsmetoden er den enkleste måde at lave langtidsmålinger på.",
+          "Ifølge Sundhedsstyrelsen er radon efter rygning den næstvigtigste medvirkende årsag til lungekræft efter WHO, og i Danmark anslås radon at bidrage til omkring 300 nye tilfælde om året. Bygninger opført efter 1998 skal være opført med radonsikring. Vinteren er altså det rigtige tidspunkt at bestille et måleapparat. Kilde: Sundhedsstyrelsen, besøgt 18. december 2026."
+        ]
+      },
+      {
+        "heading": "5. Hvornår giver en luftrenser mening – og hvornår ikke",
+        "paragraphs": [
+          "Luftrensere med HEPA-filter fjerner partikler fra luften, men de fjerner ikke radon, og de løser ikke fugt, der kommer fra bad, mad og tøj. Radon håndteres ved at måle og derefter nedbringe niveauet med de metoder, Sundhedsstyrelsen beskriver. Fugt håndteres ved at finde kilden og lufte ud, som Bolius anbefaler.",
+          "Luftrensere, luftfugtere og affugtere har altså tre forskellige formål. Tjek først, om problemet er partikler, for tør luft eller for meget fugt, og køb først derefter. Tabellen nedenfor viser priser på luftrensere, luftfugter og affugter fra butikkernes feeds lige nu, med det præcise tidspunkt prisen blev læst. Tænk også på prisen på et nyt filter, før du vælger model. Links kan give TilbudJagt en provision, men din pris ændres ikke."
+        ],
+        "links": [
+          {
+            "label": "Spar energi derhjemme – også når der luftes ud",
+            "href": "/guides/energibesparelse-derhjemme"
+          }
+        ]
+      },
+      {
+        "heading": "6. Budgettjekliste til vinteren",
+        "paragraphs": [
+          "Start med det, der ikke koster noget: Luft ud med gennemtræk tre gange dagligt, tør tøj væk fra stuen, og tjek vinduer og badeværelse for kondens om morgenen. Skriv ned, hvor fugten kommer fra.",
+          "Dernæst: Rengør små skimmelpletter selv, og få større områder vurderet af fagfolk. Har du kælder eller bor i et område med kendte radonproblemer, så bestil en langtidsmåling i fyringssæsonen. Køb først en luftrenser, luftfugter eller affugter, når du ved, hvilket problem du har, og sammenlign prisen med tabellen ovenfor."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Hjælper en luftrenser mod skimmel?",
+        "answer": "En luftrenser fjerner partikler, men ikke årsagen til skimmel. Find og fjern fugtkilden først, og luft ud. Større områder bør vurderes af fagfolk. Kilde: Bolius, besøgt 18. december 2026."
+      },
+      {
+        "question": "Hvornår skal jeg måle radon i min bolig?",
+        "answer": "Mål mindst to måneder i fyringssæsonen fra oktober til april, hvor niveauet er højest. Sporfilmsmetoden er den enkleste langtidsmåling. Kilde: Sundhedsstyrelsen, besøgt 18. december 2026."
+      },
+      {
+        "question": "Kan radon ses eller lugtes?",
+        "answer": "Nej. Radon kan kun påvises ved måling, og koncentrationen kan variere i løbet af døgnet og året. Kilde: Sundhedsstyrelsen, besøgt 18. december 2026."
+      },
+      {
+        "question": "Hvor ofte skal jeg lufte ud om vinteren?",
+        "answer": "Bolius anbefaler gennemtræk tre gange dagligt i fem til ti minutter ad gangen. Kilde: Bolius, besøgt 18. december 2026."
+      }
+    ],
+    "relatedStores": [
+      "bymoller"
+    ],
+    "pricePicks": [
+      {
+        "caption": "Eksempler fra butiksfeedene – priser læst med tidspunkt",
+        "afterSection": 4,
+        "picks": [
+          {
+            "label": "ByMøller Luftrenser – Hvid",
+            "query": "ByMøller Luftrenser Hvid"
+          },
+          {
+            "label": "ByMøller Luftrenser Plus",
+            "query": "ByMøller Luftrenser Plus"
+          },
+          {
+            "label": "ByMøller Luftrenser Max",
+            "query": "ByMøller Luftrenser Max"
+          },
+          {
+            "label": "ByMøller Luftrenser Pro",
+            "query": "ByMøller Luftrenser Pro"
+          },
+          {
+            "label": "ByMøller Luftfugter",
+            "query": "ByMøller Luftfugter"
+          },
+          {
+            "label": "ByMøller Affugter",
+            "query": "ByMøller Affugter"
           }
         ]
       }
