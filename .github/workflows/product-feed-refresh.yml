@@ -22,6 +22,12 @@ on:
     # UTC hours covering local 04:00-05:59 and 16:00-17:59 in both CET and CEST.
     - cron: "0 2-4,14-16 * * *"
   workflow_dispatch:
+  # Safety net: a push inside the Copenhagen window (04-05 / 16-17) also runs
+  # the refresh. Outside the window the gate skips it, and a second run in the
+  # same window is skipped because the price read already advanced.
+  push:
+    branches:
+      - feature/full-platform-foundation
 
 permissions:
   contents: write
