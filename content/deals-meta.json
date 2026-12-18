@@ -1,31 +1,33 @@
 {
-  "checkedAt": "2026-12-17T17:13:59.582Z",
-  "total": 41,
+  "checkedAt": "2026-12-18T16:27:24.945Z",
+  "completedAt": "2026-12-18T16:27:46.040Z",
+  "total": 43,
   "stores": {
     "beauty4me": 5,
     "brusefilteret": 5,
     "bymoller": 5,
-    "care-copenhagen": 3,
-    "fit-fun": 5,
-    "gucca": 5,
+    "care-copenhagen": 2,
+    "fit-fun": 4,
+    "gucca": 4,
     "hugcare": 5,
     "offi": 3,
+    "okologisk-supermarked": 5,
     "soundliving": 5
   },
   "feeds": {
     "proshop": {
-      "scanned": 534,
+      "scanned": 572,
       "eligible": 40,
       "error": null
     },
     "okologisk-supermarked": {
-      "scanned": 0,
-      "eligible": 0,
-      "error": "The operation was aborted due to timeout"
+      "scanned": 8997,
+      "eligible": 83,
+      "error": null
     },
     "offi": {
       "scanned": 2363,
-      "eligible": 4,
+      "eligible": 3,
       "error": null
     },
     "din-printer": {
@@ -40,7 +42,7 @@
     },
     "soundliving": {
       "scanned": 83,
-      "eligible": 30,
+      "eligible": 26,
       "error": null
     },
     "beauty4me": {
@@ -50,7 +52,7 @@
     },
     "care-copenhagen": {
       "scanned": 9,
-      "eligible": 4,
+      "eligible": 3,
       "error": null
     },
     "hugcare": {
@@ -74,19 +76,17 @@
       "error": null
     },
     "gucca": {
-      "scanned": 1078,
+      "scanned": 1077,
       "eligible": 20,
       "error": null
     }
   },
   "errors": [
-    "okologisk-supermarked: The operation was aborted due to timeout",
     "proshop/proshop-2924638: image HTTP 403",
     "proshop/proshop-3153023: image HTTP 403",
     "proshop/proshop-2889492: image HTTP 403",
     "proshop/proshop-2621143: image HTTP 403",
-    "proshop/proshop-3483038: image HTTP 403",
-    "proshop/proshop-3483041: image HTTP 403"
+    "proshop/proshop-3483038: image HTTP 403"
   ],
   "generator": "scripts/build-deals-from-feeds.mjs"
 }
