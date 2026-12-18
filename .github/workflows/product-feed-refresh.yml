@@ -9,7 +9,8 @@ name: Product Feed Refresh
 # had the old weekly 04:00 UTC cron), and the gate required the exact local
 # hour 04/16 although GitHub delays scheduled runs by 30-90 minutes.
 #
-# Fix: the schedule lives on main (kept identical to this file, enforced by
+# Fix: main is production; this file lives on main and is kept identical on the
+# feature branch (enforced by
 # scripts/check-refresh-schedule.mjs), the UTC cron covers the whole window in
 # both CET and CEST, and refresh-window.mjs accepts local 04-05 / 16-17 and
 # skips duplicate runs in the same window. refresh-verify.mjs fails the job if
@@ -47,7 +48,7 @@ jobs:
       - name: Checkout deployment branch
         uses: actions/checkout@v4
         with:
-          ref: feature/full-platform-foundation
+          ref: main
           fetch-depth: 0
 
       - name: Set up Node.js
@@ -141,11 +142,14 @@ jobs:
             exit 1
           fi
           git commit -m "Refresh partner feeds (${{ steps.gate.outputs.slot }})"
+          # Production is main. The feature branch is kept identical (fast-forward)
+          # so the Vercel preview/production link on that branch never goes stale.
           for i in 1 2 3; do
-            if git push origin HEAD:feature/full-platform-foundation; then
+            if git push origin HEAD:main; then
+              git push origin HEAD:feature/full-platform-foundation || true
               echo "pushed"; exit 0
             fi
-            git pull --rebase origin feature/full-platform-foundation
+            git pull --rebase origin main
           done
           echo "::error::Push failed after 3 attempts"
           exit 1
