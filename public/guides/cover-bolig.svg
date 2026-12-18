@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="BOLIG">
+  <rect width="800" height="450" fill="#176b45"/>
+  <circle cx="700" cy="80" r="140" fill="#0e4c32" opacity="0.35"/>
+  <circle cx="90" cy="400" r="120" fill="#0e4c32" opacity="0.25"/>
+  <rect x="0" y="0" width="800" height="450" fill="none"/>
+  
+      <path d="M470 250 L570 165 L670 250" fill="none" stroke="#0e4c32" stroke-width="12" stroke-linejoin="round"/>
+      <rect x="495" y="250" width="150" height="110" fill="#d8f36a" stroke="#0e4c32" stroke-width="10"/>
+      <rect x="545" y="295" width="50" height="65" fill="#f3f6f2" stroke="#0e4c32" stroke-width="6"/>
+    
+  <text x="48" y="392" font-family="Arial, sans-serif" font-size="26" font-weight="bold" letter-spacing="4" fill="#f3f6f2">BOLIG</text>
+  <text x="48" y="424" font-family="Arial, sans-serif" font-size="16" fill="#d8f36a">TilbudJagt.dk · redaktionel guide</text>
+</svg>

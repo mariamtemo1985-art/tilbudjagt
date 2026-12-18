@@ -1,0 +1,46 @@
+"use client";
+
+import { useState } from "react";
+import { Bell, Menu, Tag, X } from "lucide-react";
+
+export const NAV_LINKS: { href: string; label: string }[] = [
+  { href: "/rabatkoder", label: "Rabatkoder" },
+  { href: "/ugens-tilbud", label: "Ugens tilbud" },
+  { href: "/#prissammenligning", label: "Prissammenligning" },
+  { href: "/butikker", label: "Se butikker" },
+  { href: "/guides", label: "Guides" },
+  { href: "/about.html", label: "Om os" },
+  { href: "/contact.html", label: "Kontakt" },
+];
+
+/** One navigation for every page: same links, same menu button. */
+export default function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  return (
+    <header className="header wrap" data-site-header="1">
+      <a className="brand" href="/">
+        <span className="brand-mark"><Tag size={22} /></span>
+        <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
+      </a>
+      <nav className={`nav${menuOpen ? " nav-open" : ""}`} aria-label="Hovedmenu" data-site-nav="1">
+        {NAV_LINKS.map((l) => (
+          <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>
+        ))}
+      </nav>
+      <div className="header-actions">
+        <a className="vip-btn" href="/vip">
+          <Bell size={15} /> Tilbudsbrev
+        </a>
+        <button
+          className="menu-btn"
+          type="button"
+          aria-label="Menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}<span>Menu</span>
+        </button>
+      </div>
+    </header>
+  );
+}

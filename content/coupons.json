@@ -1,0 +1,101 @@
+[
+  {
+    "store": "Hydrolife",
+    "slug": "hydrolife",
+    "title": "5% på hele ordren",
+    "code": "Sundhed5",
+    "description": "Officiel partnerkode fra Hydrolife. Indtast koden i kurven på hydrolife.dk.",
+    "expires": "Ingen udløbsdato oplyst",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=113664",
+    "conditions": "Gælder på hele ordren ifølge programoplysningen. Koden hedder Sundhed5.",
+    "exclusions": "Minimumskøb og undtagelser er ikke bekræftet i vores gemte oplysninger; tjek hos butikken."
+  },
+  {
+    "store": "DeepBalance",
+    "slug": "deepbalance",
+    "title": "10% på hele ordren",
+    "code": "Deepbalance10",
+    "description": "Officiel rabatkode fra DeepBalance. Gælder på deepbalance.dk.",
+    "expires": "Ingen udløbsdato oplyst",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=117524",
+    "conditions": "Gælder på hele ordren ifølge programoplysningen.",
+    "exclusions": "Minimumskøb og undtagelser er ikke bekræftet i vores gemte oplysninger; tjek hos butikken."
+  },
+  {
+    "store": "Matrivo.dk",
+    "slug": "matrivo",
+    "title": "5% på Matrivo-glas",
+    "code": "Matrivo25",
+    "description": "Officiel partnerkode fra Matrivo. Gælder på matrivo.dk.",
+    "expires": "Ingen udløbsdato oplyst",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=104410",
+    "conditions": "Koden hedder Matrivo25, men rabatten er 5 %, ikke 25 %. Gælder på Matrivo-glas.",
+    "exclusions": "Minimumskøb og undtagelser er ikke bekræftet i vores gemte oplysninger; tjek hos butikken."
+  },
+  {
+    "store": "restflow.dk",
+    "slug": "restflow",
+    "title": "10% på hele ordren",
+    "code": "REST10",
+    "description": "Officiel partnerkode fra restflow. Gælder på restflow.dk.",
+    "expires": "Løbende",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=116578",
+    "conditions": "Gælder på hele ordren ifølge programoplysningen; udløbsdato er ikke oplyst.",
+    "exclusions": "Minimumskøb og undtagelser er ikke bekræftet i vores gemte oplysninger; tjek hos butikken."
+  },
+  {
+    "store": "SKNS",
+    "slug": "skns",
+    "title": "10% på første ordre",
+    "code": "TRYSKNS",
+    "description": "Officiel partnerkode fra SKNS. Gælder på første ordre på skns.dk.",
+    "expires": "Ingen udløbsdato oplyst",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=106681",
+    "conditions": "Gælder kun på første ordre ifølge programoplysningen.",
+    "exclusions": "Minimumskøb og undtagelser er ikke bekræftet i vores gemte oplysninger; tjek hos butikken."
+  },
+  {
+    "store": "T-Shirten.dk",
+    "slug": "t-shirten",
+    "title": "10% på hele ordren",
+    "code": "spar10nu",
+    "description": "Officiel partnerkode fra T-Shirten.dk. Gælder på t-shirten.dk.",
+    "expires": "Ingen udløbsdato oplyst",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=113219",
+    "conditions": "Gælder på hele ordren ifølge programoplysningen.",
+    "exclusions": "Minimumskøb og undtagelser er ikke bekræftet i vores gemte oplysninger; tjek hos butikken."
+  },
+  {
+    "store": "ÆLOA",
+    "slug": "aeloa",
+    "title": "20% på hele ordren",
+    "code": "PLASTIKFRI26",
+    "description": "Officiel partnerkode fra ÆLOA. Gælder på æloa.dk.",
+    "expires": "31. december 2026",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=118239",
+    "conditions": "Gælder på hele ordren ifølge programoplysningen.",
+    "exclusions": "Minimumskøb og undtagelser er ikke bekræftet i vores gemte oplysninger; tjek hos butikken."
+  },
+  {
+    "store": "House Lab",
+    "slug": "house-lab",
+    "title": "10% på hele ordren",
+    "code": "10RABAT",
+    "description": "Officiel partnerkode fra House Lab. Gælder på houselab.dk.",
+    "expires": "Ingen udløbsdato oplyst",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=118177",
+    "conditions": "Gælder på hele ordren ifølge programoplysningen.",
+    "exclusions": "Minimumskøb og undtagelser er ikke bekræftet i vores gemte oplysninger; tjek hos butikken."
+  },
+  {
+    "store": "AMPMshop.dk",
+    "slug": "ampmshop",
+    "title": "10% på alle produkter",
+    "code": "POWDER10",
+    "description": "Officiel partnerkode fra AMPMshop.dk. Gælder på alle produkter.",
+    "expires": "Ingen udløbsdato oplyst",
+    "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=110719",
+    "conditions": "10 % rabat; produktbegrænsninger og undtagelser er ikke bekræftet.",
+    "exclusions": "Minimumskøb og undtagelser er ikke bekræftet i vores gemte oplysninger; tjek hos butikken."
+  }
+]

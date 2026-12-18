@@ -1,0 +1,1789 @@
+[
+  {
+    "slug": "bazta-dk",
+    "name": "Bazta DK",
+    "category": "stormagasin",
+    "status": "partner",
+    "network": "Awin",
+    "website": "https://dk.bazta.com",
+    "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=128395&awinaffid=3155813&ued=https%3A%2F%2Fdk.bazta.com",
+    "description": {
+      "da": "Bazta DK er et dansk online stormagasin med bolig, elektronik, sport, have og mange andre produkter.",
+      "en": "Bazta DK is a Danish online department store with home, electronics, sports, garden and many other products.",
+      "ar": "Bazta DK متجر شامل دنماركي عبر الإنترنت يضم مستلزمات المنزل والإلكترونيات والرياضة والحديقة ومنتجات أخرى كثيرة."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "netto",
+    "name": "Netto",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://netto.dk",
+    "description": {
+      "da": "Netto er en dansk discountkæde med mange lokale butikker. Sortimentet dækker dagligvarer, friske varer, brød og basisvarer til hverdagen, og butikkerne har løbende ugentlige tilbud.",
+      "en": "Netto is a Danish discount chain with many local stores. Its assortment covers groceries, fresh food, bread and everyday essentials, with recurring weekly offers.",
+      "ar": "نتو سلسلة دنماركية للخصومات ولها فروع محلية كثيرة. تشمل تشكيلتها المواد الغذائية والمنتجات الطازجة والخبز ومستلزمات اليوم، مع عروض أسبوعية متجددة."
+    }
+  },
+  {
+    "slug": "foetex",
+    "name": "føtex",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://foetex.dk",
+    "description": {
+      "da": "føtex er en dansk supermarkedskæde med et bredt sortiment af dagligvarer, friske varer, kød, fisk, bageri og nonfood. Kæden henvender sig til både daglig indkøb og større indkøb.",
+      "en": "føtex is a Danish supermarket chain with a broad range of groceries, fresh food, meat, fish, bakery and non-food. It serves both everyday shopping and larger purchases.",
+      "ar": "فيوتكس سلسلة سوبرماركت دنماركية بتشكيلة واسعة من المواد الغذائية والمنتجات الطازجة واللحوم والأسماك والمخبوزات والمنتجات غير الغذائية. تناسب التسوق اليومي والشراء بكميات أكبر."
+    }
+  },
+  {
+    "slug": "rema-1000",
+    "name": "REMA 1000",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://rema1000.dk",
+    "description": {
+      "da": "REMA 1000 er en discountkæde med danske butikker og fokus på dagligvarer til hverdagen. Sortimentet er enkelt og praktisk, med løbende tilbud på udvalgte varer.",
+      "en": "REMA 1000 is a discount chain with Danish stores focused on everyday groceries. Its assortment is simple and practical, with recurring offers on selected items.",
+      "ar": "ريما 1000 سلسلة خصومات لها فروع في الدنمارك وتركز على المواد الغذائية اليومية. تشكيلتها بسيطة وعملية، مع عروض متجددة على منتجات مختارة."
+    }
+  },
+  {
+    "slug": "lidl",
+    "name": "Lidl",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://www.lidl.dk",
+    "description": {
+      "da": "Lidl er en international discountkæde med butikker i Danmark. Sortimentet omfatter dagligvarer, friske varer, bageri, frost og skiftende ugentlige kampagner.",
+      "en": "Lidl is an international discount chain with stores in Denmark. Its assortment includes groceries, fresh food, bakery, frozen goods and changing weekly campaigns.",
+      "ar": "ليدل سلسلة خصومات دولية لها فروع في الدنمارك. تشمل تشكيلتها المواد الغذائية والمنتجات الطازجة والمخبوزات والمجمدات وحملات أسبوعية متغيرة."
+    }
+  },
+  {
+    "slug": "bilka",
+    "name": "Bilka",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://bilka.dk",
+    "description": {
+      "da": "Bilka er en dansk varehuskæde med dagligvarer, elektronik, boligudstyr, tøj og haveartikler. Butikkerne er større og henvender sig til kunder, der vil samle flere indkøb ét sted.",
+      "en": "Bilka is a Danish hypermarket chain with groceries, electronics, home goods, clothing and garden items. Its larger stores are designed for shoppers who want several purchases in one place.",
+      "ar": "بيلكا سلسلة هايبرماركت دنماركية تضم المواد الغذائية والإلكترونيات ومستلزمات المنزل والملابس وأدوات الحديقة. فروعها أكبر وتناسب من يريد جمع عدة مشتريات في مكان واحد."
+    }
+  },
+  {
+    "slug": "elgiganten",
+    "name": "Elgiganten",
+    "category": "elektronik",
+    "specialty": "tv-lyd",
+    "status": "directory",
+    "website": "https://www.elgiganten.dk",
+    "description": {
+      "da": "Elgiganten er en dansk elektronikkæde med fysiske varehuse og webshop. Sortimentet omfatter TV, computere, mobiltelefoner, hvidevarer og anden elektronik.",
+      "en": "Elgiganten is a Danish electronics chain with physical stores and an online shop. Its range includes TVs, computers, mobile phones, home appliances and other electronics.",
+      "ar": "إلجيغانتِن سلسلة إلكترونيات دنماركية تضم متاجر فعلية ومتجرًا إلكترونيًا. تشمل تشكيلتها التلفزيونات والحواسيب والهواتف المحمولة والأجهزة المنزلية وإلكترونيات أخرى."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "power",
+    "name": "POWER",
+    "category": "elektronik",
+    "specialty": "tv-lyd",
+    "status": "directory",
+    "website": "https://www.power.dk",
+    "description": {
+      "da": "POWER er en dansk elektronikkæde med fysiske butikker og webshop. Sortimentet omfatter TV, hvidevarer, computere, mobiltelefoner og forbrugerelektronik.",
+      "en": "POWER is a Danish electronics chain with physical stores and an online shop. Its range includes TVs, home appliances, computers, mobile phones and consumer electronics.",
+      "ar": "POWER سلسلة إلكترونيات دنماركية تضم متاجر فعلية ومتجرًا إلكترونيًا. تشمل تشكيلتها التلفزيونات والأجهزة المنزلية والحواسيب والهواتف المحمولة والإلكترونيات الاستهلاكية."
+    },
+    "checkedAt": "2026-11-29T00:45:00.000Z"
+  },
+  {
+    "slug": "jysk",
+    "name": "JYSK",
+    "category": "hjem",
+    "status": "directory",
+    "website": "https://jysk.dk",
+    "description": {
+      "da": "JYSK er en international boligkæde med møbler, sengelinned, tekstiler og udstyr til hjem og have. Sortimentet findes både i butikker og online.",
+      "en": "JYSK is an international home chain with furniture, bedding, textiles and equipment for home and garden. Its range is available in stores and online.",
+      "ar": "JYSK سلسلة دولية للمنزل تضم الأثاث ومستلزمات السرير والمنسوجات ومعدات المنزل والحديقة. تتوفر تشكيلتها في المتاجر وعبر الإنترنت."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "matas",
+    "name": "Matas",
+    "category": "skoenhed",
+    "status": "directory",
+    "website": "https://www.matas.dk",
+    "description": {
+      "da": "Matas er en dansk skønhedskæde med kosmetik, hudpleje, parfume, hårpleje og helseprodukter. Sortimentet findes i butikker og på matas.dk.",
+      "en": "Matas is a Danish beauty chain with cosmetics, skincare, perfume, haircare and health products. Its range is available in stores and at matas.dk.",
+      "ar": "ماتاس سلسلة جمال دنماركية تضم مستحضرات التجميل والعناية بالبشرة والعطور والعناية بالشعر ومنتجات الصحة. تتوفر تشكيلتها في المتاجر وعلى matas.dk."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "sport24",
+    "name": "Sport 24",
+    "category": "sport",
+    "status": "directory",
+    "website": "https://www.sport24.dk",
+    "description": {
+      "da": "Sport 24 er en dansk sportsbutik med tøj, sko og udstyr til træning, løb og fritid. Sortimentet findes på sport24.dk.",
+      "en": "Sport 24 is a Danish sports retailer with clothing, shoes and equipment for training, running and leisure. Its range is available at sport24.dk.",
+      "ar": "Sport 24 متجر رياضي دنماركي يضم الملابس والأحذية والمعدات للتدريب والجري ووقت الفراغ. تتوفر تشكيلته على sport24.dk."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "normal",
+    "name": "Normal",
+    "category": "pleje",
+    "status": "directory",
+    "website": "https://www.normalstores.com/dk/",
+    "description": {
+      "da": "Normal er en dansk butikskæde med fast lavpris på rengøringsmidler, kosmetik, personlig pleje og hverdagsvarer. Sortimentet skifter løbende, og butikkerne findes i flere byer.",
+      "en": "Normal is a Danish retail chain offering everyday low prices on cleaning products, cosmetics, personal care and household items. The assortment changes regularly, with stores in several cities.",
+      "ar": "نورمال سلسلة متاجر دنماركية تقدم أسعارًا منخفضة على منظفات التنظيف ومستحضرات التجميل والعناية الشخصية ومستلزمات المنزل. تتغير التشكيلة باستمرار ولها فروع في عدة مدن."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "meny",
+    "name": "Meny",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://meny.dk/",
+    "description": {
+      "da": "Meny er en dansk supermarkedskæde med fokus på friske varer, kvalitet og et bredt dagligvaresortiment. Butikkerne henvender sig til kunder, der ønsker mere end et standard supermarked.",
+      "en": "Meny is a Danish supermarket chain focused on fresh produce, quality and a broad grocery assortment. It is aimed at shoppers looking for more than a standard supermarket.",
+      "ar": "ميني سلسلة سوبرماركت دنماركية تركز على المنتجات الطازجة والجودة وتشكيلة واسعة من مواد البقالة. تناسب المتسوقين الذين يبحثون عن تجربة أوسع من السوبرماركت التقليدي."
+    }
+  },
+  {
+    "slug": "spar",
+    "name": "SPAR",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://spar.dk/",
+    "description": {
+      "da": "SPAR er en dagligvarekæde med lokale butikker over hele Danmark. Sortimentet består af dagligvarer og lokale varer, og åbningstiderne kan variere fra butik til butik.",
+      "en": "SPAR is a grocery chain with local stores across Denmark. Its assortment includes everyday groceries and local products, and opening hours can vary by store.",
+      "ar": "سبار سلسلة مواد غذائية لها فروع محلية في أنحاء الدنمارك. تشمل تشكيلتها المواد الغذائية اليومية ومنتجات محلية، وقد تختلف ساعات العمل من فرع لآخر."
+    }
+  },
+  {
+    "slug": "superbrugsen",
+    "name": "SuperBrugsen",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://superbrugsen.coop.dk/",
+    "description": {
+      "da": "SuperBrugsen er en Coop-supermarkedskæde med lokale butikker i hele Danmark. Sortimentet omfatter dagligvarer, friske varer og et udvalg af nonfood.",
+      "en": "SuperBrugsen is a Coop supermarket chain with local stores across Denmark. Its assortment includes groceries, fresh food and a selection of non-food items.",
+      "ar": "سوبر بروغسن سلسلة سوبرماركت تابعة لـ Coop ولها فروع محلية في أنحاء الدنمارك. تشمل تشكيلتها المواد الغذائية والمنتجات الطازجة ومجموعة من المنتجات غير الغذائية."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "kvickly",
+    "name": "Kvickly",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://kvickly.coop.dk/",
+    "description": {
+      "da": "Kvickly er et Coop-varehus med dagligvarer, elektronik, boligartikler og sæsonvarer. Butikkerne er større og samler flere varekategorier under ét tag.",
+      "en": "Kvickly is a Coop hypermarket with groceries, electronics, home items and seasonal goods. Its larger stores bring several product categories together under one roof.",
+      "ar": "كفيكلي هايبرماركت تابع لـ Coop يضم المواد الغذائية والإلكترونيات ومستلزمات المنزل والمنتجات الموسمية. تجمع فروعه الأكبر عدة فئات من المنتجات تحت سقف واحد."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "365discount",
+    "name": "365discount",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://365discount.coop.dk/",
+    "description": {
+      "da": "365discount er Coops discountkæde med dagligvarer til lave priser. Sortimentet er enkelt og fokuseret på hverdagens basisvarer, med løbende tilbud.",
+      "en": "365discount is Coop's discount chain with groceries at low prices. Its assortment is simple and focused on everyday essentials, with recurring offers.",
+      "ar": "365discount سلسلة الخصومات التابعة لـ Coop وتقدم مواد غذائية بأسعار منخفضة. تشكيلتها بسيطة وتركز على أساسيات اليوم، مع عروض متجددة."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "aldi",
+    "name": "ALDI",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://www.aldi.dk/",
+    "description": {
+      "da": "ALDI er en international discountkæde med butikker i Danmark. Sortimentet omfatter dagligvarer, friske varer og skiftende ugentlige tilbud; udvalget kan variere fra butik til butik.",
+      "en": "ALDI is an international discount chain with stores in Denmark. Its assortment includes groceries, fresh food and changing weekly offers; availability can vary by store.",
+      "ar": "ألدي سلسلة خصومات دولية لها فروع في الدنمارك. تشمل تشكيلتها المواد الغذائية والمنتجات الطازجة وعروضًا أسبوعية متغيرة؛ وقد يختلف التوفر من فرع لآخر."
+    }
+  },
+  {
+    "slug": "nemlig",
+    "name": "nemlig.com",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://www.nemlig.com/",
+    "description": {
+      "da": "nemlig.com er et dansk online supermarked med dagligvarer og husholdningsartikler leveret til døren. Leveringsområder, tidsvinduer og gebyrer afhænger af adressen.",
+      "en": "nemlig.com is a Danish online supermarket delivering groceries and household items to your door. Delivery areas, time slots and fees depend on the address.",
+      "ar": "نيمليغ دوت كوم سوبرماركت دنماركي عبر الإنترنت يوصل المواد الغذائية ومستلزمات المنزل إلى الباب. تعتمد مناطق التوصيل والمواعيد والرسوم على العنوان."
+    }
+  },
+  {
+    "slug": "motatos",
+    "name": "Motatos",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://www.motatos.dk/",
+    "description": {
+      "da": "Motatos er en onlinebutik med overskudsvarer og dagligvarer til nedsatte priser. Vareudvalget og holdbarhedsdatoerne varierer, så tjek altid den konkrete vare.",
+      "en": "Motatos is an online store for surplus groceries and everyday items at reduced prices. Availability and best-before dates vary, so always check the specific item.",
+      "ar": "موتاتوس متجر إلكتروني يبيع فائض المواد الغذائية ومستلزمات اليوم بأسعار مخفضة. يختلف التوفر وتواريخ الصلاحية، لذا تحقق دائمًا من المنتج المحدد."
+    }
+  },
+  {
+    "slug": "zalando",
+    "name": "Zalando",
+    "category": "mode",
+    "status": "directory",
+    "website": "https://www.zalando.dk",
+    "description": {
+      "da": "Zalando er en online modeplatform med tøj, sko og accessories fra mange brands. Udvalg, levering og returnering vises på Zalandos egen side.",
+      "en": "Zalando is an online fashion platform offering clothing, shoes and accessories from many brands. Assortment, delivery and returns are shown on Zalando’s own site.",
+      "ar": "زالاندو منصة أزياء إلكترونية تضم ملابس وأحذية وإكسسوارات من علامات تجارية متعددة. تظهر التشكيلة وخيارات التوصيل والإرجاع على موقع زالاندو."
+    }
+  },
+  {
+    "slug": "boozt",
+    "name": "Boozt",
+    "category": "mode",
+    "status": "directory",
+    "website": "https://www.boozt.com/dk/da",
+    "description": {
+      "da": "Boozt er en nordisk onlinebutik med mode, skønhed og accessories fra forskellige brands. Levering og returnering afhænger af markedet og vises ved køb.",
+      "en": "Boozt is a Nordic online store for fashion, beauty and accessories from various brands. Delivery and returns depend on the market and are shown at checkout.",
+      "ar": "بوزت متجر إلكتروني شمالي للأزياء والجمال والإكسسوارات من علامات متعددة. تعتمد خيارات التوصيل والإرجاع على السوق وتظهر عند الشراء."
+    }
+  },
+  {
+    "slug": "hm",
+    "name": "H&M",
+    "category": "mode",
+    "status": "directory",
+    "website": "https://www2.hm.com/da_dk/index.html",
+    "description": {
+      "da": "H&M er en international modekæde med tøj, accessories og hjemprodukter. Sortimentet findes både i fysiske butikker og på H&Ms onlinebutik.",
+      "en": "H&M is an international fashion chain with clothing, accessories and home products. Its assortment is available in physical stores and through H&M’s online store.",
+      "ar": "إتش أند إم سلسلة أزياء دولية تضم ملابس وإكسسوارات ومنتجات منزلية. تتوفر تشكيلتها في المتاجر الفعلية وعلى متجر إتش أند إم الإلكتروني."
+    }
+  },
+  {
+    "slug": "sephora",
+    "name": "Sephora",
+    "category": "skoenhed",
+    "status": "directory",
+    "website": "https://www.sephora.dk",
+    "description": {
+      "da": "Sephora er en skønhedskæde med makeup, hudpleje, parfume og hårpleje fra mange brands. Sortimentet findes i butikker og online.",
+      "en": "Sephora is a beauty retailer offering makeup, skincare, fragrance and haircare from many brands. Its assortment is available in stores and online.",
+      "ar": "سيفورا متجر متخصص في الجمال يضم مستحضرات التجميل والعناية بالبشرة والعطور والعناية بالشعر من علامات متعددة. تتوفر تشكيلتها في المتاجر وعبر الإنترنت."
+    }
+  },
+  {
+    "slug": "intersport",
+    "name": "INTERSPORT",
+    "category": "sport",
+    "status": "directory",
+    "website": "https://www.intersport.dk",
+    "description": {
+      "da": "INTERSPORT er en sportsforretning med sko, sportstøj og udstyr til mange aktiviteter. Sortimentet kan variere mellem butikker og online.",
+      "en": "INTERSPORT is a sports retailer with shoes, sportswear and equipment for many activities. Assortment can vary between stores and online.",
+      "ar": "إنترسبورت متجر رياضي يضم أحذية وملابس رياضية ومعدات لأنشطة متعددة. قد تختلف التشكيلة بين الفروع وعبر الإنترنت."
+    }
+  },
+  {
+    "slug": "jdsports",
+    "name": "JD Sports",
+    "category": "sport",
+    "status": "directory",
+    "website": "https://www.jdsports.dk",
+    "description": {
+      "da": "JD Sports er en sports- og modeforretning med sneakers, sportstøj og kendte brands. Udvalget kan variere mellem butikker og online.",
+      "en": "JD Sports is a sports and fashion retailer with sneakers, sportswear and well-known brands. Availability can vary between stores and online.",
+      "ar": "جي دي سبورتس متجر رياضي وأزياء يضم أحذية رياضية وملابس رياضية وعلامات معروفة. قد يختلف التوفر بين الفروع وعبر الإنترنت."
+    }
+  },
+  {
+    "slug": "ikea",
+    "name": "IKEA",
+    "category": "hjem",
+    "status": "directory",
+    "website": "https://www.ikea.com/dk/da/",
+    "description": {
+      "da": "IKEA er en international møbel- og boligkæde med møbler, opbevaring, køkken og boligindretning. Levering og sortiment afhænger af varehus og onlinebutik.",
+      "en": "IKEA is an international furniture and home chain with furniture, storage, kitchen and home furnishings. Delivery and assortment depend on the store and online availability.",
+      "ar": "إيكيا سلسلة دولية للأثاث والمنزل تضم أثاثًا وحلول تخزين ومستلزمات مطبخ وديكورًا منزليًا. يعتمد التوصيل والتشكيلة على الفرع والمتجر الإلكتروني."
+    }
+  },
+  {
+    "slug": "bahne",
+    "name": "Bahne",
+    "category": "hjem",
+    "status": "directory",
+    "website": "https://www.bahne.dk",
+    "description": {
+      "da": "Bahne er en dansk detailkæde med produkter til hjem, køkken og gaveidéer. Sortimentet kan variere mellem butikker og online.",
+      "en": "Bahne is a Danish retailer with products for the home, kitchen and gifting. Assortment can vary between stores and online.",
+      "ar": "بانه متجر تجزئة دنماركي يضم منتجات للمنزل والمطبخ وأفكار الهدايا. قد تختلف التشكيلة بين الفروع وعبر الإنترنت."
+    }
+  },
+  {
+    "slug": "proshop",
+    "name": "Proshop",
+    "category": "elektronik",
+    "specialty": "computer",
+    "status": "partner",
+    "website": "https://www.proshop.dk",
+    "description": {
+      "da": "Dansk onlinebutik med computere, elektronik, hvidevarer og tilbehør.",
+      "en": "Danish online store with computers, electronics, appliances and accessories.",
+      "ar": "متجر دنماركي لبيع الكمبيوترات والإلكترونيات والأجهزة المنزلية والملحقات."
+    },
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=67785",
+    "checkedAt": "2026-11-19T12:53:01.659797+00:00"
+  },
+  {
+    "slug": "komplett",
+    "name": "Komplett",
+    "category": "elektronik",
+    "specialty": "computer",
+    "status": "directory",
+    "website": "https://www.komplett.dk",
+    "description": {
+      "da": "Komplett er en nordisk onlinebutik med elektronik, computere, mobiltelefoner og gamingudstyr. Lagerstatus, levering og pris vises på Kompletts side.",
+      "en": "Komplett is a Nordic online store for electronics, computers, mobile phones and gaming equipment. Stock, delivery and price are shown on Komplett’s site.",
+      "ar": "كومبليت متجر إلكتروني شمالي يضم إلكترونيات وحواسيب وهواتف ومعدات ألعاب. تظهر حالة المخزون والتوصيل والسعر على موقع كومبليت."
+    }
+  },
+  {
+    "slug": "magasin",
+    "name": "Magasin",
+    "category": "stormagasin",
+    "status": "directory",
+    "website": "https://www.magasin.dk",
+    "description": {
+      "da": "Magasin er et dansk stormagasin med mode, skønhed, bolig og mad. Sortimentet samler flere kategorier under ét tag i de fysiske varehuse og online.",
+      "en": "Magasin is a Danish department store with fashion, beauty, home and food. Its assortment brings several categories together in its physical stores and online.",
+      "ar": "ماغاسين متجر شامل دنماركي يضم الأزياء والجمال والمنزل والطعام. تجمع تشكيلته عدة فئات تحت سقف واحد في الفروع وعبر الإنترنت."
+    }
+  },
+  {
+    "slug": "salling",
+    "name": "Salling",
+    "category": "stormagasin",
+    "status": "directory",
+    "website": "https://www.salling.dk",
+    "description": {
+      "da": "Salling er en dansk stormagasin- og varehuskæde med mode, bolig, elektronik og mad. Sortimentet kan variere mellem de enkelte varehuse.",
+      "en": "Salling is a Danish department store and hypermarket chain with fashion, home, electronics and food. Assortment can vary between individual stores.",
+      "ar": "سالينغ سلسلة متاجر شاملة وهايبرماركت دنماركية تضم الأزياء والمنزل والإلكترونيات والطعام. قد تختلف التشكيلة بين الفروع."
+    }
+  },
+  {
+    "slug": "loevbjerg",
+    "name": "Løvbjerg",
+    "category": "dagligvarer",
+    "status": "directory",
+    "website": "https://www.lovbjerg.dk",
+    "description": {
+      "da": "Løvbjerg er en dansk supermarkedskæde med butikker i Danmark. Sortimentet består af dagligvarer og friske varer, og butikkerne har løbende tilbudsaviser.",
+      "en": "Løvbjerg is a Danish supermarket chain with stores in Denmark. Its assortment includes groceries and fresh food, and the stores publish recurring offer leaflets.",
+      "ar": "لوفبييرغ سلسلة سوبرماركت دنماركية لها فروع في الدنمارك. تشمل تشكيلتها المواد الغذائية والمنتجات الطازجة، وتنشر الفروع نشرات عروض متجددة."
+    },
+    "checkedAt": "2026-11-19T18:41:48Z"
+  },
+  {
+    "slug": "okologisk-supermarked",
+    "name": "Økologisk-Supermarked",
+    "category": "dagligvarer",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://www.okologisk-supermarked.dk/shop/frontpage.html",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=100052",
+    "description": {
+      "da": "Økologisk-Supermarked er et online supermarked med økologiske og bæredygtige dagligvarer. Sortimentet og leveringsmulighederne kan variere, så tjek betingelserne ved bestilling.",
+      "en": "Økologisk-Supermarked is an online supermarket with organic and sustainable groceries. Its assortment and delivery options can vary, so check the terms when ordering.",
+      "ar": "أوكولوجيسك سوبرماركت متجر إلكتروني للمواد الغذائية العضوية والمستدامة. قد تختلف التشكيلة وخيارات التوصيل، لذا تحقق من الشروط عند الطلب."
+    },
+    "checkedAt": "2026-11-19T02:21:37.000Z"
+  },
+  {
+    "slug": "soundliving",
+    "name": "Soundliving",
+    "category": "elektronik",
+    "specialty": "tv-lyd",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://soundliving.dk",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=103033",
+    "description": {
+      "da": "Soundliving er et dansk lydbrand med designhøjttalere og høretelefoner til hjemmet.",
+      "en": "Soundliving is a Danish audio brand with designer speakers and headphones for the home.",
+      "ar": "Soundliving علامة صوتية دنماركية تقدم مكبرات صوت وسماعات بتصميم عصري للمنزل."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "myprotein",
+    "name": "Myprotein",
+    "category": "sport",
+    "status": "directory",
+    "website": "https://www.myprotein.dk",
+    "description": {
+      "da": "Myprotein er en international webshop med proteinpulver, kosttilskud, træningstøj og tilbehør til fitness.",
+      "en": "Myprotein is an international online shop for protein powder, supplements, training clothing and fitness accessories.",
+      "ar": "Myprotein متجر إلكتروني دولي يضم مسحوق البروتين والمكملات الغذائية وملابس التدريب ومستلزمات اللياقة."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "holdit",
+    "name": "Holdit",
+    "category": "elektronik",
+    "specialty": "mobil",
+    "status": "directory",
+    "website": "https://holdit.com/dk",
+    "description": {
+      "da": "Holdit er en dansk elektronikbutik med mobiltelefoner, tablets, tilbehør og smartudstyr. Sortimentet findes på holdit.com/dk.",
+      "en": "Holdit is a Danish electronics store with mobile phones, tablets, accessories and smart devices. Its range is available at holdit.com/dk.",
+      "ar": "Holdit متجر إلكترونيات دنماركي يضم الهواتف المحمولة والأجهزة اللوحية والملحقات والأجهزة الذكية. تتوفر تشكيلته على holdit.com/dk."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "vivara",
+    "name": "Vivara",
+    "category": "hjem",
+    "status": "directory",
+    "website": "https://www.vivara.dk",
+    "description": {
+      "da": "Vivara er en dansk butik med produkter til have, fugle og dyr, herunder foder, fuglehuse og haveudstyr.",
+      "en": "Vivara is a Danish store for garden, bird and animal products, including feed, birdhouses and garden equipment.",
+      "ar": "Vivara متجر دنماركي لمنتجات الحدائق والطيور والحيوانات، بما في ذلك الأعلاف وبيوت الطيور ومعدات الحدائق."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "sharkninja",
+    "name": "SharkNinja",
+    "category": "hjem",
+    "status": "directory",
+    "website": "https://www.sharkninja.dk",
+    "description": {
+      "da": "SharkNinja er et internationalt brand med køkkenmaskiner fra Ninja og rengøringsprodukter fra Shark, herunder støvsugere og airfryers.",
+      "en": "SharkNinja is an international brand with Ninja kitchen appliances and Shark cleaning products, including vacuum cleaners and air fryers.",
+      "ar": "SharkNinja علامة دولية تضم أجهزة المطبخ من Ninja ومنتجات التنظيف من Shark، بما في ذلك المكانس الكهربائية والمقليات الهوائية."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "dyson",
+    "name": "Dyson",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://www.dyson.dk",
+    "description": {
+      "da": "Dyson er et internationalt teknologibrand med støvsugere, luftrensere, hårplejeprodukter og andre hjemmeapparater. Sortimentet vises på dyson.dk.",
+      "en": "Dyson is an international technology brand with vacuum cleaners, air purifiers, haircare products and other home appliances. Its range is shown at dyson.dk.",
+      "ar": "Dyson علامة تقنية دولية تضم المكانس الكهربائية وأجهزة تنقية الهواء ومنتجات العناية بالشعر وأجهزة منزلية أخرى. تُعرض تشكيلتها على dyson.dk."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z",
+    "network": "Awin",
+    "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=25185&awinaffid=3155813&ued=https%3A%2F%2Fwww.dyson.dk%2F"
+  },
+  {
+    "slug": "emp",
+    "name": "EMP",
+    "category": "mode",
+    "status": "directory",
+    "website": "https://www.emp-shop.dk/",
+    "description": {
+      "da": "EMP er en webshop med band- og rocktøj, merchandise, accessories og gaveartikler til musikfans.",
+      "en": "EMP is an online shop for band and rock clothing, merchandise, accessories and gifts for music fans.",
+      "ar": "EMP متجر إلكتروني يضم ملابس الفرق الموسيقية والروك والمنتجات التذكارية والإكسسوارات والهدايا لعشاق الموسيقى."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "lounge-by-zalando",
+    "name": "Lounge by Zalando",
+    "category": "mode",
+    "status": "directory",
+    "website": "https://www.zalando-lounge.dk/",
+    "description": {
+      "da": "Lounge by Zalando er Zalandos outlet med mærkevarer inden for mode, sko og accessories til reducerede priser.",
+      "en": "Lounge by Zalando is Zalando's outlet for branded fashion, shoes and accessories at reduced prices.",
+      "ar": "Lounge by Zalando هو متجر Zalando للمخزون الفائض، ويضم أزياء وأحذية وإكسسوارات من علامات تجارية بأسعار مخفضة."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "samsung",
+    "name": "Samsung",
+    "category": "elektronik",
+    "specialty": "mobil",
+    "status": "directory",
+    "website": "https://www.samsung.com/dk/",
+    "description": {
+      "da": "Samsung er en international teknologivirksomhed med mobiltelefoner, TV, hvidevarer, computere og anden elektronik. Sortimentet vises på samsung.com/dk.",
+      "en": "Samsung is an international technology company with mobile phones, TVs, home appliances, computers and other electronics. Its range is shown at samsung.com/dk.",
+      "ar": "سامسونج شركة تقنية دولية تضم الهواتف المحمولة والتلفزيونات والأجهزة المنزلية والحواسيب وإلكترونيات أخرى. تُعرض تشكيلتها على samsung.com/dk."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "bymoller",
+    "name": "ByMøller",
+    "category": "elektronik",
+    "specialty": "computer",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://bymoller.com/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=115972",
+    "description": {
+      "da": "Dansk webshop med computere, elektronik og tilbehør.",
+      "en": "Danish webshop with computers, electronics and accessories.",
+      "ar": "متجر دنماركي للكمبيوتر والإلكترونيات والملحقات."
+    },
+    "checkedAt": "2026-11-19T07:44:26.804548+00:00"
+  },
+  {
+    "slug": "flicks",
+    "name": "Flicks",
+    "category": "elektronik",
+    "specialty": "kamera",
+    "status": "partner",
+    "website": "https://flicks.dk/",
+    "description": {
+      "da": "Dansk mærke af skærmløse digitale retro-kameraer til fest, rejse og hverdag.",
+      "en": "Danish brand of screenless digital retro cameras for parties, travel and everyday use.",
+      "ar": "علامة دنماركية لكاميرات رقمية ريترو بدون شاشة للمناسبات والسفر والاستخدام اليومي."
+    },
+    "checkedAt": "2026-11-19T13:23:50.943767+00:00",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=116308"
+  },
+  {
+    "slug": "offi",
+    "name": "Offi",
+    "category": "elektronik",
+    "specialty": "printer",
+    "status": "partner",
+    "website": "https://offi.dk",
+    "description": {
+      "da": "Dansk webshop med kontorartikler, printerblæk og tonere.",
+      "en": "Danish webshop with office supplies, printer ink and toner.",
+      "ar": "متجر دنماركي للمستلزمات المكتبية وحبر الطابعات وأحبار التونر."
+    },
+    "checkedAt": "2026-11-19T13:23:50.943767+00:00",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=116981"
+  },
+  {
+    "slug": "batteribyen",
+    "name": "Batteribyen.dk",
+    "category": "elektronik",
+    "specialty": "batterier",
+    "status": "partner",
+    "website": "https://www.batteribyen.dk",
+    "description": {
+      "da": "Batteribyen.dk er en dansk webshop med batterier, ladere, elværktøj og havemaskiner.",
+      "en": "Batteribyen.dk is a Danish online shop for batteries, chargers, power tools and garden machinery.",
+      "ar": "Batteribyen.dk متجر دنماركي عبر الإنترنت للبطاريات والشواحن وأدوات الكهرباء وآلات الحدائق."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=3252"
+  },
+  {
+    "slug": "din-printer",
+    "name": "Din printer",
+    "category": "elektronik",
+    "specialty": "printer",
+    "status": "partner",
+    "website": "https://dinprinter.dk",
+    "description": {
+      "da": "Din printer er en dansk webshop med originale og kompatible printerpatroner samt kontorartikler.",
+      "en": "Din printer is a Danish online shop for original and compatible printer cartridges and office supplies.",
+      "ar": "Din printer متجر دنماركي عبر الإنترنت لخراطيش الطابعات الأصلية والمتوافقة والمستلزمات المكتبية."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=114779"
+  },
+  {
+    "slug": "brusefilteret",
+    "name": "Brusefilteret.dk",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://brusefilteret.dk/",
+    "description": {
+      "da": "Dansk webshop med brusehoveder og filtre til badet.",
+      "en": "Danish webshop with shower heads and filters for the bathroom.",
+      "ar": "متجر دنماركي لرؤوس الدش والفلاتر الخاصة بالحمام."
+    },
+    "checkedAt": "2026-11-19T13:23:50.943767+00:00",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=101315"
+  },
+  {
+    "slug": "care-copenhagen",
+    "name": "Care Copenhagen",
+    "category": "pleje",
+    "status": "partner",
+    "website": "https://www.carecopenhagen.dk/",
+    "description": {
+      "da": "Skandinavisk hårstylingbrand med produkter til hårpleje og styling.",
+      "en": "Scandinavian hair styling brand with hair care and styling products.",
+      "ar": "علامة إسكندنافية لتصفيف الشعر مع منتجات العناية والتصفيف."
+    },
+    "checkedAt": "2026-11-19T13:23:50.943767+00:00",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=117113"
+  },
+  {
+    "slug": "hugcare",
+    "name": "Hugcare",
+    "category": "pleje",
+    "status": "partner",
+    "website": "https://hugcare.dk/",
+    "description": {
+      "da": "Dansk brand med velvære- og restitutionsprodukter til hjemmet.",
+      "en": "Danish brand with wellness and recovery products for the home.",
+      "ar": "علامة دنماركية لمنتجات العافية والاستشفاء المنزلية."
+    },
+    "checkedAt": "2026-11-19T13:23:50.943767+00:00",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=117156"
+  },
+  {
+    "slug": "beauty4me",
+    "name": "Beauty4Me",
+    "category": "skoenhed",
+    "status": "partner",
+    "website": "https://beauty4me.dk",
+    "description": {
+      "da": "Dansk webshop med skønhedsprodukter til kvinder.",
+      "en": "Danish webshop with beauty products for women.",
+      "ar": "متجر دنماركي لمنتجات التجميل للنساء."
+    },
+    "checkedAt": "2026-11-19T13:23:50.943767+00:00",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=111618"
+  },
+  {
+    "slug": "billige-teste",
+    "name": "Billige-Teste.dk",
+    "category": "pleje",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://www.billige-teste.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=61636",
+    "description": {
+      "da": "Dansk webshop med graviditetstest, ægløsningstest, fertilitetsprodukter og udstyr til gravide og nybagte forældre.",
+      "en": "Danish webshop with pregnancy tests, ovulation tests, fertility products and essentials for pregnancy and new parents.",
+      "ar": "متجر دنماركي لاختبارات الحمل والتبويض ومنتجات الخصوبة ومستلزمات الحمل والأمهات الجدد."
+    },
+    "checkedAt": "2026-11-20T14:25:00.000Z"
+  },
+  {
+    "slug": "fit-fun",
+    "name": "Fit & Fun",
+    "category": "pleje",
+    "status": "partner",
+    "website": "https://www.fit-fun.dk/",
+    "description": {
+      "da": "Dansk webshop med saunatæpper, wellness- og restitutionsudstyr.",
+      "en": "Danish webshop with sauna blankets, wellness and recovery equipment.",
+      "ar": "متجر دنماركي لأغطية الساونا ومعدات العافية والاستشفاء."
+    },
+    "checkedAt": "2026-11-19T14:49:02.807974+00:00",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=116738"
+  },
+  {
+    "slug": "gucca",
+    "name": "Gucca.dk",
+    "category": "stormagasin",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://www.gucca.dk",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=9399",
+    "description": {
+      "da": "Gucca.dk er et dansk online stormagasin med base i Herning og over 150.000 varer inden for film, spil, elektronik, bøger, legetøj og hobbyartikler. Sortimentet opdateres løbende.",
+      "en": "Gucca.dk is a Danish online department store based in Herning with more than 150,000 items across films, games, electronics, books, toys and hobby products. The assortment is updated regularly.",
+      "ar": "غوكا Gucca.dk متجر شامل دنماركي عبر الإنترنت مقره هيرنينغ ويضم أكثر من 150,000 منتج في الأفلام وألعاب الفيديو والإلكترونيات والكتب والدمى وأدوات الهوايات، وتُحدَّث تشكيلته باستمرار."
+    },
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "slug": "nordicnest",
+    "name": "Nordic Nest",
+    "category": "hjem",
+    "status": "directory",
+    "website": "https://www.nordicnest.dk",
+    "description": {
+      "da": "Nordisk interiørdesign med mere end 30.000 produkter fra over 200 skandinaviske brands – møbler, belysning og boligtilbehør.",
+      "en": "Nordic interior design with more than 30,000 products from over 200 Scandinavian brands – furniture, lighting and home accessories.",
+      "ar": "تصميم داخلي اسكندنافي بأكثر من 30,000 منتج من أكثر من 200 علامة تجارية – أثاث وإضاءة ومستلزمات منزلية."
+    },
+    "checkedAt": "2026-11-21"
+  },
+  {
+    "slug": "sinnerup",
+    "name": "Sinnerup",
+    "category": "hjem",
+    "status": "directory",
+    "website": "https://sinnerup.dk",
+    "description": {
+      "da": "Dansk familieejet bolig- og livsstilsbutik siden 1971 med møbler, belysning, tekstiler og boligtilbehør fra over 100 brands.",
+      "en": "Danish family-owned home and lifestyle store since 1971, with furniture, lighting, textiles and home accessories from more than 100 brands.",
+      "ar": "متجر دنماركي عائلي للمنزل وأسلوب الحياة منذ 1971، يضم أثاثًا وإضاءة ومنسوجات ومستلزمات منزلية من أكثر من 100 علامة تجارية."
+    },
+    "checkedAt": "2026-11-21"
+  },
+  {
+    "slug": "boligcenter",
+    "name": "Boligcenter.dk",
+    "category": "hjem",
+    "status": "directory",
+    "website": "https://www.boligcenter.dk",
+    "description": {
+      "da": "Boligcenter.dk samler møbler, belysning, haveartikler, værktøj og udstyr til hjem, have og fritid.",
+      "en": "Boligcenter.dk brings together furniture, lighting, garden items, tools and equipment for home, garden and leisure.",
+      "ar": "بوليج سنتر يجمع الأثاث والإضاءة ومستلزمات الحديقة والأدوات والمعدات للمنزل والحديقة والوقت الحر."
+    },
+    "checkedAt": "2026-11-21"
+  },
+  {
+    "slug": "jotex",
+    "name": "Jotex",
+    "category": "hjem",
+    "status": "directory",
+    "website": "https://www.jotex.dk",
+    "description": {
+      "da": "Svensk interiørbrand med møbler, tekstiler, tæpper, belysning og boligtilbehør til hele hjemmet.",
+      "en": "Swedish interior brand with furniture, textiles, rugs, lighting and home accessories for the whole home.",
+      "ar": "علامة تصميم داخلي سويدية تضم أثاثًا ومنسوجات وسجادًا وإضاءة ومستلزمات منزلية لكل أرجاء المنزل."
+    },
+    "checkedAt": "2026-11-21"
+  },
+  {
+    "slug": "northswan",
+    "name": "Northswan",
+    "category": "pleje",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://northswan.dk",
+    "affiliateUrl": "https://dot.northswan.dk/t/t?a=2129289218&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Dansk håndsæbe i tabletform med genopfyldelig glasflaske. Vælg en flaske, opløs en tablet i varmt vand og få skummende håndsæbe uden en ny plastflaske. Fem dufte, også parfumefri, og mulighed for abonnement med 10% rabat.",
+      "en": "Danish hand soap in tablet form with a refillable glass dispenser. Choose a bottle, dissolve a tablet in warm water and get foaming hand soap without a new plastic bottle. Five scents, including fragrance-free, with an optional subscription at 10% off.",
+      "ar": "صابون يدين دنماركي على شكل أقراص مع موزّع زجاجي قابل لإعادة التعبئة. اختاري زجاجة، أذيبي قرصًا في ماء دافئ واحصلي على رغوة صابون دون زجاجة بلاستيكية جديدة. خمس روائح، منها بلا عطر، مع إمكانية الاشتراك بخصم 10%."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "nordgreen",
+    "name": "Nordgreen",
+    "category": "mode",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://nordgreen.com/da-dk",
+    "affiliateUrl": "https://dot.nordgreen.com/t/t?a=2102440229&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Skandinaviske ure designet i København. Minimalistiske ure og tilbehør til mænd og kvinder.",
+      "en": "Scandinavian watches designed in Copenhagen. Minimalist watches and accessories for men and women.",
+      "ar": "ساعات إسكندنافية مصممة في كوبنهاغن. ساعات وإكسسوارات بسيطة التصميم للرجال والنساء."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "jorgsholm",
+    "name": "Jørgsholm",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://jorgsholm.dk",
+    "affiliateUrl": "https://pin.jorgsholm.dk/t/t?a=2048668932&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Non-stick hybridpander og gryder fra Jacob Jørgsholm. Køkkenudstyr i god kvalitet til fair priser.",
+      "en": "Non-stick hybrid pans and pots from Jacob Jørgsholm. Quality kitchenware at fair prices.",
+      "ar": "مقالي وقدور هايبرد غير لاصقة من Jacob Jørgsholm. أدوات مطبخ بجودة جيدة وأسعار عادلة."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "qookware",
+    "name": "Qookware",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://qookware.dk",
+    "affiliateUrl": "https://go.qookware.dk/t/t?a=2020334545&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Køkkenknive, pander, gryder og tilbehør til madlavning i hjemmet.",
+      "en": "Kitchen knives, pans, pots and accessories for home cooking.",
+      "ar": "سكاكين ومقالي وقدور وأدوات مطبخ للطهي المنزلي."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "rennoa",
+    "name": "Rennoa",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://rennoa.dk",
+    "affiliateUrl": "https://go.rennoa.dk/t/t?a=2001931235&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Damprenser til hjemmet, der rengør overflader uden brug af kemikalier.",
+      "en": "Home steam cleaner that cleans surfaces without chemicals.",
+      "ar": "منظّف بخار منزلي ينظّف الأسطح دون استخدام مواد كيميائية."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "the-nap",
+    "name": "The Nap",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://thenap.dk",
+    "affiliateUrl": "https://ion.thenap.dk/t/t?a=1982903621&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Puder, dyner og søvnprodukter designet til bedre støtte og roligere nætter.",
+      "en": "Pillows, duvets and sleep products designed for better support and calmer nights.",
+      "ar": "وسائد وألحفة ومنتجات نوم مصممة لدعم أفضل ونوم أهدأ."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "musclepain",
+    "name": "Musclepain",
+    "category": "sport",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://musclepain.dk",
+    "affiliateUrl": "https://to.musclepain.dk/t/t?a=1982905113&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Massagepistoler og recovery-udstyr til ømme muskler og led.",
+      "en": "Massage guns and recovery equipment for sore muscles and joints.",
+      "ar": "مسدسات مساج وأدوات تعافٍ للعضلات والمفاصل المتعبة."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "ihero",
+    "name": "iHero",
+    "category": "elektronik",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://shop.ihero.dk",
+    "affiliateUrl": "https://do.ihero.dk/t/t?a=1980284369&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Gadgets, elektronik og sjove hverdagsprodukter til hele familien.",
+      "en": "Gadgets, electronics and fun everyday products for the whole family.",
+      "ar": "أدوات ذكية وإلكترونيات ومنتجات يومية ممتعة لكل العائلة."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "gr88",
+    "name": "GR88",
+    "category": "mode",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.gr88.dk",
+    "affiliateUrl": "https://pin.gr88.dk/t/t?a=1968431902&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Dansk design tøj i bæredygtig kvalitet og gode materialer.",
+      "en": "Danish-designed clothing in sustainable quality and good materials.",
+      "ar": "ملابس بتصميم دنماركي بجودة مستدامة ومواد جيدة."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "sportgymbutikken",
+    "name": "Sportgymbutikken",
+    "category": "sport",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.sportgymbutikken.dk",
+    "affiliateUrl": "https://in.sportgymbutikken.dk/t/t?a=1954033534&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Træningsudstyr, fitnessmaskiner, træningstøj og kosttilskud til hjemmetræning.",
+      "en": "Training equipment, fitness machines, sportswear and supplements for home workouts.",
+      "ar": "معدات تدريب وآلات لياقة وملابس رياضية ومكمّلات غذائية للتدريب المنزلي."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "healthwell",
+    "name": "Healthwell",
+    "category": "pleje",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.healthwell.dk",
+    "affiliateUrl": "https://in.healthwell.dk/t/t?a=1951492874&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Helsekost og kosttilskud online fra kendte mærker.",
+      "en": "Health food and supplements online from well-known brands.",
+      "ar": "أغذية صحية ومكمّلات غذائية عبر الإنترنت من علامات معروفة."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "core-nutrition",
+    "name": "Core Nutrition",
+    "category": "sport",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.corenutrition.dk",
+    "affiliateUrl": "https://pin.corenutrition.dk/t/t?a=1951492630&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Kosttilskud og træningsudstyr fra mærker som BodyLab, Barebells og Better Bodies.",
+      "en": "Supplements and training equipment from brands such as BodyLab, Barebells and Better Bodies.",
+      "ar": "مكمّلات غذائية ومعدات تدريب من علامات مثل BodyLab وBarebells وBetter Bodies."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "sisi-copenhagen",
+    "name": "Sisi Copenhagen",
+    "category": "mode",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://sisicph.dk",
+    "affiliateUrl": "https://go.adt242.com/t/t?a=1899728926&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Smykker i sterlingsølv og 9 kt. guld til hverdagen og særlige øjeblikke.",
+      "en": "Jewellery in sterling silver and 9k gold for everyday and special moments.",
+      "ar": "مجوهرات من الفضة الإسترليني والذهب عيار 9 للاستخدام اليومي والمناسبات الخاصة."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "factor",
+    "name": "Factor",
+    "category": "dagligvarer",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.factormeals.dk",
+    "affiliateUrl": "https://go.adt242.com/t/t?a=1876059507&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Måltidskasser med færdige retter, så hverdagen bliver nemmere.",
+      "en": "Meal kits with ready-made meals to make everyday life easier.",
+      "ar": "صناديق وجبات جاهزة لتسهيل الحياة اليومية."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "lystfisk",
+    "name": "Lystfisk",
+    "category": "sport",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.lystfisk.dk",
+    "affiliateUrl": "https://go.lystfisk.dk/t/t?a=1867697095&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Fiskegrej, stænger, hjul, agn og udstyr til lystfiskeri.",
+      "en": "Fishing gear, rods, reels, bait and equipment for recreational fishing.",
+      "ar": "معدات صيد، قضبان، بكرات، طُعم وأدوات لصيد الأسماك الترفيهي."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "hellofresh",
+    "name": "HelloFresh",
+    "category": "dagligvarer",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.hellofresh.dk",
+    "affiliateUrl": "https://go.adt231.net/t/t?a=1498475325&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Måltidskasser med opskrifter og afmålte friske råvarer til aftensmad derhjemme.",
+      "en": "Meal kits with recipes and pre-portioned fresh ingredients for home cooking.",
+      "ar": "صناديق وجبات مع وصفات ومكوّنات طازجة مقدّرة مسبقًا لطهي العشاء في المنزل."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "cs-megastore",
+    "name": "CS MEGASTORE",
+    "category": "elektronik",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://csmegastore.dk",
+    "affiliateUrl": "https://go.csmegastore.dk/t/t?a=1319510587&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "CS MEGASTORE er en dansk elektronikbutik med computere, elektronik, tilbehør og forbrugsvarer til hjem og kontor.",
+      "en": "CS MEGASTORE is a Danish electronics store with computers, electronics, accessories and supplies for home and office.",
+      "ar": "CS MEGASTORE متجر إلكترونيات دنماركي يضم الحواسيب والإلكترونيات والملحقات والمستلزمات للمنزل والمكتب."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "beautycos",
+    "name": "Beautycos",
+    "category": "skoenhed",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.beautycos.dk",
+    "affiliateUrl": "https://do.beautycos.dk/t/t?a=1129957219&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Hårpleje, hudpleje, makeup og parfume fra kendte mærker.",
+      "en": "Hair care, skincare, makeup and perfume from well-known brands.",
+      "ar": "عناية بالشعر والبشرة ومكياج وعطور من علامات معروفة."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "coolstuff",
+    "name": "Coolstuff",
+    "category": "stormagasin",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.coolstuff.dk",
+    "affiliateUrl": "https://dot.coolstuff.dk/t/t?a=1099568768&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Personlige gaver, gadgets og sjove produkter til enhver anledning.",
+      "en": "Personal gifts, gadgets and fun products for every occasion.",
+      "ar": "هدايا شخصية وأدوات ممتعة ومنتجات طريفة لكل مناسبة."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "estore",
+    "name": "eStore",
+    "category": "stormagasin",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://estore.nu/da",
+    "affiliateUrl": "https://do.estore.nu/t/t?a=1960533601&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "eStore er et dansk stormagasin med elektronik, sport, mode og produkter til hjemmet.",
+      "en": "eStore is a Danish department store with electronics, sports, fashion and home products.",
+      "ar": "eStore متجر شامل دنماركي يضم الإلكترونيات والرياضة والأزياء ومنتجات المنزل."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "myrangecooker",
+    "name": "Myrangecooker",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.myrangecooker.dk",
+    "affiliateUrl": "https://at.myrangecooker.dk/t/t?a=1954033259&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Specialbutik i italienske komfurer, range cookers og hvidevarer.",
+      "en": "Specialist shop for Italian range cookers, stoves and home appliances.",
+      "ar": "متجر متخصص في أفران الطبخ الإيطالية والمواقد والأجهزة المنزلية."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "myoutdoorkitchen",
+    "name": "Myoutdoorkitchen",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.myoutdoorkitchen.dk",
+    "affiliateUrl": "https://at.myoutdoorkitchen.dk/t/t?a=1954033229&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Specialbutik i udekøkkener, grills og udstyr til madlavning udendørs.",
+      "en": "Specialist shop for outdoor kitchens, grills and outdoor cooking equipment.",
+      "ar": "متجر متخصص في مطابخ الهواء الطلق والشوايات ومعدات الطبخ الخارجي."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "vinkoleskabet",
+    "name": "Vinkøleskabet",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.xn--vinkleskabet-yjb.dk/",
+    "affiliateUrl": "https://at.vinkoleskabet.dk/t/t?a=1954033180&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Specialbutik i vinkøleskaber og opbevaring af vin.",
+      "en": "Specialist shop for wine fridges and wine storage.",
+      "ar": "متجر متخصص في ثلاجات النبيذ وتخزينه."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "kitchentime",
+    "name": "KitchenTime",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Adtraction",
+    "website": "https://www.kitchentime.dk",
+    "affiliateUrl": "https://go.kitchentime.dk/t/t?a=1871524371&as=2131462209&t=2&tk=1",
+    "description": {
+      "da": "Dansk netbutik med køkkenudstyr, service, bestik og køkkentilbehør.",
+      "en": "Danish online store for kitchenware, tableware, cutlery and kitchen accessories.",
+      "ar": "متجر دنماركي عبر الإنترنت لأدوات المطبخ وأطقم السفرة وأدوات المائدة ومستلزمات المطبخ."
+    },
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "slug": "bodylab",
+    "name": "Bodylab",
+    "category": "sport",
+    "status": "directory",
+    "website": "https://www.bodylab.dk",
+    "description": {
+      "da": "Dansk netbutik med kosttilskud, proteinpulver, kreatin og træningsudstyr.",
+      "en": "Danish online store for supplements, protein powder, creatine and training gear.",
+      "ar": "متجر دنماركي للمكملات الغذائية ومسحوق البروتين والكرياتين ومستلزمات التدريب."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "cykelpartner",
+    "name": "Cykelpartner.dk",
+    "category": "sport",
+    "status": "directory",
+    "website": "https://www.cykelpartner.dk",
+    "description": {
+      "da": "Dansk cykelbutik med cykler, reservedele, tilbehør og udstyr til løb og hverdag.",
+      "en": "Danish bike shop for bicycles, spare parts, accessories and gear for racing and everyday riding.",
+      "ar": "متجر دنماركي للدراجات وقطع الغيار والملحقات ومستلزمات السباق والاستخدام اليومي."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "friluftsland",
+    "name": "Friluftsland.dk",
+    "category": "sport",
+    "status": "directory",
+    "website": "https://www.friluftsland.dk",
+    "description": {
+      "da": "Dansk friluftsbutik med outdoor-tøj, vandrestøvler, rygsække og campingudstyr.",
+      "en": "Danish outdoor store for outdoor clothing, hiking boots, backpacks and camping gear.",
+      "ar": "متجر دنماركي للأنشطة الخارجية يضم ملابس التخييم وأحذية المشي وحقائب الظهر ومعدات التخييم."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "foeniks-computer",
+    "name": "Føniks Computer",
+    "category": "elektronik",
+    "status": "directory",
+    "website": "https://www.fcomputer.dk",
+    "description": {
+      "da": "Dansk computerbutik med gaming-PC'er, hardware, skærme og tilbehør.",
+      "en": "Danish computer store for gaming PCs, hardware, monitors and accessories.",
+      "ar": "متجر دنماركي لأجهزة الكمبيوتر المخصصة للألعاب والعتاد والشاشات والملحقات."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "andlight",
+    "name": "AndLight DK",
+    "category": "hjem",
+    "status": "directory",
+    "website": "https://www.andlight.com/dk/",
+    "description": {
+      "da": "Dansk designbutik med lamper, møbler og belysning til hjemmet.",
+      "en": "Danish design store for lamps, furniture and home lighting.",
+      "ar": "متجر دنماركي للتصميم يضم مصابيح وأثاثًا وإضاءة منزلية."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "copenhagenpure",
+    "name": "CopenhagenPure",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://copenhagenpure.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=118616",
+    "description": {
+      "da": "Dansk butik med luftrensere i høj kvalitet og HEPA-filtre til hjemmet.",
+      "en": "Danish shop for high-quality air purifiers and HEPA filters for the home.",
+      "ar": "متجر دنماركي لأجهزة تنقية الهواء عالية الجودة وفلاتر HEPA للمنزل."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "skeen-piskeriset",
+    "name": "Skeen & Piskeriset",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://skeen-piskeriset.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=99638",
+    "description": {
+      "da": "Bæredygtige træredskaber til køkkenet – grydeskeer, skærebrætter og mere.",
+      "en": "Sustainable wooden kitchen tools – cooking spoons, cutting boards and more.",
+      "ar": "أدوات مطبخ خشبية مستدامة مثل ملاعق الطهي وألواح التقطيع."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "topsko",
+    "name": "Topsko.dk",
+    "category": "mode",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://www.topsko.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=108229",
+    "description": {
+      "da": "Topsko.dk er en dansk webshop med sko til kvinder, mænd og børn, herunder sneakers, støvler og hverdagssko.",
+      "en": "Topsko.dk is a Danish online shop for shoes for women, men and children, including sneakers, boots and everyday shoes.",
+      "ar": "Topsko.dk متجر دنماركي عبر الإنترنت للأحذية النسائية والرجالية وأحذية الأطفال، بما في ذلك الأحذية الرياضية والطويلة واليومية."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "hydrolife",
+    "name": "Hydrolife",
+    "category": "pleje",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://hydrolife.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=113664",
+    "description": {
+      "da": "Dansk brand bag hydrogenvandflasken HydroBottle Pro og produkter til sundhed og energi.",
+      "en": "Danish brand behind the HydroBottle Pro hydrogen water bottle and products for health and energy.",
+      "ar": "علامة دنماركية تقدم زجاجة الهيدروجين HydroBottle Pro ومنتجات للصحة والطاقة."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "deepbalance",
+    "name": "DeepBalance",
+    "category": "pleje",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://deepbalance.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=117524",
+    "description": {
+      "da": "Dansk velværebrand med infrarødt saunatæppe, sovemasker og produkter til restitution.",
+      "en": "Danish wellness brand with an infrared sauna blanket, sleep masks and recovery products.",
+      "ar": "علامة دنماركية للاسترخاء تقدم بطانية ساونا بالأشعة تحت الحمراء وأقنعة نوم ومنتجات للتعافي."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "retrotrojer",
+    "name": "Retrotrøjer.dk",
+    "category": "sport",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://www.xn--retrotrjer-6cb.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=118053",
+    "description": {
+      "da": "Originale vintage fodboldtrøjer fra klubber og landshold verden over.",
+      "en": "Original vintage football shirts from clubs and national teams worldwide.",
+      "ar": "قمصان كرة قدم أصلية قديمة من أندية ومنتخبات حول العالم."
+    },
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "slug": "mysports",
+    "name": "MySports.dk",
+    "category": "sport",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://www.mysports.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=112546",
+    "description": {
+      "da": "Dansk webshop med løbeudstyr, hjemmetræning og udstyr til en aktiv livsstil.",
+      "en": "Danish webshop for running gear, home training and an active lifestyle.",
+      "ar": "متجر دنماركي لمستلزمات الجري والتدريب المنزلي وأسلوب الحياة النشط."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "moebelsalg",
+    "name": "Møbelsalg.dk",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://www.moebelsalg.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=107854",
+    "description": {
+      "da": "Dansk møbelbutik med mere end 7.000 varer til bolig, have og indretning.",
+      "en": "Danish furniture shop with more than 7,000 items for home, garden and interior.",
+      "ar": "متجر دنماركي للأثاث يضم أكثر من 7000 منتج للمنزل والحديقة والديكور."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "kitchen-gadget",
+    "name": "Kitchen Gadget Danmark",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://kitchengadget.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=107649",
+    "description": {
+      "da": "Kitchen Gadget Danmark er en dansk webshop med smarte køkkenredskaber og gadgets til hverdagen.",
+      "en": "Kitchen Gadget Danmark is a Danish online shop for smart kitchen tools and gadgets for everyday use.",
+      "ar": "Kitchen Gadget Danmark متجر دنماركي عبر الإنترنت لأدوات المطبخ الذكية والأدوات المساعدة للحياة اليومية."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "kispus",
+    "name": "KISPUS",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://kispus.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=81438",
+    "description": {
+      "da": "Dansk webshop med personlige stjernehimmelplakater til særlige minder og gaver.",
+      "en": "Danish webshop for personalised star map posters for special memories and gifts.",
+      "ar": "متجر دنماركي لملصقات خريطة النجوم المخصصة للذكريات والهدايا المميزة."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "kirlund",
+    "name": "Kirlund",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://kirlund.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=116916",
+    "description": {
+      "da": "Kirlund er et dansk brand med køkkenudstyr og pizzaudstyr til hverdagen.",
+      "en": "Kirlund is a Danish brand for kitchen equipment and pizza tools for everyday cooking.",
+      "ar": "Kirlund علامة دنماركية لأدوات المطبخ وأدوات البيتزا للاستخدام اليومي."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "nobllife",
+    "name": "Nobl Life",
+    "category": "pleje",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://nobllife.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=115234",
+    "description": {
+      "da": "Dansk brand med flydende kosttilskud til 40+ – vitaminer, mineraler og mælkesyrebakterier.",
+      "en": "Danish brand with liquid supplements for 40+ – vitamins, minerals and probiotics.",
+      "ar": "علامة دنماركية للمكملات السائلة لمن هم فوق 40 عامًا، من الفيتامينات والمعادن والبروبيوتيك."
+    },
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "slug": "goblend",
+    "name": "GoBlend",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://goblend.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=119325",
+    "description": {
+      "da": "Dansk webshop med den bærbare GoBlender 3.0 – en trådløs smoothieblender med 1000 W, USB-C og selvrensning.",
+      "en": "Danish webshop for the portable GoBlender 3.0 – a cordless 1000 W smoothie blender with USB-C and self-cleaning.",
+      "ar": "متجر دنماركي لخلاط GoBlender 3.0 المحمول اللاسلكي بقوة 1000 واط ومنفذ USB-C وتنظيف ذاتي."
+    },
+    "checkedAt": "2026-11-25T02:47:00.000Z"
+  },
+  {
+    "slug": "hjemmely",
+    "name": "Hjemmely",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://hjemmely.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=114944",
+    "description": {
+      "da": "Hjemmely er en dansk webshop med smarte rengøringsprodukter, der gør rengøring i hjemmet lettere.",
+      "en": "Hjemmely is a Danish online shop for smart cleaning products that make cleaning at home easier.",
+      "ar": "Hjemmely متجر دنماركي عبر الإنترنت لمنتجات تنظيف ذكية تجعل تنظيف المنزل أسهل."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "kurvemageren",
+    "name": "Kurvemageren.dk",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://kurvemageren.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=73740",
+    "description": {
+      "da": "Dansk familieforetagende med kurve, interiør og livsstilsprodukter i høj kvalitet.",
+      "en": "Danish family business with high-quality baskets, interior and lifestyle products.",
+      "ar": "شركة عائلية دنماركية تبيع السلال والديكور ومستلزمات المنزل بجودة عالية."
+    },
+    "checkedAt": "2026-11-25T02:47:00.000Z"
+  },
+  {
+    "slug": "matrivo",
+    "name": "Matrivo.dk",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://matrivo.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=104410",
+    "description": {
+      "da": "Krystalklokker og glas til fest og hverdag – elegance og luksus til bordet.",
+      "en": "Crystal glasses for celebrations and everyday use – elegance and luxury for the table.",
+      "ar": "كؤوس كريستال للمناسبات والاستخدام اليومي – أناقة وفخامة على المائدة."
+    },
+    "checkedAt": "2026-11-25T02:47:00.000Z"
+  },
+  {
+    "slug": "goldi",
+    "name": "Goldi",
+    "category": "mode",
+    "status": "partner",
+    "website": "https://goldi.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=112801",
+    "description": {
+      "da": "Dansk smykkewebshop med ægte smykker af ædelmetal til outletpriser.",
+      "en": "Danish jewellery webshop with genuine precious-metal jewellery at outlet prices.",
+      "ar": "متجر دنماركي للمجوهرات الحقيقية من المعادن الثمينة بأسعار الأوتلت."
+    },
+    "checkedAt": "2026-11-25T02:47:00.000Z"
+  },
+  {
+    "slug": "kidskitchen",
+    "name": "Kidskitchen.dk",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://kidskitchen.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=109952",
+    "description": {
+      "da": "Køkkensæt til børn, så de sikkert og sjovt kan være med i køkkenet.",
+      "en": "Kitchen sets for children so they can join in the kitchen safely and playfully.",
+      "ar": "أطقم مطبخ للأطفال ليشاركوا بأمان ومتعة في المطبخ."
+    },
+    "checkedAt": "2026-11-25T02:47:00.000Z"
+  },
+  {
+    "slug": "my-little-nordic",
+    "name": "My Little Nordic",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://mylittlenordic.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=97219",
+    "description": {
+      "da": "Personlige gaver til baby og børn – broderede bamser, graverede kopper, bestik og flag.",
+      "en": "Personalised gifts for babies and children – embroidered teddy bears, engraved cups, cutlery and flags.",
+      "ar": "هدايا مخصصة للرضع والأطفال – دببة مطرزة وأكواب وأدوات طعام وأعلام منقوشة."
+    },
+    "checkedAt": "2026-11-25T02:47:00.000Z"
+  },
+  {
+    "slug": "maet-modig",
+    "name": "Mæt & Modig",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://xn--mtogmodig-g3a.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=117232",
+    "description": {
+      "da": "Tematiserede madlavningskits til børn fra 4 til 12 år med redskaber og opskrifter.",
+      "en": "Themed cooking kits for children aged 4–12, with tools and recipes.",
+      "ar": "أطقم طبخ للأطفال من 4 إلى 12 عامًا مع أدوات ووصفات."
+    },
+    "checkedAt": "2026-11-25T02:47:00.000Z"
+  },
+  {
+    "slug": "greenvibe",
+    "name": "Greenvibe.dk",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://greenvibe.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=106967",
+    "description": {
+      "da": "Dansk webshop med bæredygtige danske mærker inden for møbler, tøj, interiør, børn og skønhed.",
+      "en": "Danish webshop with sustainable Danish brands in furniture, clothing, interior, children and beauty.",
+      "ar": "متجر دنماركي يضم علامات دنماركية مستدامة للأثاث والملابس والديكور والأطفال والجمال."
+    },
+    "checkedAt": "2026-11-25T02:47:00.000Z"
+  },
+  {
+    "slug": "nordic-water",
+    "name": "Nordic-Water",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://nordic-water.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=113139",
+    "description": {
+      "da": "Danske vandfiltre til vandhanen, der fjerner klor, rust og urenheder for rent og friskt vand.",
+      "en": "Danish tap water filters that remove chlorine, rust and impurities for clean, fresh water.",
+      "ar": "فلاتر مياه دنماركية للصنبور تزيل الكلور والصدأ والشوائب لمياه نظيفة ومنعشة."
+    },
+    "checkedAt": "2026-11-25T03:45:00.000Z"
+  },
+  {
+    "slug": "hamam",
+    "name": "Hamam.dk",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://hamam.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=96297",
+    "description": {
+      "da": "Hamam.dk er en dansk webshop med hamamhåndklæder og tekstiler til hjemmet i høj kvalitet.",
+      "en": "Hamam.dk is a Danish online shop for high-quality hamam towels and home textiles.",
+      "ar": "Hamam.dk متجر دنماركي عبر الإنترنت للمناشف الحمامية والمنسوجات المنزلية عالية الجودة."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "mammut-hair",
+    "name": "Mammut Hair",
+    "category": "pleje",
+    "status": "partner",
+    "website": "https://mammuthair.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=65087",
+    "description": {
+      "da": "Mammut Hair er et dansk brand med naturlige hårfibre af bomuld, der hjælper med at skjule hårtab og tyndt hår.",
+      "en": "Mammut Hair is a Danish brand with natural cotton hair fibres that help conceal hair loss and thinning hair.",
+      "ar": "Mammut Hair علامة دنماركية تقدم ألياف شعر طبيعية من القطن تساعد على إخفاء تساقط الشعر وترققه."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "restflow",
+    "name": "restflow.dk",
+    "category": "pleje",
+    "status": "partner",
+    "website": "https://restflow.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=116578",
+    "description": {
+      "da": "restflow.dk er en dansk webshop med fluffy dyner og justerbare hovedpuder til bedre søvn og komfort.",
+      "en": "restflow.dk is a Danish online shop for fluffy duvets and adjustable pillows for better sleep and comfort.",
+      "ar": "restflow.dk متجر دنماركي عبر الإنترنت للحفف المنفوشة والوسائد القابلة للتعديل لنوم أفضل وراحة أكبر."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "skns",
+    "name": "SKNS",
+    "category": "skoenhed",
+    "status": "partner",
+    "website": "https://skns.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=106681",
+    "description": {
+      "da": "SKNS er en dansk hudplejeserie med aktive ingredienser, der plejer, beskytter og balancerer hudens mikrobiom.",
+      "en": "SKNS is a Danish skincare line with active ingredients that care for, protect and balance the skin microbiome.",
+      "ar": "SKNS سلسلة دنماركية للعناية بالبشرة بمكوّنات نشطة تعتني بالبشرة وتحميها وتوازن ميكروبيومها."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "nordic-wellness",
+    "name": "Nordic Wellness",
+    "category": "pleje",
+    "status": "partner",
+    "website": "https://nordic-wellness.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=86051",
+    "description": {
+      "da": "Nordic Wellness er en dansk webshop med massageudstyr og produkter til personlig pleje og velvære.",
+      "en": "Nordic Wellness is a Danish online shop for massage equipment and personal care and wellness products.",
+      "ar": "Nordic Wellness متجر دنماركي عبر الإنترنت لأجهزة المساج ومنتجات العناية الشخصية والاسترخاء."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "t-shirten",
+    "name": "T-Shirten.dk",
+    "category": "mode",
+    "status": "partner",
+    "website": "https://t-shirten.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=113219",
+    "description": {
+      "da": "Basis tøj til garderoben til gode priser, bl.a. bambusstrømper, uldsokker og t-shirts.",
+      "en": "Everyday wardrobe basics at great prices, including bamboo socks, wool socks and T-shirts.",
+      "ar": "ملابس أساسية للخزانة بأسعار جيدة، تشمل جوارب البامبو والصوف والتيشيرتات."
+    },
+    "checkedAt": "2026-11-25T03:45:00.000Z"
+  },
+  {
+    "slug": "trendysun",
+    "name": "Trendysun",
+    "category": "mode",
+    "status": "partner",
+    "website": "https://trendysun.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=100699",
+    "description": {
+      "da": "Klassiske solbriller i metal og acetat samt smartsolbriller med Bluetooth og højtaler.",
+      "en": "Classic metal and acetate sunglasses, plus smart sunglasses with Bluetooth and speakers.",
+      "ar": "نظارات شمسية كلاسيكية من المعدن والأسيتات، ونظارات ذكية مع بلوتوث ومكبرات صوت."
+    },
+    "checkedAt": "2026-11-25T03:45:00.000Z"
+  },
+  {
+    "slug": "aeloa",
+    "name": "ÆLOA",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://xn--loa-xla.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=118239",
+    "description": {
+      "da": "ÆLOA er et dansk brand med naturlige og plastikfri husholdningsprodukter uden unødige tilsætningsstoffer.",
+      "en": "ÆLOA is a Danish brand with natural, plastic-free household products without unnecessary additives.",
+      "ar": "ÆLOA علامة دنماركية تقدم منتجات منزلية طبيعية وخالية من البلاستيك دون إضافات غير ضرورية."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "remsleep",
+    "name": "REMsleep.dk",
+    "category": "pleje",
+    "status": "partner",
+    "website": "https://remsleep.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=105178",
+    "description": {
+      "da": "REMsleep.dk er en dansk webshop med ergonomiske sovemasker, der blokerer lys og skaber roligere søvn.",
+      "en": "REMsleep.dk is a Danish online shop for ergonomic sleep masks that block light and support calmer sleep.",
+      "ar": "REMsleep.dk متجر دنماركي عبر الإنترنت لأقنعة نوم مريحة تحجب الضوء وتساعد على نوم أهدأ."
+    },
+    "checkedAt": "2026-11-25T18:39:00.000Z"
+  },
+  {
+    "slug": "cleanstream",
+    "name": "Cleanstream",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://cleanstream.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=117569",
+    "description": {
+      "da": "Elektronisk kalkopløser til enfamiliehuse, som monteres uden VVS-hjælp og giver mindre kalk, lettere rengøring og mindre slid på husholdningsapparater.",
+      "en": "Electronic limescale dissolver for single-family homes, installed without a plumber to reduce limescale, simplify cleaning and reduce wear on household appliances.",
+      "ar": "جهاز إلكتروني لإذابة الكلس في المنازل العائلية المستقلة، يُركّب دون سباك لتقليل الترسبات وتسهيل التنظيف وتخفيف تآكل الأجهزة المنزلية."
+    },
+    "checkedAt": "2026-11-25T06:26:00.000Z"
+  },
+  {
+    "slug": "house-lab",
+    "name": "House Lab",
+    "category": "hjem",
+    "status": "partner",
+    "website": "https://houselab.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=118177",
+    "description": {
+      "da": "Møbler, belysning, tekstiler og boligtilbehør med unikt design, der giver hjemmet et personligt præg.",
+      "en": "Furniture, lighting, textiles and home accessories with distinctive design that gives your home a personal touch.",
+      "ar": "أثاث وإضاءة ومنسوجات وإكسسوارات منزلية بتصميم مميز يمنح منزلك لمسة شخصية."
+    },
+    "checkedAt": "2026-11-25T15:03:00.000Z"
+  },
+  {
+    "slug": "ampmshop",
+    "name": "AMPMshop.dk",
+    "category": "pleje",
+    "status": "partner",
+    "website": "https://www.ampmshop.dk/",
+    "network": "Partner-ads",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=110719",
+    "description": {
+      "da": "Plantebaseret all-in-one pulver med ærte- og risprotein, vitaminer, mineraler og greens til hverdagen.",
+      "en": "Plant-based all-in-one powder with pea and rice protein, vitamins, minerals and greens for everyday nutrition.",
+      "ar": "مسحوق نباتي شامل يحتوي على بروتين البازلاء والأرز والفيتامينات والمعادن والخضروات الورقية لتغذية يومية."
+    },
+    "checkedAt": "2026-11-25T15:03:00.000Z"
+  },
+  {
+    "slug": "global-urban-jewelry",
+    "name": "Global Urban Jewelry",
+    "category": "mode",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://globalurbanjewelry.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=107994",
+    "description": {
+      "da": "Dansk smykkebrand med vandfaste smykker i guld- og sølvlook. Sortimentet omfatter ringe, øreringe, halskæder og armbånd i flere kollektioner.",
+      "en": "Danish jewellery brand with water-resistant gold- and silver-tone jewellery. The range includes rings, earrings, necklaces and bracelets across several collections.",
+      "ar": "علامة مجوهرات دنماركية تقدم مجوهرات مقاومة للماء بلمسة ذهبية وفضية، وتضم خواتم وأقراطًا وقلادات وأساور ضمن مجموعات متعددة."
+    },
+    "checkedAt": "2026-11-26T13:12:00.000Z"
+  },
+  {
+    "slug": "natures-nctar",
+    "name": "Natures N'ctar",
+    "category": "pleje",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://naturesnctar.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=115006",
+    "description": {
+      "da": "Dansk webshop med naturlige kosttilskud som shilajit, kreatin, magnesium og moringa samt pakker til energi og restitution.",
+      "en": "Danish online shop for natural supplements such as shilajit, creatine, magnesium and moringa, plus bundles for energy and recovery.",
+      "ar": "متجر دنماركي للمكملات الطبيعية مثل الشيلاجيت والكرياتين والمغنيسيوم والمورينجا، مع حزم للطاقة والتعافي."
+    },
+    "checkedAt": "2026-12-01T21:02:00.000Z"
+  },
+  {
+    "slug": "happyclean",
+    "name": "HappyClean",
+    "category": "hjem",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://happyclean.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=118574",
+    "description": {
+      "da": "Dansk mærke til rengøring og hjem med elektriske rengøringsbørster, damprensere og ledningsfri støvsugere. Gratis fragt i Danmark, levering 1-3 hverdage og 30 dages tilfredshedsgaranti.",
+      "en": "Danish home-cleaning brand with electric cleaning brushes, steam cleaners and cordless vacuums. Free shipping in Denmark, 1-3 day delivery and a 30-day satisfaction guarantee.",
+      "ar": "علامة دنماركية لأدوات التنظيف المنزلي، تشمل فرشاة التنظيف الكهربائية ومنظّف السجاد بالبخار والمكانس اللاسلكية. شحن مجاني داخل الدنمارك، توصيل خلال 1-3 أيام، وضمان رضا لمدة 30 يومًا."
+    },
+    "checkedAt": "2026-12-06T10:54:00.000Z"
+  },
+  {
+    "slug": "zenffuser",
+    "name": "Zenffuser",
+    "category": "pleje",
+    "status": "partner",
+    "network": "Partner-ads",
+    "website": "https://zenffuser.dk/",
+    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=113707",
+    "description": {
+      "da": "Dansk velværemærke fra Horsens med håndlavede olie-diffusere i natursten og 100% rene æteriske olier. Sortimentet omfatter også luftrensere, wake-up light og gaver. Levering 1-4 hverdage, 30 dages tilfredshedsgaranti og 1% af købet doneres til mental sundhed.",
+      "en": "Danish wellness brand from Horsens with handmade stone oil diffusers and 100% pure essential oils. The range also includes air purifiers, wake-up lights and gifts. Delivery in 1-4 business days, a 30-day satisfaction guarantee and 1% of each purchase donated to mental health.",
+      "ar": "علامة دنماركية للاسترخاء والعناية من مدينة هورسنس، تقدم موزّعات زيوت عطرية مصنوعة يدويًا من الحجر الطبيعي وزيوتًا أساسية نقية 100%. يشمل التنويع منقيات الهواء ومصابيح الاستيقاظ والهدايا، مع توصيل خلال 1-4 أيام عمل وضمان رضا 30 يومًا، والتبرع بـ1% من قيمة كل طلب لدعم الصحة النفسية."
+    },
+    "checkedAt": "2026-12-10T13:30:00.000Z"
+  }
+]

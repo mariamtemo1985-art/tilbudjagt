@@ -1,0 +1,46 @@
+{
+  "name": "tilbudjagt",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "check:links": "node scripts/check-affiliate-links.mjs",
+    "check:links:all": "node scripts/check-affiliate-links.mjs --all",
+    "check:coupons": "node scripts/check-coupon-freshness.mjs",
+    "check:coupons:links": "node scripts/check-coupon-links.mjs",
+    "preflight:batch1": "python3 scripts/preflight-batch1.py",
+    "preview:deals": "node scripts/build-deals-from-feeds.mjs --dry-run",
+    "build:deals": "node scripts/build-deals-from-feeds.mjs --write",
+    "import:feeds": "node scripts/import-partner-feeds.mjs",
+    "build:compare": "node scripts/build-price-comparisons.mjs --write",
+    "build:search": "node scripts/build-price-search-index.mjs --write",
+    "guard": "node scripts/content-guard.mjs",
+    "preflight:batch2": "python3 scripts/preflight-batch2.py",
+    "guard:visual": "node scripts/visual-guard.mjs",
+    "check:links:internal": "node scripts/link-gate.mjs",
+    "check:schedule": "node scripts/check-refresh-schedule.mjs",
+    "refresh:window": "node scripts/refresh-window.mjs",
+    "refresh:verify": "node scripts/refresh-verify.mjs",
+    "check:disclosure": "node scripts/affiliate-disclosure-gate.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.57.4",
+    "@vercel/analytics": "^2.0.1",
+    "lucide-react": "^0.468.0",
+    "next": "15.5.9",
+    "react": "^19.1.2",
+    "react-dom": "^19.1.2",
+    "stripe": "^18.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.6",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "typescript": "^5.9.2"
+  }
+}

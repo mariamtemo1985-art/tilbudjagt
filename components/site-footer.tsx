@@ -1,0 +1,45 @@
+import CookieSettingsLink from "@/components/cookie-settings-link";
+import { Tag, ExternalLink } from "lucide-react";
+
+export const FOOTER_LINKS: { href: string; label: string }[] = [
+  { href: "/rabatkoder", label: "Rabatkoder" },
+  { href: "/ugens-tilbud", label: "Ugens tilbud" },
+  { href: "/#prissammenligning", label: "Prissammenligning" },
+  { href: "/guides", label: "Guides" },
+  { href: "/butikker", label: "Butikker" },
+  { href: "/about.html", label: "Om os" },
+  { href: "/saadan-vaelger-vi-tilbud.html", label: "Sådan vælger vi tilbud" },
+  { href: "/redaktion", label: "Redaktion" },
+  { href: "/annoncering", label: "Annoncering" },
+  { href: "/contact.html", label: "Kontakt" },
+  { href: "/privacy.html", label: "Privatlivspolitik" },
+  { href: "/vilkaar.html", label: "Vilkår" },
+  { href: "/cookies.html", label: "Cookies" },
+];
+
+/** One footer for every page: same links, same disclosure, same editor line. */
+export default function SiteFooter() {
+  return (
+    <footer className="footer" data-site-footer="1">
+      <div className="wrap footer-inner">
+        <a className="brand footer-brand" href="/">
+          <span className="brand-mark"><Tag size={20} /></span>
+          <span>Tilbud<span className="brand-accent">Jagt</span><small>.dk</small></span>
+        </a>
+        <p>
+          TilbudJagt gør det lettere at finde butikker og tilbud. Links kan give os provision. Din pris ændres ikke.
+          Tjek altid pris og vilkår hos butikken.
+        </p>
+        <nav aria-label="Footerlinks" data-site-footer-links="1">
+          {FOOTER_LINKS.map((l) => (
+            <span key={l.href}><a href={l.href}>{l.label}</a> · </span>
+          ))}
+          <span><a href="/sitemap.xml">Sitemap</a></span>
+          <CookieSettingsLink />
+        </nav>
+        <span>Ansvarlig redaktør: Mariam · <a href="mailto:support@tilbudjagt.dk">support@tilbudjagt.dk</a></span>
+        <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
+      </div>
+    </footer>
+  );
+}

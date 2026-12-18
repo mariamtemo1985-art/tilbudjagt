@@ -1,0 +1,132 @@
+/* Consent UI for static policy pages. No analytics, ads or tracking code. */
+(function () {
+  "use strict";
+  const KEY = "tilbudjagt_consent";
+  const OPEN = "tilbudjagt:openconsent";
+  const CHANGE = "tilbudjagt:consentchange";
+  let previousFocus = null;
+
+  function readChoice() {
+    try {
+      const value = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (value && value.v === 1 && typeof value.analytics === "boolean" && typeof value.marketing === "boolean") {
+        return value;
+      }
+    } catch (_) { /* Storage may be unavailable in private mode. */ }
+    const match = document.cookie.match(/(?:^|;\s*)tj_consent=a([01])m([01])(?:;|$)/);
+    return match ? { v: 1, analytics: match[1] === "1", marketing: match[2] === "1" } : null;
+  }
+
+  function saveChoice(analytics, marketing) {
+    const choice = { v: 1, analytics: analytics, marketing: marketing, ts: new Date().toISOString() };
+    try {
+      localStorage.setItem(KEY, JSON.stringify(choice));
+      document.cookie = "tj_consent=a" + (analytics ? "1" : "0") + "m" + (marketing ? "1" : "0") + "; Max-Age=31536000; Path=/; SameSite=Lax";
+    } catch (_) { /* The current page still respects this choice. */ }
+    state.choice = choice;
+    window.dispatchEvent(new CustomEvent(CHANGE, { detail: choice }));
+    closeBanner();
+    return choice;
+  }
+
+  const state = { choice: readChoice(), open: !readChoice(), expanded: false };
+  const root = document.createElement("div");
+  root.id = "tj-static-consent-root";
+  document.body.appendChild(root);
+
+  function closeBanner() {
+    state.open = false;
+    state.expanded = false;
+    render();
+    if (previousFocus && document.contains(previousFocus)) previousFocus.focus();
+  }
+
+  function openSettings() {
+    if (!state.open) previousFocus = document.activeElement;
+    state.choice = readChoice();
+    state.open = true;
+    state.expanded = true;
+    render();
+  }
+
+  function settingsHtml() {
+    return `
+      <div class="tj-consent-options">
+        <div class="tj-consent-row"><div><strong>Nødvendige</strong><p>Kræves for at siden og dine valg fungerer. Kan ikke slås fra.</p></div><input type="checkbox" checked disabled aria-label="Nødvendige"></div>
+        <div class="tj-consent-row"><div><strong>Statistik</strong><p>Google Analytics og Microsoft Clarity hjælper os med at forstå, hvordan siden bruges.</p></div><input id="tj-static-analytics" type="checkbox" ${state.choice && state.choice.analytics ? "checked" : ""} aria-label="Statistik"></div>
+        <div class="tj-consent-row"><div><strong>Markedsføring</strong><p>Bruges kun til at måle partnerlinks efter dit valg.</p></div><input id="tj-static-marketing" type="checkbox" ${state.choice && state.choice.marketing ? "checked" : ""} aria-label="Markedsføring"></div>
+      </div>`;
+  }
+
+  function render() {
+    if (!state.open) {
+      root.innerHTML = `<button type="button" class="tj-consent-fab" aria-label="Cookieindstillinger" title="Cookieindstillinger"><span class="tj-consent-fab-text" aria-hidden="true">Cookie</span></button>`;
+      root.querySelector("button").addEventListener("click", openSettings);
+      return;
+    }
+    const actions = state.expanded
+      ? `<button type="button" class="tj-consent-btn tj-consent-btn-primary" id="tj-static-save">Gem valg</button>`
+      : `<button type="button" class="tj-consent-btn tj-consent-btn-primary" id="tj-static-accept">Accepter alle</button>
+         <button type="button" class="tj-consent-btn" id="tj-static-reject">Afvis alle</button>
+         <button type="button" class="tj-consent-btn" id="tj-static-settings">Indstillinger</button>`;
+    root.innerHTML = `
+      <section class="tj-consent" role="dialog" aria-modal="true" aria-label="Vi bruger cookies">
+        <button type="button" class="tj-consent-close" id="tj-static-close" aria-label="Luk cookiebanner" title="Luk">×</button>
+        <h2 class="tj-consent-title">Vi bruger cookies</h2>
+        <p class="tj-consent-body">Nødvendige cookies får siden til at virke. Statistik og partnerlinks kræver dit valg. Annoncer indlæses ikke før AdSense-godkendelse og aktiv samtykkeløsning. <a href="/cookies.html" class="tj-consent-link">Cookiepolitik</a></p>
+        ${state.expanded ? settingsHtml() : ""}
+        <div class="tj-consent-actions${state.expanded ? " tj-consent-actions-save" : ""}">${actions}</div>
+      </section>`;
+    const button = function (id) { return root.querySelector("#" + id); };
+    button("tj-static-close").addEventListener("click", closeBanner);
+    if (state.expanded) {
+      button("tj-static-save").addEventListener("click", function () {
+        saveChoice(button("tj-static-analytics").checked, button("tj-static-marketing").checked);
+      });
+    } else {
+      button("tj-static-accept").addEventListener("click", function () { saveChoice(true, true); });
+      button("tj-static-reject").addEventListener("click", function () { saveChoice(false, false); });
+      button("tj-static-settings").addEventListener("click", function () {
+        state.choice = readChoice();
+        state.expanded = true;
+        render();
+      });
+    }
+    previousFocus = document.activeElement === document.body ? null : document.activeElement;
+    button("tj-static-close").focus();
+  }
+
+  window.addEventListener(OPEN, openSettings);
+  window.addEventListener("storage", function (event) {
+    if (event.key !== KEY) return;
+    state.choice = readChoice();
+    if (state.choice && state.open) {
+      state.open = false;
+      state.expanded = false;
+    }
+    render();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (!state.open) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeBanner();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const dialog = root.querySelector('[role="dialog"]');
+    if (!dialog) return;
+    const nodes = Array.from(dialog.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled)'));
+    if (!nodes.length) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  render();
+})();

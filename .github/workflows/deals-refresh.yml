@@ -1,0 +1,116 @@
+name: Dated Deals Refresh
+
+# TilbudJagt only shows a deal for 48 hours after its feed check (see
+# lib/deals.ts). Deals must therefore be rebuilt well inside that window,
+# otherwise every offer page would fall back to an empty state.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: dated-deals-refresh
+  cancel-in-progress: false
+
+jobs:
+  deals:
+    name: Rebuild dated deals from approved partner feeds
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout deployment branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/full-platform-foundation
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Ensure Pillow for WebP conversion
+        run: |
+          python3 -c "from PIL import Image" 2>/dev/null \
+            || python3 -m pip install --quiet --break-system-packages pillow \
+            || python3 -m pip install --quiet --user pillow
+
+      # The generator refuses to write fewer than 10 deals from 3 stores,
+      # stamps every row with the real feed-read time and never invents one.
+      - name: Build dated deals
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build:deals 2>&1 | tee deals-report.txt
+
+      - name: Build price comparisons from the same feeds
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build:compare 2>&1 | tee compare-report.txt
+
+      - name: Build product search index from the same feeds
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build:search 2>&1 | tee search-report.txt
+
+      # Publish blocker: bad data is never committed, so the last valid dated
+      # data stays live instead of an empty or stale page.
+      - name: Preflight content guard (blocks bad data)
+        run: node scripts/content-guard.mjs
+
+      - name: Build site (page-level checks need real HTML)
+        shell: bash
+        run: npm run build 2>&1 | tail -n 25
+
+      - name: Start production server
+        shell: bash
+        run: |
+          PORT=3100 npm start > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3100/ && exit 0; sleep 2; done
+          echo "server did not start"; cat server.log; exit 1
+
+      - name: Pre-publish page guard (nav, footer, claims, dates, coupons)
+        run: BASE_URL=http://localhost:3100 node scripts/content-guard.mjs
+
+      - name: Commit dated deals, comparisons, search index and local WebP images
+        shell: bash
+        run: |
+          git config user.name "TilbudJagt Bot"
+          git config user.email "support@tilbudjagt.dk"
+          git add -A content/deals.json content/deals-meta.json content/price-comparisons.json content/price-search.json public/deals
+          if git diff --cached --quiet; then
+            echo "No deal, comparison or search-index changes."
+            exit 0
+          fi
+          git commit -m "Refresh dated partner deals, price comparisons and search index"
+          for i in 1 2 3; do
+            git push origin HEAD:feature/full-platform-foundation && exit 0
+            git pull --rebase origin feature/full-platform-foundation
+          done
+          echo "Push failed after 3 attempts."
+          exit 1
+
+      - name: Add summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Dated deals refresh"
+            echo ""
+            if [ -f deals-report.txt ]; then
+              echo '```text'
+              tail -n 40 deals-report.txt
+              echo '```'
+            else
+              echo "No report file was produced."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

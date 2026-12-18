@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: store-link-monitor
@@ -20,10 +21,8 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - name: Checkout deployment branch
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: feature/full-platform-foundation
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -39,6 +38,17 @@ jobs:
         run: |
           set -o pipefail
           npm run check:links:all 2>&1 | tee link-report.txt
+
+      # Fails when content/coupons-meta.json is older than 7 days. The check
+      # never changes the date; a human must verify the codes first.
+      - name: Coupon age diagnostic (never renews a review date)
+        if: always()
+        continue-on-error: true
+        run: npm run check:coupons
+
+      - name: Check coupon freshness
+        if: always()
+        run: npm run check:coupons
 
       - name: Add summary
         if: always()
