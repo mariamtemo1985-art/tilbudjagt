@@ -8,6 +8,16 @@ export type GuideSection = {
   links?: GuideLink[];
 };
 
+/** A feed-backed price example. Every row is resolved against the dated
+ * price-search index at render time and shows the exact feed-read time. */
+export type GuidePricePickDef = { label: string; query: string; maxPrice?: number };
+export type GuidePricePicks = {
+  caption: string;
+  /** 0-based index of the section the table is shown after. */
+  afterSection: number;
+  picks: GuidePricePickDef[];
+};
+
 export type Guide = {
   slug: string;
   kicker: string;
@@ -21,6 +31,8 @@ export type Guide = {
   faq?: GuideFaq[];
   /** Slugs for relevant stores shown at the end of the guide. */
   relatedStores?: string[];
+  /** Dated, feed-backed price tables (rendered after a given section). */
+  pricePicks?: GuidePricePicks[];
 };
 
 export const GUIDES: Guide[] = [

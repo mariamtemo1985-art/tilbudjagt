@@ -81,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     translatedPages(
       `/guides/${guide.slug}`,
       guide.slug === "julegaver-under-300-kroner"
-        ? new Date("2026-12-17T00:00:00+01:00")
+        ? new Date("2026-12-18T00:00:00+01:00")
         : safeDate(guide.publishAt),
       "monthly",
       0.6,

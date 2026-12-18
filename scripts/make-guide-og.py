@@ -21,7 +21,7 @@ COVER_BY_SLUG = {
     "sportstoej-og-sko": "sport", "hudpleje-rutine": "pleje",
     "legetoej-i-hverdagen": "mode", "baeredygtig-mode": "mode",
     "indretning-af-lille-lejlighed": "bolig", "hundefoder-og-kaeledyr": "kaeledyr",
-    "julemad-uden-overforbrug": "dagligvarer", "julegaver-under-300-kroner": "gave",
+    "julemad-uden-overforbrug": "dagligvarer", "julegaver-under-300-kroner": "gave", "vask-og-toerring-paa-budget": "bolig",
 }
 
 def tpl(cover: str, kicker: str, title: str, date: str) -> str:
@@ -42,7 +42,7 @@ async def main():
     guides = json.loads((ROOT / "content" / "guides-2026-q4.json").read_text())
     only = sys.argv[1:] or None
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
         pg = await b.new_page(viewport={"width": 1200, "height": 630})
         for g in guides:
             slug = g["slug"]

@@ -8,6 +8,20 @@ import { searchPrices, type SearchRow } from "@/lib/price-search";
  */
 export type PricePick = { label: string; query: string; maxPrice?: number };
 
+/** Parse "437 ml", "454 g", "1 ltr", "2 liter", "1 kg", "2,4 kg", "30 stk." from a product name. */
+export function parseSize(label: string): { amount: number; unit: "ml" | "g" | "stk" } | null {
+  const m = label.match(/(\d+(?:[.,]\d+)?)\s*(ml|cl|g|kg|liter|ltr|stk)\b/i);
+  if (!m) return null;
+  const amount = Number(m[1].replace(",", "."));
+  const unit = m[2].toLowerCase();
+  if (unit === "ml") return { amount, unit: "ml" };
+  if (unit === "cl") return { amount: amount * 10, unit: "ml" };
+  if (unit === "liter" || unit === "ltr") return { amount: amount * 1000, unit: "ml" };
+  if (unit === "g") return { amount, unit: "g" };
+  if (unit === "kg") return { amount: amount * 1000, unit: "g" };
+  return { amount, unit: "stk" };
+}
+
 /** One place for the gift-guide picks: the table and the "stores" box use it. */
 export const JULEGAVE_PICKS: PricePick[] = [
   { label: "LEGO 40820 Opskaleret minifigur af julemanden", query: "LEGO 40820", maxPrice: 300 },
@@ -55,12 +69,20 @@ export default function GuidePricePicks({ picks, caption }: { picks: PricePick[]
   const dk = (iso: string) =>
     new Date(iso).toLocaleString("da-DK", { timeZone: "Europe/Copenhagen", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
   const money = (n: number) => `${n.toLocaleString("da-DK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kr.`;
+  const unitOf = (label: string): string | null => {
+    const size = parseSize(label);
+    const row = rows.find((r) => r.pick.label === label)?.row;
+    if (!size || !row) return null;
+    const per = row.price / size.amount;
+    const digits = per < 1 ? 2 : 1;
+    return `${per.toLocaleString("da-DK", { minimumFractionDigits: digits, maximumFractionDigits: digits })} kr./${size.unit === "stk" ? "stk." : size.unit}`;
+  };
   return (
     <div className="guide-price-picks">
       <table>
         <caption>{caption}</caption>
         <thead>
-          <tr><th scope="col">Produkt</th><th scope="col">Butik</th><th scope="col">Pris</th><th scope="col">Tjekket</th><th scope="col">Link</th></tr>
+          <tr><th scope="col">Produkt</th><th scope="col">Butik</th><th scope="col">Pris</th><th scope="col">Pris pr. enhed</th><th scope="col">Tjekket</th><th scope="col">Link</th></tr>
         </thead>
         <tbody>
           {rows.map(({ pick, row }) => (
@@ -68,13 +90,14 @@ export default function GuidePricePicks({ picks, caption }: { picks: PricePick[]
               <td data-label="Produkt">{pick.label}</td>
               <td data-label="Butik">{row ? row.store : "Ikke i vores feeds lige nu"}</td>
               <td data-label="Pris">{row ? money(row.price) : "–"}</td>
+              <td data-label="Pris pr. enhed">{row && unitOf(pick.label) ? unitOf(pick.label) : "–"}</td>
               <td data-label="Tjekket">{row ? <time {...{ datetime: row.checkedAt }}>{dk(row.checkedAt)}</time> : "–"}</td>
               <td data-label="Link">{row ? <a className="tj-affiliate-cta" href={row.url} rel="sponsored nofollow noopener" data-affiliate="1" target="_blank">Se hos {row.store}<span className="tj-reklamelink">Reklamelink</span></a> : "–"}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="guide-price-note">Priser er læst fra butikkernes feeds på det viste tidspunkt og kan ændre sig. Fragt er ikke med i feedet. Links til butikker kan give TilbudJagt en kommission, uden at du betaler mere.</p>
+      <p className="guide-price-note">Enhedsprisen er regnet ud af prisen og størrelsen i produktnavnet. Priser er læst fra butikkernes feeds på det viste tidspunkt og kan ændre sig. Fragt er ikke med i feedet. Links til butikker kan give TilbudJagt en kommission, uden at du betaler mere.</p>
     </div>
   );
 }
