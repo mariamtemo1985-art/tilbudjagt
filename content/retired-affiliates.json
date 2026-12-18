@@ -1,0 +1,44 @@
+{
+  "updated": "2026-12-19",
+  "source": "Adtraction e-mails dated 18 December 2026, reported by the site owner (support@tilbudjagt.dk)",
+  "programs": [
+    {
+      "id": "vivas",
+      "name": "Vivas DK",
+      "network": "Adtraction",
+      "closes": "2027-01-07",
+      "reason": "Adtraction program closes 7 January 2027",
+      "tokens": ["vivas"],
+      "domains": ["vivas.dk", "vivas.com"]
+    },
+    {
+      "id": "livera",
+      "name": "Livera DK",
+      "network": "Adtraction",
+      "closes": "2027-01-07",
+      "reason": "Adtraction program closes 7 January 2027",
+      "tokens": ["livera"],
+      "domains": ["livera.dk", "livera.com"]
+    },
+    {
+      "id": "enter-dk",
+      "name": "Adtraction program whose name ends in «enter DK»",
+      "network": "Adtraction",
+      "closes": "2027-01-07",
+      "reason": "Adtraction program closes 7 January 2027; exact name not in the repository, matched by name suffix",
+      "tokens": [],
+      "domains": [],
+      "nameSuffix": "enter dk"
+    }
+  ],
+  "products": [
+    {
+      "id": "cloudmat-pro",
+      "name": "Cloudmat Pro",
+      "brand": "Reliefr",
+      "reason": "Sold out and not coming back in stock (owner, 18 December 2026)",
+      "tokens": ["cloudmat pro"],
+      "domains": []
+    }
+  ]
+}

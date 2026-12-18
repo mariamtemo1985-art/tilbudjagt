@@ -18,6 +18,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
 import { cleanFeedTitle, isBlockedProduct, titleIssue } from "./product-policy.mjs";
+import { isRetiredProduct } from "./retired-affiliates.mjs";
 import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
@@ -156,6 +157,7 @@ async function fetchFeed(feed) {
         if (discount < 12 || discount > 80) continue;
         if (!stockAvailable(stock)) continue;
         if (isBlockedProduct({ name, category })) continue;
+        if (isRetiredProduct({ name, store: feed.store, url: merchantUrl, merchant: merchantUrl })) continue;
 
         const id = `${feed.slug}-${cleanId(rawId)}`;
         if (seen.has(id)) continue;

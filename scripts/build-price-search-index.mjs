@@ -15,6 +15,7 @@ import { writeFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cleanFeedTitle, isBlockedProduct, normalizeCategory, titleIssue } from "./product-policy.mjs";
+import { isRetiredProduct } from "./retired-affiliates.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const WRITE = process.argv.includes("--write");
@@ -94,7 +95,7 @@ async function fetchFeed(feed) {
         const p = price(text(b, "nypris"));
         const category = normalizeCategory(text(b, "kategorinavn"));
         const merchant = urlText(b, "vareurl");
-        if (!name || p <= 0 || !merchant.startsWith("https://") || isBlockedProduct({ name, category })) continue;
+        if (!name || p <= 0 || !merchant.startsWith("https://") || isBlockedProduct({ name, category }) || isRetiredProduct({ name, store: feed.store ?? feed.slug, url: merchant })) continue;
         if (titleIssue(name)) continue; // repeated or conflicting part codes are never indexed
         if (!stockOk(text(b, "lagerantal"))) continue;
         const tracking = /partner-ads\.com\/dk\/klikbanner\.php/i.test(merchant)

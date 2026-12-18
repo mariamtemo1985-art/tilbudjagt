@@ -9,6 +9,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cleanFeedTitle, isBlockedProduct, titleIssue } from "./product-policy.mjs";
+import { isRetiredProduct } from "./retired-affiliates.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
@@ -222,6 +223,7 @@ function parseBlock(block, feed, seen, checkedAt) {
 // Kept separate from parsing so new catalogue filters also run on preserved feeds.
 function acceptProduct(product, feed, seen) {
   if (isBlockedProduct(product)) return null;
+  if (isRetiredProduct(product)) return null;
   const key = `${product.id}|${product.url}`;
   if (seen.has(key)) return null;
   seen.add(key);
@@ -325,7 +327,7 @@ async function main() {
     );
     if (preserved.length) {
       const existingIds = new Set(products.map((product) => product.id));
-      for (const product of preserved.filter((product) => !isBlockedProduct(product))) {
+      for (const product of preserved.filter((product) => !isBlockedProduct(product) && !isRetiredProduct(product))) {
         if (!existingIds.has(product.id)) {
           products.push(product);
           existingIds.add(product.id);
