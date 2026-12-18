@@ -101,6 +101,56 @@
       "label": "Tænk Kemi: 120 problematiske stoffer i personlig pleje",
       "url": "https://taenk.dk/kemi/plejeprodukter-og-kosmetik/personlig-pleje-se-efter-disse-stoffer",
       "visited": "2026-12-18"
+    },
+    "sik_legetoej": {
+      "label": "Sikkerhedsstyrelsen (Erhvervsstyrelsen): Aldersgrænser på legetøj",
+      "url": "https://www.sik.dk/privat/goer-det-sikkert/boern/foer-du-koeber/aldersgraenser-paa-legetoej",
+      "visited": "2026-12-18"
+    },
+    "taenk_kemi_legetoej": {
+      "label": "Tænk Kemi: Sådan undgår du uønsket kemi i legetøj",
+      "url": "https://taenk.dk/kemi/boern-og-gravide/saadan-undgaar-du-uoensket-kemi-i-legetoej",
+      "visited": "2026-12-18"
+    },
+    "taenk_mobil": {
+      "label": "Tænk: Betaler du mere end 100 kr. for dit mobilabonnement? (17. september 2026)",
+      "url": "https://taenk.dk/test/mobilabonnementer/mobilabonnementer-bedst-og-billigst",
+      "visited": "2026-12-18"
+    },
+    "forbrug_mobil": {
+      "label": "Forbrug.dk: Nyt mobilabonnement?",
+      "url": "https://forbrug.dk/emner/aftaler-og-abonnementer/mobilabonnement",
+      "visited": "2026-12-18"
+    },
+    "teleindu_nummer": {
+      "label": "Teleindustrien: Nummerportering (opdateret 9. december 2026)",
+      "url": "https://teleindu.dk/viden-og-gode-raad/nummerportering/",
+      "visited": "2026-12-18"
+    },
+    "db_foder": {
+      "label": "Dyrenes Beskyttelse: Tørfoder, vådfoder, hvilket foder? (1. april 2024)",
+      "url": "https://www.dyrenesbeskyttelse.dk/artikler/toerfoder-vaadfoder-hvilket-foder",
+      "visited": "2026-12-18"
+    },
+    "db_snacks": {
+      "label": "Dyrenes Beskyttelse: Guide – fem sunde snacks til din hund (13. august 2024)",
+      "url": "https://www.dyrenesbeskyttelse.dk/artikler/guide-fem-sunde-snacks-til-din-hund",
+      "visited": "2026-12-18"
+    },
+    "foede_salmonella": {
+      "label": "Fødevarestyrelsen: Fidos foder kan give salmonella (3. april 2025)",
+      "url": "https://www.foedevarestyrelsen.dk/nyheder/pressemeddelelser/2025/apr/fidos-foder",
+      "visited": "2026-12-18"
+    },
+    "sst_radon": {
+      "label": "Sundhedsstyrelsen: Radon i boliger (opdateret 7. juli 2026)",
+      "url": "https://www.sst.dk/vidensbase/straalebeskyttelse/fakta-om-ioniserende-straaling/radon-i-boliger",
+      "visited": "2026-12-18"
+    },
+    "bolius_skimmel": {
+      "label": "Bolius: Danske boliger er fyldt med skimmelsvamp (2. maj 2024)",
+      "url": "https://www.bolius.dk/danske-boliger-er-fyldt-med-skimmelsvamp-99499",
+      "visited": "2026-12-18"
     }
   },
   "byGuide": {
@@ -133,9 +183,9 @@
       "emaerket"
     ],
     "mobilabonnement-sammenlign": [
-      "taenk",
-      "fo",
-      "kfst"
+      "taenk_mobil",
+      "forbrug_mobil",
+      "teleindu_nummer"
     ],
     "brugt-elektronik-sikkert": [
       "taenk_private",
@@ -162,9 +212,8 @@
       "taenk_personlig"
     ],
     "legetoej-i-hverdagen": [
-      "sik",
-      "taenk",
-      "emaerket"
+      "sik_legetoej",
+      "taenk_kemi_legetoej"
     ],
     "baeredygtig-mode": [
       "miljo",
@@ -176,9 +225,9 @@
       "taenk"
     ],
     "hundefoder-og-kaeledyr": [
-      "foedevare",
-      "taenk",
-      "emaerket"
+      "db_foder",
+      "db_snacks",
+      "foede_salmonella"
     ],
     "julemad-uden-overforbrug": [
       "foedevare",
@@ -193,6 +242,10 @@
       "sparenergi_vask",
       "sparenergi_toer",
       "mst_desinfektion"
+    ],
+    "indeklima-om-vinteren-paa-budget": [
+      "sst_radon",
+      "bolius_skimmel"
     ]
   }
 }

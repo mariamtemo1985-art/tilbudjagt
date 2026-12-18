@@ -8,9 +8,13 @@ import { searchPrices, type SearchRow } from "@/lib/price-search";
  */
 export type PricePick = { label: string; query: string; maxPrice?: number };
 
-/** Parse "437 ml", "454 g", "1 ltr", "2 liter", "1 kg", "2,4 kg", "30 stk." from a product name. */
+/** Parse "437 ml", "454 g", "1 ltr", "2 liter", "1 kg", "2,4 kg", "30 stk." from a product name.
+ * Storage and power specs (128GB, 12GB, 20000 mAh, 65W) are removed first, so
+ * "Galaxy A56 128GB/8GB" is never read as 8 grams with a nonsense unit price. */
 export function parseSize(label: string): { amount: number; unit: "ml" | "g" | "stk" } | null {
-  const m = label.match(/(\d+(?:[.,]\d+)?)\s*(ml|cl|g|kg|liter|ltr|stk)\b/i);
+  const cleaned = label.replace(/\d+(?:[.,]\d+)?\s*(gb|tb|mah|wh|w|v|hz|mm|cm|mp)\b/gi, " ");
+  // "5G"/"4G" are network names, so the gram unit is matched case-sensitively.
+  const m = cleaned.match(/(\d+(?:[.,]\d+)?)\s*(ml|cl|kg|liter|ltr|stk)\b/i) ?? cleaned.match(/(\d+(?:[.,]\d+)?)\s*(gram|g)\b/);
   if (!m) return null;
   const amount = Number(m[1].replace(",", "."));
   const unit = m[2].toLowerCase();
@@ -70,8 +74,9 @@ export default function GuidePricePicks({ picks, caption }: { picks: PricePick[]
     new Date(iso).toLocaleString("da-DK", { timeZone: "Europe/Copenhagen", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
   const money = (n: number) => `${n.toLocaleString("da-DK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kr.`;
   const unitOf = (label: string): string | null => {
-    const size = parseSize(label);
     const row = rows.find((r) => r.pick.label === label)?.row;
+    // The feed row can name a pack size slightly differently; read the real row name.
+    const size = parseSize(row?.name ?? label);
     if (!size || !row) return null;
     const per = row.price / size.amount;
     const digits = per < 1 ? 2 : 1;

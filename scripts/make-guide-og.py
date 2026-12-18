@@ -12,6 +12,10 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "guides"
 
+OG_TITLES = {
+    "indeklima-om-vinteren-paa-budget": "Indeklima om vinteren: fugt, skimmel og radon",
+}
+
 COVER_BY_SLUG = {
     "gennemskue-et-godt-tilbud": "forbrug", "sammenlign-dagligvarepriser": "dagligvarer",
     "elektroniktilbud-tjekliste": "elektronik", "affiliate-links-forklaret": "forbrug",
@@ -21,7 +25,7 @@ COVER_BY_SLUG = {
     "sportstoej-og-sko": "sport", "hudpleje-rutine": "pleje",
     "legetoej-i-hverdagen": "mode", "baeredygtig-mode": "mode",
     "indretning-af-lille-lejlighed": "bolig", "hundefoder-og-kaeledyr": "kaeledyr",
-    "julemad-uden-overforbrug": "dagligvarer", "julegaver-under-300-kroner": "gave", "vask-og-toerring-paa-budget": "bolig",
+    "julemad-uden-overforbrug": "dagligvarer", "julegaver-under-300-kroner": "gave", "vask-og-toerring-paa-budget": "bolig", "indeklima-om-vinteren-paa-budget": "bolig",
 }
 
 def tpl(cover: str, kicker: str, title: str, date: str) -> str:
@@ -50,7 +54,7 @@ async def main():
                 continue
             svg = (ROOT / "public" / "guides" / f"cover-{COVER_BY_SLUG.get(slug, 'forbrug')}.svg").read_text()
             svg = re.sub(r"<\?xml[^>]*>|<!DOCTYPE[^>]*>", "", svg).strip()
-            await pg.set_content(tpl(svg, g.get("kicker", "Guide"), g["title"], g.get("updated", "")), wait_until="networkidle")
+            await pg.set_content(tpl(svg, g.get("kicker", "Guide"), OG_TITLES.get(slug, g["title"]), g.get("updated", "")), wait_until="networkidle")
             await pg.screenshot(path=str(OUT / f"og-{slug}.png"))
             print("ok", slug)
         await b.close()

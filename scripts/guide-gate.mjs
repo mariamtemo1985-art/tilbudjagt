@@ -39,11 +39,10 @@ const slugify = (s) => norm(s).replace(/ /g, "-");
 const searchIndex = new Set(search.items.map((row) => norm(row[1])));
 
 const headings = new Map();
-const slugs = new Set();
+const slugs = new Set(guides.map((g) => g.slug));
 for (const g of guides) {
   const where = g.slug;
-  if (slugs.has(g.slug)) errors.push(`${where}: duplicate slug`);
-  slugs.add(g.slug);
+  if (guides.filter((x) => x.slug === g.slug).length > 1) errors.push(`${where}: duplicate slug`);
   if (!/^[a-z0-9-]+$/.test(g.slug)) errors.push(`${where}: slug not url-safe`);
   const isNewBatch = (parseDa(g.updated) ?? "0000") >= BATCH_DATE || (g.publishAt ?? "") >= BATCH_DATE;
   if (isNewBatch && !g.publishAt) errors.push(`${where}: new/updated guide has no real publishAt`);
