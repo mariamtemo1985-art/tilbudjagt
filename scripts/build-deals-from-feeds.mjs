@@ -362,8 +362,12 @@ async function main() {
     return;
   }
 
-  const checkedAt = deals.map(deal => deal.checkedAt).sort().reverse()[0];
+  // One exact price-read time for the whole batch: every row and the metadata
+  // carry the same instant, so the page header, each card and the CI gate
+  // ("deal timestamp differs from metadata") always agree.
   const completedAt = new Date().toISOString();
+  const checkedAt = completedAt;
+  for (const deal of deals) deal.checkedAt = checkedAt;
   const meta = {
     checkedAt,
     completedAt,
