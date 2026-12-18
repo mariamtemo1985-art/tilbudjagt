@@ -1,23 +1,41 @@
 name: Product Feed Refresh
 
+# The price-read time must advance every day shortly after 04:00 and 16:00
+# Europe/Copenhagen without a manual publish.
+#
+# Why the old version never worked: GitHub runs `schedule` workflows only from
+# the DEFAULT BRANCH (main), and only the file version on main. This file on
+# feature/full-platform-foundation was never used by the scheduler (main still
+# had the old weekly 04:00 UTC cron), and the gate required the exact local
+# hour 04/16 although GitHub delays scheduled runs by 30-90 minutes.
+#
+# Fix: the schedule lives on main (kept identical to this file, enforced by
+# scripts/check-refresh-schedule.mjs), the UTC cron covers the whole window in
+# both CET and CEST, and refresh-window.mjs accepts local 04-05 / 16-17 and
+# skips duplicate runs in the same window. refresh-verify.mjs fails the job if
+# the committed price read did not advance, and refresh-alert.mjs opens one
+# GitHub issue (workflow GITHUB_TOKEN only, no personal access token) on a real
+# failure.
+
 on:
   schedule:
-    # Every Monday at 04:00 UTC, before the link monitor and weekly report.
-    - cron: "0 4 * * 1"
+    # UTC hours covering local 04:00-05:59 and 16:00-17:59 in both CET and CEST.
+    - cron: "0 2-4,14-16 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: product-feed-refresh
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh:
     name: Refresh approved partner feeds
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
 
     steps:
       - name: Checkout deployment branch
@@ -32,24 +50,99 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+      # Exit code 78 means "outside window" or "already refreshed in this
+      # window". The outputs are written either way; the step is allowed to
+      # finish with 78 so the remaining steps skip through their `if`.
+      - name: Decide whether this run refreshes (Copenhagen window)
+        id: gate
+        shell: bash
+        continue-on-error: true
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          slot=auto
+          if [ "$EVENT" = "workflow_dispatch" ]; then slot=manual; fi
+          node scripts/refresh-window.mjs --slot "$slot" --meta content/deals-meta.json
 
-      - name: Import approved partner feeds
-        run: npm run import:feeds
-
-      - name: Commit updated products
+      # A crashed gate must never look like a successful "nothing to do" run.
+      - name: Assert the gate decided
+        if: always()
         shell: bash
         run: |
+          case "${{ steps.gate.outputs.refresh }}" in
+            true|false) echo "gate refresh=${{ steps.gate.outputs.refresh }} reason=${{ steps.gate.outputs.reason }}" ;;
+            *) echo "::error::Copenhagen window gate did not decide"; exit 1 ;;
+          esac
+
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Import approved partner feeds
+        run: npm run import:feeds
+
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Rebuild price-search and comparison indexes
+        run: |
+          npm run build:search
+          npm run build:compare
+
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Check coupon links without claiming a new code review
+        run: npm run check:coupons:links
+
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Ensure Pillow for WebP conversion
+        run: |
+          python3 -c "from PIL import Image" 2>/dev/null \
+            || python3 -m pip install --quiet --break-system-packages pillow \
+            || python3 -m pip install --quiet --user pillow
+
+      # The generator refuses to write fewer than 10 deals from 3 stores.
+      # It stamps every row with the exact feed-read time and never invents one.
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Build dated deals from the same approved feeds
+        run: npm run build:deals
+
+      # Fail-closed: a run that did not advance the price read must not be
+      # reported as a successful refresh.
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Verify the price read actually advanced
+        run: node scripts/refresh-verify.mjs
+
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Record the last successful scheduled refresh
+        env:
+          SLOT: ${{ steps.gate.outputs.slot }}
+          SOURCE: ${{ github.event_name }}
+        run: node scripts/refresh-status.mjs --slot "$SLOT" --source "$SOURCE"
+
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Commit and push dated data
+        shell: bash
+        run: |
+          set -euo pipefail
           git config user.name "TilbudJagt Bot"
           git config user.email "support@tilbudjagt.dk"
-          git add content/products.json content/products-meta.json
+          git add -A content/products.json content/products-meta.json \
+            content/price-search.json content/price-comparisons.json \
+            content/coupons-meta.json content/deals.json content/deals-meta.json \
+            content/refresh-status.json public/deals
           if git diff --cached --quiet; then
-            echo "No product changes today."
-          else
-            git commit -m "Refresh partner product feeds"
-            git push origin HEAD:feature/full-platform-foundation
+            echo "::error::Refresh produced no committed data changes"
+            exit 1
           fi
+          git commit -m "Refresh partner feeds (${{ steps.gate.outputs.slot }})"
+          for i in 1 2 3; do
+            if git push origin HEAD:feature/full-platform-foundation; then
+              echo "pushed"; exit 0
+            fi
+            git pull --rebase origin feature/full-platform-foundation
+          done
+          echo "::error::Push failed after 3 attempts"
+          exit 1
 
       - name: Add summary
         if: always()
@@ -58,11 +151,34 @@ jobs:
           {
             echo "## Product feed refresh"
             echo ""
-            if [ -f content/products-meta.json ]; then
+            echo "- Slot: ${{ steps.gate.outputs.slot }}"
+            echo "- Refresh: ${{ steps.gate.outputs.refresh }}"
+            echo "- Reason: ${{ steps.gate.outputs.reason }}"
+            echo ""
+            if [ -f content/refresh-status.json ]; then
+              echo "### Last successful scheduled refresh"
               echo '```json'
-              cat content/products-meta.json
+              cat content/refresh-status.json
               echo '```'
-            else
-              echo "No metadata file was produced."
+            fi
+            if [ -f content/deals-meta.json ]; then
+              echo "### Dated deals"
+              echo '```json'
+              cat content/deals-meta.json
+              echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # One alert per real failure that affects visitors: the workflow's own
+      # GITHUB_TOKEN (issues: write) opens an issue or comments on the open one.
+      # No personal access token, no mail service, no AdSense/CMP change.
+      - if: failure() && steps.gate.outputs.refresh == 'true'
+        name: Alert on refresh failure
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+        run: |
+          node scripts/refresh-alert.mjs --reason "Refresh-run ${{ steps.gate.outputs.slot }} fejlede" \
+            || echo "::warning::Could not post the failure alert"
