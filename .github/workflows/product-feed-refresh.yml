@@ -96,6 +96,12 @@ jobs:
           npm run build:search
           npm run build:compare
 
+      # Retired programs (Vivas, Livera, «enter DK») and Cloudmat Pro never
+      # enter a new feed read; the gate blocks the commit if one slips through.
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Retired affiliate gate
+        run: npm run check:retired
+
       - if: steps.gate.outputs.refresh == 'true'
         name: Check coupon links without claiming a new code review
         run: npm run check:coupons:links

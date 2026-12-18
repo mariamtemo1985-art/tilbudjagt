@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { MAX_DEAL_AGE_HOURS } from "@/lib/deals";
 import { isBlockedProduct } from "../scripts/product-policy.mjs";
+import { isRetiredProduct } from "./retired-affiliates";
 
 /**
  * Product search over the real Partner-ads feed index
@@ -121,7 +122,7 @@ export function searchPrices(query: string, now = new Date()): SearchResult {
   const maxAge = MAX_DEAL_AGE_HOURS * 60 * 60 * 1000;
   const items = idx.items.filter((it) => {
     const t = new Date(it[4]).getTime();
-    return Number.isFinite(t) && now.getTime() - t >= 0 && now.getTime() - t <= maxAge && !isBlockedProduct({ name: it[1], category: it[6] || "Katalog" });
+    return Number.isFinite(t) && now.getTime() - t >= 0 && now.getTime() - t <= maxAge && !isBlockedProduct({ name: it[1], category: it[6] || "Katalog" }) && !isRetiredProduct({ name: it[1], store: idx.stores[it[0]] ?? it[0], url: it[3] });
   });
   const stores = new Set(items.map((i) => i[0]));
   const checkedAt = items.length ? items.map((i) => i[4]).sort().reverse()[0] : null;

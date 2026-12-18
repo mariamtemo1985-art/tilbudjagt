@@ -79,7 +79,10 @@ export const STORE_SPECIALTIES: Record<
   kamera: { da: "Kamera & foto", en: "Cameras & photo", ar: "كاميرات وتصوير" },
 };
 
-export const STORES: Store[] = rawStores as Store[];
+import { isRetiredStore } from "./retired-affiliates";
+
+/** Retired programs (content/retired-affiliates.json) never render a store page. */
+export const STORES: Store[] = (rawStores as Store[]).filter((store) => !isRetiredStore(store));
 
 export function getStore(slug: string): Store | undefined {
   return STORES.find((store) => store.slug === slug);
