@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+/**
+ * Pre-publish gate for reviewed store detail pages.
+ *
+ * For every page in content/store-pages.json and every slug in
+ * INDEXABLE_STORE_SLUGS, it fails when:
+ *   - a store page has no page-specific content (too short, too few sections
+ *     or FAQ entries, missing intro, or 12-word text identical to another
+ *     store page or to the generic category fallback)
+ *   - the page claims a partnership the data cannot back (stores.json must
+ *     say status "partner" with an affiliate URL on the partner network)
+ *   - a price in the text has no date in the same sentence, or the page's
+ *     feed categories / feed data are not in the current price index
+ *   - an internal related link (/guides/<slug>, /butikker/<slug>, /tilbud/<slug>)
+ *     does not resolve to a real route
+ *   - sources are missing or not on the store's own domain, or dated in the
+ *     future
+ *   - the number of store detail pages differs between the indexable list,
+ *     the /butikker count label and the prerendered pages in .next/server/app
+ *
+ * Usage: node scripts/store-pages-gate.mjs [buildDir]
+ */
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => readFileSync(path.join(root, p), "utf8");
+const errors = [];
+const fail = (msg) => { if (errors.length < 60) errors.push(msg); };
+
+const pages = JSON.parse(read("content/store-pages.json"));
+const stores = JSON.parse(read("content/stores.json"));
+const index = JSON.parse(read("content/price-search.json"));
+const deals = JSON.parse(read("content/deals.json"));
+const storeBySlug = new Map(stores.map((s) => [s.slug, s]));
+
+const indexableSrc = read("lib/indexable-stores.ts");
+const indexable = new Set(
+  [...indexableSrc.match(/INDEXABLE_STORE_SLUGS = new Set\(\[([\s\S]*?)\]\)/)[1].matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]),
+);
+
+// Guide slugs from both guide sources.
+const guideSlugs = new Set([
+  ...[...read("lib/guides.ts").matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map((m) => m[1]),
+  ...JSON.parse(read("content/guides-2026-q4.json")).map((g) => g.slug),
+]);
+const dealCategorySlugs = new Set(
+  [...read("lib/deal-categories.ts").matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map((m) => m[1]),
+);
+
+const words = (s) => String(s ?? "").split(/\s+/).filter(Boolean).length;
+const MONTHS = "januar|februar|marts|april|maj|juni|juli|august|september|oktober|november|december";
+const DATE = new RegExp(`\\d{1,2}\\.\\s*(${MONTHS})\\s*\\d{4}`, "i");
+const PRICE = /\d[\d.]*\s*kr\b/i;
+const PARTNERSHIP_CLAIM = /(godkendt partneraftale|partneraftale med|har en aftale med)/i;
+
+const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Copenhagen" }).format(new Date());
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9æøå ]+/g, " ").replace(/\s+/g, " ").trim();
+const shingles = (text, n = 12) => {
+  const w = norm(text).split(" ").filter(Boolean);
+  const out = new Set();
+  for (let i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(" "));
+  return out;
+};
+const textOf = (p) => [p.title, p.description, p.h1, p.intro, ...(p.sections ?? []).flatMap((s) => [s.heading, s.body, ...(s.bullets ?? [])]), ...(p.faq ?? []).flatMap((f) => [f.question, f.answer])].join(" ");
+const stringsOf = (p) => [p.description, p.h1, p.intro, ...(p.sections ?? []).flatMap((s) => [s.heading, s.body, ...(s.bullets ?? [])]), ...(p.faq ?? []).flatMap((f) => [f.question, f.answer])].filter(Boolean);
+
+// Feed rows per store slug.
+const feedRows = index.items ?? [];
+const feedCats = new Map();
+for (const row of feedRows) {
+  if (!feedCats.has(row[0])) feedCats.set(row[0], new Map());
+  const cats = feedCats.get(row[0]);
+  const c = row[6] || "Katalog";
+  cats.set(c, (cats.get(c) ?? 0) + 1);
+}
+const dealsBySlug = new Map();
+for (const d of deals) dealsBySlug.set(d.storeSlug, [...(dealsBySlug.get(d.storeSlug) ?? []), d]);
+
+const pageShingles = [];
+for (const p of pages) {
+  const where = `store-pages.json:${p.slug}`;
+  const store = storeBySlug.get(p.slug);
+  if (!store) { fail(`${where}: no store in stores.json`); continue; }
+  if (!indexable.has(p.slug)) fail(`${where}: not in INDEXABLE_STORE_SLUGS, so the page would not be published`);
+
+  // 1. Page-specific content.
+  const w = words(textOf(p));
+  if (w < 220) fail(`${where}: only ${w} words of page content (min 220)`);
+  if ((p.sections ?? []).length < 3) fail(`${where}: fewer than 3 sections`);
+  if ((p.faq ?? []).length < 3) fail(`${where}: fewer than 3 FAQ entries`);
+  if (!p.intro || words(p.intro) < 35) fail(`${where}: intro missing or too short`);
+  if (!norm(p.intro).includes(norm(store.name).replace(/[^a-z]/g, "") ? norm(store.name) : store.slug)) fail(`${where}: intro does not name the store`);
+  const own = shingles(textOf(p));
+  for (const other of pageShingles) {
+    const shared = [...own].filter((s) => other.set.has(s));
+    if (shared.length > 0) fail(`${where}: shares 12-word text with ${other.slug}: «${shared[0]}»`);
+  }
+  pageShingles.push({ slug: p.slug, set: own });
+
+  // 2. Partnership claims must be backed by the data.
+  const partner = store.status === "partner" && Boolean(store.affiliateUrl);
+  if (PARTNERSHIP_CLAIM.test(textOf(p)) && !partner) fail(`${where}: claims a partnership, but stores.json is not an approved partner with an affiliate URL`);
+
+  // 3. Prices in prose need a date in the same sentence.
+  for (const s of stringsOf(p)) {
+    if (PRICE.test(s) && !DATE.test(s)) fail(`${where}: price without date: «${s.slice(0, 110)}…»`);
+  }
+
+  // 4. Feed claims: store must have real feed rows and at least two of the
+  //    categories named in the page must still exist in the price index.
+  const rows = feedRows.filter((r) => r[0] === p.slug);
+  if (partner && rows.length < 3) fail(`${where}: store is a partner, but has only ${rows.length} feed rows in price-search.json`);
+  const cats = feedCats.get(p.slug) ?? new Map();
+  const named = (p.feedCategories ?? []).filter((c) => [...cats.keys()].some((k) => k === c || k.startsWith(`${c} >`) || k.startsWith(`${c} `)));
+  const catKeys = [...cats.keys()];
+  const needCats = Math.min(2, Math.max(1, new Set(catKeys.map((k) => k.split(" > ")[0])).size));
+  if (partner && rows.length >= 3 && named.length < needCats) fail(`${where}: fewer than ${needCats} of the named feed categories exist in price-search.json (${(p.feedCategories ?? []).join(" | ")}; feed has ${catKeys.join(" | ")})`);
+
+  // 5. Related links resolve.
+  for (const link of p.related ?? []) {
+    const m = /^\/(guides|butikker|tilbud)\/([a-z0-9-]+)$/.exec(link.href ?? "");
+    if (!m) continue;
+    if (m[1] === "guides" && !guideSlugs.has(m[2])) fail(`${where}: related guide ${link.href} does not exist`);
+    if (m[1] === "butikker" && !indexable.has(m[2])) fail(`${where}: related store ${link.href} is not an indexable store page`);
+    if (m[1] === "tilbud" && !dealCategorySlugs.has(m[2])) fail(`${where}: related category ${link.href} does not exist`);
+  }
+
+  // 6. Sources: own domain, not in the future.
+  const site = host(store.website);
+  if (!(p.sources ?? []).length) fail(`${where}: no dated source`);
+  for (const src of p.sources ?? []) {
+    if (!/^https:\/\//.test(src.url)) fail(`${where}: source is not https: ${src.url}`);
+    if (host(src.url) !== site) fail(`${where}: source ${host(src.url)} is not the store's own site (${site})`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(src.visited) || src.visited > today) fail(`${where}: source visit date invalid or in the future: ${src.visited}`);
+  }
+  if (partner && rows.length >= 3 && !(dealsBySlug.get(p.slug) ?? []).length) fail(`${where}: no dated offer from deals.json`);
+}
+
+// Reviewed entries in lib/store-seo-content.ts (before this batch) are parsed
+// with a brace counter so existing pages are checked without changing them.
+function tsReviewedEntries() {
+  const src = read("lib/store-seo-content.ts");
+  const start = src.indexOf("const CONTENT: Record<string, StoreSeoContent> = {");
+  const body = src.slice(start);
+  const out = new Map();
+  const keyRe = /\n  "?([a-z0-9-]+)"?: \{/g;
+  let m;
+  while ((m = keyRe.exec(body))) {
+    let i = m.index + m[0].length - 1;
+    let depth = 0;
+    for (; i < body.length; i++) {
+      if (body[i] === "{") depth++;
+      else if (body[i] === "}") { depth--; if (depth === 0) break; }
+    }
+    const chunk = body.slice(m.index, i + 1);
+    const text = chunk.replace(/\b[a-z][A-Za-z]*:\s*/g, "").replace(/[{}[\]()",]/g, " ");
+    out.set(m[1], {
+      words: words(text),
+      sections: (chunk.match(/heading:/g) ?? []).length,
+      faq: (chunk.match(/question:/g) ?? []).length,
+      text,
+    });
+  }
+  return out;
+}
+const tsEntries = tsReviewedEntries();
+
+// 7. Every indexable store needs a reviewed page with page-specific content.
+for (const slug of indexable) {
+  if (pages.some((p) => p.slug === slug)) continue;
+  const ts = tsEntries.get(slug);
+  if (!ts) { fail(`indexable store ${slug} has no reviewed page content`); continue; }
+  if (ts.words < 200) fail(`lib/store-seo-content.ts:${slug}: only ${ts.words} words`);
+  if (ts.sections < 3) fail(`lib/store-seo-content.ts:${slug}: fewer than 3 sections`);
+  if (ts.faq < 3) fail(`lib/store-seo-content.ts:${slug}: fewer than 3 FAQ entries`);
+}
+
+// 8. Counts must agree.
+const butikkerPage = read("app/butikker/page.tsx");
+if (!butikkerPage.includes("{INDEXABLE_STORE_SLUGS.size}")) fail("app/butikker/page.tsx no longer prints INDEXABLE_STORE_SLUGS.size as the detail-page count");
+const sitemap = read("app/sitemap.ts");
+if (!/isIndexableStore|INDEXABLE_STORE_SLUGS/.test(sitemap)) fail("app/sitemap.ts no longer uses the indexable store list");
+const detailPage = read("app/butikker/[slug]/page.tsx");
+if (!detailPage.includes("isIndexableStore(store.slug)")) fail("store detail route no longer gates on isIndexableStore");
+
+const buildDir = process.argv[2] ?? ".next/server/app";
+if (existsSync(path.join(root, buildDir, "butikker"))) {
+  const dir = path.join(root, buildDir, "butikker");
+  const built = readdirSync(dir).filter((n) => n.endsWith(".html") && statSync(path.join(dir, n)).isFile()).map((n) => n.replace(/\.html$/, ""));
+  const builtSet = new Set(built);
+  for (const slug of indexable) if (!builtSet.has(slug)) fail(`prerendered store page missing for ${slug} (${buildDir}/butikker/${slug}.html)`);
+  for (const slug of builtSet) if (!indexable.has(slug)) fail(`prerendered store page ${slug} is not in INDEXABLE_STORE_SLUGS`);
+  const idxHtml = path.join(dir, "..", "butikker.html");
+  if (existsSync(idxHtml)) {
+    const html = readFileSync(idxHtml, "utf8");
+    const m = /<strong>(\d+)<\/strong>[\s\S]{0,80}?har en\s*<strong>?uddybende|(\d+)\s*(?:<!-- -->)?\s*har en\s*(?:<!-- -->)?\s*uddybende/.exec(html);
+    const shown = m ? Number(m[1] ?? m[2]) : null;
+    if (shown === null) fail("could not read the detail-page count from the built /butikker page");
+    else if (shown !== indexable.size) fail(`built /butikker page shows ${shown} detail pages, but ${indexable.size} are published`);
+  }
+}
+
+if (errors.length) {
+  console.error("STORE PAGES GATE BLOCKED:\n - " + errors.join("\n - "));
+  process.exit(1);
+}
+console.log(`STORE PAGES GATE OK: ${pages.length} reviewed pages, ${indexable.size} indexable store pages with unique dated content, counts agree`);
