@@ -4,6 +4,7 @@ import { Tag, ExternalLink } from "lucide-react";
 export const FOOTER_LINKS: { href: string; label: string }[] = [
   { href: "/rabatkoder", label: "Rabatkoder" },
   { href: "/ugens-tilbud", label: "Ugens tilbud" },
+  { href: "/tilbud", label: "Alle tilbud" },
   { href: "/#prissammenligning", label: "Prissammenligning" },
   { href: "/guides", label: "Guides" },
   { href: "/butikker", label: "Butikker" },

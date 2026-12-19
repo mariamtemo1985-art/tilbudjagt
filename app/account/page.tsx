@@ -5,7 +5,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { signOutAction } from "@/app/auth/actions";
 
 export const metadata: Metadata = {
-  title: "Min konto | TilbudJagt.dk",
+  title: "Min konto",
   description: "Se dine gemte tilbud og administrer din TilbudJagt-konto.",
   robots: { index: false, follow: false },
 };

@@ -7,6 +7,8 @@ import { ArrowLeft, ArrowRight, Store as StoreIcon, Tag } from "lucide-react";
 import ShareStoreButton from "@/components/ShareStoreButton";
 import StoreLogo from "@/components/store-logo";
 import AdSlot from "@/components/AdSlot";
+import StoreCoupons from "@/components/store-coupons";
+import type { Coupon } from "@/lib/coupons";
 import SiteNav from "@/components/site-nav";
 import { getStoreCommission } from "@/lib/store-commissions";
 import type { DealCard } from "@/lib/deals";
@@ -201,11 +203,15 @@ export default function StoreDetail({
   store,
   heading,
   storeDeals = [],
+  storeCoupons = [],
+  couponsCheckedAt,
   children,
 }: {
   store: Store;
   heading?: string;
   storeDeals?: DealCard[];
+  storeCoupons?: Coupon[];
+  couponsCheckedAt?: string;
   children?: ReactNode;
 }) {
   const lang: Language = "da";
@@ -380,6 +386,13 @@ export default function StoreDetail({
               først en pris, når butikken har bekræftet den.
             </p>
           </section>
+        )}
+        {couponsCheckedAt && storeCoupons.length > 0 && (
+          <StoreCoupons
+            storeName={store.name}
+            coupons={storeCoupons}
+            checkedAt={couponsCheckedAt}
+          />
         )}
         {children}
       </section>

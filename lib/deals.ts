@@ -41,6 +41,12 @@ export type DealsMeta = {
 
 export const MAX_DEAL_AGE_HOURS = 48;
 
+/**
+ * Titles the merchant feed marks as leaving the range (Danish «udgår») or
+ * discontinued must never be shown as a current offer.
+ */
+export const DISCONTINUED_TITLE = /\(\s*udgå(r|et|ende)?\s*\)|udgået|udsolgt for altid|no longer available/i;
+
 const DEALS = rawDeals as Deal[];
 export const DEALS_META = rawMeta as DealsMeta;
 
@@ -77,6 +83,7 @@ export function isDealFresh(deal: Deal, now = new Date()): boolean {
 export function isDealActive(deal: Deal, now = new Date()): boolean {
   return (
     Boolean(deal.store && deal.storeSlug && deal.title && deal.image && deal.url) &&
+    !DISCONTINUED_TITLE.test(deal.title) &&
     Number.isFinite(deal.price) &&
     Number.isFinite(deal.oldPrice) &&
     deal.oldPrice > deal.price &&

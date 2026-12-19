@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { STORES, getStore } from "@/lib/stores";
 import StoreDetail from "./store-detail";
 import StoreSeoContent from "@/components/store-seo-content";
+import { ACTIVE_COUPONS, COUPONS_CHECKED_AT } from "@/lib/coupons";
 import { getStoreSeoContent } from "@/lib/store-seo-content";
 import { getFallbackStoreSeoContent } from "@/lib/store-seo-fallback";
 import { POWER_LOCATIONS } from "@/lib/store-locations";
@@ -81,6 +82,8 @@ export default async function StorePage({ params }: PageProps) {
   if (!isIndexableStore(store.slug)) notFound();
   const url = `https://www.tilbudjagt.dk/butikker/${store.slug}`;
   const storeDeals = getDealsByStore(store.slug, 3);
+  // Expired codes are dropped by ACTIVE_COUPONS; each code shows its review date.
+  const storeCoupons = ACTIVE_COUPONS.filter((coupon) => coupon.slug === store.slug);
   const dateModified =
     storeDeals.length > 0 ? storeDeals[0].checkedAt : store.checkedAt;
   const baseSeo =
@@ -191,7 +194,13 @@ export default async function StorePage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd) }}
         />
       )}
-      <StoreDetail store={store} heading={seo.h1} storeDeals={storeDeals}>
+      <StoreDetail
+        store={store}
+        heading={seo.h1}
+        storeDeals={storeDeals}
+        storeCoupons={storeCoupons}
+        couponsCheckedAt={COUPONS_CHECKED_AT}
+      >
         <StoreSeoContent
           storeName={store.name}
           slug={store.slug}

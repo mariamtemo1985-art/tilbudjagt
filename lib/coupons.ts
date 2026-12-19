@@ -10,6 +10,8 @@ export type Coupon = {
   description: string;
   expires: string;
   url: string;
+  conditions?: string;
+  exclusions?: string;
 };
 
 const MONTHS: Record<string, number> = {
