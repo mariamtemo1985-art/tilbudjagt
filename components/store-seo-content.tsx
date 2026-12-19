@@ -65,8 +65,8 @@ export default function StoreSeoContent({
         <div className="store-seo-block">
           <h2>Kilder</h2>
           <p>
-            Oplysningerne om levering, fragt, betaling og garanti er læst på
-            butikkens egen side. Datoen viser, hvornår vi besøgte siden.
+            Kilderne er butikkens egne sider, som vi selv har besøgt. Datoen
+            viser, hvornår vi besøgte dem; priser og vilkår kan ændre sig.
           </p>
           <ul className="store-seo-list">
             {content.sources.map((source) => (

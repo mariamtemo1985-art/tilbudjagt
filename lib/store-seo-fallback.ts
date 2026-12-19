@@ -1,6 +1,5 @@
 import type { Store } from "@/lib/stores";
 import { getStoreCategoryLabel } from "@/lib/stores";
-import { getStoreCommission } from "@/lib/store-commissions";
 import type { StoreSeoContent } from "@/lib/store-seo-content";
 
 type CategoryGuide = {
@@ -138,12 +137,11 @@ export function getFallbackStoreSeoContent(store: Store): StoreSeoContent {
   const guide = GUIDES[store.category];
   const category = getStoreCategoryLabel(store, "da");
   const partner = store.status === "partner" && Boolean(store.affiliateUrl);
-  const commission = getStoreCommission(store.slug);
   const checked = formatCheckedAt(store.checkedAt);
+  // The exact commission rate is internal (lib/store-commissions.ts) and is
+  // never shown to visitors; only whether a commission is possible at all.
   const commissionText = partner
-    ? commission > 0
-      ? `Den registrerede provisionssats er ${commission}% af købet.`
-      : "Provisionssatsen er ikke verificeret i vores system."
+    ? "Provisionssatsen oplyser vi ikke her."
     : "Der er ingen provision på dette link.";
 
   return {

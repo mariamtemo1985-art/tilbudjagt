@@ -10,6 +10,8 @@ export type StoreSeoContent = {
   related: { label: string; href: string }[];
   /** Facts read on the store's own page, with the date they were read. */
   sources?: { label: string; url: string; visited: string }[];
+  /** Shipping/return summary shown in the table; must repeat the page text. */
+  shipping?: { text: string; set: string };
 };
 
 export const MIN_STORE_SEO_WORDS = 200;
@@ -59,6 +61,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
         body:
           "Goldi beskriver sit sortiment som ægte smykker af ædelmetal til outletpriser. I vores feed ses eksempler som ørestikker med zirconia og forskellige ørehængere, men udvalget kan ændre sig fra uge til uge. Fordi det er en webshop, foregår hele købet på Goldis egen side. Brug vores side til at få overblik over butikken og de varer, der er registreret i feedet, og tjek derefter størrelse, materiale og lager direkte hos Goldi.",
         bullets: [
+          "Forsiden fremhæver gratis fragt, fri returret og 2 års garanti (set 19. december 2026).",
           "Smykker af ædelmetal ifølge butikkens egen beskrivelse",
           "Ørestikker, ørehængere og skiftende smykkedesigns",
           "Outletpriser og kampagner kan variere over tid",
@@ -108,6 +111,13 @@ const CONTENT: Record<string, StoreSeoContent> = {
         answer:
           "Nej, priser og lager kan ændre sig mellem vores feedopdateringer. Brug priserne som et overblik, og kontroller altid den endelige pris og lagerstatus i Goldis kurv, før du betaler.",
       },
+    ],
+    shipping: {
+      text: "Forsiden fremhæver gratis fragt, fri returret og 2 års garanti.",
+      set: "2026-12-19",
+    },
+    sources: [
+      { label: "goldi.dk – forside", url: "https://goldi.dk/", visited: "2026-12-19" },
     ],
     related: [
       { label: "Global Urban Jewelry", href: "/butikker/global-urban-jewelry" },
@@ -192,6 +202,9 @@ const CONTENT: Record<string, StoreSeoContent> = {
           "Sammenlign samme modelnummer, garanti, levering og samlet pris. Se også vores sider om Proshop og Gucca, hvis du vil sammenligne flere elektronikbutikker.",
       },
     ],
+    sources: [
+      { label: "power.dk – forside", url: "https://www.power.dk/", visited: "2026-12-19" },
+    ],
     related: [
       { label: "Alle butikker", href: "/butikker" },
       { label: "Mobiltelefoner", href: "/tilbud/mobiltelefoner" },
@@ -275,6 +288,9 @@ const CONTENT: Record<string, StoreSeoContent> = {
           "Vi viser først priser, når de kommer fra et godkendt partnerfeed. Indtil da skal du tjekke den aktuelle pris direkte på Elgigantens side.",
       },
     ],
+    sources: [
+      { label: "elgiganten.dk – forside", url: "https://www.elgiganten.dk/", visited: "2026-12-19" },
+    ],
     related: [
       { label: "POWER", href: "/butikker/power" },
       { label: "Proshop", href: "/butikker/proshop" },
@@ -348,6 +364,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
         body:
           "Matas dækker både daglig pleje og mere specialiserede produkter. Udvalget kan variere mellem butikker og webshop, så tjek altid den konkrete vare, størrelse og lagerstatus hos Matas.",
         bullets: [
+          "Forsiden oplyser fri fragt til Matas-butikkerne, afsendelse af 95 % af pakkerne samme dag og 30 dages returret (set 19. december 2026).",
           "Rens, fugt og ansigtspleje",
           "Makeup, negle og farveprodukter",
           "Parfume og dufte",
@@ -403,6 +420,13 @@ const CONTENT: Record<string, StoreSeoContent> = {
           "Vi viser først priser, når de kommer fra et godkendt partnerfeed. Indtil da skal du tjekke den aktuelle pris direkte på Matas' side.",
       },
     ],
+    shipping: {
+      text: "Forsiden oplyser fri fragt til Matas-butikkerne, afsendelse af 95 % af pakkerne samme dag og 30 dages returret.",
+      set: "2026-12-19",
+    },
+    sources: [
+      { label: "matas.dk – forside", url: "https://www.matas.dk/", visited: "2026-12-19" },
+    ],
     related: [
       { label: "Sephora", href: "/butikker/sephora" },
       { label: "Boozt", href: "/butikker/boozt" },
@@ -423,6 +447,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
         body:
           "Sephora henvender sig både til dig, der leder efter et bestemt brand, og til dig, der vil sammenligne flere produkter inden for samme kategori. Sortimentet kan ændre sig med sæsonen.",
         bullets: [
+          "Forsiden viser fri fragt over 450 kr. (set 19. december 2026).",
           "Makeup og farveprodukter",
           "Hudpleje og rens",
           "Parfume og dufte",
@@ -456,6 +481,13 @@ const CONTENT: Record<string, StoreSeoContent> = {
         answer:
           "Lagerstatus kan variere mellem butik og webshop. Tjek den konkrete vare på Sephoras egen side.",
       },
+    ],
+    shipping: {
+      text: "Forsiden viser fri fragt over 450 kr..",
+      set: "2026-12-19",
+    },
+    sources: [
+      { label: "sephora.dk – forside", url: "https://www.sephora.dk/", visited: "2026-12-19" },
     ],
     related: [
       { label: "Matas", href: "/butikker/matas" },
@@ -580,6 +612,9 @@ const CONTENT: Record<string, StoreSeoContent> = {
           "Levering, garanti og retur er bestemt af Proshop. Se butikkens egne vilkår på produktsiden eller kundeservicesiden, før du bestiller.",
       },
     ],
+    sources: [
+      { label: "proshop.dk – forside", url: "https://www.proshop.dk/", visited: "2026-12-19" },
+    ],
     related: [
       { label: "Elgiganten", href: "/butikker/elgiganten" },
       { label: "POWER", href: "/butikker/power" },
@@ -600,6 +635,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
         body:
           "Boozt samler tøj, sko og accessories fra flere prisniveauer. Kontroller størrelsesguide, materiale og returvilkår, før du bestiller, især hvis du køber tøj, der skal passe præcist.",
         bullets: [
+          "Forsiden oplyser fri fragt ved køb over 499 kr., levering på 1–2 hverdage og gratis retur inden for 30 dage (set 19. december 2026).",
           "Tøj til hverdag og fest",
           "Sko og sneakers",
           "Tasker og accessories",
@@ -634,6 +670,13 @@ const CONTENT: Record<string, StoreSeoContent> = {
           "Brug Boozts størrelsesguide på produktsiden og sammenlign med dine egne mål. Størrelser kan variere mellem brands.",
       },
     ],
+    shipping: {
+      text: "Forsiden oplyser fri fragt ved køb over 499 kr., levering på 1–2 hverdage og gratis retur inden for 30 dage.",
+      set: "2026-12-19",
+    },
+    sources: [
+      { label: "boozt.com – forside", url: "https://www.boozt.com/dk/da", visited: "2026-12-19" },
+    ],
     related: [
       { label: "Matas", href: "/butikker/matas" },
       { label: "Sephora", href: "/butikker/sephora" },
@@ -654,6 +697,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
         body:
           "Gucca henvender sig til dig, der vil finde flere produkttyper samlet. Udvalget kan være meget bredt, så brug søgningen og kategorierne for at finde den relevante vare. Tjek altid udgave, sprog og lagerstatus på den konkrete produktside.",
         bullets: [
+          "Butikken oplyser på forsiden, at der er 100 dages returret (set 19. december 2026).",
           "Film og serier",
           "Spil og gaming",
           "Elektronik og tilbehør",
@@ -702,6 +746,13 @@ const CONTENT: Record<string, StoreSeoContent> = {
         answer:
           "Levering, retur og eventuel garanti er bestemt af Gucca.dk. Læs butikkens egne vilkår på produktsiden eller kundeservicesiden, før du bestiller.",
       },
+    ],
+    shipping: {
+      text: "Butikken oplyser på forsiden, at der er 100 dages returret.",
+      set: "2026-12-19",
+    },
+    sources: [
+      { label: "gucca.dk – forside", url: "https://www.gucca.dk/", visited: "2026-12-19" },
     ],
     related: [
       { label: "Spil og gaming", href: "/tilbud/spil-og-gaming" },
@@ -755,6 +806,9 @@ const CONTENT: Record<string, StoreSeoContent> = {
         answer:
           "Se målene på JYSKs produktside, og sammenlign dem med dit rum, før du bestiller.",
       },
+    ],
+    sources: [
+      { label: "jysk.dk – forside", url: "https://jysk.dk/", visited: "2026-12-19" },
     ],
     related: [
       { label: "Dyson", href: "/butikker/dyson" },
@@ -814,6 +868,9 @@ const CONTENT: Record<string, StoreSeoContent> = {
           "Ja. Se vores side om Løvbjerg og andre dagligvarebutikker for at sammenligne butikstyper og tilbudsformer.",
       },
     ],
+    sources: [
+      { label: "netto.dk – forside", url: "https://netto.dk/", visited: "2026-12-19" },
+    ],
     related: [
       { label: "Matas", href: "/butikker/matas" },
       { label: "JYSK", href: "/butikker/jysk" },
@@ -866,6 +923,9 @@ const CONTENT: Record<string, StoreSeoContent> = {
         answer:
           "Nogle links på TilbudJagt er kommercielle partnerlinks. Hvis du klikker videre og køber hos butikken, kan vi modtage en provision uden ekstra omkostning for dig. Prisen hos butikken ændres ikke.",
       },
+    ],
+    sources: [
+      { label: "globalurbanjewelry.dk – forside", url: "https://globalurbanjewelry.dk/", visited: "2026-12-19" },
     ],
     related: [
       { label: "Topsko.dk", href: "/butikker/topsko" },
@@ -1157,6 +1217,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
         body:
           "Dyson dækker flere kategorier af hjemmeapparater og teknologiprodukter. Udvalget og de konkrete modeller kan ændre sig, så tjek altid butikkens aktuelle sortiment.",
         bullets: [
+          "Forsiden oplyser fri fragt ved køb over 200 kr. (ellers 39 kr.) og levering inden for 3–4 hverdage (set 19. december 2026).",
           "Støvsugere og rengøringsudstyr",
           "Luftrensere",
           "Hårplejeprodukter",
@@ -1190,6 +1251,13 @@ const CONTENT: Record<string, StoreSeoContent> = {
         answer:
           "Dyson er en godkendt partner i vores oversigt. Hvis du klikker videre og køber, kan TilbudJagt modtage en provision uden ekstra omkostning for dig. Din pris ændres ikke.",
       },
+    ],
+    shipping: {
+      text: "Forsiden oplyser fri fragt ved køb over 200 kr. (ellers 39 kr.) og levering inden for 3–4 hverdage.",
+      set: "2026-12-19",
+    },
+    sources: [
+      { label: "dyson.dk – forside", url: "https://www.dyson.dk/", visited: "2026-12-19" },
     ],
     related: [
       { label: "Luftrensere", href: "/tilbud/luftrensere" },
@@ -1263,6 +1331,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
         body:
           "Butikken henvender sig til hele familien og dækker flere typer sko til hverdag og fritid. Det konkrete udvalg kan ændre sig, så tjek altid størrelse, farve og lagerstatus hos butikken.",
         bullets: [
+          "Butikken oplyser 14 dages fortrydelsesret og skriver, at du selv betaler returfragten (set 19. december 2026).",
           "Sneakers og hverdagssko",
           "Støvler",
           "Sko til kvinder og mænd",
@@ -1302,6 +1371,13 @@ const CONTENT: Record<string, StoreSeoContent> = {
         answer:
           "Det afhænger af butikkens returvilkår. Læs dem på Topsko.dk før køb, og gem emballage og dokumentation, hvis du vil returnere.",
       },
+    ],
+    shipping: {
+      text: "Butikken oplyser 14 dages fortrydelsesret og skriver, at du selv betaler returfragten.",
+      set: "2026-12-19",
+    },
+    sources: [
+      { label: "topsko.dk – forside", url: "https://www.topsko.dk/", visited: "2026-12-19" },
     ],
     related: [
       { label: "Boozt", href: "/butikker/boozt" },

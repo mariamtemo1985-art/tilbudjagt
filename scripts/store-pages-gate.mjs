@@ -15,6 +15,14 @@
  *     does not resolve to a real route
  *   - sources are missing or not on the store's own domain, or dated in the
  *     future
+ *   - the exact commission rate is shown anywhere on a store page (only
+ *     "we may receive a commission" without a rate is allowed)
+ *   - the shipping/return table row has no dated fact while the page text
+ *     states shipping/return terms with numbers, or its numbers do not occur
+ *     in the page text (table and detail section must agree)
+ *   - the byline date is labelled as a content check ("Sidst tjekket") while
+ *     it only shows when the partner link was checked
+ *   - a store page has no dated Kilder section
  *   - the number of store detail pages differs between the indexable list,
  *     the /butikker count label and the prerendered pages in .next/server/app
  *
@@ -93,6 +101,58 @@ for (const row of feedRows) {
 const dealsBySlug = new Map();
 for (const d of deals) dealsBySlug.set(d.storeSlug, [...(dealsBySlug.get(d.storeSlug) ?? []), d]);
 
+// --- Commission rate, shipping table and date-label rules (batch 3) ---
+const RATE_PATTERNS = [
+  /\d+(?:[.,]\d+)?\s*%\s*af\s+købet/i,
+  /\d+(?:[.,]\d+)?\s*%\s*of\s+the\s+purchase/i,
+  /\d+(?:[.,]\d+)?\s*%\s*من\s+قيمة\s+الشراء/,
+  /provisionssats(?:en)?\s+er\s+\d/i,
+  /commission\s+(?:rate|of)\s+\d+(?:[.,]\d+)?\s*%/i,
+];
+const SHIPPING_CLAIM = /(fragt|fragten|levering|leveres|returret|returfragt|fortrydelsesret)[^.]{0,80}\d|\d[^.]{0,60}(hverdage|dages? retur|dages? tilfredshedsgaranti)[^.]{0,60}(fragt|levering|retur|garanti)/i;
+const digitsOf = (s) => (String(s ?? "").match(/\d+(?:[.,]\d+)?/g) ?? []).map((d) => d.replace(",", "."));
+function checkRenderedSources() {
+  const files = [
+    "lib/store-seo-content.ts",
+    "lib/store-seo-fallback.ts",
+    "lib/store-deep-content.ts",
+    "content/store-pages.json",
+    "components/store-seo-content.tsx",
+    "app/butikker/[slug]/store-detail.tsx",
+  ];
+  for (const f of files) {
+    const src = read(f);
+    for (const re of RATE_PATTERNS) {
+      const m = re.exec(src);
+      if (m) fail(`${f}: shows an exact commission rate: «${m[0]}»`);
+    }
+    if (f.startsWith("app/butikker") || f.startsWith("components/") || f.startsWith("lib/store-seo")) {
+      if (/getStoreCommission\(/.test(src)) fail(`${f}: uses getStoreCommission in visitor-facing content (rates are internal only)`);
+    }
+  }
+  const detail = read("app/butikker/[slug]/store-detail.tsx");
+  if (!/infoSetLabel/.test(detail) || !/linkCheckedLabel/.test(detail)) fail("store-detail.tsx: byline no longer distinguishes «Butiksinfo set» from «Partnerlink tjekket»");
+  if (/t\.lastChecked/.test(detail.split("<p className=\"guide-updated\">")[1]?.split("</p>")[0] ?? "")) fail("store-detail.tsx: byline still labels a link-check date as a content check");
+  if (!/sourceVisited=\{sourceVisited\}/.test(read("app/butikker/[slug]/page.tsx"))) fail("app/butikker/[slug]/page.tsx: does not pass the latest source visit date to the byline");
+}
+function checkShipping(where, pageText, shipping) {
+  if (shipping) {
+    const text = String(pageText);
+    for (const d of digitsOf(shipping.text)) {
+      if (!new RegExp(`(^|[^\\d.,])${d.replace(".", "[.,]")}([^\\d]|$)`).test(text)) {
+        fail(`${where}: shipping row number ${d} («${shipping.text.slice(0, 80)}…») does not occur in the page text (table and detail section disagree)`);
+      }
+    }
+    if (shipping.set > today) fail(`${where}: shipping row dated in the future (${shipping.set})`);
+    const visited = (shipping.visited ?? []);
+    void visited;
+  } else if (SHIPPING_CLAIM.test(pageText)) {
+    const m = SHIPPING_CLAIM.exec(pageText);
+    fail(`${where}: text states shipping/return terms («${m[0].slice(0, 90)}»), but the table row has no dated shipping fact (contradiction)`);
+  }
+}
+checkRenderedSources();
+
 const pageShingles = [];
 for (const p of pages) {
   const where = `store-pages.json:${p.slug}`;
@@ -153,9 +213,15 @@ for (const p of pages) {
     if (host(src.url) !== site) fail(`${where}: source ${host(src.url)} is not the store's own site (${site})`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(src.visited) || src.visited > today) fail(`${where}: source visit date invalid or in the future: ${src.visited}`);
   }
+  if (p.shipping) {
+    const latest = (p.sources ?? []).map((x) => x.visited).sort().at(-1);
+    if (latest && p.shipping.set !== latest) fail(`${where}: shipping row dated ${p.shipping.set}, but the latest source visit is ${latest}`);
+  }
+  checkShipping(where, textOf(p), p.shipping);
   const saysNoOffers = /ingen tilbud med rabat/i.test(textOf(p));
   if (partner && rows.length >= 3 && !(dealsBySlug.get(p.slug) ?? []).length && !coupon && !saysNoOffers) fail(`${where}: no dated offer from deals.json`);
 }
+
 
 // Reviewed entries in lib/store-seo-content.ts (before this batch) are parsed
 // with a brace counter so existing pages are checked without changing them.
@@ -175,11 +241,16 @@ function tsReviewedEntries() {
     }
     const chunk = body.slice(m.index, i + 1);
     const text = chunk.replace(/\b[a-z][A-Za-z]*:\s*/g, "").replace(/[{}[\]()",]/g, " ");
+    const ship = /shipping:\s*\{\s*text:\s*"((?:[^"\\]|\\.)*)"\s*,\s*set:\s*"(\d{4}-\d{2}-\d{2})"/.exec(chunk);
+    const sources = [...chunk.matchAll(/\{\s*label:\s*"([^"]+)",\s*url:\s*"([^"]+)",\s*visited:\s*"(\d{4}-\d{2}-\d{2})"\s*\}/g)]
+      .map((m) => ({ label: m[1], url: m[2], visited: m[3] }));
     out.set(m[1], {
       words: words(text),
       sections: (chunk.match(/heading:/g) ?? []).length,
       faq: (chunk.match(/question:/g) ?? []).length,
       text,
+      shipping: ship ? { text: ship[1], set: ship[2] } : null,
+      sources,
     });
   }
   return out;
@@ -194,6 +265,18 @@ for (const slug of indexable) {
   if (ts.words < 200) fail(`lib/store-seo-content.ts:${slug}: only ${ts.words} words`);
   if (ts.sections < 3) fail(`lib/store-seo-content.ts:${slug}: fewer than 3 sections`);
   if (ts.faq < 3) fail(`lib/store-seo-content.ts:${slug}: fewer than 3 FAQ entries`);
+  const site = host(storeBySlug.get(slug)?.website ?? "");
+  if (ts.sources.length === 0) fail(`lib/store-seo-content.ts:${slug}: no dated Kilder source`);
+  for (const src of ts.sources) {
+    if (!/^https:\/\//.test(src.url)) fail(`lib/store-seo-content.ts:${slug}: source is not https: ${src.url}`);
+    if (host(src.url) !== site) fail(`lib/store-seo-content.ts:${slug}: source ${host(src.url)} is not the store's own site (${site})`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(src.visited) || src.visited > today) fail(`lib/store-seo-content.ts:${slug}: source visit date invalid or in the future: ${src.visited}`);
+  }
+  if (ts.shipping) {
+    const latest = ts.sources.map((x) => x.visited).sort().at(-1);
+    if (ts.shipping.set !== latest) fail(`lib/store-seo-content.ts:${slug}: shipping row dated ${ts.shipping.set}, but the latest source visit is ${latest}`);
+  }
+  checkShipping(`lib/store-seo-content.ts:${slug}`, ts.text, ts.shipping);
 }
 
 // 8. Counts must agree.
@@ -211,6 +294,17 @@ if (existsSync(path.join(root, buildDir, "butikker"))) {
   const builtSet = new Set(built);
   for (const slug of indexable) if (!builtSet.has(slug)) fail(`prerendered store page missing for ${slug} (${buildDir}/butikker/${slug}.html)`);
   for (const slug of builtSet) if (!indexable.has(slug)) fail(`prerendered store page ${slug} is not in INDEXABLE_STORE_SLUGS`);
+  for (const slug of builtSet) {
+    const html = readFileSync(path.join(dir, `${slug}.html`), "utf8").replace(/<!-- -->/g, "");
+    for (const re of RATE_PATTERNS) {
+      const m = re.exec(html);
+      if (m) fail(`built page /butikker/${slug}: shows an exact commission rate: «${m[0]}»`);
+    }
+    if (!/<h2>Kilder<\/h2>/.test(html)) fail(`built page /butikker/${slug}: no Kilder section`);
+    if (!/Butiksinfo set|Partnerlink tjekket/.test(html)) fail(`built page /butikker/${slug}: byline has no dated «Butiksinfo set» / «Partnerlink tjekket» label`);
+    const byline = /<p class="guide-updated">([\s\S]*?)<\/p>/.exec(html)?.[1] ?? "";
+    if (/Sidst tjekket|Sidst kontrolleret|Sidste tjek/.test(byline)) fail(`built page /butikker/${slug}: byline says «Sidst tjekket <date>» (a link-check date presented as a content check)`);
+  }
   const idxHtml = path.join(dir, "..", "butikker.html");
   if (existsSync(idxHtml)) {
     const html = readFileSync(idxHtml, "utf8");

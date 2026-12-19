@@ -10,7 +10,6 @@ import AdSlot from "@/components/AdSlot";
 import StoreCoupons from "@/components/store-coupons";
 import type { Coupon } from "@/lib/coupons";
 import SiteNav from "@/components/site-nav";
-import { getStoreCommission } from "@/lib/store-commissions";
 import type { DealCard } from "@/lib/deals";
 import {
   getStoreCategoryLabel,
@@ -52,9 +51,8 @@ const copy = {
     statusPartner: "Godkendt partneraftale",
     statusDirect: "Direkte link – ingen partneraftale",
     commissionLabel: "Provision til TilbudJagt",
-    commissionValue: (rate: number) =>
-      rate > 0 ? `${rate}% af købet` : "Ingen – direkte link",
-    commissionUnknown: "Partneraftale – sats ikke verificeret",
+    commissionPartner: "Mulig – TilbudJagt kan modtage en provision, hvis du køber via vores partnerlink. Din pris ændres ikke.",
+    commissionNone: "Ingen – direkte link uden provision",
     linkTypeLabel: "Linktype",
     linkTypePartner: "Kommercielt partnerlink",
     linkTypeDirect: "Direkte link til butikkens egen side",
@@ -62,8 +60,11 @@ const copy = {
     trackingPartner: "Ja, via partnerlink",
     trackingDirect: "Nej – TilbudJagt tilføjer ingen sporingsparameter",
     shipLabel: "Fragt og retur",
-    shipValue: "Vi har ikke oplysninger om fragt, leveringstid eller returvilkår i butikkens feed. Se butikkens egne vilkår før du køber.",
+    shipValue: "Vi har ikke læst butikkens fragt- og returvilkår. Se dem i butikkens egne handelsbetingelser, før du køber.",
+    shipSet: (d: string) => `– læst på butikkens egen side (set ${d}).`,
     checkedLabel: "Sidst kontrolleret",
+    infoSetLabel: "Butiksinfo set",
+    linkCheckedLabel: "Partnerlink tjekket",
     destinationLabel: "Destination",
     lastChecked: "Sidst tjekket",
     byline: "Af Mariam, redaktør",
@@ -102,9 +103,8 @@ const copy = {
     statusPartner: "Approved partner agreement",
     statusDirect: "Direct link – no partner agreement",
     commissionLabel: "Commission to TilbudJagt",
-    commissionValue: (rate: number) =>
-      rate > 0 ? `${rate}% of the purchase` : "None – direct link",
-    commissionUnknown: "Partner agreement – rate not verified",
+    commissionPartner: "Possible – TilbudJagt may receive a commission if you buy through our partner link. Your price does not change.",
+    commissionNone: "None – direct link without commission",
     linkTypeLabel: "Link type",
     linkTypePartner: "Commercial partner link",
     linkTypeDirect: "Direct link to the store’s own website",
@@ -112,8 +112,11 @@ const copy = {
     trackingPartner: "Yes, through the partner link",
     trackingDirect: "No – TilbudJagt adds no tracking parameter",
     shipLabel: "Shipping and returns",
-    shipValue: "We have no data on shipping, delivery time or return terms in the store feed. Check the store's own terms before buying.",
+    shipValue: "We have not read the store's shipping and return terms. See them in the store's own terms before buying.",
+    shipSet: (d: string) => `– as shown on the store's own site (read ${d}).`,
     checkedLabel: "Last checked",
+    infoSetLabel: "Store info read",
+    linkCheckedLabel: "Partner link checked",
     destinationLabel: "Destination",
     lastChecked: "Last checked",
     byline: "By the TilbudJagt editorial team",
@@ -152,9 +155,8 @@ const copy = {
     statusPartner: "اتفاقية شراكة معتمدة",
     statusDirect: "رابط مباشر – لا توجد اتفاقية شراكة",
     commissionLabel: "العمولة إلى TilbudJagt",
-    commissionValue: (rate: number) =>
-      rate > 0 ? `${rate}% من قيمة الشراء` : "لا توجد – رابط مباشر",
-    commissionUnknown: "اتفاقية شراكة – النسبة غير موثقة",
+    commissionPartner: "ممكنة – قد تتلقى TilbudJagt عمولة إذا اشتريت عبر رابط الشراكة. السعر عليك لا يتغير.",
+    commissionNone: "لا توجد – رابط مباشر بدون عمولة",
     linkTypeLabel: "نوع الرابط",
     linkTypePartner: "رابط تسويق بالعمولة",
     linkTypeDirect: "رابط مباشر إلى الموقع الرسمي للمتجر",
@@ -162,8 +164,11 @@ const copy = {
     trackingPartner: "نعم، عبر رابط الشراكة",
     trackingDirect: "لا – لا يضيف TilbudJagt أي معامل تتبع",
     shipLabel: "الشحن والاسترجاع",
-    shipValue: "لا تتوفر لدينا بيانات عن الشحن أو مدة التوصيل أو شروط الاسترجاع في تغذية المتجر. راجعي شروط المتجر قبل الشراء.",
+    shipValue: "لم نقرأ شروط الشحن والاسترجاع لدى المتجر. راجعي شروط المتجر قبل الشراء.",
+    shipSet: (d: string) => `– بحسب الموقع الرسمي للمتجر (قُرئ في ${d}).`,
     checkedLabel: "آخر تحقق",
+    infoSetLabel: "قُرئت معلومات المتجر في",
+    linkCheckedLabel: "تم فحص رابط الشراكة في",
     destinationLabel: "وجهة الرابط",
     lastChecked: "آخر تحقق",
     byline: "بقلم فريق تحرير TilbudJagt",
@@ -180,6 +185,12 @@ function formatCheckedAt(value?: string) {
   const day = String(date.getUTCDate()).padStart(2, "0");
   const month = String(date.getUTCMonth() + 1).padStart(2, "0");
   return `${day}.${month}.${date.getUTCFullYear()}`;
+}
+
+function formatIsoDate(value?: string) {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const [y, m, d] = value.split("-");
+  return `${d}.${m}.${y}`;
 }
 
 function formatDealDate(value: string) {
@@ -205,6 +216,8 @@ export default function StoreDetail({
   storeDeals = [],
   storeCoupons = [],
   couponsCheckedAt,
+  shipping,
+  sourceVisited,
   children,
 }: {
   store: Store;
@@ -212,6 +225,10 @@ export default function StoreDetail({
   storeDeals?: DealCard[];
   storeCoupons?: Coupon[];
   couponsCheckedAt?: string;
+  /** Shipping/return summary read on the store's own page (dated). */
+  shipping?: { text: string; set: string };
+  /** Latest date we visited the store's own page for the page content. */
+  sourceVisited?: string;
   children?: ReactNode;
 }) {
   const lang: Language = "da";
@@ -219,7 +236,8 @@ export default function StoreDetail({
   const href = partner ? store.affiliateUrl! : store.website;
   const t = copy[lang];
   const checked = formatCheckedAt(store.checkedAt);
-  const commission = getStoreCommission(store.slug);
+  const visited = formatIsoDate(sourceVisited);
+  const shippingSet = formatIsoDate(shipping?.set);
   const destination = linkHostname(href);
   const prefix = "";
 
@@ -239,7 +257,11 @@ export default function StoreDetail({
             <h1>{heading ?? store.name}</h1>
             <p className="guide-updated">
               <a href="/redaktion">{t.byline}</a>
-              {checked ? ` · ${t.lastChecked} ${checked}` : ""}
+              {visited
+                ? ` · ${t.infoSetLabel} ${visited}`
+                : checked
+                  ? ` · ${t.linkCheckedLabel} ${checked}`
+                  : ""}
             </p>
             <span
               className={
@@ -309,9 +331,7 @@ export default function StoreDetail({
                 <tr>
                   <th scope="row">{t.commissionLabel}</th>
                   <td>
-                    {partner && commission === 0
-                      ? t.commissionUnknown
-                      : t.commissionValue(commission)}
+                    {partner ? t.commissionPartner : t.commissionNone}
                   </td>
                 </tr>
                 <tr>
@@ -324,7 +344,15 @@ export default function StoreDetail({
                 </tr>
                 <tr>
                   <th scope="row">{t.shipLabel}</th>
-                  <td>{t.shipValue}</td>
+                  <td>
+                    {shipping && shippingSet ? (
+                      <>
+                        {shipping.text} {t.shipSet(shippingSet)}
+                      </>
+                    ) : (
+                      t.shipValue
+                    )}
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">{t.destinationLabel}</th>
