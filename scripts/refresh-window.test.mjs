@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Tests for the Copenhagen refresh window gate (refresh-window.mjs) and the
- * missed-window watchdog (refresh-watchdog.mjs). REFRESH_WINDOW_TESTS_V1
+ * missed-window watchdog (refresh-watchdog.mjs). REFRESH_WINDOW_TESTS_V2
  *
  * Usage: node scripts/refresh-window.test.mjs
  */
@@ -35,6 +35,20 @@ function window(args, expectRefresh) {
   }
 }
 
+function waitFor(args, minSeconds, maxSeconds) {
+  checks++;
+  const r = spawnSync(process.execPath, [path.join(root, "scripts/refresh-window.mjs"), ...args], {
+    encoding: "utf8",
+    env: { ...process.env, GITHUB_OUTPUT: "", EVENT: "" },
+  });
+  const m = /refresh=wait .*wait_seconds=(\d+)/.exec(r.stdout);
+  const ok = r.status === 0 && m && Number(m[1]) >= minSeconds && Number(m[1]) <= maxSeconds;
+  if (!ok) {
+    failures++;
+    console.error(`FAIL refresh-window (wait) ${args.join(" ")}\n  expected refresh=wait ${minSeconds}-${maxSeconds}s\n  exit ${r.status}\n  ${r.stdout.trim()}`);
+  }
+}
+
 function watchdog(now, statusFile, expectLine) {
   checks++;
   const r = spawnSync(process.execPath, [path.join(root, "scripts/refresh-watchdog.mjs"), "--dry-run", "--now", now, "--status", statusFile], {
@@ -63,10 +77,20 @@ window(["--now", "2026-12-19T16:20:00Z", "--event", "schedule", "--meta", freshE
 window(["--now", "2026-12-19T15:20:00Z", "--event", "push", "--meta", freshMorning], true); // push inside window
 window(["--now", "2026-12-19T17:30:00Z", "--event", "push", "--meta", freshMorning], false); // push never covers a late scheduled run
 window(["--now", "2026-12-19T12:00:00Z", "--event", "workflow_dispatch", "--meta", freshMorning], true); // manual always
+// V3: early deliveries wait for the window instead of being skipped.
+window(["--now", "2026-12-19T02:20:00Z", "--event", "push", "--meta", freshMorning], false); // push never waits
+window(["--now", "2026-12-19T13:30:00Z", "--event", "schedule", "--meta", freshMorning], false); // 14:30 CET, still outside
 // Summer (CEST = UTC+2)
 window(["--now", "2026-07-10T03:10:00Z", "--event", "schedule", "--meta", stale], true); // 05:10
 window(["--now", "2026-07-10T06:20:00Z", "--event", "schedule", "--meta", stale], true); // 08:20 delayed
 window(["--now", "2026-07-10T03:40:00Z", "--event", "schedule", "--meta", freshSummer], false); // duplicate
+
+waitFor(["--now", "2026-12-19T14:20:00Z", "--event", "schedule", "--meta", freshMorning], 2390, 2420); // 15:20 CET -> 40 min to 16:00
+waitFor(["--now", "2026-12-19T02:20:00Z", "--event", "schedule", "--meta", stale], 2390, 2420); // 03:20 CET -> 40 min to 04:00
+waitFor(["--now", "2026-12-19T14:59:00Z", "--event", "schedule", "--meta", freshMorning], 20, 80); // 15:59 CET -> 1 min
+// 02:40 CEST is outside the pre-window (03:00 local), so the line above must NOT wait; checked here:
+window(["--now", "2026-07-10T00:40:00Z", "--event", "schedule", "--meta", stale], false); // 02:40 CEST outside
+window(["--now", "2026-12-19T15:20:00Z", "--event", "workflow_dispatch", "--meta", freshMorning], true); // manual never waits
 
 const statusFile = path.join(dir, "refresh-status.json");
 const writeStatus = (at) => writeFileSync(statusFile, JSON.stringify({ lastSuccessAt: at }) + "\n");
@@ -88,4 +112,4 @@ if (failures) {
   console.error(`REFRESH WINDOW TESTS FAILED: ${failures}/${checks}`);
   process.exit(1);
 }
-console.log(`REFRESH WINDOW TESTS OK: ${checks} cases (on-time, delayed, duplicate, push strict, manual, DST, watchdog)`);
+console.log(`REFRESH WINDOW TESTS OK: ${checks} cases (on-time, delayed, duplicate, pre-window wait, push strict, manual, DST, watchdog)`);

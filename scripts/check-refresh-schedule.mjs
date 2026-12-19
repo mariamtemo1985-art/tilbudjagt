@@ -34,6 +34,9 @@ const errors = [];
 const need = (cond, msg) => { if (!cond) errors.push(msg); };
 
 need(/cron:\s*"0,30 2-6,14-18 \* \* \*"/.test(text), "UTC window cron 0,30 2-6,14-18 * * * missing");
+need(/cron:\s*"0,30 22-23,0-1 \* \* \*"/.test(text), "early morning cron 0,30 22-23,0-1 * * * missing (GitHub delivers ~3.5 h late; without it no run lands in 04:00-05:59)");
+need(/cron:\s*"0,30 11-13 \* \* \*"/.test(text), "early evening cron 0,30 11-13 * * * missing (GitHub delivers ~3.5 h late; without it no run lands in 16:00-17:59)");
+need(/refresh=wait/.test(text) && /sleep "\$wait_seconds"/.test(text) && text.includes("early scheduled delivery: sleeping"), "pre-window wait (sleep until 04:00 / 16:00, then re-run the gate) missing from the gate step");
 need(text.includes("scripts/refresh-window.mjs"), "Copenhagen window gate missing");
 need(text.includes("scripts/refresh-verify.mjs"), "fail-closed refresh-verify step missing");
 need(text.includes("content/refresh-status.json"), "refresh status file is not committed");
@@ -46,7 +49,8 @@ need(badSecrets.length === 0, `workflow uses stored secrets ${badSecrets.join(",
 need(!/hour.*!=.*"04"/.test(text), "exact-hour gate is back");
 
 const windowScript = readFileSync(path.join(root, "scripts/refresh-window.mjs"), "utf8");
-need(windowScript.includes("REFRESH_WINDOW_V2"), "refresh-window.mjs lost REFRESH_WINDOW_V2 (late scheduled runs would be skipped again)");
+need(windowScript.includes("REFRESH_WINDOW_V3"), "refresh-window.mjs lost REFRESH_WINDOW_V3 (late scheduled runs or pre-window waits would be skipped again)");
+need(windowScript.includes("REFRESH_WINDOW_V3") && windowScript.includes('"wait"'), "refresh-window.mjs lost REFRESH_WINDOW_V3 (early scheduled runs would be skipped instead of waiting for the window)");
 need(/h >= 6 && h <= 8/.test(windowScript) && /h >= 18 && h <= 19/.test(windowScript), "late scheduled-run grace for 06-08 / 18-19 local is missing");
 need(windowScript.includes("strict"), "push safety net must stay strict");
 
@@ -81,4 +85,4 @@ if (errors.length) {
   for (const e of errors) console.error(" - " + e);
   process.exit(1);
 }
-console.log("REFRESH SCHEDULE GATE OK: 20-slot window cron, late-run grace, push strict, watchdog, fail-closed verify, status file, alert, window tests and main==branch copy");
+console.log("REFRESH SCHEDULE GATE OK: early + 20-slot window cron, pre-window wait, late-run grace, push strict, watchdog, fail-closed verify, status file, alert, window tests and main==branch copy");

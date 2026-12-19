@@ -23,6 +23,12 @@ name: Product Feed Refresh
 # window"), and delivered no schedule event at all for 02:00Z/03:00Z/04:00Z on
 # 19 Dec, so the price read stayed at 18 Dec 17:40. Changes:
 #   - 20 UTC slots instead of 6 (more delivery chances, fewer long delays);
+# Evidence from 19 Dec 2026 evening: the 20-slot version still missed 16:00-17:59
+# because GitHub delivered its schedule events ~3 h 25 min late (07:30Z slot ->
+# 10:55Z, outside the grace). V3 adds early slots (22:00-01:30Z, 11:00-13:30Z)
+# whose delayed deliveries land inside the window, and a `wait` decision that
+# holds an early scheduled run until the window opens (04:00 / 16:00 local).
+#   - 
 #   - refresh-window.mjs (REFRESH_WINDOW_V2) accepts a late `schedule` run at
 #     local 06-08 for the morning window and 18-19 for the evening window;
 #     the push safety net stays strict to 04-05 / 16-17;
@@ -35,6 +41,11 @@ on:
     # UTC every 30 min, 02:00-06:30 and 14:00-18:30: covers local 04:00-05:59
     # and 16:00-17:59 in CET and CEST plus room for delayed deliveries.
     - cron: "0,30 2-6,14-18 * * *"
+    # Early slots for the ~3.5 h delivery lag observed on 18-19 Dec 2026
+    # (22:00-01:30Z = 23:00-02:30 CET; 11:00-13:30Z = 12:00-14:30 CET). The gate
+    # waits for 04:00 / 16:00 local when one arrives before the window.
+    - cron: "0,30 22-23,0-1 * * *"
+    - cron: "0,30 11-13 * * *"
   workflow_dispatch:
   # Safety net: a push inside the Copenhagen window (04-05 / 16-17) also runs
   # the refresh. Outside the window the gate skips it, and a second run in the
@@ -70,9 +81,10 @@ jobs:
           node-version: 20
           cache: npm
 
-      # Exit code 78 means "outside window" or "already refreshed in this
-      # window". The outputs are written either way; the step is allowed to
-      # finish with 78 so the remaining steps skip through their `if`.
+      # Exit 78 means "outside window" or "already refreshed in this window";
+      # the step is allowed to finish with 78 so later steps skip via `if`. refresh=wait (early scheduled delivery) sleeps until
+      # the window opens and re-runs the gate in the same step; the last write
+      # to $GITHUB_OUTPUT wins, so `refresh` is the final decision.
       - name: Decide whether this run refreshes (Copenhagen window)
         id: gate
         shell: bash
@@ -80,10 +92,23 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
         run: |
-          set -euo pipefail
           slot=auto
           if [ "$EVENT" = "workflow_dispatch" ]; then slot=manual; fi
-          node scripts/refresh-window.mjs --slot "$slot" --meta content/deals-meta.json
+          decide() {
+            out="$(node scripts/refresh-window.mjs --slot "$slot" --meta content/deals-meta.json || true)"
+            echo "$out"
+          }
+          decide
+          if grep -q '^refresh=wait' <<< "$out"; then
+            wait_seconds="$(sed -n 's/.*wait_seconds=\([0-9]*\).*/\1/p' <<< "$out" | head -1)"
+            case "$wait_seconds" in
+              ''|*[!0-9]*) echo "::error::gate said wait without a numeric wait_seconds"; exit 1 ;;
+            esac
+            if [ "$wait_seconds" -gt 3600 ]; then echo "::error::wait_seconds $wait_seconds is longer than 1 h"; exit 1; fi
+            echo "early scheduled delivery: sleeping $wait_seconds s until the window opens"
+            sleep "$wait_seconds"
+            decide
+          fi
 
       # A crashed gate must never look like a successful "nothing to do" run.
       - name: Assert the gate decided
