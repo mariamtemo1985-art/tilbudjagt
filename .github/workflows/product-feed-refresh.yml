@@ -17,11 +17,24 @@ name: Product Feed Refresh
 # the committed price read did not advance, and refresh-alert.mjs opens one
 # GitHub issue (workflow GITHUB_TOKEN only, no personal access token) on a real
 # failure.
+#
+# Evidence from 19 Dec 2026: GitHub delivered the schedule event of 18 Dec
+# 16:00Z only at 19:26Z (3 h 26 min late; the old gate skipped it as "outside
+# window"), and delivered no schedule event at all for 02:00Z/03:00Z/04:00Z on
+# 19 Dec, so the price read stayed at 18 Dec 17:40. Changes:
+#   - 20 UTC slots instead of 6 (more delivery chances, fewer long delays);
+#   - refresh-window.mjs (REFRESH_WINDOW_V2) accepts a late `schedule` run at
+#     local 06-08 for the morning window and 18-19 for the evening window;
+#     the push safety net stays strict to 04-05 / 16-17;
+#   - refresh-watchdog.mjs runs from the Security & DNS Monitor and opens one
+#     issue when a window passed without a successful read (with no run at
+#     all, the job-level alert can never fire).
 
 on:
   schedule:
-    # UTC hours covering local 04:00-05:59 and 16:00-17:59 in both CET and CEST.
-    - cron: "0 2-4,14-16 * * *"
+    # UTC every 30 min, 02:00-06:30 and 14:00-18:30: covers local 04:00-05:59
+    # and 16:00-17:59 in CET and CEST plus room for delayed deliveries.
+    - cron: "0,30 2-6,14-18 * * *"
   workflow_dispatch:
   # Safety net: a push inside the Copenhagen window (04-05 / 16-17) also runs
   # the refresh. Outside the window the gate skips it, and a second run in the

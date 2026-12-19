@@ -13,6 +13,9 @@ jobs:
   monitor:
     runs-on: ubuntu-latest
     steps:
+      - name: Check out repository (refresh status for the watchdog)
+        uses: actions/checkout@v4
+
       - name: Check website, TLS and DNS
         id: monitor
         run: |
@@ -155,6 +158,17 @@ jobs:
             process.exit(1);
           });
           NODE
+
+      # GitHub can fail to deliver a `schedule` event of the refresh workflow
+      # at all (19 Dec 2026: no run between 04:00 and 05:59 Copenhagen, so the
+      # refresh job's own failure alert could not fire). This already
+      # scheduled monitor checks content/refresh-status.json and opens one
+      # issue per missed window, and closes it after the next good read.
+      - name: Refresh watchdog (missed 04:00 / 16:00 window)
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/refresh-watchdog.mjs
 
       - name: Open or update alert issue
         if: failure() && steps.monitor.outputs.critical == 'true'

@@ -15,9 +15,13 @@
  *   - it references any stored secret other than GITHUB_TOKEN
  *   - the copy on `main` (fetched from the API) is not byte-identical to the
  *     branch copy
+ *   - 19 Dec 2026 regressions: the narrow 6-slot cron is back, the window gate
+ *     lost REFRESH_WINDOW_V2 (late scheduled runs), the Security & DNS Monitor
+ *     lost the missed-window watchdog, or the window/watchdog tests fail
  * Usage: node scripts/check-refresh-schedule.mjs [--offline]
  * Token: GITHUB_TOKEN / GH_TOKEN / GITHUB_WRITE_TOKEN (read only).
  */
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -29,7 +33,7 @@ const text = readFileSync(path.join(root, file), "utf8");
 const errors = [];
 const need = (cond, msg) => { if (!cond) errors.push(msg); };
 
-need(/cron:\s*"0 2-4,14-16 \* \* \*"/.test(text), "UTC window cron 0 2-4,14-16 * * * missing");
+need(/cron:\s*"0,30 2-6,14-18 \* \* \*"/.test(text), "UTC window cron 0,30 2-6,14-18 * * * missing");
 need(text.includes("scripts/refresh-window.mjs"), "Copenhagen window gate missing");
 need(text.includes("scripts/refresh-verify.mjs"), "fail-closed refresh-verify step missing");
 need(text.includes("content/refresh-status.json"), "refresh status file is not committed");
@@ -40,6 +44,20 @@ const secrets = [...text.matchAll(/secrets\.([A-Z_]+)/g)].map((m) => m[1]);
 const badSecrets = secrets.filter((s) => s !== "GITHUB_TOKEN");
 need(badSecrets.length === 0, `workflow uses stored secrets ${badSecrets.join(", ")} (only GITHUB_TOKEN is allowed)`);
 need(!/hour.*!=.*"04"/.test(text), "exact-hour gate is back");
+
+const windowScript = readFileSync(path.join(root, "scripts/refresh-window.mjs"), "utf8");
+need(windowScript.includes("REFRESH_WINDOW_V2"), "refresh-window.mjs lost REFRESH_WINDOW_V2 (late scheduled runs would be skipped again)");
+need(/h >= 6 && h <= 8/.test(windowScript) && /h >= 18 && h <= 19/.test(windowScript), "late scheduled-run grace for 06-08 / 18-19 local is missing");
+need(windowScript.includes("strict"), "push safety net must stay strict");
+
+const monitor = readFileSync(path.join(root, ".github/workflows/security-monitor.yml"), "utf8");
+need(monitor.includes("scripts/refresh-watchdog.mjs"), "Security & DNS Monitor does not run scripts/refresh-watchdog.mjs (missed windows would stay silent)");
+need(/cron:\s*"0 \*\/6 \* \* \*"/.test(monitor), "Security & DNS Monitor cron changed; the watchdog would run less often");
+
+const tests = spawnSync(process.execPath, [path.join(root, "scripts/refresh-window.test.mjs")], { encoding: "utf8" });
+if (tests.status !== 0) {
+  errors.push(`refresh window tests failed: ${(tests.stdout + tests.stderr).trim().split("\n").slice(-4).join(" | ")}`);
+}
 
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || process.env.GITHUB_WRITE_TOKEN;
 if (!offline) {
@@ -63,4 +81,4 @@ if (errors.length) {
   for (const e of errors) console.error(" - " + e);
   process.exit(1);
 }
-console.log("REFRESH SCHEDULE GATE OK: window cron, fail-closed verify, status file, alert and main==branch copy");
+console.log("REFRESH SCHEDULE GATE OK: 20-slot window cron, late-run grace, push strict, watchdog, fail-closed verify, status file, alert, window tests and main==branch copy");

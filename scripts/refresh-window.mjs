@@ -1,23 +1,34 @@
 #!/usr/bin/env node
 /**
- * Decides whether a scheduled refresh run should do any work.
+ * Decides whether a refresh run should do any work. REFRESH_WINDOW_V2
  *
- * GitHub schedules only the workflow file on the default branch (`main`) and
- * delays scheduled runs by up to about an hour. The old gate compared the
- * exact Copenhagen hour with 04/16 and silently skipped every delayed run;
- * the scheduled refresh therefore never advanced the price-read time.
+ * Evidence from the GitHub log on 19 Dec 2026 (workflow "Product Feed Refresh"):
+ *   - the only `schedule` run delivered after the window cron reached main was
+ *     18 Dec 19:26Z for the 16:00Z slot: 3 h 26 min late, i.e. local 20:26.
+ *     The old gate looked at the run's own local hour (16/17), said
+ *     "outside the window" and skipped it;
+ *   - no `schedule` run was delivered at all for 02:00Z / 03:00Z / 04:00Z on
+ *     19 Dec, while the other scheduled workflow on main ran at 02:52Z.
+ * GitHub documents that scheduled runs can be delayed during load, so a gate
+ * that only accepts the exact on-time hour turns every delay into a missed
+ * refresh.
  *
- * Rules (Europe/Copenhagen local time, DST safe):
- *   - slot "morning": local hour 04 or 05, slot "evening": local hour 16 or 17.
- *     Any other hour, or a manual dispatch that is not inside a window, exits
- *     with code 0 and "refresh=false" (manual runs always refresh).
- *   - If the committed price read (content/deals-meta.json checkedAt) already
- *     happened today after 04:00 (morning) or after 16:00 (evening), the run
- *     is a duplicate for that window and is skipped.
+ * Rules:
+ *   - event `schedule`: a run at local 04-05 is the morning window, 16-17 the
+ *     evening window. A delayed run at local 06-08 still serves that morning,
+ *     and 18-19 still serves that evening (honest stamp = real read time).
+ *     Anything else is outside.
+ *   - event `push` (safety net): strict local 04-05 / 16-17 only, so a push
+ *     can never stand in for a delayed scheduled run.
+ *   - event `workflow_dispatch` (manual): always refresh and is recorded as
+ *     `manual`, never as a scheduled success.
+ *   - Duplicate: if the committed read already happened today at/after the
+ *     window start (04:00 or 16:00 local), the run is skipped.
  *
- * Usage: node scripts/refresh-window.mjs --slot <auto|morning|evening|manual> [--meta path]
+ * Usage: node scripts/refresh-window.mjs --slot <auto|morning|evening|manual> \
+ *          [--meta path] [--event schedule|push|workflow_dispatch] [--now ISO]
  * Exit 78 = skip (nothing to do). Exit 0 = refresh. Exit 1 = usage error.
- * Writes refresh= / slot= / reason= to $GITHUB_OUTPUT when set.
+ * Writes refresh= / slot= / reason= / scheduled_window= to $GITHUB_OUTPUT.
  */
 import { readFileSync, appendFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -31,6 +42,8 @@ function arg(name, fallback = "") {
 }
 
 const requested = arg("--slot", "auto");
+const event = arg("--event", process.env.EVENT || process.env.GITHUB_EVENT_NAME || "schedule");
+const nowInput = arg("--now", process.env.REFRESH_NOW || "");
 const metaPath = path.resolve(root, arg("--meta", "content/deals-meta.json"));
 
 const local = (date) => {
@@ -51,7 +64,14 @@ const local = (date) => {
   };
 };
 
-const now = local(new Date());
+const nowDate = nowInput ? new Date(nowInput) : new Date();
+if (Number.isNaN(nowDate.getTime())) {
+  console.error(`--now is not a date: ${nowInput}`);
+  process.exit(1);
+}
+const now = local(nowDate);
+const hhmm = (t) => `${String(t.hour).padStart(2, "0")}:${String(t.minute).padStart(2, "0")}`;
+
 let metaCheckedAt = null;
 try {
   metaCheckedAt = JSON.parse(readFileSync(metaPath, "utf8")).checkedAt ?? null;
@@ -59,29 +79,48 @@ try {
   metaCheckedAt = null;
 }
 
-function finish(code, refresh, slot, reason) {
-  console.log(`refresh=${refresh} slot=${slot} reason=${reason}`);
+function finish(code, refresh, slot, reason, scheduledWindow = "none") {
+  console.log(`refresh=${refresh} slot=${slot} scheduled_window=${scheduledWindow} reason=${reason}`);
   if (process.env.GITHUB_OUTPUT) {
-    appendFileSync(process.env.GITHUB_OUTPUT, `refresh=${refresh}\nslot=${slot}\nreason=${reason}\n`);
+    appendFileSync(
+      process.env.GITHUB_OUTPUT,
+      `refresh=${refresh}\nslot=${slot}\nscheduled_window=${scheduledWindow}\nreason=${reason}\n`,
+    );
   }
   process.exit(code);
 }
 
-let slot = requested;
-if (slot === "auto") {
-  if (now.hour === 4 || now.hour === 5) slot = "morning";
-  else if (now.hour === 16 || now.hour === 17) slot = "evening";
-  else slot = "outside";
-}
-if (!["morning", "evening", "manual", "outside"].includes(slot)) {
+if (!["auto", "morning", "evening", "manual"].includes(requested)) {
   console.error("Usage: --slot auto|morning|evening|manual");
   process.exit(1);
 }
+
+const strict = event === "push";
+const manual = requested === "manual" || event === "workflow_dispatch";
+
+let slot = manual ? "manual" : requested;
+let scheduledWindow = "none";
+if (slot === "auto") {
+  const h = now.hour;
+  if (h === 4 || h === 5) slot = "morning";
+  else if (h === 16 || h === 17) slot = "evening";
+  else if (!strict && h >= 6 && h <= 8) slot = "morning";
+  else if (!strict && h >= 18 && h <= 19) slot = "evening";
+  else slot = "outside";
+}
+if (slot === "morning") scheduledWindow = "morning";
+if (slot === "evening") scheduledWindow = "evening";
+
 if (slot === "outside") {
-  finish(78, "false", slot, `Europe/Copenhagen local hour ${String(now.hour).padStart(2, "0")} is outside the 04-06 / 16-18 windows`);
+  finish(
+    78,
+    "false",
+    slot,
+    `${event} run at Europe/Copenhagen ${now.day} ${hhmm(now)} is outside the 04-06 / 16-18 windows${strict ? " (push safety net is strict)" : " and beyond the late-run grace"}`,
+  );
 }
 
-if (slot !== "manual" && metaCheckedAt) {
+if (!manual && metaCheckedAt) {
   const read = local(new Date(metaCheckedAt));
   const minHour = slot === "morning" ? 4 : 16;
   if (read.day === now.day && read.hour >= minHour) {
@@ -89,4 +128,11 @@ if (slot !== "manual" && metaCheckedAt) {
   }
 }
 
-finish(0, "true", slot, `refresh window open at ${now.day} ${String(now.hour).padStart(2, "0")}:${String(now.minute).padStart(2, "0")} Europe/Copenhagen`);
+const late = slot === "morning" ? now.hour > 5 : slot === "evening" ? now.hour > 17 : false;
+finish(
+  0,
+  "true",
+  slot,
+  `${slot} window open at ${now.day} ${hhmm(now)} Europe/Copenhagen${late ? " (delayed scheduled run, accepted)" : ""} [${event}]`,
+  scheduledWindow,
+);

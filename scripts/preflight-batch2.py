@@ -117,7 +117,8 @@ for f in ('scripts/refresh-window.mjs', 'scripts/refresh-verify.mjs', 'scripts/r
           'scripts/refresh-alert.mjs', 'scripts/check-refresh-schedule.mjs', 'scripts/link-gate.mjs'):
     require(_os.path.exists(_os.path.join(ROOT, f)), f + ' missing')
 wf = text('.github/workflows/product-feed-refresh.yml')
-require('0 2-4,14-16 * * *' in wf and 'refresh-verify.mjs' in wf and 'refresh-alert.mjs' in wf, 'refresh workflow gate incomplete')
+require('0,30 2-6,14-18 * * *' in wf and 'refresh-verify.mjs' in wf and 'refresh-alert.mjs' in wf and 'refresh-window.mjs' in wf, 'refresh workflow gate incomplete')
+require('refresh-watchdog.mjs' in text('.github/workflows/security-monitor.yml'), 'missed-window watchdog missing from Security & DNS Monitor')
 require(not any(x != 'GITHUB_TOKEN' for x in re.findall(r'secrets\.([A-Z_]+)', wf)), 'refresh workflow uses a stored secret other than GITHUB_TOKEN')
 status = _json.load(open(_os.path.join(ROOT, 'content/refresh-status.json')))
 require('lastSuccessAt' in status and 'source' in status, 'refresh-status.json malformed')
