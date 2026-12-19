@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - feature/full-platform-foundation
+      # main is what Vercel deploys and what GitHub schedules; it must pass the
+      # same gates, not only the pull-request path.
+      - main
   pull_request:
     branches:
       - main
