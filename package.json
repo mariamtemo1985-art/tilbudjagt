@@ -29,7 +29,8 @@
     "check:guides": "node scripts/guide-gate.mjs",
     "check:guides:count": "node scripts/guide-count-gate.mjs",
     "check:retired": "node scripts/retired-affiliates-gate.mjs",
-    "check:stores": "node scripts/store-pages-gate.mjs"
+    "check:stores": "node scripts/store-pages-gate.mjs",
+    "check:pages": "node scripts/site-pages-gate.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

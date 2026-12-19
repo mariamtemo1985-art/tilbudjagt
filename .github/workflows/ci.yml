@@ -50,6 +50,10 @@ jobs:
       - name: Store pages gate
         run: npm run check:stores
 
+      # Whole-site: no thin, duplicate, broken-link, orphan or miscounted page.
+      - name: Site pages gate
+        run: npm run check:pages
+
       - name: Retired affiliate programs and products gate
         run: npm run check:retired
       - name: Affiliate disclosure gate

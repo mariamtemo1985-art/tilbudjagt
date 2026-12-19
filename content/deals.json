@@ -338,19 +338,6 @@
     "sourceFeed": "partner-ads:feed:4348"
   },
   {
-    "store": "Brusefilteret.dk",
-    "storeSlug": "brusefilteret",
-    "title": "Premium Brusesæt 2.0 - Hvid/sølv (udgår)",
-    "price": 699,
-    "oldPrice": 898,
-    "discount": 22,
-    "image": "/deals/feed-brusefilteret-30.webp",
-    "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=101304&partnerid=58143&htmlurl=https://brusefilteret.dk/products/premium-brusesaet?variant=47055295316308",
-    "checkedAt": "2026-12-18T16:40:31.255Z",
-    "source": "partner-ads",
-    "sourceFeed": "partner-ads:feed:2939"
-  },
-  {
     "store": "Fit & Fun",
     "storeSlug": "fit-fun",
     "title": "Naipo massagepude",

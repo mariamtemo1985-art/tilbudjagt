@@ -18,6 +18,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
 import { cleanFeedTitle, isBlockedProduct, titleIssue } from "./product-policy.mjs";
+const DISCONTINUED_TITLE = /\(\s*udgå(r|et|ende)?\s*\)|udgået|udsolgt for altid|no longer available/i;
 import { isRetiredProduct } from "./retired-affiliates.mjs";
 import { promisify } from "node:util";
 
@@ -154,6 +155,7 @@ async function fetchFeed(feed) {
         if (!Number.isFinite(newPrice) || !Number.isFinite(oldPrice)) continue;
         if (oldPrice < 80 || newPrice <= 0 || oldPrice <= newPrice) continue;
         const discount = Math.round(((oldPrice - newPrice) / oldPrice) * 100);
+        if (DISCONTINUED_TITLE.test(rawName) || DISCONTINUED_TITLE.test(name)) continue; // discontinued: never a current offer
         if (discount < 12 || discount > 80) continue;
         if (!stockAvailable(stock)) continue;
         if (isBlockedProduct({ name, category })) continue;

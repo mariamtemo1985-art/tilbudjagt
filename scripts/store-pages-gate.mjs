@@ -33,6 +33,19 @@ const pages = JSON.parse(read("content/store-pages.json"));
 const stores = JSON.parse(read("content/stores.json"));
 const index = JSON.parse(read("content/price-search.json"));
 const deals = JSON.parse(read("content/deals.json"));
+const coupons = JSON.parse(read("content/coupons.json"));
+const couponsMeta = JSON.parse(read("content/coupons-meta.json"));
+const MONTH_NAMES = ["januar","februar","marts","april","maj","juni","juli","august","september","oktober","november","december"];
+const couponFor = (slug) => coupons.find((c) => c.slug === slug);
+const couponExpired = (c) => {
+  const m = /^(\d{1,2})\.\s*([a-zæøå]+)\s*(\d{4})?/i.exec(String(c.expires ?? "").trim());
+  if (!m) return false; // «Ingen udløbsdato oplyst», «Løbende»
+  const month = MONTH_NAMES.indexOf(m[2].toLowerCase()) + 1;
+  if (!month) return false;
+  const now = new Date();
+  const y = m[3] ? Number(m[3]) : now.getFullYear();
+  return new Date(Date.UTC(y, month - 1, Number(m[1]) + 1)) <= new Date(today + "T00:00:00Z");
+};
 const storeBySlug = new Map(stores.map((s) => [s.slug, s]));
 
 const indexableSrc = read("lib/indexable-stores.ts");
@@ -56,6 +69,7 @@ const PRICE = /\d[\d.]*\s*kr\b/i;
 const PARTNERSHIP_CLAIM = /(godkendt partneraftale|partneraftale med|har en aftale med)/i;
 
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Copenhagen" }).format(new Date());
+void couponsMeta;
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9æøå ]+/g, " ").replace(/\s+/g, " ").trim();
 const shingles = (text, n = 12) => {
@@ -112,7 +126,10 @@ for (const p of pages) {
   // 4. Feed claims: store must have real feed rows and at least two of the
   //    categories named in the page must still exist in the price index.
   const rows = feedRows.filter((r) => r[0] === p.slug);
-  if (partner && rows.length < 3) fail(`${where}: store is a partner, but has only ${rows.length} feed rows in price-search.json`);
+  const coupon = couponFor(p.slug);
+  if (partner && coupon && couponExpired(coupon)) fail(`${where}: coupon «${coupon.code}» is expired (${coupon.expires}) but still on the store page`);
+  if (coupon && !/partner-ads\.com\/dk\/klikbanner\.php\?partnerid=58143/.test(coupon.url)) fail(`${where}: coupon link is not the approved partner tracking link`);
+  if (partner && rows.length < 3 && !coupon) fail(`${where}: store is a partner, but has only ${rows.length} feed rows in price-search.json and no official coupon`);
   const cats = feedCats.get(p.slug) ?? new Map();
   const named = (p.feedCategories ?? []).filter((c) => [...cats.keys()].some((k) => k === c || k.startsWith(`${c} >`) || k.startsWith(`${c} `)));
   const catKeys = [...cats.keys()];
@@ -136,7 +153,8 @@ for (const p of pages) {
     if (host(src.url) !== site) fail(`${where}: source ${host(src.url)} is not the store's own site (${site})`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(src.visited) || src.visited > today) fail(`${where}: source visit date invalid or in the future: ${src.visited}`);
   }
-  if (partner && rows.length >= 3 && !(dealsBySlug.get(p.slug) ?? []).length) fail(`${where}: no dated offer from deals.json`);
+  const saysNoOffers = /ingen tilbud med rabat/i.test(textOf(p));
+  if (partner && rows.length >= 3 && !(dealsBySlug.get(p.slug) ?? []).length && !coupon && !saysNoOffers) fail(`${where}: no dated offer from deals.json`);
 }
 
 // Reviewed entries in lib/store-seo-content.ts (before this batch) are parsed
@@ -207,4 +225,4 @@ if (errors.length) {
   console.error("STORE PAGES GATE BLOCKED:\n - " + errors.join("\n - "));
   process.exit(1);
 }
-console.log(`STORE PAGES GATE OK: ${pages.length} reviewed pages, ${indexable.size} indexable store pages with unique dated content, counts agree`);
+console.log(`STORE PAGES GATE OK: ${pages.length} reviewed pages, ${indexable.size} indexable store pages with unique dated content, coupons dated, counts agree`);
