@@ -134,6 +134,34 @@ jobs:
           npm run build:search
           npm run build:compare
 
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Ensure Pillow for WebP conversion
+        run: |
+          python3 -c "from PIL import Image" 2>/dev/null \
+            || python3 -m pip install --quiet --break-system-packages pillow \
+            || python3 -m pip install --quiet --user pillow
+
+      # The generator refuses to write fewer than 10 deals from 3 stores.
+      # It stamps every row with the exact feed-read time and never invents one.
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Build dated deals from the same approved feeds
+        run: npm run build:deals
+
+      # Fail-closed: a run that did not advance the price read must not be
+      # reported as a successful refresh.
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Verify the price read actually advanced
+        run: node scripts/refresh-verify.mjs
+
+      # Whole-site gates run on the real build, like CI: site-pages-gate.mjs
+      # fails without .next/server/app (since 49ac2ac it requires the build),
+      # so the refresh must build first. 19 Dec 2026: the 17:58 push run failed
+      # here and committed nothing; a scheduled run would have failed the same
+      # way and the price read would never have advanced.
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Build the site for the whole-site gates
+        run: npm run build
+
       # Reviewed store pages never publish an offer without a date, a
       # partnership the data cannot back or a stale store count.
       - if: steps.gate.outputs.refresh == 'true'
@@ -153,25 +181,6 @@ jobs:
       - if: steps.gate.outputs.refresh == 'true'
         name: Check coupon links without claiming a new code review
         run: npm run check:coupons:links
-
-      - if: steps.gate.outputs.refresh == 'true'
-        name: Ensure Pillow for WebP conversion
-        run: |
-          python3 -c "from PIL import Image" 2>/dev/null \
-            || python3 -m pip install --quiet --break-system-packages pillow \
-            || python3 -m pip install --quiet --user pillow
-
-      # The generator refuses to write fewer than 10 deals from 3 stores.
-      # It stamps every row with the exact feed-read time and never invents one.
-      - if: steps.gate.outputs.refresh == 'true'
-        name: Build dated deals from the same approved feeds
-        run: npm run build:deals
-
-      # Fail-closed: a run that did not advance the price read must not be
-      # reported as a successful refresh.
-      - if: steps.gate.outputs.refresh == 'true'
-        name: Verify the price read actually advanced
-        run: node scripts/refresh-verify.mjs
 
       - if: steps.gate.outputs.refresh == 'true'
         name: Record the last successful scheduled refresh

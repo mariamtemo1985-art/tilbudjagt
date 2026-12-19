@@ -42,6 +42,10 @@ need(text.includes("scripts/refresh-verify.mjs"), "fail-closed refresh-verify st
 need(text.includes("content/refresh-status.json"), "refresh status file is not committed");
 need(text.includes("scripts/refresh-alert.mjs") && text.includes("issues: write"), "single failure alert missing");
 need(text.includes("Assert the gate decided"), "gate crash guard missing");
+const buildAt = text.indexOf("Build the site for the whole-site gates");
+const pagesAt = text.indexOf("name: Site pages gate");
+need(buildAt > -1 && /run: npm run build\n/.test(text.slice(buildAt, buildAt + 300)), "refresh workflow does not build the site before the whole-site gates (site-pages-gate fails without .next/server/app and the refresh would commit nothing)");
+need(buildAt > -1 && pagesAt > buildAt, "site pages gate runs before the build in the refresh workflow");
 need(text.includes("workflow_dispatch"), "manual dispatch trigger missing");
 const secrets = [...text.matchAll(/secrets\.([A-Z_]+)/g)].map((m) => m[1]);
 const badSecrets = secrets.filter((s) => s !== "GITHUB_TOKEN");
