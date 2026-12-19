@@ -51,8 +51,13 @@ const routeFile = (u) => ["route.js", "route.mjs"].some((f) => existsSync(path.j
 const resolves = (u) => pages.has(norm(u)) || publicFile(u) || routeFile(u);
 
 const sitemapFile = path.join(buildDir, "sitemap.xml.body");
+// Array.from keeps this working on Node 20 in CI (matchAll returns an iterator
+// there; Iterator.prototype.map only exists from Node 22.12).
 const sitemap = new Set(
-  (existsSync(sitemapFile) ? readFileSync(sitemapFile, "utf8") : "").matchAll(/<loc>https:\/\/www\.tilbudjagt\.dk([^<]*)<\/loc>/g).map((m) => norm(m[1] || "/")),
+  Array.from(
+    (existsSync(sitemapFile) ? readFileSync(sitemapFile, "utf8") : "").matchAll(/<loc>https:\/\/www\.tilbudjagt\.dk([^<]*)<\/loc>/g),
+    (m) => norm(m[1] || "/"),
+  ),
 );
 
 const inbound = new Map();
