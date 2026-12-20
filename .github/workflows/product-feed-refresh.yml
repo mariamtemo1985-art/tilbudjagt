@@ -219,12 +219,17 @@ jobs:
             exit 1
           fi
           git commit -m "Refresh partner feeds (${{ steps.gate.outputs.slot }})"
-          # Production is main. The feature branch is kept identical (fast-forward)
-          # so the Vercel preview/production link on that branch never goes stale.
+          # Production is main; feature/full-platform-foundation is a mirror of
+          # main (same SHA). 20 Dec 2026: the old plain push to feature failed
+          # silently (`|| true`) because feature carried merge commits, so
+          # Vercel kept serving the old price-read stamp after a successful
+          # refresh. The mirror update is forced and checked.
           for i in 1 2 3; do
             if git push origin HEAD:main; then
-              git push origin HEAD:feature/full-platform-foundation || true
-              echo "pushed"; exit 0
+              if ! git push --force-with-lease=feature/full-platform-foundation origin +HEAD:feature/full-platform-foundation; then
+                echo "::error::feature mirror update failed"; exit 1
+              fi
+              echo "pushed main + feature (mirror)"; exit 0
             fi
             git pull --rebase origin main
           done

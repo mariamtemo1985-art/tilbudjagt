@@ -42,6 +42,7 @@ need(/workflow_run:\s*\n\s*workflows: \["Security & DNS Monitor"\]\s*\n\s*types:
 need(/timeout-minutes: 350\b/.test(text), "refresh job timeout is not 350 min (5.5 h lead-wait plus build must fit under GitHub's 6 h limit)");
 need(text.includes('wait_seconds" -gt 19820'), "gate wait cap for the 5.5 h lead missing");
 need(text.includes("scheduled:security-monitor"), "refresh status does not record the monitor-triggered scheduled run as scheduled:security-monitor");
+need(text.includes("+HEAD:feature/full-platform-foundation") && text.includes("--force-with-lease=feature/full-platform-foundation"), "refresh commit no longer mirrors main onto feature/full-platform-foundation (Vercel served the old stamp on 20 Dec 2026 because the plain push failed silently)");
 need(/refresh=wait/.test(text) && /sleep "\$wait_seconds"/.test(text) && text.includes("early scheduled delivery: sleeping"), "pre-window wait (sleep until 04:00 / 16:00, then re-run the gate) missing from the gate step");
 need(text.includes("scripts/refresh-window.mjs"), "Copenhagen window gate missing");
 need(text.includes("scripts/refresh-verify.mjs"), "fail-closed refresh-verify step missing");
