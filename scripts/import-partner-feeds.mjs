@@ -327,7 +327,19 @@ async function main() {
     );
     if (preserved.length) {
       const existingIds = new Set(products.map((product) => product.id));
-      for (const product of preserved.filter((product) => !isBlockedProduct(product) && !isRetiredProduct(product))) {
+      // A preserved row that is older than the 48 h catalogue window is expired:
+      // it is hidden in the UI (lib/products.ts isSafeProduct) and would only
+      // block preflight:batch2 (19 gucca rows from 17 Dec 2026 stayed in
+      // products.json after the 20 Dec read and blocked every publication).
+      const catalogueFresh = (product) => {
+        const read = Date.parse(product?.checkedAt ?? "");
+        return Number.isFinite(read) && Date.now() - read <= 48 * 60 * 60 * 1000;
+      };
+      const kept = preserved.filter((product) => !isBlockedProduct(product) && !isRetiredProduct(product) && catalogueFresh(product));
+      if (kept.length !== preserved.length) {
+        console.log(`Dropped ${preserved.length - kept.length} expired preserved rows (older than 48 h)`);
+      }
+      for (const product of kept) {
         if (!existingIds.has(product.id)) {
           products.push(product);
           existingIds.add(product.id);

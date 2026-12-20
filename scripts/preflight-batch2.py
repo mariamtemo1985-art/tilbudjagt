@@ -100,6 +100,7 @@ require(re.search(r'<a href="/privacy(\.html)?">Privatlivspolitik</a>', text('co
 wf = text('.github/workflows/product-feed-refresh.yml')
 require('cancel-in-progress: false' in wf, 'refresh workflow serialization (cancel-in-progress: false) missing')
 require('refresh-window.mjs' in wf, 'refresh workflow no longer runs the Copenhagen window gate')
+require('older than 48 h' in text('scripts/import-partner-feeds.mjs') and 'catalogueFresh' in text('scripts/import-partner-feeds.mjs'), 'feed import no longer drops expired preserved rows (they block every publication after 48 h)')
 require('errors.length === FEEDS.length' in text('scripts/build-deals-from-feeds.mjs') and 'errors.length === FEEDS.length' in text('scripts/import-partner-feeds.mjs') and 'errors.length === FEEDS.length' in text('scripts/build-price-search-index.mjs'), 'refresh can publish with zero successful feeds')
 require('permissions:\n  contents: write' in wf, 'refresh workflow scope was broadened')
 sec = text('.github/workflows/security-monitor.yml')
