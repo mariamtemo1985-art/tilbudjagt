@@ -1,18 +1,18 @@
 {
-  "checkedAt": "2026-12-18T16:40:31.255Z",
-  "completedAt": "2026-12-18T16:40:31.255Z",
-  "total": 42,
+  "checkedAt": "2026-12-20T15:01:16.002Z",
+  "completedAt": "2026-12-20T15:01:16.002Z",
+  "total": 43,
   "stores": {
-    "okologisk-supermarked": 5,
-    "offi": 3,
-    "bymoller": 5,
-    "soundliving": 5,
     "beauty4me": 5,
+    "brusefilteret": 5,
+    "bymoller": 5,
     "care-copenhagen": 2,
-    "hugcare": 5,
-    "brusefilteret": 4,
     "fit-fun": 4,
-    "gucca": 4
+    "gucca": 4,
+    "hugcare": 5,
+    "offi": 3,
+    "okologisk-supermarked": 5,
+    "soundliving": 5
   },
   "feeds": {
     "proshop": {
@@ -21,8 +21,8 @@
       "error": null
     },
     "okologisk-supermarked": {
-      "scanned": 8997,
-      "eligible": 83,
+      "scanned": 9039,
+      "eligible": 82,
       "error": null
     },
     "offi": {
@@ -62,7 +62,7 @@
     },
     "brusefilteret": {
       "scanned": 20,
-      "eligible": 7,
+      "eligible": 5,
       "error": null
     },
     "fit-fun": {
