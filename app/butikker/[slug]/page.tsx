@@ -92,6 +92,12 @@ export default async function StorePage({ params }: PageProps) {
     baseSeo,
     getStoreDeepContent(store.slug),
   );
+  // The byline shows when we read the store's own pages (latest source visit),
+  // not when the partner link was last checked; the table row is dated too.
+  const sourceVisited = (baseSeo.sources ?? [])
+    .map((source) => source.visited)
+    .sort()
+    .at(-1);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -200,6 +206,8 @@ export default async function StorePage({ params }: PageProps) {
         storeDeals={storeDeals}
         storeCoupons={storeCoupons}
         couponsCheckedAt={COUPONS_CHECKED_AT}
+        shipping={seo.shipping}
+        sourceVisited={sourceVisited}
       >
         <StoreSeoContent
           storeName={store.name}

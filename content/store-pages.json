@@ -87,7 +87,11 @@
       "In Ear Headphones",
       "Over Ear Headphones",
       "Speakers"
-    ]
+    ],
+    "shipping": {
+      "text": "Butikken oplyser levering inden for 1–3 hverdage, fri fragt ved køb over 899 kr. og 30 dages returret (forlænget til 31. januar 2027).",
+      "set": "2026-12-19"
+    }
   },
   {
     "slug": "beauty4me",
@@ -172,7 +176,11 @@
     ],
     "feedCategories": [
       "Hårpleje produkter"
-    ]
+    ],
+    "shipping": {
+      "text": "Butikken oplyser levering inden for 1–3 dage, sendes samme dag og gratis fragt ifølge forsiden.",
+      "set": "2026-12-19"
+    }
   },
   {
     "slug": "bymoller",
@@ -257,7 +265,11 @@
     ],
     "feedCategories": [
       "Luftrensere, HEPA Max & Aromadiffuser"
-    ]
+    ],
+    "shipping": {
+      "text": "Butikken viser gratis fragt og oplyser 100 dages tilfredshedsgaranti; retur via returportalen eller fortrydelsesformularen.",
+      "set": "2026-12-19"
+    }
   },
   {
     "slug": "fit-fun",
@@ -340,7 +352,11 @@
       "Infrarød Saunatæppe > Særtilbud",
       "PEMF > Særtilbud",
       "Beauty & Styling"
-    ]
+    ],
+    "shipping": {
+      "text": "Butikken oplyser gratis fragt over 499 kr.; fortrydelsesformular og handelsbetingelser ligger i kundecenteret.",
+      "set": "2026-12-19"
+    }
   },
   {
     "slug": "okologisk-supermarked",
@@ -422,7 +438,11 @@
     "feedCategories": [
       "Mad og Drikke > Krydderier",
       "Stop Madspild"
-    ]
+    ],
+    "shipping": {
+      "text": "Fri fragt til GLS-pakkeshop ved køb over 699 kr.; under det beløb koster fragten 48,75 kr.",
+      "set": "2026-12-19"
+    }
   },
   {
     "slug": "hugcare",
@@ -508,7 +528,11 @@
       "Kropspleje",
       "Fodpleje",
       "Tilbehør"
-    ]
+    ],
+    "shipping": {
+      "text": "Butikken oplyser levering inden for 1–3 dage, gratis fragt over 499 kr. (ellers 49 kr.) og 60 dages tilfredshedsgaranti.",
+      "set": "2026-12-19"
+    }
   },
   {
     "slug": "brusefilteret",
@@ -591,7 +615,11 @@
     "feedCategories": [
       "ShowerHead",
       "Fornyelse af filtre (enkeltkøb)"
-    ]
+    ],
+    "shipping": {
+      "text": "Butikken oplyser gratis fragt over 249 kr. og levering inden for 1–4 hverdage i Danmark.",
+      "set": "2026-12-19"
+    }
   },
   {
     "slug": "flicks",
@@ -673,7 +701,11 @@
     "feedCategories": [
       "Kamera",
       "Tilbehør"
-    ]
+    ],
+    "shipping": {
+      "text": "Butikken oplyser fragt fra 39 kr. (gratis til pakkeshop over 899 kr.) og dag-til-dag levering fra dansk lager.",
+      "set": "2026-12-19"
+    }
   },
   {
     "slug": "care-copenhagen",
@@ -754,7 +786,11 @@
     ],
     "feedCategories": [
       "HårStyler"
-    ]
+    ],
+    "shipping": {
+      "text": "Butikken oplyser fri fragt over 499 kr. og 100 dages returret.",
+      "set": "2026-12-19"
+    }
   },
   {
     "slug": "house-lab",
@@ -775,12 +811,12 @@
       },
       {
         "heading": "Fragt og kundeservice (set 19. december 2026)",
-        "body": "Ifølge houselab.dk starter fragten ved 59 kr. (set 19. december 2026). Butikken har dansk kundeservice, som du kan kontakte på Kontakt@houselab.dk. Du kan betale med MobileLabPay og andre metoder, der vises ved kassen, og returpolitikken står på butikkens side om retur og refundering. Større møbler har ofte andre leveringsvilkår, så tjek dem ved den konkrete vare.",
+        "body": "Ifølge houselab.dk starter fragten ved 59 kr. (set 19. december 2026). Butikken har dansk kundeservice, som du kan kontakte på Kontakt@houselab.dk. Du kan betale med MobilePay, Apple Pay, Klarna og almindelige betalingskort, som butikken oplyser i sine handelsbetingelser (set 19. december 2026). Fragten ligger mellem 59 kr. og 299 kr. afhængigt af varens størrelse og vægt, og butikken leverer kun i Danmark til kantsten uden opbæring. Du har 60 dages fortrydelsesret, og store møbler koster højst 3.000 kr. at returnere. Større møbler har ofte andre leveringsvilkår, så tjek dem ved den konkrete vare.",
         "bullets": [
-          "Fragt fra 59 kr. (set 19. december 2026)",
-          "Dansk kundeservice",
-          "Retur og refundering på houselab.dk",
-          "Særlige vilkår for store møbler"
+          "Fragt fra 59 kr. til 299 kr. (set 19. december 2026)",
+          "Levering kun i Danmark, til kantsten uden opbæring",
+          "60 dages fortrydelsesret",
+          "Returnering af store møbler koster højst 3.000 kr. (set 19. december 2026)"
         ]
       },
       {
@@ -836,8 +872,17 @@
         "label": "houselab.dk – forside",
         "url": "https://houselab.dk/",
         "visited": "2026-12-19"
+      },
+      {
+        "label": "houselab.dk – handelsbetingelser",
+        "url": "https://houselab.dk/pages/handelsbetingelser",
+        "visited": "2026-12-19"
       }
     ],
-    "feedCategories": []
+    "feedCategories": [],
+    "shipping": {
+      "text": "Handelsbetingelserne oplyser fragt mellem 59 kr. og 299 kr. (kun levering i Danmark, til kantsten uden opbæring) og 60 dages fortrydelsesret.",
+      "set": "2026-12-19"
+    }
   }
 ]
