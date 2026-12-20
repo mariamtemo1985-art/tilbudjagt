@@ -2,7 +2,9 @@ name: Security & DNS Monitor
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # Off-the-hour minute (GitHub: high load at the start of every hour).
+    # Every completed run also triggers Product Feed Refresh (workflow_run).
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:

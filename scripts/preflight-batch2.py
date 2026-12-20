@@ -117,7 +117,7 @@ for f in ('scripts/refresh-window.mjs', 'scripts/refresh-verify.mjs', 'scripts/r
           'scripts/refresh-alert.mjs', 'scripts/check-refresh-schedule.mjs', 'scripts/link-gate.mjs'):
     require(_os.path.exists(_os.path.join(ROOT, f)), f + ' missing')
 wf = text('.github/workflows/product-feed-refresh.yml')
-require('Build the site for the whole-site gates' in wf and wf.index('Build the site for the whole-site gates') < wf.index('name: Site pages gate') and '0,30 2-6,14-18 * * *' in wf and '0,30 22-23,0-1 * * *' in wf and '0,30 11-13 * * *' in wf and 'refresh=wait' in wf and 'refresh-verify.mjs' in wf and 'refresh-alert.mjs' in wf and 'refresh-window.mjs' in wf, 'refresh workflow gate incomplete')
+require('Build the site for the whole-site gates' in wf and wf.index('Build the site for the whole-site gates') < wf.index('name: Site pages gate') and '7,37 3-4,10-16 * * *' in wf and '37 9,21-23,0-2 * * *' in wf and 'workflows: ["Security & DNS Monitor"]' in wf and 'timeout-minutes: 350' in wf and 'refresh=wait' in wf and 'refresh-verify.mjs' in wf and 'refresh-alert.mjs' in wf and 'refresh-window.mjs' in wf, 'refresh workflow gate incomplete')
 require('refresh-watchdog.mjs' in text('.github/workflows/security-monitor.yml'), 'missed-window watchdog missing from Security & DNS Monitor')
 require(not any(x != 'GITHUB_TOKEN' for x in re.findall(r'secrets\.([A-Z_]+)', wf)), 'refresh workflow uses a stored secret other than GITHUB_TOKEN')
 status = _json.load(open(_os.path.join(ROOT, 'content/refresh-status.json')))

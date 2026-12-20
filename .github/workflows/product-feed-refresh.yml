@@ -23,6 +23,9 @@ name: Product Feed Refresh
 # window"), and delivered no schedule event at all for 02:00Z/03:00Z/04:00Z on
 # 19 Dec, so the price read stayed at 18 Dec 17:40. Changes:
 #   - 20 UTC slots instead of 6 (more delivery chances, fewer long delays);
+#   - V4 (20 Dec 2026): still only 4 deliveries/day and none in the morning
+#     window, so a workflow_run trigger from the 6-hourly Security & DNS
+#     Monitor, off-hour cron minutes and a 5.5 h lead-wait were added.
 # Evidence from 19 Dec 2026 evening: the 20-slot version still missed 16:00-17:59
 # because GitHub delivered its schedule events ~3 h 25 min late (07:30Z slot ->
 # 10:55Z, outside the grace). V3 adds early slots (22:00-01:30Z, 11:00-13:30Z)
@@ -38,14 +41,23 @@ name: Product Feed Refresh
 
 on:
   schedule:
-    # UTC every 30 min, 02:00-06:30 and 14:00-18:30: covers local 04:00-05:59
-    # and 16:00-17:59 in CET and CEST plus room for delayed deliveries.
-    - cron: "0,30 2-6,14-18 * * *"
-    # Early slots for the ~3.5 h delivery lag observed on 18-19 Dec 2026
-    # (22:00-01:30Z = 23:00-02:30 CET; 11:00-13:30Z = 12:00-14:30 CET). The gate
-    # waits for 04:00 / 16:00 local when one arrives before the window.
-    - cron: "0,30 22-23,0-1 * * *"
-    - cron: "0,30 11-13 * * *"
+    # V4 (20 Dec 2026): GitHub delivered only 4 `schedule` events in 24 h with
+    # 24 slots and none at all between 00:40Z and 06:08Z on 20 Dec, although
+    # its docs say scheduled events are delayed under load and queued events
+    # can be dropped. Off-the-hour minutes (GitHub: high load at the start of
+    # every hour) and slots inside the 5.5 h lead before each window, which the
+    # gate turns into a wait-until-window instead of a skip.
+    # 03:07-04:37Z and 10:07-16:37Z cover local 04:00-05:59 / 16:00-17:59
+    # (CET and CEST); 21:37-02:37Z and 09:37Z cover the lead of both windows.
+    - cron: "7,37 3-4,10-16 * * *"
+    - cron: "37 9,21-23,0-2 * * *"
+  # Second, independent scheduler: every completed run of the 6-hourly
+  # "Security & DNS Monitor" (delivered 3-4 times a day, 2.5-5.7 h late)
+  # triggers this workflow. The gate treats it like a scheduled run: it may
+  # only refresh inside 04-05 / 16-17 local or wait for the window.
+  workflow_run:
+    workflows: ["Security & DNS Monitor"]
+    types: [completed]
   workflow_dispatch:
   # Safety net: a push inside the Copenhagen window (04-05 / 16-17) also runs
   # the refresh. Outside the window the gate skips it, and a second run in the
@@ -66,7 +78,9 @@ jobs:
   refresh:
     name: Refresh approved partner feeds
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    # A gate wait can be up to 5.5 h (lead before the window); GitHub caps a
+    # job at 6 h, the build + gates + push take ~10 min.
+    timeout-minutes: 350
 
     steps:
       - name: Checkout deployment branch
@@ -104,7 +118,7 @@ jobs:
             case "$wait_seconds" in
               ''|*[!0-9]*) echo "::error::gate said wait without a numeric wait_seconds"; exit 1 ;;
             esac
-            if [ "$wait_seconds" -gt 3600 ]; then echo "::error::wait_seconds $wait_seconds is longer than 1 h"; exit 1; fi
+            if [ "$wait_seconds" -gt 19820 ]; then echo "::error::wait_seconds $wait_seconds is longer than the 5.5 h lead"; exit 1; fi
             echo "early scheduled delivery: sleeping $wait_seconds s until the window opens"
             sleep "$wait_seconds"
             decide
@@ -186,7 +200,7 @@ jobs:
         name: Record the last successful scheduled refresh
         env:
           SLOT: ${{ steps.gate.outputs.slot }}
-          SOURCE: ${{ github.event_name }}
+          SOURCE: ${{ github.event_name == 'workflow_run' && 'scheduled:security-monitor' || github.event_name }}
         run: node scripts/refresh-status.mjs --slot "$SLOT" --source "$SOURCE"
 
       - if: steps.gate.outputs.refresh == 'true'

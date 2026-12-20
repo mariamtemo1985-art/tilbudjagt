@@ -33,9 +33,15 @@ const text = readFileSync(path.join(root, file), "utf8");
 const errors = [];
 const need = (cond, msg) => { if (!cond) errors.push(msg); };
 
-need(/cron:\s*"0,30 2-6,14-18 \* \* \*"/.test(text), "UTC window cron 0,30 2-6,14-18 * * * missing");
-need(/cron:\s*"0,30 22-23,0-1 \* \* \*"/.test(text), "early morning cron 0,30 22-23,0-1 * * * missing (GitHub delivers ~3.5 h late; without it no run lands in 04:00-05:59)");
-need(/cron:\s*"0,30 11-13 \* \* \*"/.test(text), "early evening cron 0,30 11-13 * * * missing (GitHub delivers ~3.5 h late; without it no run lands in 16:00-17:59)");
+// V4 (20 Dec 2026): GitHub delivered only ~4 schedule events/day regardless of
+// the 24 slots and dropped them all between 00:40Z and 06:08Z on 20 Dec.
+need(/cron:\s*"7,37 3-4,10-16 \* \* \*"/.test(text), "UTC window cron 7,37 3-4,10-16 * * * missing (in-window and lead slots with off-the-hour minutes)");
+need(/cron:\s*"37 9,21-23,0-2 \* \* \*"/.test(text), "lead cron 37 9,21-23,0-2 * * * missing (without it a delayed delivery has nothing to wait on)");
+need(!/cron:\s*"0[, ][^"]*\* \* \*"/.test(text), "a cron slot sits at minute 0 (GitHub: high load at the start of every hour)");
+need(/workflow_run:\s*\n\s*workflows: \["Security & DNS Monitor"\]\s*\n\s*types: \[completed\]/.test(text), "workflow_run trigger from the Security & DNS Monitor missing (second, independent scheduler)");
+need(/timeout-minutes: 350\b/.test(text), "refresh job timeout is not 350 min (5.5 h lead-wait plus build must fit under GitHub's 6 h limit)");
+need(text.includes('wait_seconds" -gt 19820'), "gate wait cap for the 5.5 h lead missing");
+need(text.includes("scheduled:security-monitor"), "refresh status does not record the monitor-triggered scheduled run as scheduled:security-monitor");
 need(/refresh=wait/.test(text) && /sleep "\$wait_seconds"/.test(text) && text.includes("early scheduled delivery: sleeping"), "pre-window wait (sleep until 04:00 / 16:00, then re-run the gate) missing from the gate step");
 need(text.includes("scripts/refresh-window.mjs"), "Copenhagen window gate missing");
 need(text.includes("scripts/refresh-verify.mjs"), "fail-closed refresh-verify step missing");
@@ -53,14 +59,16 @@ need(badSecrets.length === 0, `workflow uses stored secrets ${badSecrets.join(",
 need(!/hour.*!=.*"04"/.test(text), "exact-hour gate is back");
 
 const windowScript = readFileSync(path.join(root, "scripts/refresh-window.mjs"), "utf8");
-need(windowScript.includes("REFRESH_WINDOW_V3"), "refresh-window.mjs lost REFRESH_WINDOW_V3 (late scheduled runs or pre-window waits would be skipped again)");
-need(windowScript.includes("REFRESH_WINDOW_V3") && windowScript.includes('"wait"'), "refresh-window.mjs lost REFRESH_WINDOW_V3 (early scheduled runs would be skipped instead of waiting for the window)");
+need(windowScript.includes("REFRESH_WINDOW_V4"), "refresh-window.mjs lost REFRESH_WINDOW_V4 (late scheduled runs or lead-waits would be skipped again)");
+need(windowScript.includes("REFRESH_WINDOW_V4") && windowScript.includes('"wait"') && windowScript.includes("LEAD_MAX"), "refresh-window.mjs lost REFRESH_WINDOW_V4 (lead-waits would be skipped instead of waiting for the window)");
+need(/event === "schedule" \|\| event === "workflow_run"/.test(windowScript), "refresh-window.mjs no longer treats the monitor-triggered workflow_run as a scheduled trigger");
+need(/read\.day === targetDay/.test(windowScript), "duplicate check does not use the target window day (an evening trigger would cancel the next morning)");
 need(/h >= 6 && h <= 8/.test(windowScript) && /h >= 18 && h <= 19/.test(windowScript), "late scheduled-run grace for 06-08 / 18-19 local is missing");
 need(windowScript.includes("strict"), "push safety net must stay strict");
 
 const monitor = readFileSync(path.join(root, ".github/workflows/security-monitor.yml"), "utf8");
 need(monitor.includes("scripts/refresh-watchdog.mjs"), "Security & DNS Monitor does not run scripts/refresh-watchdog.mjs (missed windows would stay silent)");
-need(/cron:\s*"0 \*\/6 \* \* \*"/.test(monitor), "Security & DNS Monitor cron changed; the watchdog would run less often");
+need(/cron:\s*"17 \*\/6 \* \* \*"/.test(monitor), "Security & DNS Monitor cron is not 17 */6 (off-the-hour, 4 deliveries/day for the watchdog and the refresh trigger)");
 
 const tests = spawnSync(process.execPath, [path.join(root, "scripts/refresh-window.test.mjs")], { encoding: "utf8" });
 if (tests.status !== 0) {
@@ -89,4 +97,4 @@ if (errors.length) {
   for (const e of errors) console.error(" - " + e);
   process.exit(1);
 }
-console.log("REFRESH SCHEDULE GATE OK: early + 20-slot window cron, pre-window wait, late-run grace, push strict, watchdog, fail-closed verify, status file, alert, window tests and main==branch copy");
+console.log("REFRESH SCHEDULE GATE OK: V4 off-hour window + lead crons, monitor workflow_run trigger, 5.5 h lead-wait with job timeout 350, target-day dedupe, late-run grace, push strict, watchdog, fail-closed verify, status file, alert, window tests and main==branch copy");

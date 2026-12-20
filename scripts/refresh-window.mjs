@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Decides whether a refresh run should do any work. REFRESH_WINDOW_V3
+ * Decides whether a refresh run should do any work. REFRESH_WINDOW_V4
  *
  * Evidence from the GitHub log on 19 Dec 2026 (workflow "Product Feed Refresh"):
  *   - the only `schedule` run delivered after the window cron reached main was
@@ -33,6 +33,22 @@
  * run that arrives during local 03:00-03:59 or 15:00-15:59 waits until the
  * window opens (04:00 / 16:00) and then refreshes. The stamp stays the real
  * read time; nothing is back-dated.
+ *
+ * V4 evidence (20 Dec 2026, GitHub log): with 24 UTC cron slots, GitHub
+ * delivered only 4 `schedule` events for this workflow in 24 h (21:34Z and
+ * 00:40Z on 19 Dec, 10:55Z and 18:03Z), 10 min - 4 h 33 min late, and none at
+ * all between 00:40Z and 06:08Z on 20 Dec, so the morning window had no run.
+ * GitHub documents that `schedule` events are delayed under load and that
+ * queued events can be dropped. V4:
+ *   - event `workflow_run` (the 6-hourly "Security & DNS Monitor", which has
+ *     been delivered 3-4 times a day with 2.5-5.7 h delay) counts as a
+ *     scheduled trigger, so there are two independent GitHub schedulers;
+ *   - crons use off-the-hour minutes (GitHub: high load at the start of every
+ *     hour);
+ *   - a scheduled trigger up to LEAD_MAX before a window waits for it and
+ *     then refreshes (dedupe against the TARGET day), so a delayed trigger
+ *     never turns into a missed window;
+ *   - push stays strict; workflow_dispatch stays manual.
  *
  * Usage: node scripts/refresh-window.mjs --slot <auto|morning|evening|manual> \
  *          [--meta path] [--event schedule|push|workflow_dispatch] [--now ISO]
@@ -107,19 +123,55 @@ if (!["auto", "morning", "evening", "manual"].includes(requested)) {
 
 const strict = event === "push";
 const manual = requested === "manual" || event === "workflow_dispatch";
+// GitHub `schedule` plus the monitor-triggered `workflow_run` are automated
+// triggers; only those may wait for a window or use the late-run grace.
+const scheduledLike = event === "schedule" || event === "workflow_run";
+const LEAD_MAX = 5.5 * 3600; // job timeout 350 min leaves room for build + push
+
+// DST-safe epoch of a Copenhagen wall time (same inverse lookup as the watchdog).
+function localEpoch(day, hour) {
+  const guess = Date.parse(`${day}T${String(hour).padStart(2, "0")}:00:00Z`);
+  for (const offset of [0, 1, 2, -1, -2]) {
+    const t = guess - offset * 3600 * 1000;
+    const l = local(new Date(t));
+    if (l.day === day && l.hour === hour) return t;
+  }
+  return NaN;
+}
+const addDays = (day, n) => {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+};
 
 let slot = manual ? "manual" : requested;
 let scheduledWindow = "none";
 let preWindow = null;
+let targetDay = now.day;
 if (slot === "auto") {
   const h = now.hour;
   if (h === 4 || h === 5) slot = "morning";
   else if (h === 16 || h === 17) slot = "evening";
   else if (!strict && h >= 6 && h <= 8) slot = "morning";
   else if (!strict && h >= 18 && h <= 19) slot = "evening";
-  else if (!strict && event === "schedule" && h === 3) { slot = "morning"; preWindow = 4 * 60; }
-  else if (!strict && event === "schedule" && h === 15) { slot = "evening"; preWindow = 16 * 60; }
   else slot = "outside";
+}
+if (slot === "outside" && scheduledLike && !manual) {
+  // The nearest window start that is at most LEAD_MAX away. A trigger at
+  // 22:30 local targets the NEXT day's morning; dedupe then checks that day.
+  const candidates = [
+    { name: "morning", hour: 4, day: now.day },
+    { name: "evening", hour: 16, day: now.day },
+    { name: "morning", hour: 4, day: addDays(now.day, 1) },
+  ]
+    .map((c) => ({ ...c, start: localEpoch(c.day, c.hour) }))
+    .filter((c) => c.start > nowDate.getTime() && c.start - nowDate.getTime() <= LEAD_MAX * 1000)
+    .sort((a, b) => a.start - b.start);
+  if (candidates.length) {
+    const c = candidates[0];
+    slot = c.name;
+    preWindow = c.start;
+    targetDay = c.day;
+  }
 }
 if (slot === "morning") scheduledWindow = "morning";
 if (slot === "evening") scheduledWindow = "evening";
@@ -136,20 +188,21 @@ if (slot === "outside") {
 if (!manual && metaCheckedAt) {
   const read = local(new Date(metaCheckedAt));
   const minHour = slot === "morning" ? 4 : 16;
-  if (read.day === now.day && read.hour >= minHour) {
-    finish(78, "false", slot, `already refreshed today at ${metaCheckedAt} (${slot} window)`);
+  if (read.day === targetDay && read.hour >= minHour) {
+    finish(78, "false", slot, `already refreshed ${targetDay} at ${metaCheckedAt} (${slot} window)`);
   }
 }
 
 if (preWindow !== null) {
   // A scheduled run delivered before the window: wait until it opens, then
   // refresh. The 20 s buffer avoids a second "wait" from clock skew.
-  const waitSeconds = (preWindow - (now.hour * 60 + now.minute)) * 60 + 20;
+  // 20 s buffer avoids a second "wait" from clock skew.
+  const waitSeconds = Math.round((preWindow - nowDate.getTime()) / 1000) + 20;
   finish(
     0,
     "wait",
     slot,
-    `scheduled run at ${now.day} ${hhmm(now)} arrived before the window; waiting ${waitSeconds}s until ${String(Math.floor(preWindow / 60)).padStart(2, "0")}:00 Europe/Copenhagen [${event}]`,
+    `scheduled run at ${now.day} ${hhmm(now)} arrived before the ${slot} window; waiting ${waitSeconds}s until ${targetDay} ${slot === "morning" ? "04" : "16"}:00 Europe/Copenhagen [${event}]`,
     slot,
     waitSeconds,
   );
