@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T03:00:35.990Z",
+  "checkedAt": "2026-12-21T15:39:59.278Z",
   "source": "partner-ads",
   "generator": "scripts/build-price-comparisons.mjs",
   "comparisons": [
@@ -14,7 +14,7 @@
           "price": 80,
           "oldPrice": 80,
           "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=67757&partnerid=58143&htmlurl=https://www.proshop.dk/Braetspil/Danspil-Spejle-aeg/2649124",
-          "checkedAt": "2026-12-21T03:00:35.875Z",
+          "checkedAt": "2026-12-21T15:39:59.242Z",
           "sourceFeed": "partner-ads:feed:1399"
         },
         {
@@ -23,7 +23,7 @@
           "price": 129.95,
           "oldPrice": 129.95,
           "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=94931&partnerid=58143&htmlurl=https://www.gucca.dk/spejle-aeg-spejlaeg-braetspil-p111065?utm_source=pa&utm_medium=cpc&utm_campaign=pa",
-          "checkedAt": "2026-12-21T03:00:35.597Z",
+          "checkedAt": "2026-12-21T15:39:58.899Z",
           "sourceFeed": "partner-ads:feed:2573"
         }
       ],
@@ -35,7 +35,7 @@
         "oldPrice": 80,
         "stock": true,
         "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=67757&partnerid=58143&htmlurl=https://www.proshop.dk/Braetspil/Danspil-Spejle-aeg/2649124",
-        "checkedAt": "2026-12-21T03:00:35.875Z",
+        "checkedAt": "2026-12-21T15:39:59.242Z",
         "sourceFeed": "partner-ads:feed:1399",
         "matchedName": "Danspil Spejle æg"
       }
@@ -56,7 +56,7 @@
           "unitPrice": 11.42,
           "unitLabel": "stk",
           "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=67757&partnerid=58143&htmlurl=https://www.proshop.dk/Skrive-og-Tegnevaerktoejer/Sharpie-Creative-Akryl-Paint-Marker-Jordfarver-Bullet-spids-Assorterede-Farver-12-Stk/3353578",
-          "checkedAt": "2026-12-21T03:00:35.877Z",
+          "checkedAt": "2026-12-21T15:39:59.246Z",
           "sourceFeed": "partner-ads:feed:1399"
         },
         {
@@ -67,7 +67,7 @@
           "unitPrice": 17.4,
           "unitLabel": "stk",
           "url": "https://www.partner-ads.com/dk/klikbanner.php?bannerid=67757&partnerid=58143&htmlurl=https://www.proshop.dk/Skrive-og-Tegnevaerktoejer/Sharpie-Creative-Akryl-Paint-Marker-Jordfarver-Bullet-spids-Assorterede-Farver-5-Stk/3353577",
-          "checkedAt": "2026-12-21T03:00:35.976Z",
+          "checkedAt": "2026-12-21T15:39:59.257Z",
           "sourceFeed": "partner-ads:feed:1399"
         }
       ]

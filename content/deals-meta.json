@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-21T03:01:02.832Z",
-  "completedAt": "2026-12-21T03:01:02.832Z",
+  "checkedAt": "2026-12-21T15:40:27.664Z",
+  "completedAt": "2026-12-21T15:40:27.664Z",
   "total": 43,
   "stores": {
     "beauty4me": 5,
@@ -76,7 +76,7 @@
       "error": null
     },
     "gucca": {
-      "scanned": 1077,
+      "scanned": 1078,
       "eligible": 20,
       "error": null
     }
