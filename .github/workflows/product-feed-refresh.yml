@@ -271,6 +271,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_SERVER_URL: ${{ github.server_url }}
+          WINDOW: ${{ steps.gate.outputs.slot }}
         run: |
-          node scripts/refresh-alert.mjs --reason "Refresh-run ${{ steps.gate.outputs.slot }} fejlede" \
+          node scripts/refresh-alert.mjs --window "$(TZ=Europe/Copenhagen date +%F)-$WINDOW" --reason "Refresh-run ${{ steps.gate.outputs.slot }} fejlede" \
             || echo "::warning::Could not post the failure alert"

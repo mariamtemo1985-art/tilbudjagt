@@ -11,6 +11,7 @@ import StoreCoupons from "@/components/store-coupons";
 import type { Coupon } from "@/lib/coupons";
 import SiteNav from "@/components/site-nav";
 import type { DealCard } from "@/lib/deals";
+import { ABSENCE_ATTR, storeOfferAbsence } from "@/lib/store-offers.mjs";
 import {
   getStoreCategoryLabel,
   type Store,
@@ -233,6 +234,15 @@ export default function StoreDetail({
 }) {
   const lang: Language = "da";
   const partner = isAffiliateLink(store);
+  // Optional partner store without a dated deal and without an active coupon:
+  // one factual absence paragraph, removed automatically when either returns.
+  const absence = storeOfferAbsence({
+    slug: store.slug,
+    name: store.name,
+    partner,
+    hasDatedDeal: storeDeals.length > 0,
+    hasActiveCoupon: storeCoupons.length > 0,
+  });
   const href = partner ? store.affiliateUrl! : store.website;
   const t = copy[lang];
   const checked = formatCheckedAt(store.checkedAt);
@@ -405,6 +415,15 @@ export default function StoreDetail({
               })}
             </ul>
             <p className="store-deals-note">{t.priceNote}</p>
+          </section>
+        ) : absence ? (
+          <section
+            className="store-deals-compact"
+            aria-label={t.offersTitle}
+            {...{ [ABSENCE_ATTR]: absence.slug }}
+          >
+            <h2>{absence.title}</h2>
+            <p className="store-deals-note">{absence.body}</p>
           </section>
         ) : (
           <section className="store-deals-compact" aria-label={t.offersTitle}>

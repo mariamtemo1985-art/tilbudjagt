@@ -31,6 +31,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { ABSENCE_ATTR, ABSENCE_PHRASE, absenceContradicts, isDealCurrent, storeOfferAbsence } from "../lib/store-offers.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(path.join(root, p), "utf8");
@@ -154,6 +155,7 @@ function checkShipping(where, pageText, shipping) {
 checkRenderedSources();
 
 const pageShingles = [];
+const requiredAbsence = new Map();
 for (const p of pages) {
   const where = `store-pages.json:${p.slug}`;
   const store = storeBySlug.get(p.slug);
@@ -218,8 +220,27 @@ for (const p of pages) {
     if (latest && p.shipping.set !== latest) fail(`${where}: shipping row dated ${p.shipping.set}, but the latest source visit is ${latest}`);
   }
   checkShipping(where, textOf(p), p.shipping);
-  const saysNoOffers = /ingen tilbud med rabat/i.test(textOf(p));
-  if (partner && rows.length >= 3 && !(dealsBySlug.get(p.slug) ?? []).length && !coupon && !saysNoOffers) fail(`${where}: no dated offer from deals.json`);
+  // Optional partner store without a dated deal and without an active coupon
+  // (Care Copenhagen, 24 Dec 2026: this blocked every scheduled refresh). The
+  // reviewed data must not claim offers; the rendered page must show the
+  // absence paragraph; when a deal or coupon exists, absence text is a
+  // contradiction and fails.
+  // Every partner store page renders the same condition (store-detail.tsx),
+  // independent of the number of feed rows.
+  if (partner) {
+    const offerState = {
+      // Same 48h freshness rule as getDealsByStore (lib/deals.ts): a deal older
+      // than the app's freshness window is not a current offer.
+      hasDatedDeal: (dealsBySlug.get(p.slug) ?? []).some((d) => isDealCurrent(d, new Date(), today)),
+      hasActiveCoupon: Boolean(coupon) && !couponExpired(coupon),
+    };
+    const absence = storeOfferAbsence({ slug: p.slug, name: store.name, partner, ...offerState });
+    if (absenceContradicts(textOf(p), offerState)) fail(`${where}: says «${ABSENCE_PHRASE}», but deals.json or coupons.json has a current offer for this store`);
+    if (absence) {
+      requiredAbsence.set(p.slug, absence);
+      if (/-\s*\d+(?:[.,]\d+)?\s*kr/i.test(textOf(p))) fail(`${where}: shows a price while it has no dated offer`);
+    }
+  }
 }
 
 
@@ -288,6 +309,9 @@ const detailPage = read("app/butikker/[slug]/page.tsx");
 if (!detailPage.includes("isIndexableStore(store.slug)")) fail("store detail route no longer gates on isIndexableStore");
 
 const buildDir = process.argv[2] ?? ".next/server/app";
+if (requiredAbsence.size && !existsSync(path.join(root, buildDir, "butikker"))) {
+  fail(`no build in ${buildDir}/butikker: the absence notice for ${[...requiredAbsence.keys()].join(", ")} cannot be verified (run npm run build first)`);
+}
 if (existsSync(path.join(root, buildDir, "butikker"))) {
   const dir = path.join(root, buildDir, "butikker");
   const built = readdirSync(dir).filter((n) => n.endsWith(".html") && statSync(path.join(dir, n)).isFile()).map((n) => n.replace(/\.html$/, ""));
@@ -304,6 +328,23 @@ if (existsSync(path.join(root, buildDir, "butikker"))) {
     if (!/Butiksinfo set|Partnerlink tjekket/.test(html)) fail(`built page /butikker/${slug}: byline has no dated «Butiksinfo set» / «Partnerlink tjekket» label`);
     const byline = /<p class="guide-updated">([\s\S]*?)<\/p>/.exec(html)?.[1] ?? "";
     if (/Sidst tjekket|Sidst kontrolleret|Sidste tjek/.test(byline)) fail(`built page /butikker/${slug}: byline says «Sidst tjekket <date>» (a link-check date presented as a content check)`);
+    const marker = new RegExp(`${ABSENCE_ATTR}="${slug}"`);
+    // Same state for reviewed entries (lib/store-seo-content.ts) and
+    // content/store-pages.json entries.
+    const bStore = storeBySlug.get(slug);
+    const bPartner = bStore?.status === "partner" && Boolean(bStore.affiliateUrl);
+    const bCoupon = couponFor(slug);
+    const bState = {
+      hasDatedDeal: (dealsBySlug.get(slug) ?? []).some((d) => isDealCurrent(d, new Date(), today)),
+      hasActiveCoupon: Boolean(bCoupon) && !couponExpired(bCoupon),
+    };
+    const bNeedsAbsence = storeOfferAbsence({ slug, name: bStore?.name ?? slug, partner: bPartner, ...bState });
+    if (bNeedsAbsence) requiredAbsence.set(slug, bNeedsAbsence);
+    if (bNeedsAbsence) {
+      if (!marker.test(html) || !html.includes(ABSENCE_PHRASE)) fail(`built page /butikker/${slug}: no dated offer and no coupon, but the «${ABSENCE_PHRASE}» absence paragraph is missing`);
+    } else if (marker.test(html)) {
+      fail(`built page /butikker/${slug}: shows the absence paragraph although a current offer or coupon exists`);
+    }
   }
   const idxHtml = path.join(dir, "..", "butikker.html");
   if (existsSync(idxHtml)) {
