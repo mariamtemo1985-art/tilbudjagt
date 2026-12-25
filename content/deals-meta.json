@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-25T03:01:14.052Z",
-  "completedAt": "2026-12-25T03:01:14.052Z",
+  "checkedAt": "2026-12-25T15:01:03.416Z",
+  "completedAt": "2026-12-25T15:01:03.416Z",
   "total": 43,
   "stores": {
     "beauty4me": 5,
@@ -25,7 +25,7 @@
       "error": null
     },
     "offi": {
-      "scanned": 2363,
+      "scanned": 3557,
       "eligible": 3,
       "error": null
     },
