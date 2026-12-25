@@ -165,7 +165,7 @@ export default function VipPage() {
           </p>
           <VipWaitlistForm />
           <p style={{ fontSize: 12, color: "var(--muted)", margin: "12px 0 0", lineHeight: 1.6 }}>
-            Læs mere i vores <Link href="/privacy.html">privatlivspolitik</Link>. Du kan altid
+            Læs mere i vores <Link href="/privacy">privatlivspolitik</Link>. Du kan altid
             trække dit samtykke tilbage via afmeldingslinket i vores mails eller ved at
             kontakte <a href="mailto:support@tilbudjagt.dk">support@tilbudjagt.dk</a>.
           </p>

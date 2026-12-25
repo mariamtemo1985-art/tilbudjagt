@@ -31,7 +31,8 @@
     "check:retired": "node scripts/retired-affiliates-gate.mjs",
     "check:stores": "node scripts/store-pages-gate.mjs",
     "check:pages": "node scripts/site-pages-gate.mjs",
-    "test:store-offers": "node scripts/store-offers.test.mjs"
+    "test:store-offers": "node scripts/store-offers.test.mjs",
+    "check:integrity": "node scripts/site-integrity-gate.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

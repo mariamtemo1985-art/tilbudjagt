@@ -48,7 +48,10 @@ walk(buildDir);
 const norm = (u) => (u !== "/" && u.endsWith("/") ? u.slice(0, -1) : u);
 const publicFile = (u) => existsSync(path.join(root, "public", u.replace(/^\//, ""))) || existsSync(path.join(root, "public", `${u.replace(/^\//, "")}/index.html`));
 const routeFile = (u) => ["route.js", "route.mjs"].some((f) => existsSync(path.join(buildDir, norm(u).replace(/^\//, ""), f)));
-const resolves = (u) => pages.has(norm(u)) || publicFile(u) || routeFile(u);
+// Clean URLs served by a Next rewrite (next.config.ts rewrites()); keep in
+// sync with site-integrity-gate.mjs.
+const REWRITES = new Map([["/privacy", "/privacy.html"]]);
+const resolves = (u) => pages.has(norm(u)) || publicFile(u) || routeFile(u) || (REWRITES.has(norm(u)) && publicFile(REWRITES.get(norm(u))));
 
 const sitemapFile = path.join(buildDir, "sitemap.xml.body");
 // Array.from keeps this working on Node 20 in CI (matchAll returns an iterator

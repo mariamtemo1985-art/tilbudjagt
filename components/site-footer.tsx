@@ -13,7 +13,7 @@ export const FOOTER_LINKS: { href: string; label: string }[] = [
   { href: "/redaktion", label: "Redaktion" },
   { href: "/annoncering", label: "Annoncering" },
   { href: "/contact.html", label: "Kontakt" },
-  { href: "/privacy.html", label: "Privatlivspolitik" },
+  { href: "/privacy", label: "Privatlivspolitik" },
   { href: "/vilkaar.html", label: "Vilkår" },
   { href: "/cookies.html", label: "Cookies" },
 ];

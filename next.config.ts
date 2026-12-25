@@ -22,7 +22,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/privatliv", destination: "/privacy", permanent: true },
-      { source: "/privacy", destination: "/privacy.html", permanent: false },
       { source: "/cookies", destination: "/cookies.html", permanent: false },
       { source: "/vilkaar", destination: "/vilkaar.html", permanent: false },
       { source: "/about", destination: "/about.html", permanent: false },
@@ -120,6 +119,19 @@ const nextConfig: NextConfig = {
         destination: "/en/guides",
         permanent: true,
       },
+      // 2026-12-25: Google still lists two legacy 404s. Neither has an
+      // internal link any more (gate: site-integrity-gate.mjs); permanent
+      // redirects let Google drop them instead of re-crawling 404s.
+      {
+        source: "/butikker/365discount",
+        destination: "/butikker",
+        permanent: true,
+      },
+      {
+        source: "/&/:path*",
+        destination: "/",
+        permanent: true,
+      },
       {
         source: "/&",
         destination: "/",
@@ -142,6 +154,12 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // 2026-12-25: /privacy is a clean, working page (200) that serves the
+  // reviewed privacy policy file; /privacy.html keeps working and points its
+  // canonical at /privacy. No redirect chain: /privatliv -> /privacy (301).
+  async rewrites() {
+    return [{ source: "/privacy", destination: "/privacy.html" }];
+  },
   async headers() {
     return [
       {
@@ -158,6 +176,18 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/produkter",
+        has: [{ type: "query", key: "q" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      },
+      // Search results (store search and price search) are thin: any request
+      // with ?q is noindex,follow for every crawler, before any JavaScript.
+      {
+        source: "/",
+        has: [{ type: "query", key: "q" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      },
+      {
+        source: "/butikker",
         has: [{ type: "query", key: "q" }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },

@@ -78,6 +78,8 @@ const isResolvable = (p) => {
   if (staticFiles.has(p) || staticFiles.has(clean)) return true;
   for (const [base, set] of dynamic) if (set.has(clean)) return true;
   if (clean.startsWith("/go/") && indexable.has(clean.slice(4))) return true;
+  // Clean URLs served by a Next rewrite (next.config.ts rewrites()).
+  if (clean === "/privacy" && staticFiles.has("/privacy.html")) return true;
   return false;
 };
 

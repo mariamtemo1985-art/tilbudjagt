@@ -152,7 +152,7 @@ export default function RedaktionPage() {
             TilbudJagt drives af Mariam i Danmark. Siden er bygget som et uafhængigt
             dansk tilbuds- og guideprojekt. Du kan læse mere om siden på
             <Link href="/about.html"> Om os</Link> og se, hvordan vi behandler personoplysninger i
-            <Link href="/privacy.html"> privatlivspolitikken</Link>.
+            <Link href="/privacy"> privatlivspolitikken</Link>.
           </p>
         </section>
 

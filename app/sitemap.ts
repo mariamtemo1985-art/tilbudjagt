@@ -151,6 +151,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.5,
     },
+    // Linked from the site footer and indexable, but missing from the
+    // sitemap until 2026-12-25 (61 -> 62 URLs).
+    {
+      url: "https://www.tilbudjagt.dk/annoncering",
+      lastModified: new Date("2026-12-16T05:00:00+01:00"),
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
     {
       url: "https://www.tilbudjagt.dk/contact.html",
       lastModified: LEGAL_DATE,
@@ -158,7 +166,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
     {
-      url: "https://www.tilbudjagt.dk/privacy.html",
+      url: "https://www.tilbudjagt.dk/privacy",
       lastModified: LEGAL_DATE,
       changeFrequency: "yearly",
       priority: 0.3,
