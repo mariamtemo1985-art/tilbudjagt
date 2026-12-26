@@ -7,7 +7,7 @@ import SiteNav from "@/components/site-nav";
 import CouponDirectory from "@/components/coupon-directory";
 import StoreLogo from "@/components/store-logo";
 import CopyCode from "@/components/copy-code";
-import { ACTIVE_COUPONS, COUPONS_CHECKED, COUPONS_CHECKED_DATE, COUPONS_PAGE_UPDATED, COUPONS_LINK_CHECKED } from "@/lib/coupons";
+import { ACTIVE_COUPONS, COUPONS_CHECKED_DATE, COUPONS_PAGE_UPDATED } from "@/lib/coupons";
 import {
   DEALS_META,
   formatDealCheckedAt,
@@ -190,7 +190,6 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
         <h2>{t.dealsTitle}</h2>
         <p className="deals-note">{t.dealsNote}</p>
         <p className="deals-note">Priserne er tjekket {dealsChecked}.</p>
-        <p className="deals-note">Koder gennemgået {COUPONS_CHECKED}. Udløbne koder fjernes automatisk. {COUPONS_LINK_CHECKED ? `Links kontrolleret ${COUPONS_LINK_CHECKED}; det bekræfter ikke koden.` : "Koderne kræver stadig butikkens bekræftelse."}</p>
         <div className="deal-grid">
           {dealList.map((deal) => (
             <article className="deal-card" key={`${deal.storeSlug}-${deal.title}-${deal.price}`}>
@@ -199,11 +198,11 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
                 href={deal.url}
                 target="_blank"
                 rel="sponsored nofollow noopener" data-affiliate="1"
-                aria-label={`${t.seeDeal}: ${deal.title} – ${deal.store} -${deal.discount}%`}
+                aria-label={`${t.seeDeal}: ${deal.title} – ${deal.store} -${deal.discount}% – Reklamelink`}
               >
                 <img src={deal.image} alt="" loading="lazy" width={640} height={640} />
                 <span className="deal-badge">-{deal.discount}%</span>
-              <span className="tj-reklamelink">Reklamelink</span></a>
+              </a>
               <div className="deal-body">
                 <span className="deal-store">{deal.store}</span>
                 <time className="deal-checked" dateTime={deal.checkedAt}>

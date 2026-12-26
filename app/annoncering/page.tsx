@@ -32,7 +32,7 @@ export default function AdvertisePage() {
         <span className="eyebrow"><Megaphone size={15} /> FOR BUTIKKER OG BRANDS</span>
         <h1>Synlighed hos forbrugere, der leder efter et godt tilbud.</h1>
         <p className="lead">
-          TilbudJagt samler butikker, produkter og forbrugerGuides på ét sted. Vi tilbyder
+          TilbudJagt samler butikker, produkter og guides for forbrugere på ét sted. Vi tilbyder
           enkle og tydeligt mærkede samarbejder – uden popups, skjulte annoncer eller
           placeringer, der ligner vores eget indhold.
         </p>

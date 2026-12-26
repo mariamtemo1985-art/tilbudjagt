@@ -194,7 +194,7 @@ export default function UgensTilbudPage() {
                 href={deal.url}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
-                aria-label={`Se tilbud: ${deal.title} – ${deal.store} -${deal.discount}%`}
+                aria-label={`Se tilbud: ${deal.title} – ${deal.store} -${deal.discount}% – Reklamelink`}
               >
                 <img
                   src={deal.image}
@@ -204,7 +204,7 @@ export default function UgensTilbudPage() {
                   height={640}
                 />
                 <span className="deal-badge">-{deal.discount}%</span>
-              <span className="tj-reklamelink">Reklamelink</span></a>
+              </a>
               <div className="deal-body">
                 <span className="deal-store">{deal.store}</span>
                 <time className="deal-checked" {...{ datetime: deal.checkedAt }}>
@@ -215,7 +215,7 @@ export default function UgensTilbudPage() {
                   <strong>{formatter.format(deal.price)}</strong>
                   <span className="deal-old-price">Feedets førpris <s>{formatter.format(deal.oldPrice)}</s></span><span className="deal-saving">Spar {formatter.format(deal.oldPrice - deal.price)} mod feedets førpris</span>
                 </div>
-                <p className="deal-reason">{dealReason(deal)}</p>
+                {dealReason(deal) ? <p className="deal-reason">{dealReason(deal)}</p> : null}
                 <p className="deal-stock">Lager: kontroller hos butikken.</p>
                 <a
                   className="text-link tj-affiliate-cta"

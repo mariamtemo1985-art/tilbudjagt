@@ -53,8 +53,8 @@
     return `
       <div class="tj-consent-options">
         <div class="tj-consent-row"><div><strong>Nødvendige</strong><p>Kræves for at siden og dine valg fungerer. Kan ikke slås fra.</p></div><input type="checkbox" checked disabled aria-label="Nødvendige"></div>
-        <div class="tj-consent-row"><div><strong>Statistik</strong><p>Google Analytics og Microsoft Clarity hjælper os med at forstå, hvordan siden bruges.</p></div><input id="tj-static-analytics" type="checkbox" ${state.choice && state.choice.analytics ? "checked" : ""} aria-label="Statistik"></div>
-        <div class="tj-consent-row"><div><strong>Markedsføring</strong><p>Bruges kun til at måle partnerlinks efter dit valg.</p></div><input id="tj-static-marketing" type="checkbox" ${state.choice && state.choice.marketing ? "checked" : ""} aria-label="Markedsføring"></div>
+        <label class="tj-consent-row"><span><strong>Statistik</strong><p>Google Analytics og Microsoft Clarity hjælper os med at forstå, hvordan siden bruges.</p></span><input id="tj-static-analytics" type="checkbox" ${state.choice && state.choice.analytics ? "checked" : ""} aria-label="Statistik"></label>
+        <label class="tj-consent-row"><span><strong>Markedsføring</strong><p>Bruges kun til at måle partnerlinks efter dit valg.</p></span><input id="tj-static-marketing" type="checkbox" ${state.choice && state.choice.marketing ? "checked" : ""} aria-label="Markedsføring"></label>
       </div>`;
   }
 

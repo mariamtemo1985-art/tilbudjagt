@@ -1229,3 +1229,138 @@ input[type="checkbox"]{width:20px;height:20px;flex-shrink:0}
   .header .search-btn,.header .vip-btn{min-width:44px;padding-left:10px;padding-right:10px}
   .header-actions{gap:6px}
 }
+
+/* Round 26 Dec (4): mobile visual audit at 390px — compact cards, readable text, 44px targets */
+/* 1. Consent banner: the close button must not sit on top of the text; rows are full-width labels. */
+.tj-consent-title{padding-right:52px}
+.tj-consent-body{padding-right:40px}
+.tj-consent-close{top:2px;right:2px}
+.tj-consent-row{min-height:44px;align-items:center}
+label.tj-consent-row{cursor:pointer}
+.tj-consent-row input{width:22px;height:22px;margin:0}
+.tj-consent-fab{width:44px;height:72px;opacity:.92}
+.tj-consent-fab-text{font-size:10.5px}
+
+/* 2. Newsletter form: column layout; the email field is 44px, not a 180px-tall box. */
+.home-newsletter-form form{display:flex;flex-direction:column;flex-wrap:nowrap;gap:10px;align-items:stretch}
+.home-newsletter-form input[type=email]{flex:0 0 auto;width:100%;min-height:48px;font-size:16px}
+.home-newsletter-form label{width:100%;font-size:12px;line-height:1.5;align-items:center}
+.home-newsletter-form button{width:100%;min-height:48px;font-size:14px}
+
+/* 3. Secondary text: readable sizes and contrast (AA for small text on white). */
+.guide-card-meta,.deal-checked,.home-weekly-store,.deal-store,.coupon-expiry,.coupon-result-count{color:#4f5f55;font-size:12px;line-height:1.5}
+.guide-card-meta{font-size:12px}
+.home-weekly-store,.deal-store{font-size:11px;letter-spacing:.03em}
+.deal-old-price,.deal-saving{font-size:12px}
+.deal-reason{font-size:12.5px;color:#4f5f55}
+.home-weekly-card .deal-reason{font-size:12.5px}
+.store-card-body small{font-size:12px;color:#4f5f55}
+.store-card-body strong{font-size:14px}
+.footer-inner p,.footer-inner>span{font-size:12px;color:#c3d3c7}
+
+/* 4. Deal cards: one card per row on phones, image left, readable body right. */
+@media (max-width:560px){
+  .deal-grid,.home-weekly-grid{grid-template-columns:1fr!important;gap:10px}
+  .deal-card,.home-weekly-card{flex-direction:row;align-items:stretch}
+  .deal-card:hover{transform:none}
+  .deal-image,.home-weekly-image{flex:0 0 118px;width:118px;aspect-ratio:auto;min-height:118px;padding:6px}
+  .deal-image img,.home-weekly-image img{height:100%;object-fit:contain}
+  .deal-badge,.home-weekly-badge{top:6px;left:6px;font-size:9px;padding:3px 5px}
+  .deal-body,.home-weekly-body{padding:10px 12px;gap:4px}
+  .deal-body h3,.home-weekly-body h3{font-size:14px;line-height:1.35;min-height:0}
+  .home-weekly-prices,.deal-prices{flex-wrap:wrap;gap:4px 8px}
+  .home-weekly-prices strong,.deal-prices strong{font-size:17px}
+  .deal-stock{font-size:12px}
+  .deal-body .text-link,a.tj-affiliate-cta{width:100%;justify-content:center}
+  .deal-body .text-link{margin-top:6px}
+}
+
+/* 5. Home: the price search stays inside the first phone screen. */
+@media (max-width:650px){
+  .home-editorial-inner>div>p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .home-editorial-actions{gap:10px}
+  .home-compare{margin-top:14px}
+  .home-compare .section-title,.home-compare h2{margin-top:0}
+}
+
+/* 6. Coupons: compact cards, notes once above the grid, full-width CTA. */
+.coupon-global-note{margin:-4px 0 14px;font-size:12px;line-height:1.6;color:#4f5f55}
+.coupon-details{border-top:1px solid var(--line);padding-top:4px;font-size:12px;line-height:1.6;color:#33453a}
+.coupon-details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800;color:var(--green);list-style-position:inside}
+.coupon-details p{margin:2px 0 6px}
+.coupon-card .coupon-cta{width:100%;margin-top:auto}
+.coupon-desc{font-size:12.5px;color:#33453a}
+.coupon-expiry{margin:0}
+
+/* 7. Store list: scope note collapses under the directory. */
+.stores-scope{margin:18px auto 0}
+.stores-scope summary{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-weight:800;color:var(--green);font-size:13px}
+.stores-scope .stores-scope-note{text-align:left;margin:4px 0}
+.store-search .hero-search input,.hero-search input{min-height:44px;font-size:16px}
+.hero-search button{min-width:44px;height:44px}
+.store-card-info{min-height:44px;padding-top:10px;padding-bottom:10px}
+
+/* 8. Guide price table caption and rows on phones. */
+@media (max-width:640px){
+  .guide-price-picks caption{font-size:1rem;line-height:1.4;font-weight:800;margin-bottom:6px}
+  .guide-price-picks td{flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+  .guide-price-picks td::before{font-size:.8rem}
+  .guide-price-picks td>*{max-width:100%}
+  .guide-price-picks td[data-label="Tjekket"]{font-size:.85rem;color:#4f5f55}
+}
+
+/* 9. Guides list: search + topic chips, compact rows on phones. */
+.guides-filter{max-width:860px}
+.guides-filter-bar{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.guides-search-label{font:800 13px Manrope,Arial,sans-serif;color:var(--ink)}
+.guides-filter-bar input{width:100%;min-height:48px;border:1px solid #9fb0a4;border-radius:10px;background:var(--white,#fff);color:var(--ink);padding:10px 12px;font:500 16px 'DM Sans',Arial,sans-serif}
+.guides-topics{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.guides-topics button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white,#fff);color:var(--ink);font:700 13px Arial,sans-serif;cursor:pointer}
+.guides-topics button.selected{background:var(--green);border-color:var(--green);color:#fff}
+.guides-filter-count{margin:0 0 8px;font-size:12px;color:#4f5f55}
+@media (max-width:700px){
+  .guides-list .guide-card{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch}
+  .guides-list .guide-card-cover{aspect-ratio:auto;height:100%;min-height:96px}
+  .guides-list .guide-card-body{padding:12px 12px 10px;display:flex;flex-direction:column;gap:2px}
+  .guides-list .guide-card-badges{gap:6px}
+  .guides-list .guide-format{display:none}
+  .guides-list .guide-card h2{font-size:16px;line-height:1.3;margin:2px 0}
+  .guides-list .guide-lead{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;margin:0 0 4px}
+  .guides-list .guide-card-meta{margin:0 0 4px;font-size:11.5px}
+}
+
+/* 10. 44px targets for text links, footer links and the guide TOC. */
+.text-link{min-height:44px;display:inline-flex;align-items:center}
+.footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+.footer nav span{display:inline-flex;align-items:center}
+.footer nav span+span::before{content:"·";padding:0 8px;color:#9bb3a2}
+.footer nav a,.footer-cookie-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.guide-toc a{display:inline-flex;align-items:center;min-height:44px}
+.guide-toc ol li{padding:0}
+@media (prefers-color-scheme:dark){
+  .footer nav span+span::before{color:#9bb3a2}
+  .guides-topics button{background:#17211b;border-color:var(--line);color:var(--ink)}
+  .guides-topics button.selected{background:var(--green);color:#fff}
+  .coupon-global-note,.coupon-details{color:var(--muted)}
+  .store-card-body small{color:var(--muted)}
+}
+/* 11. Remaining small controls: brand, home guide cards, copy buttons, filter chips. */
+.brand{min-height:44px}
+.partner-cta,.store-direct-cta{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.code-copy{min-height:48px}
+.gh-all,.gh-card h3 a,.gh-card-foot a{min-height:44px;display:inline-flex;align-items:center}
+.gh-card-foot a{padding:2px 0}
+.filter-chip{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:700px){.guides-topics{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}.guides-topics button{flex:0 0 auto}}
+/* 12. Guide price table (phones): full-width caption, label/value grid that wraps. */
+@media (max-width:640px){
+  .guide-price-picks caption{display:block;width:100%;max-width:100%;font:800 15px/1.4 Manrope,Arial,sans-serif}
+  .guide-price-picks td{display:grid;grid-template-columns:minmax(72px,auto) minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:baseline;text-align:right;padding:4px 0;overflow-wrap:anywhere}
+  .guide-price-picks td::before{grid-column:1;text-align:left;align-self:start}
+  .guide-price-picks td>*{grid-column:2;justify-self:end;min-width:0;max-width:100%}
+  .guide-price-picks td[data-label="Produkt"]{display:block;text-align:left}
+  .guide-price-picks td[data-label="Link"]{grid-template-columns:1fr;padding-top:8px}
+  .guide-price-picks td[data-label="Link"]::before{grid-column:1;display:block}
+  .guide-price-picks td[data-label="Link"] a{grid-column:1;justify-self:stretch}
+}
+.guide-price-picks td{padding-inline-end:2px}

@@ -23,11 +23,18 @@ export default function CouponDirectory({ lang = "da" }: { lang?: Locale }) {
   return (
     <div className="coupon-directory">
       <div className="coupon-controls">
-        <label>Tilbud Søg butik eller kode<input type="search" value={q} onChange={(event) => setQ(event.target.value)} placeholder="Fx Matrivo eller REST10" autoComplete="off" maxLength={80} /></label>
+        <label>Søg efter butik eller kode<input type="search" value={q} onChange={(event) => setQ(event.target.value)} placeholder="Fx Matrivo eller REST10" autoComplete="off" maxLength={80} /></label>
         <label>Butik<select value={store} onChange={(event) => setStore(event.target.value)}><option value="all">Alle butikker</option>{coupons.map((coupon) => <option key={coupon.slug} value={coupon.slug}>{coupon.store}</option>)}</select></label>
         {(q || store !== "all") && <button type="button" onClick={() => { setQ(""); setStore("all"); }}>Nulstil filtre</button>}
       </div>
       <p className="coupon-result-count" role="status">{filtered.length} af {coupons.length} aktive koder. En kode uden udløbsdato kan stadig udløbe uden varsel.</p>
+      <p className="coupon-global-note">
+        Koderne er gennemgået {COUPONS_CHECKED_DATE}.
+        {COUPONS_LINK_CHECKED
+          ? ` Links kontrolleret ${COUPONS_LINK_CHECKED}; det bekræfter ikke koden eller rabatten.`
+          : ""}{" "}
+        Vi har ikke gennemført en betalingstest: kontrollér rabatten i kurven før betaling.
+      </p>
       {filtered.length === 0 && <p className="ps-empty-box">Ingen aktive koder matcher søgningen. Nulstil filtrene og prøv et andet butiksnavn.</p>}
       <div className="coupon-grid">
         {filtered.map((coupon) => (
@@ -38,12 +45,12 @@ export default function CouponDirectory({ lang = "da" }: { lang?: Locale }) {
             </div>
             <CopyCode code={coupon.code} lang={lang} />
             <p className="coupon-desc">{coupon.description}</p>
-            <p className="coupon-expiry">{/\d/.test(coupon.expires) ? `Gyldig til: ${coupon.expires}` : "Ingen udløbsdato oplyst – koden kan udløbe uden varsel"}</p>
-            <p className="coupon-terms"><strong>Betingelser:</strong> {coupon.conditions || "Ikke bekræftet – tjek hos butikken."}</p>
-            <p className="coupon-terms"><strong>Undtagelser:</strong> {coupon.exclusions || "Minimumskøb og øvrige undtagelser er ikke bekræftet."}</p>
-            <p className="coupon-checked">Kode gennemgået: {COUPONS_CHECKED_DATE}</p>
-            {COUPONS_LINK_CHECKED && <p className="coupon-terms">Link kontrolleret: {COUPONS_LINK_CHECKED}. Det bekræfter ikke koden eller rabatten.</p>}
-            <p className="coupon-terms">Vi har ikke gennemført en betalingstest. Kontrollér rabatten i kurven før betaling.</p>
+            {/\d/.test(coupon.expires) && <p className="coupon-expiry">Gyldig til: {coupon.expires}</p>}
+            <details className="coupon-details">
+              <summary>Betingelser og undtagelser</summary>
+              <p><strong>Betingelser:</strong> {coupon.conditions || "Ikke bekræftet – tjek hos butikken."}</p>
+              <p><strong>Undtagelser:</strong> {coupon.exclusions || "Minimumskøb og øvrige undtagelser er ikke bekræftet."}</p>
+            </details>
             <a className="coupon-cta tj-affiliate-cta" href={coupon.url} target="_blank" rel="sponsored nofollow noopener" data-affiliate="1">{lang === "ar" ? "استخدم الكود لدى" : "Brug koden hos"} {coupon.store} <ArrowRight size={15} aria-hidden="true" /><span className="tj-reklamelink">Reklamelink</span></a>
           </article>
         ))}

@@ -195,4 +195,105 @@ if (errors.length) {
     }
   }
 }
+// 7. Round 26 Dec (4): one header for every page, one visible Reklamelink per card,
+// no Reklamelink on a link without data-affiliate, separated footer links, no
+// near-white heading colour on a light background, and 44px controls in CSS.
+{
+  const css = read("app/globals.css");
+  const staticCss = read("public/css/consent-static.css");
+  const require = (src, re, label) => {
+    if (!re.test(src)) { console.error("SITE INTEGRITY GATE FAIL: missing mobile rule:", label); process.exit(1); }
+  };
+  for (const src of [css, staticCss]) {
+    require(src, /\.tj-consent-title\{padding-right:52px\}/, "cookie title keeps clear of the close button");
+    require(src, /\.tj-consent-body\{padding-right:40px\}/, "cookie text keeps clear of the close button");
+    require(src, /\.tj-consent-fab\{width:44px/, "cookie tab is a 44px target");
+  }
+  require(css, /\.footer nav span\+span::before\{content:"·"/, "footer links have a visible separator");
+  require(css, /\.text-link\{min-height:44px/, "text links are 44px");
+  require(css, /\.guides-filter-bar input\{width:100%;min-height:48px/, "guide search is 44px+");
+  require(css, /\.home-newsletter-form input\[type=email\]\{flex:0 0 auto/, "newsletter email field is a normal 44px input");
+  // Near-white text colour on light backgrounds in heading rules is unreadable.
+  const flat = css.replace(/\s+/g, "");
+  const stripDark = (src) => {
+    let out = "", i = 0;
+    for (;;) {
+      const at = src.indexOf("@media(prefers-color-scheme:dark)", i);
+      if (at < 0) { out += src.slice(i); break; }
+      out += src.slice(i, at);
+      let j = src.indexOf("{", at), depth = 0;
+      for (; j < src.length; j++) {
+        if (src[j] === "{") depth++;
+        else if (src[j] === "}" && --depth === 0) break;
+      }
+      i = j + 1;
+    }
+    return out;
+  };
+  const lightFlat = stripDark(flat);
+  const headingRules = lightFlat.match(/[^{}]*h[1-3][^{}]*\{[^}]*\}/g) ?? [];
+  for (const rule of headingRules) {
+    const color = rule.match(/color:(#fff(?:fff)?|#f[0-9a-f]{5}|rgba?\(255,255,255)[;}]/i);
+    if (!color) continue;
+    const bg = rule.match(/background(?:-color)?:(#fff(?:fff)?|#f[0-9a-f]{5}|rgba?\(255,255,255)/i);
+    // A white heading is fine inside a dark container: the container rule must set a dark background.
+    const selectors = rule.slice(0, rule.indexOf("{")).replace(/h[1-3][^{]*$/, "").match(/\.[a-z0-9-]+/gi) ?? [];
+    const withPrefixes = [...new Set(selectors.flatMap((c) => {
+      const out = [c];
+      const parts = c.split("-");
+      for (let i = parts.length - 1; i >= 2; i--) out.push(parts.slice(0, i).join("-"));
+      return out;
+    }))];
+    const darkParent = withPrefixes.some((cls) => {
+      const esc = cls.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`${esc}\\{[^}]*background(?:-color)?:(#0|#1|#2|#3|#4|rgb\\(1?[0-9],|var\\(--(green2|green|blue|ink)|linear-gradient\\(\\d+deg,#0)`, "i").test(flat);
+    });
+    if (bg || (!darkParent && !/(footer|aside|vip|dark|banner|hero|tj-consent)/i.test(rule))) {
+      console.error("SITE INTEGRITY GATE FAIL: heading colour may be unreadable:", rule.slice(0, 140));
+      process.exit(1);
+    }
+  }
+  const staticPages = ["about.html", "contact.html", "cookies.html", "privacy.html", "saadan-vaelger-vi-tilbud.html", "vilkaar.html"];
+  for (const page of staticPages) {
+    const h = readFileSync(path.join(root, "public", page), "utf8");
+    if (!/class="search-btn"[^>]*href="\/#prissammenligning"/.test(h)) {
+      console.error(`SITE INTEGRITY GATE FAIL: static page ${page} has no header search link`); process.exit(1);
+    }
+    const h1s = h.match(/<h1[ >]/g)?.length ?? 0;
+    if (h1s !== 1) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} must have exactly one h1 (has ${h1s})`); process.exit(1); }
+    if (/<\/a> · <\/span>/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} uses bare footer separators`); process.exit(1); }
+    if (!/\.site-static \.footer nav span\+span::before\{content:"·";/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} footer links are not separated`); process.exit(1); }
+    if (!/\.site-static \.footer nav a\{display:inline-flex;align-items:center;min-height:44px/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} footer links below 44px`); process.exit(1); }
+    if (/forbrugerGuides/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: typo forbrugerGuides on ${page}`); process.exit(1); }
+  }
+  const nextPages = htmlFiles.filter((p) => p.includes("/.next/"));
+  for (const f of nextPages) {
+    const h = readFileSync(f, "utf8");
+    if (/forbrugerGuides/.test(h)) { console.error("SITE INTEGRITY GATE FAIL: typo forbrugerGuides on", f); process.exit(1); }
+    if (/Sitemap<\/a><button/.test(h)) { console.error("SITE INTEGRITY GATE FAIL: footer links touch without a separator on", f); process.exit(1); }
+    // Every link that shows the Reklamelink label must be a tagged affiliate link.
+    for (const m of h.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) {
+      if (!m[1].includes("tj-reklamelink")) continue;
+      const open = m[0].slice(0, m[0].indexOf(">") + 1);
+      if (!/data-affiliate="1"/.test(open) && !/rel="[^"]*sponsored/.test(open)) {
+        console.error("SITE INTEGRITY GATE FAIL: Reklamelink shown on a non-affiliate link:", open.slice(0, 160), "in", f);
+        process.exit(1);
+      }
+    }
+    for (const card of ["deal-card", "home-weekly-card", "store-card", "coupon-card"]) {
+      const re = new RegExp(`class="${card}[^"]*"[\\s\\S]*?<\\/article>`, "g");
+      for (const m of h.matchAll(re)) {
+        const n = (m[0].match(/class="tj-reklamelink"/g) ?? []).length;
+        if (n > 1) { console.error(`SITE INTEGRITY GATE FAIL: ${card} repeats the Reklamelink label ${n} times in`, f); process.exit(1); }
+      }
+    }
+    if (/Direkte link uden provision/.test(h) && /Direkte link – ingen partneraftale/.test(h)) {
+      const table = h.slice(h.indexOf("Partnerstatus og linkdetaljer"));
+      const row = table.slice(table.indexOf(">Destination<"));
+      const link = row.match(/<a\b[^>]*>[\s\S]*?<\/a>/)?.[0] ?? "";
+      if (link.includes("tj-reklamelink")) { console.error("SITE INTEGRITY GATE FAIL: directory store page shows Reklamelink next to 'Direkte link' in", f); process.exit(1); }
+    }
+  }
+  console.log(`Rule 7: ${staticPages.length} static pages share the header search, footer separators and a single h1; ${nextPages.length} built pages checked for Reklamelink consistency`);
+}
 console.log(`SITE INTEGRITY GATE OK: /privacy clean 200 + canonical, ?q noindex,follow on / and /butikker, locale pages retired, ${htmlFiles.length} HTML files scanned (privacy, legacy links), refresh and monitor intact, sitemap complete`);

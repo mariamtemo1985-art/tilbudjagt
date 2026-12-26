@@ -53,29 +53,32 @@ export default function StoresPage() {
       <div className="wrap">
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_STORES} />
       </div>
-      <p className="wrap stores-scope-note">
-        Her er alle {indexableStores.length} butikker, der optræder med varer,
-        rabatkoder eller links på TilbudJagt: {partnerCount} godkendte partnere og{" "}
-        {directCount} direkte links. {INDEXABLE_STORE_SLUGS.size} har en
-        uddybende butiksside; de øvrige kort går direkte til butikken.
-        <strong> Partner</strong> betyder, at vi har en aftale og kan modtage en
-        provision, hvis du køber via vores link – din pris ændres ikke.
-        <strong> Direkte link</strong> betyder, at vi ikke har en aftale, og at
-        linket går direkte til butikken uden provision.
-      </p>
-      <p className="wrap stores-scope-note stores-scope-note-secondary">
-        Tællingen her dækker kun de butikker, der vises på TilbudJagt. Vores
-        butiksdatabase indeholder flere butikker, men en butik optræder først i
-        oversigten, når den har varer, rabatkoder eller links. Prissøgningen på
-        forsiden dækker kun de {feedStoreCount} butikker, vi har produktfeeds
-        fra – ikke alle danske butikker.
-      </p>
       <StoreBrowser
         stores={indexableStores}
         indexableSlugs={Array.from(INDEXABLE_STORE_SLUGS)}
       />
-      <div className="wrap partner-table-link">
-      </div>
+      <details className="wrap stores-scope">
+        <summary>
+          Om butiksoversigten: {indexableStores.length} butikker, {partnerCount} partnere og {directCount} direkte links
+        </summary>
+        <p className="stores-scope-note">
+          Her er alle {indexableStores.length} butikker, der optræder med varer,
+          rabatkoder eller links på TilbudJagt: {partnerCount} godkendte partnere og{" "}
+          {directCount} direkte links. {INDEXABLE_STORE_SLUGS.size} har en
+          uddybende butiksside; de øvrige kort går direkte til butikken.
+          <strong> Partner</strong> betyder, at vi har en aftale og kan modtage en
+          provision, hvis du køber via vores link – din pris ændres ikke.
+          <strong> Direkte link</strong> betyder, at vi ikke har en aftale, og at
+          linket går direkte til butikken uden provision.
+        </p>
+        <p className="stores-scope-note stores-scope-note-secondary">
+          Tællingen her dækker kun de butikker, der vises på TilbudJagt. Vores
+          butiksdatabase indeholder flere butikker, men en butik optræder først i
+          oversigten, når den har varer, rabatkoder eller links. Prissøgningen på
+          forsiden dækker kun de {feedStoreCount} butikker, vi har produktfeeds
+          fra – ikke alle danske butikker.
+        </p>
+      </details>
       <SiteFooter />
     </main>
   );

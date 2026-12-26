@@ -80,7 +80,7 @@ const copy = {
     weeklyTitle: "Udvalgte tilbud",
     weeklyText: "Friske pristjek fra partnerbutikkernes egne feeds.",
     weeklyAll: "Se ugens tilbud",
-    weeklyVisit: "Se hos",
+    weeklyVisit: "Se tilbud",
     weeklyNote: "Priserne kan ændre sig. Tjek slutpris og lager hos butikken.",
     editorialEyebrow: "OM REDAKTIONEN",
     editorialTitle: "Vi forklarer, hvad du skal tjekke – før du køber.",
@@ -148,7 +148,7 @@ const copy = {
     weeklyTitle: "Fire udvalgte tilbud",
     weeklyText: "Et lille, håndplukket udvalg fra partnernes egne produktfeeds. Hvert pristjek er dateret, så du kan se, hvornår vi sidst har kontrolleret pris og lager.",
     weeklyAll: "See the weekly deals",
-    weeklyVisit: "See at",
+    weeklyVisit: "See the offer",
     weeklyNote: "Priserne kan ændre sig. Tjek altid den endelige pris og lagerstatus hos butikken. Links kan give os en provision.",
     editorialEyebrow: "ABOUT THE EDITORIAL TEAM",
     editorialTitle: "We explain what to check before you buy.",
@@ -216,7 +216,7 @@ const copy = {
     weeklyTitle: "أربعة عروض مختارة الآن",
     weeklyText: "مجموعة صغيرة منتقاة من مصادر أسعار المتاجر الشريكة نفسها. نختار بضعة منتجات فقط ونشرح ما يجب التحقق منه قبل الشراء.",
     weeklyAll: "شاهد عروض الأسبوع",
-    weeklyVisit: "شاهده عند",
+    weeklyVisit: "اعرض العرض",
     weeklyNote: "الأسعار تأتي من مصادر المتاجر وقد تتغير. تحقق دائمًا من السعر النهائي والتوفر عند المتجر. قد نحصل على عمولة من الروابط.",
     editorialEyebrow: "عن فريق التحرير",
     editorialTitle: "نشرح ما يجب التحقق منه قبل الشراء.",
@@ -426,7 +426,7 @@ export default function HomePage({
                   href={deal.url}
                   target="_blank"
                   rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
-                  aria-label={`${title} – ${deal.store}`}
+                  aria-label={`${title} – ${deal.store} – Reklamelink`}
                 >
                   <img
                     src={deal.image}
@@ -439,7 +439,7 @@ export default function HomePage({
                   <span className="home-weekly-badge" dir="ltr" aria-hidden="true">
                     -{deal.discount}%
                   </span>
-                <span className="tj-reklamelink">Reklamelink</span></a>
+                </a>
                 <div className="home-weekly-body">
                   <span className="home-weekly-store" translate="no">
                     {deal.store}
@@ -452,14 +452,14 @@ export default function HomePage({
                     <strong>{numberFormat.format(deal.price)}</strong>
                     <span className="deal-old-price">Feedets førpris <s>{numberFormat.format(deal.oldPrice)}</s></span><span className="deal-saving">Spar {numberFormat.format(deal.oldPrice - deal.price)} mod feedets førpris</span>
                   </div>
-                  <p className="deal-reason">{dealReason(deal)}</p>
+                  {dealReason(deal) ? <p className="deal-reason">{dealReason(deal)}</p> : null}
                   <a
                     className="home-weekly-link tj-affiliate-cta"
                     href={deal.url}
                     target="_blank"
                     rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
                   >
-                    {t.weeklyVisit} {deal.store} <ArrowRight size={13} />
+                    {t.weeklyVisit} <ArrowRight size={13} />
                   <span className="tj-reklamelink">Reklamelink</span></a>
                 </div>
               </article>

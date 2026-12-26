@@ -375,7 +375,7 @@ export default function StoreDetail({
                       className="tj-affiliate-cta"
                     >
                       {destination}
-                    <span className="tj-reklamelink">Reklamelink</span></a>
+                    {partner ? <span className="tj-reklamelink">Reklamelink</span> : null}</a>
                   </td>
                 </tr>
               </tbody>

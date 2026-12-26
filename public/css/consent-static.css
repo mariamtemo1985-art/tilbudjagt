@@ -18,3 +18,12 @@
 .tj-consent-fab:hover,.tj-consent-fab:focus-visible{opacity:1;background:#f4f8f3}
 .tj-consent-fab-text{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9.5px;font-weight:800;letter-spacing:.2px;line-height:1;color:#0b3d2e;font-family:inherit}
 @media (max-width:520px){.tj-consent{left:8px;right:8px;bottom:8px;padding:12px 10px 10px;font-size:11.5px}.tj-consent-title{font-size:15px}.tj-consent-body{margin-bottom:7px}.tj-consent-btn{padding:8px 2px;font-size:10.5px}.tj-consent-actions{gap:5px}}
+/* Round 26 Dec: close button never covers the text; option rows are 44px labels. */
+.tj-consent-title{padding-right:52px}
+.tj-consent-body{padding-right:40px}
+.tj-consent-close{top:2px;right:2px}
+.tj-consent-row{min-height:44px;align-items:center}
+label.tj-consent-row{cursor:pointer}
+.tj-consent-row input{width:22px;height:22px;margin:0}
+.tj-consent-fab{width:44px;height:72px;opacity:.92}
+.tj-consent-fab-text{font-size:10.5px}

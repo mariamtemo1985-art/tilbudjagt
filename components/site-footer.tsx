@@ -33,10 +33,10 @@ export default function SiteFooter() {
         </p>
         <nav aria-label="Footerlinks" data-site-footer-links="1">
           {FOOTER_LINKS.map((l) => (
-            <span key={l.href}><a href={l.href}>{l.label}</a> · </span>
+            <span key={l.href}><a href={l.href}>{l.label}</a></span>
           ))}
           <span><a href="/sitemap.xml">Sitemap</a></span>
-          <CookieSettingsLink />
+          <span className="footer-cookie-wrap"><CookieSettingsLink /></span>
         </nav>
         <span>Ansvarlig redaktør: Mariam · <a href="mailto:support@tilbudjagt.dk">support@tilbudjagt.dk</a></span>
         <span>© {new Date().getFullYear()} TilbudJagt.dk</span>

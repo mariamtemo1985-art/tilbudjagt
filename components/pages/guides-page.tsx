@@ -12,6 +12,7 @@ import {
 } from "@/lib/guide-presentation";
 import SiteNav from "@/components/site-nav";
 import { languageAlternates, localePath, type Locale } from "@/lib/i18n";
+import GuidesListFilter, { type GuideListItem } from "@/components/guides-list-filter";
 
 export const revalidate = 3600;
 
@@ -123,6 +124,23 @@ export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
         new Date(a.publishAt ?? "2026-11-19").getTime(),
     )
     .map((guide) => localizeGuide(guide, lang));
+  const items: GuideListItem[] = guides.map((guide) => {
+    const words = guide.sections.reduce(
+      (total, section) => total + section.paragraphs.join(" ").split(/\s+/).length,
+      0,
+    );
+    const minutes = Math.max(1, Math.round(words / 200));
+    return {
+      slug: guide.slug,
+      href: guideHref(lang, guide.slug),
+      kicker: guide.kicker,
+      format: getGuideFormatLabel(guide, lang),
+      title: guide.title,
+      lead: guide.lead,
+      meta: `${GUIDE_AUTHOR.byline[lang]} · ${guide.updated} · ${t.readingTime(minutes)}`,
+      cover: getGuideCover(guide).src,
+    };
+  });
 
   return (
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
@@ -136,43 +154,8 @@ export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
           {t.methodology} <ArrowRight size={15} />
         </a>
       </section>
-      <section className="wrap guides-list">
-        {guides.map((guide) => {
-          const words = guide.sections.reduce(
-            (total, section) => total + section.paragraphs.join(" ").split(/\s+/).length,
-            0,
-          );
-          const minutes = Math.max(1, Math.round(words / 200));
-          const cover = getGuideCover(guide);
-          return (
-            <article className="guide-card" id={guide.slug} key={guide.slug}>
-              <a
-                className="guide-card-cover"
-                href={guideHref(lang, guide.slug)}
-                tabIndex={-1}
-                aria-hidden="true"
-              >
-                <img src={cover.src} alt="" width={800} height={450} loading="lazy" />
-              </a>
-              <div className="guide-card-body">
-                <span className="guide-card-badges">
-                  <span className="eyebrow">{guide.kicker}</span>
-                  <span className="guide-format">{getGuideFormatLabel(guide, lang)}</span>
-                </span>
-                <h2>
-                  <a href={guideHref(lang, guide.slug)}>{guide.title}</a>
-                </h2>
-                <p className="guide-lead">{guide.lead}</p>
-                <p className="guide-card-meta">
-                  {GUIDE_AUTHOR.byline[lang]} · {guide.updated} · {t.readingTime(minutes)}
-                </p>
-                <a className="text-link" href={guideHref(lang, guide.slug)}>
-                  {t.readGuide} <ArrowRight size={15} />
-                </a>
-              </div>
-            </article>
-          );
-        })}
+      <section className="wrap guides-list-section" aria-label={t.eyebrow}>
+        <GuidesListFilter items={items} lang={lang} />
       </section>
       <section className="wrap guides-cta">
         <div>

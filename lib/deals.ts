@@ -136,9 +136,10 @@ export function toDealCard(deal: Deal): DealCard {
 }
 
 /** Feed facts only: savings in kroner, never a false before-price label. */
+/** The saving is already shown once per card ("Spar X mod feedets førpris"), so this
+ * only adds the feed category, and nothing when there is none (no repeated text). */
 export function dealReason(deal: { discount: number; oldPrice: number; price: number; category?: string }): string {
-  const save = new Intl.NumberFormat("da-DK", { maximumFractionDigits: 0 }).format(Math.round(deal.oldPrice - deal.price));
-  return `Spar ${save} kr. mod feedets førpris${deal.category ? `; feedkategori: «${deal.category}»` : ""}.`;
+  return deal.category ? `Feedkategori: «${deal.category}».` : "";
 }
 
 /**

@@ -205,30 +205,28 @@ export default function ConsentBanner() {
             </div>
             <input type="checkbox" checked disabled aria-label={t.necessaryTitle} />
           </div>
-          <div className="tj-consent-row">
-            <div>
+          <label className="tj-consent-row">
+            <span>
               <strong>{t.analytics}</strong>
               <p>{t.analyticsDesc}</p>
-            </div>
+            </span>
             <input
               type="checkbox"
               checked={analytics}
               onChange={(event) => setAnalytics(event.target.checked)}
-              aria-label={t.analytics}
             />
-          </div>
-          <div className="tj-consent-row">
-            <div>
+          </label>
+          <label className="tj-consent-row">
+            <span>
               <strong>{t.marketing}</strong>
               <p>{t.marketingDesc}</p>
-            </div>
+            </span>
             <input
               type="checkbox"
               checked={marketing}
               onChange={(event) => setMarketing(event.target.checked)}
-              aria-label={t.marketing}
             />
-          </div>
+          </label>
         </div>
       )}
 
