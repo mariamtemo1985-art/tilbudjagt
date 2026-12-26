@@ -181,4 +181,18 @@ if (errors.length) {
   for (const e of errors) console.error(` - ${e}`);
   process.exit(1);
 }
+// 6. Mobile reach: every built page's header links to the price search, and the
+// stylesheet keeps 44px touch targets for search, buttons and form fields.
+{
+  const css = read("app/globals.css");
+  for (const rule of [/min-height:44px/, /\.ps-row button\{min-height:44px/, /search-btn/]) {
+    if (!rule.test(css)) { console.error("SITE INTEGRITY GATE FAIL: globals.css lost a mobile touch rule", rule); process.exit(1); }
+  }
+  for (const f of htmlFiles.filter((p) => p.includes("/.next/") && !/\/(account|login|register|admin)[\/.]/.test(p))) {
+    const h = readFileSync(f, "utf8");
+    if (!/class="search-btn"[^>]*href="\/#prissammenligning"|href="\/#prissammenligning"[^>]*class="search-btn"/.test(h)) {
+      console.error("SITE INTEGRITY GATE FAIL: header search link missing on", f); process.exit(1);
+    }
+  }
+}
 console.log(`SITE INTEGRITY GATE OK: /privacy clean 200 + canonical, ?q noindex,follow on / and /butikker, locale pages retired, ${htmlFiles.length} HTML files scanned (privacy, legacy links), refresh and monitor intact, sitemap complete`);

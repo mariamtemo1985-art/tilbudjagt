@@ -597,6 +597,14 @@
           "Levetid på filteret",
           "Pris på nye indsatser"
         ]
+      },
+      {
+        "heading": "Sammenlign modellerne, før du vælger",
+        "body": "Feedet viser Brusefilteret 2.0 og to serier af brusesæt, Premium 2.0 og Luksus 1.0, i forskellige farver, blandt andet sort/bronze og krom. Skriv ned, hvad du vil have: et enkelt filter eller et komplet sæt. Sammenlign derefter modellerne side om side i prisoversigten, og tjek, hvilke dele og farver der følger med, før du bestiller. Farven skal passe til resten af badet, og sættet skal passe til den studs, du har. Vi tilføjer ingen egne priser."
+      },
+      {
+        "heading": "Sådan bruger du siden, når du vælger",
+        "body": "Priserne her stammer fra Brusefilterets eget produktfeed hos Partner-ads. Hver pris viser, hvornår feedet blev læst, ikke hvornår vi sidst så butikkens side. Skriv produktnavnet i prissammenligningen, hvis du vil se hele sortimentet sammen med andre butikker. Kontroller lager og endelig pris hos Brusefilteret, og følg butikkens egen brugs- og monteringsvejledning og leveringstider, før du bestiller."
       }
     ],
     "faq": [
@@ -611,20 +619,28 @@
       {
         "question": "Hvilke dage sender butikken?",
         "answer": "Mandag, onsdag og fredag. Bestillinger inden klokken 12 kommer med samme dag ifølge butikken."
+      },
+      {
+        "question": "Skal jeg vælge et enkelt brusefilter eller et brusesæt?",
+        "answer": "Vælg et enkelt filter, hvis du kun vil skifte filteret. Vælg et sæt, hvis du også vil have matchende dele. Feedet viser både Brusefilteret 2.0 og sæt fra Premium 2.0 og Luksus 1.0. Sammenlign indhold og farver i prisoversigten, før du bestiller."
+      },
+      {
+        "question": "Hvor lang tid tager leveringen?",
+        "answer": "Butikken oplyser levering inden for 1–4 hverdage i Danmark og gratis fragt over 249 kr. (set 19. december 2026). Tjek altid de aktuelle vilkår hos butikken, før du bestiller."
       }
     ],
     "related": [
-      {
-        "label": "Sådan gennem­skuer du et godt tilbud",
-        "href": "/guides/gennemskue-et-godt-tilbud"
-      },
       {
         "label": "Fortrydelsesret og retur: sådan gør du i Danmark",
         "href": "/guides/fortrydelsesret-og-retur"
       },
       {
-        "label": "Jysk",
-        "href": "/butikker/jysk"
+        "label": "Sådan bruger du en rabatkode",
+        "href": "/guides/saadan-bruger-du-en-rabatkode"
+      },
+      {
+        "label": "Gennemskue et godt tilbud",
+        "href": "/guides/gennemskue-et-godt-tilbud"
       }
     ],
     "sources": [
@@ -683,6 +699,14 @@
       {
         "heading": "Hvor kommer priserne fra?",
         "body": "Vi viser kun priser, når Flicks har bekræftet dem i sit eget feed gennem Partner-ads, og hver pris er dateret efter læsetidspunktet. Lige nu er der ingen tilbud med rabat fra Flicks i vores feed, så denne side viser ingen priser. Knappen øverst åbner butikkens hjemmeside gennem vores partnerlink."
+      },
+      {
+        "heading": "Kamera eller engangskamera: vælg efter, hvordan du bruger det",
+        "body": "Feedet viser Flicks Explorer og Flicks Retro Genbrugeligt Engangskamera samt en kamerataske med magnetlukning. Tænk over, om du vil have et kamera, du bruger mange gange, eller et engangskamera, du bruger til en enkelt fest eller tur. Overvej også tilbehør: en taske med magnetlukning gør det let at tage kameraet med og lægge det væk igen. Sammenlign modellerne i prisoversigten, og tjek lager og pris hos Flicks."
+      },
+      {
+        "heading": "Gave-tjekliste før jul og fester",
+        "body": "Skal kameraet være en gave? Skriv ned, hvem der skal have det, og hvad personen skal bruge det til. Tjek, om der følger batterier eller ladeudstyr med, og hvordan billederne kommer ud af kameraet. Gem kvittering og pakning, hvis gaven skal kunne byttes, og læs butikkens returregler før køb (butikkens oplysninger om julegaver, set 19. december 2026)."
       }
     ],
     "faq": [
@@ -697,9 +721,21 @@
       {
         "question": "Hvornår er fragten gratis?",
         "answer": "Til nærmeste pakkeshop ved køb over 899 kr.; ellers fra 39 kr. (set 19. december 2026)."
+      },
+      {
+        "question": "Skal jeg købe et kamera eller et genbrugeligt engangskamera?",
+        "answer": "Det afhænger af, hvor ofte du vil bruge det. Et engangskamera passer til en enkelt begivenhed, mens Flicks Explorer er til gentagen brug. Sammenlign funktioner, tilbehør og pris i prisoversigten, før du vælger."
+      },
+      {
+        "question": "Hvad koster leveringen hos Flicks?",
+        "answer": "Butikken oplyser fragt fra 39 kr. og gratis fragt til pakkeshop over 899 kr., med dag-til-dag levering fra dansk lager (set 19. december 2026). Tjek de aktuelle vilkår hos butikken."
       }
     ],
     "related": [
+      {
+        "label": "Sådan bruger du en rabatkode",
+        "href": "/guides/saadan-bruger-du-en-rabatkode"
+      },
       {
         "label": "Julegaver under 300 kroner",
         "href": "/guides/julegaver-under-300-kroner"

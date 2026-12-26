@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Bell, Menu, Tag, X } from "lucide-react";
+import { Bell, Menu, Search, Tag, X } from "lucide-react";
 
 export const NAV_LINKS: { href: string; label: string }[] = [
   { href: "/rabatkoder", label: "Rabatkoder" },
@@ -28,8 +28,11 @@ export default function SiteHeader() {
         ))}
       </nav>
       <div className="header-actions">
-        <a className="vip-btn" href="/vip">
-          <Bell size={15} /> Tilbudsbrev
+        <a className="search-btn" href="/#prissammenligning" aria-label="Søg og sammenlign priser">
+          <Search size={17} aria-hidden="true" /><span className="search-btn-text">Søg</span>
+        </a>
+        <a className="vip-btn" href="/vip" aria-label="Tilbudsbrev">
+          <Bell size={15} aria-hidden="true" /> <span className="vip-btn-text">Tilbudsbrev</span>
         </a>
         <button
           className="menu-btn"

@@ -41,6 +41,21 @@ export default function PriceSearch({ onActiveChange }: { onActiveChange?: (acti
     baseTitle.current = document.title;
   }, []);
 
+  // Header «Søg» (mobile) links to /#prissammenligning: focus the field only
+  // when the visitor asked for it via the hash, never on a normal visit.
+  const inputEl = useRef<HTMLInputElement | null>(null);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const focusIfAsked = () => {
+      if (window.location.hash === "#prissammenligning" && inputEl.current) {
+        inputEl.current.focus({ preventScroll: true });
+      }
+    };
+    focusIfAsked();
+    window.addEventListener("hashchange", focusIfAsked);
+    return () => window.removeEventListener("hashchange", focusIfAsked);
+  }, []);
+
   useEffect(() => {
     onActiveChange?.(active);
   }, [active, onActiveChange]);
@@ -152,7 +167,7 @@ export default function PriceSearch({ onActiveChange }: { onActiveChange?: (acti
         <label className="ps-label" htmlFor="ps-input">Søg efter en vare – fx «spejlæg» eller «Sharpie»</label>
         <div className="ps-row">
           <Search size={16} aria-hidden="true" />
-          <input id="ps-input" type="search" value={q} onChange={(event) => setQ(event.target.value)} placeholder="Skriv et produktnavn" autoComplete="off" enterKeyHint="search" maxLength={60} />
+          <input id="ps-input" ref={inputEl} type="search" value={q} onChange={(event) => setQ(event.target.value)} placeholder="Skriv et produktnavn" autoComplete="off" enterKeyHint="search" maxLength={60} />
           <button type="submit" disabled={busy || q.trim().length < 2}>{busy ? "Søger…" : "Søg"}</button>
         </div>
       </form>

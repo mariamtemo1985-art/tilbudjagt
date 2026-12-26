@@ -1196,3 +1196,36 @@ a.tj-affiliate-cta:hover{background:#e3eedc;border-color:#7d9e84;text-decoration
 @media(max-width:560px){.coupon-controls label{flex:1 1 100%}.coupon-result-count{font-size:11px}.coupon-card{padding:14px}}
 
 .header .menu-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:80px;white-space:nowrap}
+
+/* Round 26 Dec: mobile reach — search near top, 44px touch targets */
+.header .search-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;border:1px solid var(--line,#cfe0d4);border-radius:10px;color:inherit;background:none;font:700 12px Manrope,Arial,sans-serif;gap:6px}
+@media(max-width:760px){
+  .header .search-btn{display:inline-flex}
+  .menu-btn{min-height:44px}
+  .vip-btn{min-height:44px}
+  .home-editorial-inner{padding-top:16px;padding-bottom:20px}
+  .home-editorial h1{font-size:30px;letter-spacing:-1px;margin:10px 0}
+  .home-editorial-inner>div>p{font-size:13px;margin-bottom:14px}
+  .home-editorial-actions .partner-cta,.home-editorial-actions .text-link{min-height:44px;display:inline-flex;align-items:center}
+}
+.ps-row{padding:3px}
+.ps-row input{min-height:44px;padding:10px 0}
+.ps-row button{min-height:44px;min-width:64px}
+.guide-share button,.share-store.store-share{min-height:44px}
+.footer-cookie-btn{min-height:44px;padding:6px 2px}
+.feature-card form input[type="email"]{min-height:44px}
+.feature-card form button,.vip-form button{min-height:44px}
+.feature-card form input[type="checkbox"]{width:20px;height:20px;flex-shrink:0}
+input[type="email"]{min-height:44px}
+.home-editorial-aside form button,.home-editorial-aside button[type="submit"]{min-height:44px}
+input[type="checkbox"]{width:20px;height:20px;flex-shrink:0}
+.home-newsletter-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.home-newsletter-form label{display:flex;align-items:flex-start;gap:8px;min-height:44px}
+.home-newsletter-form input[type="checkbox"]{width:20px;height:20px;min-height:20px;margin-top:2px;flex-shrink:0}
+.home-newsletter-form input[type=email]{min-height:44px;flex:1 1 180px}
+.home-newsletter-form button{min-height:44px;padding:10px 14px}
+@media(max-width:430px){
+  .header .search-btn .search-btn-text,.header .vip-btn .vip-btn-text{display:none}
+  .header .search-btn,.header .vip-btn{min-width:44px;padding-left:10px;padding-right:10px}
+  .header-actions{gap:6px}
+}
