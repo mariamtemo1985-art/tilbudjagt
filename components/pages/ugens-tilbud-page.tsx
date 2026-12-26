@@ -194,8 +194,9 @@ export default function UgensTilbudPage() {
                 href={deal.url}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
-                aria-label={`Se tilbud: ${deal.title} – ${deal.store} -${deal.discount}% – Reklamelink`}
+                aria-label={`Se tilbud: ${deal.title} – ${deal.store} -${deal.discount}%`}
               >
+                <span className="sr-only">Reklamelink</span>
                 <img
                   src={deal.image}
                   alt={deal.title}

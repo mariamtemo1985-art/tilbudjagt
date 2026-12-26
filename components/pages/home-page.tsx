@@ -426,8 +426,9 @@ export default function HomePage({
                   href={deal.url}
                   target="_blank"
                   rel="sponsored nofollow noopener noreferrer" data-affiliate="1"
-                  aria-label={`${title} – ${deal.store} – Reklamelink`}
+                  aria-label={`${title} – ${deal.store}`}
                 >
+                  <span className="sr-only">Reklamelink</span>
                   <img
                     src={deal.image}
                     alt={title}
