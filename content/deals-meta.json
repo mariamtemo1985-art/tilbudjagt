@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-26T03:00:59.570Z",
-  "completedAt": "2026-12-26T03:00:59.570Z",
-  "total": 42,
+  "checkedAt": "2026-12-26T15:00:58.668Z",
+  "completedAt": "2026-12-26T15:00:58.668Z",
+  "total": 43,
   "stores": {
     "beauty4me": 5,
     "brusefilteret": 5,
@@ -10,7 +10,7 @@
     "gucca": 5,
     "hugcare": 5,
     "offi": 3,
-    "okologisk-supermarked": 4,
+    "okologisk-supermarked": 5,
     "soundliving": 5
   },
   "feeds": {
@@ -30,7 +30,7 @@
       "error": null
     },
     "din-printer": {
-      "scanned": 2362,
+      "scanned": 2360,
       "eligible": 0,
       "error": null
     },
@@ -84,7 +84,6 @@
     "proshop/proshop-3416290: image HTTP 403",
     "proshop/proshop-3526520: image HTTP 403",
     "proshop/proshop-3443004: image HTTP 403",
-    "okologisk-supermarked/okologisk-supermarked-54096: fetch failed",
     "proshop/proshop-3429030: image HTTP 403",
     "proshop/proshop-2912458: image HTTP 403"
   ],
