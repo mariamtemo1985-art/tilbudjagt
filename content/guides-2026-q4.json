@@ -413,6 +413,20 @@
         ]
       },
       {
+        "heading": "Skriv ned, hvad du måler – og hvornår",
+        "paragraphs": [
+          "Det er lettere at holde gode vaner, når du kan se, at de virker. Vælg to eller tre ting at holde øje med i en uge: for eksempel hvor mange apparater der står på standby i stuen, hvor mange timer lampen i et bestemt rum er tændt, eller hvor ofte vaskemaskinen kører halvt fyldt. Skriv det ned på papir eller i et dokument på telefonen, så du kan sammenligne uge for uge.",
+          "Læs din elmåler af på samme tidspunkt hver dag, hvis du har en, der er nem at komme til. Forskellen fra dag til dag fortæller mere om dine vaner end et enkelt regnestykke. Bor du i en lejlighed, hvor måleren er svær at nå, så brug de aftalte afregninger og skriv ned, hvad du ændrede i den periode.",
+          "Vælg én ændring ad gangen, og hold den i en uge, før du starter den næste. Hvis du skruer på alt på én gang, ved du ikke, hvad der virkede. Gem noterne, så du kan finde tilbage til den opskrift, der passede til dit hjem, når efteråret kommer igen."
+        ],
+        "links": [
+          {
+            "label": "Indeklima om vinteren – luft ud uden at fryse væggene ned",
+            "href": "/guides/indeklima-om-vinteren-paa-budget"
+          }
+        ]
+      },
+      {
         "heading": "Belysning: brug lyset, hvor du har brug for det",
         "paragraphs": [
           "Skift pærer, der bruges ofte, til LED, når de gamle skal udskiftes. LED-pærer bruger mindre strøm end ældre pæretyper og fås i forskellige lysstyrker og farvetoner. Tjek emballagen, så lysstyrken passer til lampen og rummet. I en læselampe er et klart, retningsbestemt lys ofte mere nyttigt end at tænde kraftigt lys i hele rummet.",
@@ -464,6 +478,14 @@
       {
         "question": "Kan jeg spare varme ved at lufte mindre ud?",
         "answer": "Undgå langvarig udluftning med vinduet på klem, men sørg stadig for frisk luft og fugtstyring. Kort, effektiv udluftning med gennemtræk er ofte mere hensigtsmæssig. Blokér ikke ventilation for at holde på varmen."
+      },
+      {
+        "question": "Hvordan kan jeg holde styr på, om mine ændringer sparer energi?",
+        "answer": "Skriv ned, hvad du ændrer, og læs din elmåler af på samme tidspunkt hver dag, hvis du kan komme til den. Prøv én ændring ad gangen i en uge, så kan du se, hvilke der virker for dig."
+      },
+      {
+        "question": "Skal jeg ændre flere vaner på samme tid?",
+        "answer": "Nej, begynd med én ændring og hold den i en uge. Skriver du ned, hvad der virker, kan du senere lægge nye vaner ovenpå uden at miste overblikket."
       }
     ],
     "relatedStores": [

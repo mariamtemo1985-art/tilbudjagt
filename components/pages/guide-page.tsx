@@ -203,8 +203,16 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
   const guidesUrl = localeUrl(lang, "/guides");
   const url = localeUrl(lang, `/guides/${guide.slug}`);
   const published = guide.publishAt;
+  // «Læs også» must be useful for the visitor: same topic first, then guides
+  // this one already links to, then the rest. Deterministic, no tracking.
+  const sectionLinks = (guide.sections ?? [])
+    .flatMap((section) => section.links ?? [])
+    .map((link) => link.href.replace(/^\/guides\//, "").split(/[?#]/)[0]);
+  const rank = (item: (typeof guide)) =>
+    item.kicker === guide.kicker ? 0 : sectionLinks.includes(item.slug) ? 1 : 2;
   const related = getPublishedGuides()
     .filter((item) => item.slug !== guide.slug)
+    .sort((a, b) => rank(a) - rank(b))
     .slice(0, 3)
     .map((item) => localizeGuide(item, lang));
   // The gift guide's store box must name only stores the guide shows: its

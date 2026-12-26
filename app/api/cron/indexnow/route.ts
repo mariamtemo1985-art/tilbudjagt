@@ -83,7 +83,7 @@ async function sitemapUrls(): Promise<string[]> {
     `${SITE}/about.html`,
     `${SITE}/saadan-vaelger-vi-tilbud.html`,
     `${SITE}/contact.html`,
-    `${SITE}/privacy.html`,
+    `${SITE}/privacy`,
     `${SITE}/vilkaar.html`,
     `${SITE}/cookies.html`,
     ...getPublishedGuides().map((guide) => `${SITE}/guides/${guide.slug}`),

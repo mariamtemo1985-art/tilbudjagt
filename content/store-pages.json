@@ -303,6 +303,10 @@
         "body": "Feedet fra Fit & Fun har egne tilbud på saunatæpper, PEMF-produkter og beauty og styling. Rabatten er beregnet ud fra butikkens førpris, og hvert tilbud bærer den dato, hvor feedet blev læst. Sorteringen følger den største besparelse, men den endelige pris og lagerstatus finder du altid hos butikken."
       },
       {
+        "heading": "Vælg produkt efter brug, ikke efter rabat",
+        "body": "Feedet har produkter i flere forskellige kategorier, blandt andet saunatæpper, massagepuder og PEMF. Start med at skrive ned, hvor og hvor ofte du vil bruge produktet: om det skal ligge fremme i stuen, kunne pakkes væk, eller bruges i kortere sessioner. Mål pladsen og tjek produktets mål og vægt i prisoversigten. Et stort tæppe kan kræve mere plads end et mindre produkt, og en høj rabatprocent gør ikke et produkt mere nødvendigt for dig."
+      },
+      {
         "heading": "Vær ærlig om forventningerne",
         "body": "Butikkens kategorier nævner smertelindring, men infrarøde saunatæpper, PEMF og vibrationstræning er ikke lægebehandling. Har du en sygdom, er gravid eller bruger medicin, så spørg din læge, før du starter. Start roligt, følg brugsvejledningen, og stop, hvis du oplever ubehag.",
         "bullets": [
@@ -311,6 +315,10 @@
           "Spørg din læge, hvis du er i tvivl",
           "Stop, hvis du oplever ubehag"
         ]
+      },
+      {
+        "heading": "Gør det klar til retur, hvis du fortryder",
+        "body": "Butikken giver 100 dages tilfredshedsgaranti (set 19. december 2026). Hvis du vil kunne prøve et produkt af med mulighed for at sende det retur, så gem emballage og kvittering, og læs butikkens kundecenter om fortrydelsesformularen, før du bestiller. Skriv ned, hvad du tænker om produktet efter de første dage, så du ved, om du vil beholde det. Den lovpligtige fortrydelsesret for køb på nettet står også i butikkens handelsbetingelser."
       }
     ],
     "faq": [
@@ -325,20 +333,24 @@
       {
         "question": "Hvilken garanti giver Fit & Fun?",
         "answer": "Forsiden oplyser 100 dages tilfredshedsgaranti og 5 års garanti. De konkrete vilkår står i butikkens handelsbetingelser."
+      },
+      {
+        "question": "Hvordan vælger jeg mellem saunatæppe, PEMF og wellness?",
+        "answer": "Vælg efter, hvordan du vil bruge produktet: hvor det skal stå, hvor ofte du bruger det, og hvilken plads det kræver. Mål området, tjek produktets mål og vægt i prisoversigten, og vælg først derefter efter pris."
+      },
+      {
+        "question": "Kan jeg prøve et produkt og sende det retur?",
+        "answer": "Butikken oplyser 100 dages tilfredshedsgaranti (set 19. december 2026). Gem emballage og kvittering, og læs fortrydelsesformularen i butikkens kundecenter, før du bestiller."
       }
     ],
     "related": [
-      {
-        "label": "Sådan gennemskuer du et godt tilbud",
-        "href": "/guides/gennemskue-et-godt-tilbud"
-      },
       {
         "label": "Fortrydelsesret og retur: sådan gør du i Danmark",
         "href": "/guides/fortrydelsesret-og-retur"
       },
       {
-        "label": "Jysk",
-        "href": "/butikker/jysk"
+        "label": "Gennemskue et godt tilbud",
+        "href": "/guides/gennemskue-et-godt-tilbud"
       }
     ],
     "sources": [
