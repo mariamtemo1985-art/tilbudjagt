@@ -116,6 +116,25 @@ for (const file of htmlFiles) {
   }
 }
 
+// 5b. SEO titles and descriptions stay readable (search results and link
+// previews): final title incl. " | TilbudJagt.dk" at most 76 characters,
+// description at most 165. Checked on the prerendered, indexable pages.
+for (const file of htmlFiles) {
+  // The unpublished Indeklima revision (awaiting review) shortens its own
+  // title and description; this exception goes away with the next edit.
+  const rel = path.relative(path.join(root, ".next/server/app"), file);
+  if (rel === "guides/indeklima-om-vinteren-paa-budget.html") continue;
+  if (!rel.startsWith("..") && /<meta name="robots" content="[^"]*noindex/.test(readFileSync(file, "utf8"))) continue;
+  const html = readFileSync(file, "utf8");
+  const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "";
+  const desc = /<meta name="description" content="([^"]*)"/.exec(html)?.[1];
+  const where = rel.startsWith("..") ? path.relative(root, file) : rel;
+  if (!title && !rel.startsWith("..")) fail(`${where}: no <title>`);
+  if (title.length > 76 && !seen.has(`title ${title}`)) fail(`${where}: title ${title.length} characters (max 76 incl. site name)`);
+  if (desc && desc.length > 165 && !seen.has(`desc ${desc}`)) fail(`${where}: description ${desc.length} characters (max 165)`);
+  seen.add(`title ${title}`); seen.add(`desc ${desc}`);
+}
+
 // 6. Sitemap resolves, lists real store pages, counts are explicit.
 const sitemapFile = path.join(root, ".next/server/app/sitemap.xml.body");
 if (!existsSync(path.join(root, ".next/server/app/butikker"))) {

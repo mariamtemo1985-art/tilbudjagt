@@ -32,7 +32,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const url = `${SITE_URL}/tilbud/${category.slug}`;
   return {
     title: { absolute: presentation.title },
-    description: presentation.lead,
+    // Search snippet: the category description (the longer lead stays on the
+    // page and in the Open Graph data).
+    description: presentation.description,
     alternates: { canonical: url },
     openGraph: {
       type: "website",

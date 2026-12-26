@@ -23,7 +23,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     h1: "Mobiltelefoner",
     title: "Mobiltelefoner – se udvalget | TilbudJagt.dk",
     description:
-      "Sammenlign mobiltelefoner fra godkendte partnerbutikker. Se priser på Samsung, OnePlus, realme og andre modeller hos TilbudJagt.dk.",
+      "Sammenlign mobiltelefoner fra godkendte partnerbutikker. Se priser på Samsung, OnePlus, realme og flere hos TilbudJagt.dk.",
     lead:
       "Se et begrænset udvalg af mobiltelefoner med pris og direkte link til butikken. Vi viser kun varer, hvor vi har et fungerende link.",
     intro: [
@@ -101,7 +101,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     h1: "Blæk, toner og printertilbehør",
     title: "Blæk, toner og printertilbehør | TilbudJagt.dk",
     description:
-      "Find blækpatroner, toner, etiketter og printertilbehør fra godkendte partnerbutikker. Sammenlign priser hos TilbudJagt.dk.",
+      "Printere og blækpatroner fra godkendte partnerbutikker. Daterede feedpriser, modelnumre og direkte link til butikken.",
     lead:
       "Find blækpatroner, toner, etiketter og printertilbehør fra butikker, hvor vi har et fungerende link. Se priser og vurder, hvad der passer til din printer.",
     intro: [
@@ -179,7 +179,7 @@ export const DEAL_CATEGORIES: DealCategory[] = [
     h1: "Luftrensere og HEPA-filtre",
     title: "Luftrensere og HEPA-filtre | TilbudJagt.dk",
     description:
-      "Sammenlign luftrensere og HEPA-filtre fra godkendte partnerbutikker. Se aktuelle priser og find den rette løsning til hjemmet hos TilbudJagt.dk.",
+      "Luftrensere, luftfugtere og affugtere fra godkendte partnerbutikker. Priser fra butiksfeeds med læsetidspunkt og direkte link.",
     lead:
       "Se luftrensere og HEPA-filtre fra butikker, hvor vi har et fungerende link. Vurder pris, filtertype og rumstørrelse, før du vælger.",
     intro: [
@@ -498,7 +498,7 @@ export function getCategoryPresentation(category: DealCategory): CategoryPresent
     const store = stores[0];
     return {
       title: `${category.h1} fra ${store} | TilbudJagt.dk`,
-      description: `Se udvalgte ${category.h1.toLowerCase()} fra ${store} med pris og direkte link til butikken. Udvalget er begrænset til varer med et fungerende link, og priserne kan ændre sig.`,
+      description: `Se udvalgte ${category.h1.toLowerCase()} fra ${store} med pris og direkte link. Tjek altid pris og lager hos butikken.`,
       h1: `${category.h1} fra ${store}`,
       lead: `Se udvalgte ${category.h1.toLowerCase()} fra ${store} med pris og direkte link til butikken. Udvalget er begrænset til varer, hvor vi har et fungerende link, og priserne kan ændre sig.`,
       intro: [

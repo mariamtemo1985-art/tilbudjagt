@@ -17,6 +17,8 @@ export const metadata: Metadata = {
       "Gratis tilmelding uden konto eller betaling. Få udvalgte tilbud og guides i din indbakke.",
     url: "https://www.tilbudjagt.dk/vip",
     type: "website",
+    // 2026-12-26: this page had no og:image (empty link preview).
+    images: [{ url: "https://www.tilbudjagt.dk/og-image.png", width: 1200, height: 630, alt: "TilbudJagt.dk" }],
   },
 };
 

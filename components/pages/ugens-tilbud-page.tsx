@@ -24,7 +24,7 @@ const PAGE_PATH = "/ugens-tilbud";
 export const metadata: Metadata = {
   title: "Ugens tilbud – friske tilbud med pristjek",
   description:
-    "Se alle ugens friske tilbud fra danske partnerbutikker, sorteret efter største besparelse i kroner. Hvert pristjek er dateret, så du kan se, hvornår pris og lager sidst blev kontrolleret.",
+    "Ugens friske tilbud fra danske partnerbutikker, sorteret efter største besparelse i kroner. Hvert pristjek er dateret.",
   alternates: {
     canonical: `${SITE}${PAGE_PATH}`,
   },

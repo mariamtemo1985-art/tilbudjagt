@@ -49,7 +49,7 @@ export function hasSubstantialStoreSeo(
 
 const CONTENT: Record<string, StoreSeoContent> = {
   goldi: {
-    title: "Goldi smykker, materialer og tilbud | TilbudJagt.dk",
+    title: "Goldi smykker, materialer og tilbud",
     description:
       "Læs om Goldi, dansk smykkewebshop med ædelmetal, og se hvordan du vurderer materiale, størrelse og returvilkår, før du køber.",
     h1: "Goldi – smykker, materialer og tilbud",
@@ -126,7 +126,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   power: {
-    title: "POWER åbningstider, butikker og tilbud | TilbudJagt.dk",
+    title: "POWER åbningstider, butikker og tilbud",
     description:
       "Se POWER-butikker, åbningstider og aktuelle tilbud. Find adresser i Horsens og Aalborg, og tjek priser direkte hos POWER.",
     h1: "POWER – åbningstider, butikker og tilbud",
@@ -226,7 +226,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   elgiganten: {
-    title: "Elgiganten tilbud og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Elgiganten tilbud og butiksinfo 2026",
     description:
       "Se butiksinfo om Elgiganten, produktkategorier og hvordan du sammenligner tilbud på TV, computere, mobil og hvidevarer. Tjek prisen direkte hos Elgiganten.",
     h1: "Elgiganten – tilbud og butiksinfo",
@@ -300,7 +300,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   loevbjerg: {
-    title: "Løvbjerg tilbud og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Løvbjerg tilbud og butiksinfo 2026",
     description:
       "Se Løvbjergs butiksinfo, kategorier og hvordan du finder de aktuelle tilbudsaviser. Sammenlign dagligvarer og spar hos TilbudJagt.dk.",
     intro:
@@ -352,7 +352,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   matas: {
-    title: "Matas tilbud, butikker og produkter 2026 | TilbudJagt.dk",
+    title: "Matas tilbud, butikker og produkter 2026",
     description:
       "Se butiksinfo om Matas, produktkategorier og hvordan du vurderer tilbud på hudpleje, makeup og parfume. Tjek prisen direkte hos Matas.",
     h1: "Matas – tilbud, butikker og produkter",
@@ -436,7 +436,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   sephora: {
-    title: "Sephora tilbud og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Sephora tilbud og butiksinfo 2026",
     description:
       "Se Sephora butiksinfo, kategorier og hvordan du finder aktuelle tilbud på makeup, hudpleje og parfume. Spar hos TilbudJagt.dk.",
     intro:
@@ -497,7 +497,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   boligcenter: {
-    title: "Boligcenter.dk tilbud og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Boligcenter.dk tilbud og butiksinfo 2026",
     description:
       "Se Boligcenter.dk butiksinfo, kategorier og hvordan du finder aktuelle tilbud på møbler, bolig og have. Spar hos TilbudJagt.dk.",
     intro:
@@ -550,7 +550,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   proshop: {
-    title: "Proshop tilbud, computere og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Proshop tilbud, computere og butiksinfo 2026",
     description:
       "Se Proshop tilbud på computere, TV, mobil og elektronik. Sammenlign priser fra partnerfeed, og læs hvad du bør kontrollere før køb.",
     h1: "Proshop – tilbud, computere og butiksinfo",
@@ -624,7 +624,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   boozt: {
-    title: "Boozt tilbud og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Boozt tilbud og butiksinfo 2026",
     description:
       "Se Boozt butiksinfo, kategorier og hvordan du finder aktuelle tilbud på mode, sko og accessories. Spar hos TilbudJagt.dk.",
     intro:
@@ -685,7 +685,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   gucca: {
-    title: "Gucca.dk tilbud, film og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Gucca.dk tilbud, film og butiksinfo 2026",
     description:
       "Se Gucca.dk tilbud på film, spil, elektronik, bøger og gaver. Sammenlign priser fra partnerfeed, og læs hvad du bør kontrollere før køb.",
     h1: "Gucca.dk – tilbud, film og butiksinfo",
@@ -762,7 +762,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   jysk: {
-    title: "JYSK tilbud og butiksinfo 2026 | TilbudJagt.dk",
+    title: "JYSK tilbud og butiksinfo 2026",
     description:
       "Se JYSK butiksinfo, kategorier og hvordan du finder aktuelle tilbud på møbler, sengelinned og boligartikler. Spar hos TilbudJagt.dk.",
     intro:
@@ -818,7 +818,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   netto: {
-    title: "Netto tilbud og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Netto tilbud og butiksinfo 2026",
     description:
       "Se Netto butiksinfo, kategorier og hvordan du finder de aktuelle ugentlige tilbud. Sammenlign dagligvarer og spar hos TilbudJagt.dk.",
     intro:
@@ -879,7 +879,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   "global-urban-jewelry": {
-    title: "Global Urban Jewelry smykker og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Global Urban Jewelry smykker og butiksinfo 2026",
     description:
       "Se butiksinfo om Global Urban Jewelry, vandfaste smykker i guld- og sølvlook, materialer og hvordan du vælger ringe, øreringe og halskæder.",
     intro:
@@ -935,7 +935,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   cleanstream: {
-    title: "Cleanstream kalkopløser og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Cleanstream kalkopløser og butiksinfo 2026",
     description:
       "Se butiksinfo om Cleanstream, en elektronisk kalkopløser til enfamiliehuse, og læs hvad du bør undersøge før køb og installation.",
     intro:
@@ -988,7 +988,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   "house-lab": {
-    title: "House Lab møbler og boligtilbehør 2026 | TilbudJagt.dk",
+    title: "House Lab møbler og boligtilbehør 2026",
     description:
       "Se butiksinfo om House Lab, møbler, belysning, tekstiler og boligtilbehør med personligt design, og læs hvad du bør overveje før køb.",
     intro:
@@ -1041,7 +1041,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   ampmshop: {
-    title: "AMPMshop.dk pulver og butiksinfo 2026 | TilbudJagt.dk",
+    title: "AMPMshop.dk pulver og butiksinfo 2026",
     description:
       "Se butiksinfo om AMPMshop.dk, et plantebaseret all-in-one pulver med ærte- og risprotein, vitaminer, mineraler og greens til hverdagen.",
     intro:
@@ -1094,7 +1094,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   trendysun: {
-    title: "Trendysun solbriller og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Trendysun solbriller og butiksinfo 2026",
     description:
       "Se butiksinfo om Trendysun, klassiske solbriller i metal og acetat samt smartsolbriller med Bluetooth og højtaler, og læs hvad du bør overveje.",
     intro:
@@ -1147,7 +1147,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   copenhagenpure: {
-    title: "CopenhagenPure luftrensere og filtre 2026 | TilbudJagt.dk",
+    title: "CopenhagenPure luftrensere og filtre 2026",
     description:
       "Se butiksinfo om CopenhagenPure, luftrensere og HEPA-filtre til hjemmet, og læs hvad du bør overveje om størrelse, støj og filterdrift.",
     intro:
@@ -1206,7 +1206,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   dyson: {
-    title: "Dyson støvsugere og luftrensere 2026 | TilbudJagt.dk",
+    title: "Dyson støvsugere og luftrensere 2026",
     description:
       "Se butiksinfo om Dyson, støvsugere, luftrensere, hårplejeprodukter og andre hjemmeapparater, og læs hvad du bør undersøge før køb.",
     intro:
@@ -1267,7 +1267,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   nordgreen: {
-    title: "Nordgreen ure og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Nordgreen ure og butiksinfo 2026",
     description:
       "Se butiksinfo om Nordgreen, skandinaviske ure designet i København, minimalistiske ure og tilbehør til mænd og kvinder.",
     intro:
@@ -1320,7 +1320,7 @@ const CONTENT: Record<string, StoreSeoContent> = {
     ],
   },
   topsko: {
-    title: "Topsko.dk sko og butiksinfo 2026 | TilbudJagt.dk",
+    title: "Topsko.dk sko og butiksinfo 2026",
     description:
       "Se butiksinfo om Topsko.dk, sko til kvinder, mænd og børn, herunder sneakers, støvler og hverdagssko, og læs hvad du bør overveje før køb.",
     intro:

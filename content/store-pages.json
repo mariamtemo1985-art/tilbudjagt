@@ -2,7 +2,7 @@
   {
     "slug": "soundliving",
     "title": "Soundliving højtalere og høretelefoner – butiksinfo | TilbudJagt.dk",
-    "description": "Soundliving beskriver sig som et dansk lyd- og livsstilsbrand. Læs om sortiment, levering, fri fragt over 899 kr. og returret ifølge butikkens forside, set 19. december 2026.",
+    "description": "Soundliving beskriver sig som et dansk lyd- og livsstilsbrand. Læs om sortiment, levering, fri fragt og returret ifølge butikkens forside.",
     "h1": "Soundliving – lyd og design til hjemmet",
     "intro": "Soundliving.dk beskriver sig som et dansk lyd- og livsstilsbrand med fokus på design, innovation og komfort. Webshoppen sælger trådløse høretelefoner og højtalere, og butikken angiver, at produkterne er designet i Danmark. Vi har en godkendt partneraftale med butikken, og alle link til Soundliving er markeret som Reklamelink. Oplysningerne om levering, fragt, betaling og retur har vi selv læst på Soundlivings forside den 19. december 2026; tilbuddene nedenfor kommer fra butikkens produktfeed.",
     "sections": [
@@ -274,7 +274,7 @@
   {
     "slug": "fit-fun",
     "title": "Fit & Fun saunatæpper og velvære – butiksinfo | TilbudJagt.dk",
-    "description": "Fit & Fun er en dansk, familieejet webshop fra 2016 med infrarøde saunatæpper, PEMF og wellness. Læs om levering, gratis fragt over 499 kr. og garanti, set 19. december 2026.",
+    "description": "Fit & Fun er en dansk, familieejet webshop fra 2016 med infrarøde saunatæpper, PEMF og wellness. Læs om levering, fragt og garanti.",
     "h1": "Fit & Fun – saunatæpper, PEMF og velvære",
     "intro": "Fit-fun.dk kalder sig en dansk og familieejet virksomhed, etableret i 2016, med produkter til luksus, velvære og komfort. Webshoppen sælger især infrarøde saunatæpper og produkter i kategorien PEMF, og sortimentet omfatter også wellness, lysterapi, smertelindring og beauty og styling. Vi har en godkendt partneraftale med Fit & Fun, og vores links til butikken er markeret som Reklamelink. Fakta om virksomheden, levering, fragt og garanti har vi læst på fit-fun.dk den 19. december 2026.",
     "sections": [
@@ -361,7 +361,7 @@
   {
     "slug": "okologisk-supermarked",
     "title": "Økologisk-Supermarked.dk økologi og helsekost online | TilbudJagt.dk",
-    "description": "Økologisk-Supermarked.dk sælger økologiske fødevarer, helsekost og naturlig hudpleje. Læs om sortiment, levering til GLS-pakkeshop og betaling, set 19. december 2026.",
+    "description": "Økologisk-Supermarked.dk sælger økologiske fødevarer, helsekost og naturlig hudpleje. Læs om sortiment, levering til GLS-pakkeshop og betaling.",
     "h1": "Økologisk-Supermarked – økologi og helsekost online",
     "intro": "Økologisk-Supermarked.dk er en dansk webshop med økologiske fødevarer, helsekost, kosttilskud og naturlig hudpleje. Butikkens forside skriver, at der er mere end 12.000 varer samlet ét sted. Sortimentet strækker sig fra krydderier, mel, marmelade og tørret frugt til shampoo, hudcreme og hårfarve. Vi har en godkendt partneraftale med butikken, og vores links til Økologisk-Supermarked er markeret som Reklamelink. Vareantal, fragtpris og betalingsmåde har vi læst på butikkens forside den 19. december 2026.",
     "sections": [
@@ -447,7 +447,7 @@
   {
     "slug": "hugcare",
     "title": "Hugcare massagestole og selvpleje – butiksinfo | TilbudJagt.dk",
-    "description": "Hugcare er et dansk brand med massagestole, foot- og rygpleje til hjemmet. Læs om sortiment, gratis fragt over 499 kr., 60 dages tilfredshedsgaranti og 2 års garanti, set 19. december 2026.",
+    "description": "Hugcare er et dansk brand med massagestole, foot- og rygpleje til hjemmet. Læs om sortiment, fragt og tilfredsheds- og produktgaranti.",
     "h1": "Hugcare – selvpleje og afslapning derhjemme",
     "intro": "Hugcare.dk kalder sig »dit univers for selvpleje« og er et dansk brand med produkter til kroppen og til hjemmet. Webshoppen fremhæver massagestolen HugVibration, varmepuden HugMotion, den infrarøde fodmassager HugFeet og pandetermometeret HugSense, og sortimentet er opdelt i kropspleje, fodpleje og tilbehør. Vi har en godkendt partneraftale med hugcare, og alle link til butikken er markeret som Reklamelink. Oplysningerne herunder er læst på hugcare.dk den 19. december 2026.",
     "sections": [
@@ -479,6 +479,16 @@
         "bullets": []
       },
       {
+        "heading": "Pakke eller enkelt produkt: regn prisen pr. produkt",
+        "body": "Feedet viser både løse produkter og pakker med to produkter. Åbn pakken i feedlisten og se, hvilke produkter den indeholder, og sammenlign med, hvad de samme produkter koster enkeltvis lige nu. Vær opmærksom på, at en pakke også kan give dig et produkt, du ikke har brug for. Skriv ned, hvad du faktisk vil bruge, før du vælger.",
+        "bullets": []
+      },
+      {
+        "heading": "Tjekliste, før du bestiller",
+        "body": "Tag mål på det sted, hvor produktet skal stå, og kontroller produktets mål og vægt i feedlisten. Overvej, om stik og ledning passer, og om produktet er nemt at flytte. Når du får produktet, så gem emballage og kvittering, hvis du vil bruge tilfredshedsgarantien. Start med kort tid og lav styrke, som brugsvejledningen anbefaler.",
+        "bullets": []
+      },
+      {
         "heading": "Før du vælger et massagerprodukt",
         "body": "Overvej, hvor produktet skal bruges, om det skal passe i stuen eller ved sofan, og om du helst vil have et enkelt produkt eller en pakke. Læs brugsvejledningen for tid og styrke, og start på lavt niveau. Tjek også mål og vægt, hvis produktet skal kunne stå fremme.",
         "bullets": [
@@ -501,6 +511,14 @@
       {
         "question": "Kan jeg prøve produkterne, før jeg beholder dem?",
         "answer": "Ja, butikken giver 60 dages tilfredshedsgaranti. Du sender produktet retur ved at skrive til kontakt@hugcare.dk."
+      },
+      {
+        "question": "Skal jeg købe en pakke eller et enkelt produkt?",
+        "answer": "Sammenlign indholdet i pakken med prisen på de samme produkter enkeltvis i feedlisten. Vælg pakken, hvis du vil bruge begge produkter, og det enkelte produkt, hvis du kun har brug for ét."
+      },
+      {
+        "question": "Hvordan returnerer jeg et produkt i tilfredshedsgarantien?",
+        "answer": "Butikken oplyser 60 dages tilfredshedsgaranti. Skriv til kontakt@hugcare.dk, og gem emballage og kvittering, så produktet kan sendes retur."
       }
     ],
     "related": [
@@ -515,6 +533,10 @@
       {
         "label": "Matas",
         "href": "/butikker/matas"
+      },
+      {
+        "label": "Indret en lille lejlighed smart – plads til et massagerprodukt",
+        "href": "/guides/indretning-af-lille-lejlighed"
       }
     ],
     "sources": [
@@ -537,7 +559,7 @@
   {
     "slug": "brusefilteret",
     "title": "Brusefilteret.dk brusefiltre og brusehoveder – butiksinfo | TilbudJagt.dk",
-    "description": "Brusefilteret.dk sælger brusehoveder med filter og reservedele. Læs om sortiment, gratis fragt over 249 kr., afsendelsesdage og betaling med MobilePay, Klarna eller Anyday, set 19. december 2026.",
+    "description": "Brusefilteret.dk sælger brusehoveder med filter og reservedele. Læs om sortiment, fragt og betaling med MobilePay, Klarna eller Anyday.",
     "h1": "Brusefilteret – brusehoveder med filter",
     "intro": "Brusefilteret.dk er en dansk webshop, der sælger brusehoveder med indbygget filter og løse filtre til at skifte undervejs. Butikken beskriver sig med sætningen »mere end bare et brusehoved« og oplyser, at produkterne bruges i over 15.000 danske hjem. Sortimentet omfatter Premium- og Luksus-serien samt separate filterindsatser til begge. Vi har en godkendt partneraftale med Brusefilteret, og vores links til butikken er markeret som Reklamelink. Fakta om fragt, levering og betaling har vi læst på brusefilteret.dk den 19. december 2026.",
     "sections": [
@@ -710,7 +732,7 @@
   {
     "slug": "care-copenhagen",
     "title": "Care Copenhagen hårstylere og multistylere – butiksinfo | TilbudJagt.dk",
-    "description": "Care Copenhagen er et skandinavisk hårstylingbrand med multistylere og varmestylere. Læs om sortiment, fri fragt over 499 kr., 100 dages returret og garanti, set 19. december 2026.",
+    "description": "Care Copenhagen er et skandinavisk hårstylingbrand med multistylere og varmestylere. Læs om sortiment, fragt, returret og garanti.",
     "h1": "Care Copenhagen – multistylere til håret",
     "intro": "Care Copenhagen beskriver sig som et skandinavisk hårstylingbrand, der sælger multistylere, hårstylere og hårprodukter. Butikken skriver selv, at et varmestyler kan bruges som både føntørrer, glattejern og krøllejern, og at produkterne er til enhver hårtype. I vores partnerfeed er Care Copenhagens produkter registreret under hårstylere. Vi har en godkendt partneraftale med butikken, og vores links til Care Copenhagen er markeret som Reklamelink. Butikkens CVR-nummer er 44664542, og oplysningerne herunder er læst på carecopenhagen.dk den 19. december 2026.",
     "sections": [
@@ -761,6 +783,10 @@
       {
         "question": "Hvad gælder for retur?",
         "answer": "Butikken oplyser 100 dages returret og en 100 % garanti på produkterne."
+      },
+      {
+        "question": "Hvad kan en multistyler, som en almindelig føntørrer ikke kan?",
+        "answer": "Ifølge butikken kan en multistyler fungere som føntørrer, glattejern og krøllejern med udskiftelige mundstykker. Tjek, hvilke mundstykker der følger med modellen, og hvad den vejer, før du vælger."
       }
     ],
     "related": [
@@ -775,6 +801,10 @@
       {
         "label": "Matas",
         "href": "/butikker/matas"
+      },
+      {
+        "label": "Sådan bruger du en rabatkode",
+        "href": "/guides/saadan-bruger-du-en-rabatkode"
       }
     ],
     "sources": [
@@ -795,7 +825,7 @@
   {
     "slug": "house-lab",
     "title": "House Lab møbler, lamper og boligindretning – butiksinfo | TilbudJagt.dk",
-    "description": "House Lab sælger møbler, lamper og boligtilbehør i skandinavisk design. Læs om sortiment, fragt fra 59 kr., den officielle rabatkode og kundeservice, set 19. december 2026.",
+    "description": "House Lab sælger møbler, lamper og boligtilbehør i skandinavisk design. Læs om sortiment, fragt, den officielle rabatkode og kundeservice.",
     "h1": "House Lab – møbler og lamper i skandinavisk design",
     "intro": "Houselab.dk er en dansk webshop med møbler, lamper og boligindretning i skandinavisk design. Sortimentet dækker sofagrupper, stole, borde, belysning, opbevaring og tilbehør til soveværelse, køkken, børneværelse og kontor samt havemøbler. Butikken nævner blandt andet mærkerne Hübsch, Venture Home og Bloomingville. Butikken drives af House Lab / TP med CVR-nummer DK38334972 og har dansk kundeservice på Kontakt@houselab.dk. Vi har en godkendt partneraftale med House Lab, og vores links til butikken er markeret som Reklamelink. Butiksinfoen er læst på houselab.dk den 19. december 2026.",
     "sections": [
