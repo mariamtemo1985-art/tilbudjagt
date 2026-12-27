@@ -1,28 +1,8 @@
-import { createHash, createHmac, timingSafeEqual } from "crypto";
+import { timingSafeEqual } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { clientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const secret = () => process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.RESEND_API_KEY || "";
-const tokenFor = (email: string) => {
-  const payload = `${email}|${Date.now()}`;
-  const sig = createHmac("sha256", secret()).update(payload).digest("base64url");
-  return Buffer.from(`${payload}|${sig}`).toString("base64url");
-};
-const emailFromToken = (token: string) => {
-  try {
-    const raw = Buffer.from(token, "base64url").toString();
-    const cut = raw.lastIndexOf("|"); const payload = raw.slice(0, cut); const sig = raw.slice(cut + 1);
-    const split = payload.lastIndexOf("|"); const email = payload.slice(0, split);
-    const issued = Number(payload.slice(split + 1));
-    const expected = createHmac("sha256", secret()).update(payload).digest("base64url");
-    const a = Buffer.from(sig), b = Buffer.from(expected);
-    if (!emailPattern.test(email) || Date.now() - issued > 31536000000 || a.length !== b.length || !timingSafeEqual(a, b)) return null;
-    return email;
-  } catch { return null; }
-};
-const welcomeIdempotencyKey = (email: string, consentAt: string) =>
-  `welcome-${createHash("sha256").update(`${email}|${consentAt}`).digest("hex")}`;
+import { RESEND_ENDPOINT, goodbyeEmail, unsubscribeHeaders, welcomeEmail } from "@/lib/newsletter-emails";
+import { emailFromToken, emailPattern, tokenFor, welcomeIdempotencyKey } from "@/lib/newsletter-token";
 
 async function subscriberState(
   url: string,
@@ -51,8 +31,7 @@ async function subscriberState(
 
 const page = `<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afmelding bekræftet | TilbudJagt</title><style>body{margin:0;background:#f5f7fb;color:#172033;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center}.card{width:min(92%,520px);box-sizing:border-box;background:#fff;border:1px solid #e6eaf0;border-radius:24px;padding:42px 30px;text-align:center;box-shadow:0 14px 40px #17203318}.icon{width:68px;height:68px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:#e8f8ef;color:#16834b;font-size:38px;font-weight:700}h1{margin:0 0 14px;font-size:28px}p{font-size:17px;line-height:1.7;color:#526071;margin:10px 0}.note{margin:24px 0;padding:14px 16px;background:#f3f7ff;border-radius:14px;font-size:15px;color:#40516a}a{display:inline-block;margin-top:14px;padding:13px 22px;background:#1769e0;color:#fff;text-decoration:none;border-radius:12px;font-weight:700}small{display:block;margin-top:24px;color:#8792a2}</style></head><body><main class="card"><div class="icon">✓</div><h1>Din afmelding er bekræftet</h1><p>Du er nu afmeldt TilbudJagts tilbudsbrev.</p><p>Du vil ikke modtage flere tilbudsbreve fra os.</p><div class="note">En bekræftelse er sendt til din e-mailadresse. Hvis du senere ønsker at tilmelde dig igen, kan du altid besøge TilbudJagt.</div><a href="https://www.tilbudjagt.dk/">Tilbage til TilbudJagt</a><small>TilbudJagt.dk · Tak fordi du var med</small></main></body></html>`;
 
-export async function GET(request: NextRequest) {
-  const email = emailFromToken(request.nextUrl.searchParams.get("token") || "");
+async function unsubscribe(email: string | null): Promise<Response> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL; const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!email) return new NextResponse("Ugyldigt eller udløbet afmeldingslink.", { status: 400 });
   if (!url || !key) return new NextResponse("Afmelding er midlertidigt utilgængelig.", { status: 503 });
@@ -61,11 +40,35 @@ export async function GET(request: NextRequest) {
   const removed = await deleted.json().catch(() => []);
   if (!Array.isArray(removed) || removed.length === 0) return new NextResponse(page, { headers: { "Content-Type": "text/html; charset=utf-8" } });
   const resend = process.env.RESEND_API_KEY; const from = process.env.RESEND_FROM_EMAIL;
-  if (resend && from) await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${resend}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [email], subject: "Du er afmeldt TilbudJagts tilbudsbrev", html: `<h2>Din afmelding er bekræftet</h2><p>Du er nu afmeldt TilbudJagts tilbudsbrev og vil ikke modtage flere tilbudsbreve.</p><p>Du kan altid tilmelde dig igen på <a href="https://www.tilbudjagt.dk/">TilbudJagt.dk</a>.</p>` }) });
+  if (resend && from) {
+    const mail = goodbyeEmail();
+    await fetch(RESEND_ENDPOINT, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${resend}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [email], subject: mail.subject, html: mail.html, text: mail.text }),
+    });
+  }
   return new NextResponse(page, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 
+export async function GET(request: NextRequest) {
+  return unsubscribe(emailFromToken(request.nextUrl.searchParams.get("token") || ""));
+}
+
 export async function POST(request: NextRequest) {
+  // RFC 8058 one-click unsubscribe (List-Unsubscribe-Post header):
+  // POST /api/newsletter?token=... with body "List-Unsubscribe=One-Click".
+  const oneClickToken = request.nextUrl.searchParams.get("token");
+  if (
+    oneClickToken &&
+    (request.headers.get("content-type") || "").startsWith("application/x-www-form-urlencoded")
+  ) {
+    const raw = await request.text().catch(() => "");
+    if (raw.trim() === "List-Unsubscribe=One-Click") {
+      const result = await unsubscribe(emailFromToken(oneClickToken));
+      return new NextResponse(null, { status: result.ok ? 200 : result.status });
+    }
+  }
   const limited = rateLimit(`newsletter:${clientIp(request)}`, 5, 10 * 60 * 1000);
   if (!limited.ok) return tooManyRequests(limited.retryAfter);
   try {
@@ -159,7 +162,8 @@ export async function POST(request: NextRequest) {
     }
 
     const unsubscribe = `${process.env.NEXT_PUBLIC_SITE_URL || "https://www.tilbudjagt.dk"}/api/newsletter?token=${tokenFor(email)}`;
-    const sent = await fetch("https://api.resend.com/emails", {
+    const mail = welcomeEmail(unsubscribe);
+    const sent = await fetch(RESEND_ENDPOINT, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${resend}`,
@@ -169,8 +173,10 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         from,
         to: [email],
-        subject: "Velkommen til TilbudJagts tilbudsbrev",
-        html: `<h2>Velkommen til TilbudJagt</h2><p>Tak fordi du tilmeldte dig vores gratis tilbudsbrev.</p><p><a href="${unsubscribe}">Afmeld tilbudsbrevet</a></p>`,
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
+        headers: unsubscribeHeaders(unsubscribe),
       }),
     });
     if (!sent.ok) {

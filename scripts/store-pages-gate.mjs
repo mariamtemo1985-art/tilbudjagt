@@ -191,7 +191,12 @@ for (const p of pages) {
   const coupon = couponFor(p.slug);
   if (partner && coupon && couponExpired(coupon)) fail(`${where}: coupon «${coupon.code}» is expired (${coupon.expires}) but still on the store page`);
   if (coupon && !/partner-ads\.com\/dk\/klikbanner\.php\?partnerid=58143/.test(coupon.url)) fail(`${where}: coupon link is not the approved partner tracking link`);
-  if (partner && rows.length < 3 && !coupon) fail(`${where}: store is a partner, but has only ${rows.length} feed rows in price-search.json and no official coupon`);
+  // A partner page may have fewer than 3 feed rows only when it has no current
+  // deal and no active coupon – then the page renders the dated absence notice
+  // (same condition as the absence block below) instead of pretending to show offers.
+  const hasCurrentDeal = (dealsBySlug.get(p.slug) ?? []).some((d) => isDealCurrent(d, new Date(), today));
+  const hasCurrentCoupon = Boolean(coupon) && !couponExpired(coupon);
+  if (partner && rows.length < 3 && !hasCurrentCoupon && hasCurrentDeal) fail(`${where}: store is a partner with a dated deal but only ${rows.length} feed rows in price-search.json and no official coupon`);
   const cats = feedCats.get(p.slug) ?? new Map();
   const named = (p.feedCategories ?? []).filter((c) => [...cats.keys()].some((k) => k === c || k.startsWith(`${c} >`) || k.startsWith(`${c} `)));
   const catKeys = [...cats.keys()];

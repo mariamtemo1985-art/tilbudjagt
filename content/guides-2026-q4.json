@@ -1521,7 +1521,7 @@
     "title": "Vask og tørring på budget: mindre strøm og sæbe",
     "description": "Sådan vasker og tørrer du tøj billigere: fyld maskinen, vælg temperatur, spring forvask over og tør udendørs – med daterede priser.",
     "lead": "Vaskemaskine og tørretumbler er blandt de største strømbrugere i hjemmet. Med nogle få ændringer i vanerne kan du vaske rent, tørre tøjet og bruge mindre strøm, vand og sæbe – uden at købe nyt.",
-    "updated": "18. december 2026",
+    "updated": "27. december 2026",
     "publishAt": "2026-12-18",
     "sections": [
       {
@@ -1579,6 +1579,38 @@
           "Skriv ned, hvad der skal vaskes, og sorter efter farve og tekstil. Fyld maskinen, vælg lav temperatur og eco-program, drop forvask, og brug doseringsanvisningen. Tør tøjet udendørs, hvis du kan. Rens fnugfiltret efter hver tørring, og tjek filteret ved kondensatoren jævnligt efter manualen.",
           "Planlæg vask og tørring, når strømmen er billig, og undgå 17–21. Hvis du har brug for en ny maskine, så se på energimærke og vandforbrug og vælg ikke større, end du kan fylde. Det er de råd, SparEnergi og Miljøstyrelsen giver, og vi har samlet dem her, så du kan bruge dem i hverdagen."
         ]
+      },
+      {
+        "heading": "9. Vej en vask, så du ved, hvad maskinen kan rumme",
+        "paragraphs": [
+          "De fleste overfylder eller underfylder, fordi vi gætter på, hvad 7 eller 8 kg betyder. SparEnergi skriver, at en fyldt maskine bruger mindst energi pr. kilo tøj – også i nye maskiner, der tilpasser vandmængden. Brug derfor et minut på det i stedet for at tømme kurven tilfældigt i tromlen.",
+          "Praktisk fremgangsmåde: vej tøjet én gang med en almindelig badevægt ved første fulde vask af hver slags. Noter hvad sengetøj, håndklæder og en almindelig dagsvask vejer, og hvilket program de fylder. SparEnergi anbefaler at tjekke i brugsvejledningen, hvor mange kilo de forskellige programmer er beregnet til, for tallet kan variere fra program til program.",
+          "En tipskurv eller et par fleksible kurve kan holde en uges sortering klar, så du ikke skal lave halve vaske midt i ugen, fordi sokkerne løb tør."
+        ]
+      },
+      {
+        "heading": "10. Fnugfilter og tørretumblerens kapacitet",
+        "paragraphs": [
+          "Tørretumbleren er en af de store strømbrugere i hjemmet. SparEnergi anbefaler at rense fnugfilteret ved lågen før eller efter hver tørring, for fnug giver længere tørretid og højere elforbrug. Kondensatorens filter skal renses jævnligt – hvor ofte står i manualen.",
+          "Sorter tøjet efter materiale, før det går i tumbleren. Akryl og tynd uld tåler meget lavere temperatur end bomuld, og korrekt temperatur forkorter både tørretiden og slidet på tøjet. Fold ikke vådt tøj sammen i klump; hæng det hellere i en kurv løst, så luften kommer til.",
+          "Kapaciteten på maskinen er angivet for tørt tøj. Et vådt bundt sengetøj vejer derfor mere, end maskinen må tage. Vej det, hvis du er i tvivl, så du ikke tørrer over kapaciteten."
+        ]
+      },
+      {
+        "heading": "11. Tør indendørs uden at sætte indeklimaet over styr",
+        "paragraphs": [
+          "Udendørs tørring er stadig den billigste løsning. Når det regner eller er frost, og du tørrer indenfor, skal der luftes ud. SparEnergi påpeger, at en typisk vask fordamper over 2 liter vand, og at det kan øge fugten og risikoen for skimmel, hvis luften ikke skiftes.",
+          "En fast rytme hjælper: tør i et rum med vindue på klem eller åbent, saml tøjet i nærheden af vinduet, og luft grundigt ud bagefter. Hvis dit hjem i forvejen har fugtproblemer om vinteren, er det ekstra vigtigt – se vores guide om indeklima om vinteren på budget.",
+          "Vrid eller centrifuger grundigt først. Mindre vand i tøjet betyder kortere tid på stativet og mindre fugt i stuen."
+        ]
+      },
+      {
+        "heading": "12. Udsat start og nat-vask: hvad myterne siger",
+        "paragraphs": [
+          "Nogle tror, at udsat start ikke kan betale sig, fordi maskinen bruger strøm i standby. SparEnergi svarer, at standbyforbruget i den tilstand er så lille – højst 4 watt – at det samlet kan betale sig at vaske, når strømmen er billig. SparEnergi anbefaler desuden at undgå at vaske mellem kl. 17 og 21, hvor strømmen typisk er dyrest.",
+          "Er det farligt at køre om natten? SparEnergi gengiver Sikkerhedsstyrelsen: risikoen for brand i hvidevarer er minimal, og man kan godt køre vaskemaskinen om natten. Sikkerhedsstyrelsen anbefaler til gengæld altid en røgalarm – især hvis tørretumbleren er af ældre dato.",
+          "Vælg tidspunktet efter din elaftale og din hverdag, ikke efter en fast tommelfingerregel. Hvis du har fast pris, er transportdelen af prisen stadig typisk lavere om natten ifølge SparEnergi."
+        ]
       }
     ],
     "faq": [
@@ -1597,6 +1629,14 @@
       {
         "question": "Koster tørretumbling meget?",
         "answer": "SparEnergi angiver ca. 9 kr. pr. gang i en tørretumbler med energimærke C og ca. 2,2 kr. i en A+++-mærket tumbler, udregnet for tromler med kapacitet på op til 8 kg. Tørresnoren er billigere. Kilde: SparEnergi, besøgt 18. december 2026."
+      },
+      {
+        "question": "Hvor meget tøj må jeg putte i maskinen?",
+        "answer": "Det står i brugsvejledningen for hvert program, og SparEnergi anbefaler at fylde maskinen helt op. Vej en typisk vask med en badevægt, så du ved, hvad din maskine kan rumme af bomuld, håndklæder og sengetøj."
+      },
+      {
+        "question": "Kan jeg tørre tøj indenfor uden at få fugt?",
+        "answer": "Ja, men luft ud. En typisk vask afgiver over 2 liter vand til luften ifølge SparEnergi. Centrifuger grundigt, tør i et rum med vindue åbent, og luft efter."
       }
     ],
     "relatedStores": [
@@ -1642,7 +1682,7 @@
     "title": "Indeklima om vinteren: fugt, skimmel og radon – uden at købe for meget",
     "description": "Sådan får du et sundere indeklima i fyringssæsonen: luft ud, find fugtkilden, håndter skimmel og mål radon. Med råd fra Sundhedsstyrelsen og Bolius og konkrete feedpriser.",
     "lead": "Når det er koldt ude, lufter vi mindre ud, og fugten fra mad, bad og tøj samler sig på kolde vægge og vinduer. Det kan give skimmel, og i nogle huse stiger radonniveauet i fyringssæsonen. Du løser ikke det med en luftrenser alene. Her får du en praktisk guide til at prioritere udluftning, fugt og måling før indkøb – med konkrete priser fra butikkernes feeds.",
-    "updated": "18. december 2026",
+    "updated": "25. december 2026",
     "publishAt": "2026-12-18",
     "sections": [
       {
@@ -1682,7 +1722,8 @@
         "heading": "5. Hvornår giver en luftrenser mening – og hvornår ikke",
         "paragraphs": [
           "Luftrensere med HEPA-filter fjerner partikler fra luften, men de fjerner ikke radon, og de løser ikke fugt, der kommer fra bad, mad og tøj. Radon håndteres ved at måle og derefter nedbringe niveauet med de metoder, Sundhedsstyrelsen beskriver. Fugt håndteres ved at finde kilden og lufte ud, som Bolius anbefaler.",
-          "Luftrensere, luftfugtere og affugtere har altså tre forskellige formål. Tjek først, om problemet er partikler, for tør luft eller for meget fugt, og køb først derefter. Tabellen nedenfor viser priser på luftrensere, luftfugter og affugter fra butikkernes feeds lige nu, med det præcise tidspunkt prisen blev læst. Tænk også på prisen på et nyt filter, før du vælger model. Links kan give TilbudJagt en provision, men din pris ændres ikke."
+          "Luftrensere, luftfugtere og affugtere har altså tre forskellige formål. Tjek først, om problemet er partikler, for tør luft eller for meget fugt, og køb først derefter. Tabellen nedenfor viser priser på luftrensere, luftfugter og affugter fra butikkernes feeds lige nu, med det præcise tidspunkt prisen blev læst. Tænk også på prisen på et nyt filter, før du vælger model. Links kan give TilbudJagt en provision, men din pris ændres ikke.",
+          "På listen over indkøb skriver du derfor to ting først: hvilket problem du vil løse, og hvor stort rummet er. Skal du købe en luftrenser, så tjek, at der sælges ekstra filtre af samme type som apparatets, og find prisen på et ekstra filter. Et filter er en fast udgift, sådan at billigste apparat ikke nødvendigvis er billigst over et par år. ByMøller, som er den butik, tabellen henter priser fra, sælger ekstra HEPA-filtre til de forskellige luftrensere. De ligger i tabellen med samme læsetidspunkt som apparaterne."
         ],
         "links": [
           {
@@ -1692,7 +1733,25 @@
         ]
       },
       {
-        "heading": "6. Budgettjekliste til vinteren",
+        "heading": "6. Mål og log selv: et lille forsøg på et par uger",
+        "paragraphs": [
+          "Før du bruger penge på et apparat, kan du få et billede af fugten i din bolig med en simpel hygrometer, altså et lille instrument, der viser den relative luftfugtighed. Placér den midt i rummet i cirka en meters højde og ikke direkte ved vinduet eller på en radiator, for der viser den noget andet end den luft, du opholder dig i. Har du mistanke om fugt flere steder, kan du måle i soverummet, i stuen og i badeværelset efter et bad.",
+          "Skriv et par gange om dagen ned, hvad hygrometeret viser, og hvad du lige har gjort i hjemmet: lavet mad, badet, hængt tøj op eller luftet ud. Kig samtidig på vinduernes inderste rude om morgenen. Fugt i kanten nederst på glasset og på vinduets fod er et tegn på, at den varme indeluft rammer en kold overflade. Et fast punkt hver morgen er nok, og et billede med telefonen husker detaljerne for dig.",
+          "Ændr kun én ting ad gangen. Giv for eksempel et ekstra gennemtræk efter bad i en uge, og sammenlign med ugen før. Hvis hygrometeret falder, eller duggen forsvinder, ved du hvilket greb der virker, og om du stadig har brug for en affugter eller luftrenser. Står tørrestativet i stuen (se afsnit 2), så start forsøget dér."
+        ],
+        "links": [
+          {
+            "label": "Indret en lille lejlighed smart – opbevaring og zoner uden overforbrug",
+            "href": "/guides/indretning-af-lille-lejlighed"
+          },
+          {
+            "label": "ByMøller – priserne i tabellen kommer fra denne butiks feed",
+            "href": "/butikker/bymoller"
+          }
+        ]
+      },
+      {
+        "heading": "7. Budgettjekliste til vinteren",
         "paragraphs": [
           "Start med det, der ikke koster noget: Luft ud med gennemtræk tre gange dagligt, tør tøj væk fra stuen, og tjek vinduer og badeværelse for kondens om morgenen. Skriv ned, hvor fugten kommer fra.",
           "Dernæst: Rengør små skimmelpletter selv, og få større områder vurderet af fagfolk. Har du kælder eller bor i et område med kendte radonproblemer, så bestil en langtidsmåling i fyringssæsonen. Køb først en luftrenser, luftfugter eller affugter, når du ved, hvilket problem du har, og sammenlign prisen med tabellen ovenfor."
@@ -1715,6 +1774,14 @@
       {
         "question": "Hvor ofte skal jeg lufte ud om vinteren?",
         "answer": "Bolius anbefaler gennemtræk tre gange dagligt i fem til ti minutter ad gangen. Kilde: Bolius, besøgt 18. december 2026."
+      },
+      {
+        "question": "Hvor skal jeg placere hygrometeret?",
+        "answer": "Midt i rummet i cirka en meters højde, væk fra vinduer og radiatorer, og gerne i samme punkt hver gang, så du kan sammenligne målingerne. Mål også i badeværelset efter et bad, hvis fugten samler sig der."
+      },
+      {
+        "question": "Skal jeg købe ekstra filtre til luftrenseren med det samme?",
+        "answer": "Find først ud af, hvilken filtertype din luftrenser bruger, og se, om der sælges ekstra filtre af samme type. Prisen på et ekstra filter står i tabellen med samme læsetidspunkt som apparaterne."
       }
     ],
     "relatedStores": [
@@ -1748,6 +1815,10 @@
           {
             "label": "ByMøller Affugter",
             "query": "ByMøller Affugter"
+          },
+          {
+            "label": "Ekstra HEPA-filter",
+            "query": "Ekstra HEPA-filter"
           }
         ]
       }

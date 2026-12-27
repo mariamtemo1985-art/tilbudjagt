@@ -31,6 +31,7 @@ export const INDEXABLE_STORE_SLUGS = new Set([
   "sephora",
   "soundliving",
   "topsko",
+  "vinkoleskabet",
 ]);
 
 export function isIndexableStore(slug: string): boolean {

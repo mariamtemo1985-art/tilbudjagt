@@ -38,7 +38,7 @@ export type Store = {
   category: StoreCategory;
   specialty?: StoreSpecialty;
   status: StoreStatus;
-  website: string;
+  website?: string;
   network?: StoreNetwork;
   affiliateUrl?: string;
   description: { da: string; en: string; ar: string };

@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/privatliv", destination: "/privacy", permanent: true },
+      // 2026-12-27: the choosing-offers page only exists as the static .html file;
+      // the clean path returned 404.
+      { source: "/saadan-vaelger-vi-tilbud", destination: "/saadan-vaelger-vi-tilbud.html", permanent: true },
       { source: "/cookies", destination: "/cookies.html", permanent: false },
       { source: "/vilkaar", destination: "/vilkaar.html", permanent: false },
       { source: "/about", destination: "/about.html", permanent: false },

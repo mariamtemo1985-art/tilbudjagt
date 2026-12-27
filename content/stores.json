@@ -1385,10 +1385,8 @@
     "slug": "nobllife",
     "name": "Nobl Life",
     "category": "pleje",
-    "status": "partner",
-    "network": "Partner-ads",
+    "status": "directory",
     "website": "https://nobllife.dk/",
-    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=115234",
     "description": {
       "da": "Dansk brand med flydende kosttilskud til 40+ – vitaminer, mineraler og mælkesyrebakterier.",
       "en": "Danish brand with liquid supplements for 40+ – vitamins, minerals and probiotics.",
@@ -1505,10 +1503,7 @@
     "slug": "maet-modig",
     "name": "Mæt & Modig",
     "category": "hjem",
-    "status": "partner",
-    "website": "https://xn--mtogmodig-g3a.dk/",
-    "network": "Partner-ads",
-    "affiliateUrl": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=117232",
+    "status": "directory",
     "description": {
       "da": "Tematiserede madlavningskits til børn fra 4 til 12 år med redskaber og opskrifter.",
       "en": "Themed cooking kits for children aged 4–12, with tools and recipes.",

@@ -25,6 +25,18 @@ const buildDir = path.resolve(root, process.argv[2] ?? ".next/server/app");
 const errors = [];
 const fail = (m) => { if (errors.length < 60) errors.push(m); };
 
+// Clean static paths that must keep a permanent redirect (2026-12-27: the
+// choosing-offers page only exists as .html and the clean path returned 404).
+{
+  const cfg = readFileSync(path.join(root, "next.config.ts"), "utf8");
+  const must = [["/saadan-vaelger-vi-tilbud", "/saadan-vaelger-vi-tilbud.html"]];
+  for (const [from, to] of must) {
+    const re = new RegExp(`source: "${from.replace(/[/-]/g, (c) => `\\${c}`)}", destination: "${to.replace(/[/.-]/g, (c) => `\\${c}`)}", permanent: true`);
+    if (!re.test(cfg)) fail(`next.config.ts: missing permanent redirect ${from} -> ${to}`);
+    if (!existsSync(path.join(root, "public", to))) fail(`redirect target public${to} does not exist`);
+  }
+}
+
 const MIN_WORDS = 150;
 const NON_INDEXED = new Set(["/account", "/admin", "/login", "/register", "/vip/velkommen", "/404", "/_not-found"]);
 const strip = (s) => s.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ").trim();

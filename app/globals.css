@@ -1364,3 +1364,13 @@ label.tj-consent-row{cursor:pointer}
   .guide-price-picks td[data-label="Link"] a{grid-column:1;justify-self:stretch}
 }
 .guide-price-picks td{padding-inline-end:2px}
+/* Touch targets ≥44px on phone (round 5, 27 Dec 2026). Inline FAQ toggles,
+   related-link chips, filter chips, the 404 store search and the footer
+   mailto link measured 16–39px before this rule. */
+details summary{min-height:44px;padding-top:10px;padding-bottom:10px;box-sizing:border-box}
+.store-seo-links a,.related-links a{min-height:44px}
+.filter-chip{min-width:44px}
+.guide-card h2 a{display:inline-block;min-height:44px}
+.notfound-search input,.notfound-search button{min-height:44px}
+.footer a[href^="mailto"]{display:inline-flex;align-items:center;min-height:44px}
+.site-footer a[href^="mailto"]{display:inline-flex;align-items:center;min-height:44px}

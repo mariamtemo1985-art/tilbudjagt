@@ -32,7 +32,13 @@
     "check:stores": "node scripts/store-pages-gate.mjs",
     "check:pages": "node scripts/site-pages-gate.mjs",
     "test:store-offers": "node scripts/store-offers.test.mjs",
-    "check:integrity": "node scripts/site-integrity-gate.mjs"
+    "check:integrity": "node scripts/site-integrity-gate.mjs",
+    "indexnow:plan": "node scripts/indexnow-plan.mjs",
+    "indexnow:plan:write": "node scripts/indexnow-plan.mjs --write-pending",
+    "indexnow:state": "node scripts/indexnow-plan.mjs --write-state",
+    "check:indexnow": "node scripts/indexnow-plan.mjs --check",
+    "test:indexnow": "node scripts/indexnow-plan.mjs --self-test",
+    "check:newsletter": "node scripts/check-newsletter.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

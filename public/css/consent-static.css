@@ -27,3 +27,6 @@ label.tj-consent-row{cursor:pointer}
 .tj-consent-row input{width:22px;height:22px;margin:0}
 .tj-consent-fab{width:44px;height:72px;opacity:.92}
 .tj-consent-fab-text{font-size:10.5px}
+
+/* Touch targets (round 5, 27 Dec 2026) */
+details summary{min-height:44px;padding:10px 0;box-sizing:border-box}.footer a[href^="mailto"]{display:inline-flex;align-items:center;min-height:44px}

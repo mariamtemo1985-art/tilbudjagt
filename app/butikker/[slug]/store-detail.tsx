@@ -68,6 +68,7 @@ const copy = {
     linkCheckedLabel: "Partnerlink tjekket",
     destinationLabel: "Destination",
     lastChecked: "Sidst tjekket",
+    noWebsite: "Butikkens hjemmeside svarer ikke længere. Vi viser derfor kun de oplysninger, vi selv har set på butikkens egen side, og linker ikke til den.",
     byline: "Af Mariam, redaktør",
     advertising: "Annoncering",
     privacy: "Privatlivspolitik",
@@ -244,11 +245,14 @@ export default function StoreDetail({
     hasActiveCoupon: storeCoupons.length > 0,
   });
   const href = partner ? store.affiliateUrl! : store.website;
+  // Directory store whose own website no longer responds (Mæt & Modig, set 27 Dec 2026):
+  // we keep the page but link nowhere and say so instead of pointing at a dead shop.
+  const hasWebsite = Boolean(href);
   const t = copy[lang];
   const checked = formatCheckedAt(store.checkedAt);
   const visited = formatIsoDate(sourceVisited);
   const shippingSet = formatIsoDate(shipping?.set);
-  const destination = linkHostname(href);
+  const destination = linkHostname(href ?? "");
   const prefix = "";
 
   return (
@@ -292,6 +296,9 @@ export default function StoreDetail({
         </div>
         <div className="store-detail-actions">
           <span className="visit-hint">{t.visitHint}</span>
+          {!hasWebsite ? (
+            <p className="visit-hint" data-no-website="1">{t.noWebsite}</p>
+          ) : (
           <a
             className={partner ? "partner-cta" : "store-direct-cta"}
             href={href}
@@ -304,6 +311,7 @@ export default function StoreDetail({
           >
             {t.visit(store.name)} <ArrowRight size={16} />
           </a>
+          )}
           <ShareStoreButton
             name={store.name}
             url={
@@ -367,6 +375,7 @@ export default function StoreDetail({
                 <tr>
                   <th scope="row">{t.destinationLabel}</th>
                   <td>
+                    {hasWebsite ? (
                     <a
                       href={href}
                       target="_blank"
@@ -376,7 +385,10 @@ export default function StoreDetail({
                     >
                       {destination}
                     {partner ? <span className="tj-reklamelink">Reklamelink</span> : null}</a>
-                  </td>
+                                      ) : (
+                      <span data-no-website="1">Ingen aktivt link – butikkens hjemmeside svarer ikke.</span>
+                    )}
+                    </td>
                 </tr>
               </tbody>
             </table>

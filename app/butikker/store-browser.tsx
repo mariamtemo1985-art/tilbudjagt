@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowRight, ExternalLink, Search, Store as StoreIcon, Tag } from "lucide-react";
 import {
   STORE_CATEGORIES,
@@ -25,6 +25,7 @@ const COPY: Record<
     electronicsDescription: (count: number) => string;
     visit: string;
     external: string;
+    noWebsite: string;
     storeInfo: string;
     share: string;
     shareCopied: string;
@@ -62,6 +63,7 @@ const COPY: Record<
       `${count} ${count === 1 ? "elektronikbutik" : "elektronikbutikker"} samlet i ét overblik. Brug specialet på kortet til at finde den rigtige type butik.`,
     visit: "Besøg",
     external: "Eksternt link – åbner i ny fane",
+    noWebsite: "Hjemmesiden svarer ikke",
     storeInfo: "Butiksinfo",
     share: "Del",
     shareCopied: "Kopieret",
@@ -119,6 +121,7 @@ const COPY: Record<
       `${count} electronics stores in one overview. Use the specialty label on each card to find the right type of store.`,
     visit: "Visit",
     external: "External link – opens in a new tab",
+    noWebsite: "Website does not respond",
     storeInfo: "Store info",
     share: "Share",
     shareCopied: "Copied",
@@ -176,6 +179,7 @@ const COPY: Record<
       `${count} متجر إلكترونيات في نظرة واحدة. استخدم اختصاص المتجر الظاهر على البطاقة للعثور على النوع المناسب.`,
     visit: "زيارة",
     external: "رابط خارجي – يفتح في تبويب جديد",
+    noWebsite: "الموقع لا يستجيب",
     storeInfo: "تفاصيل المتجر",
     share: "شارك",
     shareCopied: "تم النسخ",
@@ -250,6 +254,36 @@ type StoreGroup = {
 // category instead of repeating the same eight logos in a featured row.
 const FEATURED_COUNT = 0;
 
+// A store without a working website or partner link renders a plain card:
+// never link to the internal /butikker/<slug> page, which is 404 for
+// non-indexable stores (integrity rule 8 / store-pages gate).
+function CardMain({
+  externalHref,
+  isPartner,
+  children,
+}: {
+  externalHref: string | undefined;
+  isPartner: boolean;
+  children: ReactNode;
+}) {
+  if (!externalHref) {
+    return <span className="store-card-main">{children}</span>;
+  }
+  return (
+    <a
+      className="store-card-main"
+      href={externalHref}
+      target="_blank"
+      rel={
+        isPartner ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"
+      }
+      data-affiliate={isPartner ? "1" : undefined}
+    >
+      {children}
+    </a>
+  );
+}
+
 function StoreCard({
   store,
   lang,
@@ -263,18 +297,12 @@ function StoreCard({
 }) {
   const copy = COPY[lang];
   const isSupermarket = store.category === "dagligvarer";
+  const externalHref = store.status === "partner" ? store.affiliateUrl : store.website;
   return (
     <div className={isSupermarket ? "store-card supermarket-card" : "store-card"}>
-      <a
-        className="store-card-main"
-        href={store.status === "partner" ? store.affiliateUrl! : store.website}
-        target="_blank"
-        rel={
-          store.status === "partner"
-            ? "sponsored nofollow noopener noreferrer"
-            : "noopener noreferrer"
-        }
-        data-affiliate={store.status === "partner" ? "1" : undefined}
+      <CardMain
+        externalHref={externalHref}
+        isPartner={store.status === "partner"}
       >
         <StoreLogo
           slug={store.slug}
@@ -305,19 +333,25 @@ function StoreCard({
               </>
             )}
           </span>
-          <span className="store-visit">
-            {copy.visit} <ExternalLink size={12} aria-hidden="true" />
-          </span>
-          <small className="store-external-note">{copy.external}</small>
-          <span className="sr-only">
-            {lang === "ar"
-              ? "يفتح موقع المتجر في تبويب جديد"
-              : lang === "en"
-                ? "opens the store website in a new tab"
-                : "åbner butikkens hjemmeside i ny fane"}
-          </span>
+          {externalHref ? (
+            <>
+              <span className="store-visit">
+                {copy.visit} <ExternalLink size={12} aria-hidden="true" />
+              </span>
+              <small className="store-external-note">{copy.external}</small>
+              <span className="sr-only">
+                {lang === "ar"
+                  ? "يفتح موقع المتجر في تبويب جديد"
+                  : lang === "en"
+                    ? "opens the store website in a new tab"
+                    : "åbner butikkens hjemmeside i ny fane"}
+              </span>
+            </>
+          ) : (
+            <small className="store-external-note">{copy.noWebsite}</small>
+          )}
         </span>
-      {store.status === "partner" ? <span className="tj-reklamelink">Reklamelink</span> : null}</a>
+      {store.status === "partner" ? <span className="tj-reklamelink">Reklamelink</span> : null}</CardMain>
       <div className="store-card-footer">
         {showInfo && (
           <a className="store-card-info" href={`${prefix}/butikker/${store.slug}`}>

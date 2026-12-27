@@ -213,6 +213,14 @@ if (errors.length) {
   require(css, /\.text-link\{min-height:44px/, "text links are 44px");
   require(css, /\.guides-filter-bar input\{width:100%;min-height:48px/, "guide search is 44px+");
   require(css, /\.home-newsletter-form input\[type=email\]\{flex:0 0 auto/, "newsletter email field is a normal 44px input");
+  require(css, /details summary\{min-height:44px/, "FAQ toggles are 44px targets");
+  require(css, /\.store-seo-links a,\.related-links a\{min-height:44px\}/, "related-link chips are 44px");
+  require(css, /\.filter-chip\{min-width:44px\}/, "filter chips are 44px wide");
+  require(css, /\.guide-card h2 a\{display:inline-block;min-height:44px\}/, "guide card titles are 44px");
+  require(css, /\.notfound-search input,\.notfound-search button\{min-height:44px\}/, "404 store search is 44px");
+  require(css, /\.footer a\[href\^="mailto"\]\{display:inline-flex;align-items:center;min-height:44px\}/, "footer mailto is 44px");
+  require(staticCss, /footer a\[href\^="mailto"\]\{display:inline-flex;align-items:center;min-height:44px\}/, "static footer mailto is 44px");
+  require(staticCss, /details summary\{min-height:44px/, "static FAQ toggles are 44px");
   // Near-white text colour on light backgrounds in heading rules is unreadable.
   const flat = css.replace(/\s+/g, "");
   const stripDark = (src) => {
@@ -264,6 +272,7 @@ if (errors.length) {
     if (/<\/a> · <\/span>/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} uses bare footer separators`); process.exit(1); }
     if (!/\.site-static \.footer nav span\+span::before\{content:"·";/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} footer links are not separated`); process.exit(1); }
     if (!/\.site-static \.footer nav a\{display:inline-flex;align-items:center;min-height:44px/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} footer links below 44px`); process.exit(1); }
+    if (!/footer a\[href\^="mailto"\]\{display:inline-flex;align-items:center;min-height:44px/.test(h) || !/details summary\{min-height:44px/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} mailto/FAQ toggle below 44px`); process.exit(1); }
     if (/forbrugerGuides/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: typo forbrugerGuides on ${page}`); process.exit(1); }
   }
   const nextPages = htmlFiles.filter((p) => p.includes("/.next/"));
@@ -295,5 +304,42 @@ if (errors.length) {
     }
   }
   console.log(`Rule 7: ${staticPages.length} static pages share the header search, footer separators and a single h1; ${nextPages.length} built pages checked for Reklamelink consistency`);
+}
+// Rule 8 (2026-12-27): no known-broken partner link may come back.
+{
+  const broken = JSON.parse(readFileSync(path.join(root, "content/broken-partner-links.json"), "utf8"));
+  const banned = broken.map((b) => b.url).filter(Boolean);
+  const bannedIds = broken.map((b) => /bannerid=(\d+)/.exec(b.url)?.[1]).filter(Boolean);
+  const dataFiles = ["content/stores.json", "content/deals.json", "content/coupons.json", "content/products.json", "content/price-search.json", "content/price-comparisons.json"];
+  for (const f of dataFiles) {
+    const src = readFileSync(path.join(root, f), "utf8");
+    for (const u of banned) if (src.includes(u)) { console.error("SITE INTEGRITY GATE FAIL: known-broken partner link is back in", f, "(bannerid", /bannerid=(\d+)/.exec(u)?.[1], ")"); process.exit(1); }
+    for (const id of bannedIds) if (new RegExp(`bannerid=${id}(?=[&"\\\\]|$)`).test(src)) { console.error("SITE INTEGRITY GATE FAIL: known-broken bannerid", id, "is back in", f); process.exit(1); }
+  }
+  for (const f of htmlFiles) {
+    const h = readFileSync(f, "utf8");
+    for (const u of banned) if (h.includes(u.replace(/&/g, "&amp;")) || h.includes(u)) { console.error("SITE INTEGRITY GATE FAIL: built page links a known-broken partner URL:", f); process.exit(1); }
+    for (const id of bannedIds) if (new RegExp(`bannerid=${id}(?:&|")`).test(h)) { console.error("SITE INTEGRITY GATE FAIL: built page links known-broken bannerid", id, "in", f); process.exit(1); }
+  }
+  const stores = JSON.parse(readFileSync(path.join(root, "content/stores.json"), "utf8"));
+  for (const st of stores) {
+    if (st.status === "partner" && !st.affiliateUrl) { console.error("SITE INTEGRITY GATE FAIL: partner store without affiliate link:", st.slug); process.exit(1); }
+    if (st.status === "directory" && st.affiliateUrl) { console.error("SITE INTEGRITY GATE FAIL: directory store still has an affiliate link:", st.slug); process.exit(1); }
+  }
+  {
+    // A directory store without a website must not fall back to its internal
+    // /butikker/<slug> card link: that route is 404 for non-indexable stores.
+    const browser = readFileSync(path.join(root, "app/butikker/store-browser.tsx"), "utf8");
+    if (browser.includes("href={externalHref ??")) { console.error("SITE INTEGRITY GATE FAIL: store card falls back to internal detail link (404 for non-indexable stores)"); process.exit(1); }
+    if (!browser.includes("showInfo={indexable.has(store.slug)}")) { console.error("SITE INTEGRITY GATE FAIL: store card info link is not limited to indexable stores"); process.exit(1); }
+    const indexNowRoute = readFileSync(path.join(root, "app/api/cron/indexnow/route.ts"), "utf8");
+    if (!/INDEXNOW_SEND_WINDOW_H = \d+/.test(indexNowRoute) || !/withinSendWindow/.test(indexNowRoute)) { console.error("SITE INTEGRITY GATE FAIL: IndexNow cron must only send the pending list within its post-publish window"); process.exit(1); }
+    const testRoute = readFileSync(path.join(root, "app/api/newsletter/test/route.ts"), "utf8");
+    if (!testRoute.includes("body?.to ?? testAddress")) { console.error("SITE INTEGRITY GATE FAIL: newsletter test route must default to NEWSLETTER_TEST_EMAIL only"); process.exit(1); }
+  }
+  if (!stores.some((x) => x.slug === "house-lab") || !stores.some((x) => x.slug === "soundliving")) {
+    console.error("SITE INTEGRITY GATE FAIL: house-lab or soundliving store missing"); process.exit(1);
+  }
+  console.log(`Rule 8: ${banned.length} known-broken partner links blocked in ${dataFiles.length} data files and ${htmlFiles.length} built pages; house-lab and soundliving present.`);
 }
 console.log(`SITE INTEGRITY GATE OK: /privacy clean 200 + canonical, ?q noindex,follow on / and /butikker, locale pages retired, ${htmlFiles.length} HTML files scanned (privacy, legacy links), refresh and monitor intact, sitemap complete`);

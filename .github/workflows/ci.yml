@@ -58,6 +58,10 @@ jobs:
         run: npm run check:pages
       - name: Site integrity gate (privacy, search noindex, sitemap, legacy 404s, private data)
         run: npm run check:integrity
+      - name: Newsletter templates, unsubscribe and guarded test route
+        run: npm run check:newsletter
+      - name: IndexNow pending list (new/changed canonical URLs only)
+        run: npm run check:indexnow
 
       - name: Retired affiliate programs and products gate
         run: npm run check:retired
