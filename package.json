@@ -38,7 +38,8 @@
     "indexnow:state": "node scripts/indexnow-plan.mjs --write-state",
     "check:indexnow": "node scripts/indexnow-plan.mjs --check",
     "test:indexnow": "node scripts/indexnow-plan.mjs --self-test",
-    "check:newsletter": "node scripts/check-newsletter.mjs"
+    "check:newsletter": "node scripts/check-newsletter.mjs",
+    "check:indeklima": "node scripts/check-indeklima-published.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

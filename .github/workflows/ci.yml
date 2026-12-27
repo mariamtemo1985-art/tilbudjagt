@@ -62,6 +62,9 @@ jobs:
         run: npm run check:newsletter
       - name: IndexNow pending list (new/changed canonical URLs only)
         run: npm run check:indexnow
+      # The unpublished "Indeklima om vinteren" edit must stay out of main.
+      - name: Indeklima unpublished-edit guard
+        run: npm run check:indeklima
 
       - name: Retired affiliate programs and products gate
         run: npm run check:retired
