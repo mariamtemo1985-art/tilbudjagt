@@ -21,6 +21,8 @@ export default function AdminClient() {
   const [descriptionDa, setDescriptionDa] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [testBusy, setTestBusy] = useState(false);
+  const [testMessage, setTestMessage] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
@@ -72,9 +74,31 @@ export default function AdminClient() {
         setDescriptionDa("");
       }
     } catch {
-      setMessage("تعذر الاتصال بالخادم. حاول مرة أخرى.");
+        setMessage("تعذر الاتصال بالخادم. حاول مرة أخرى.");
     } finally {
       setBusy(false);
+    }
+  };
+
+  // One newsletter test per press. No address is sent: the server always uses
+  // NEWSLETTER_TEST_EMAIL.
+  const sendTest = async () => {
+    setTestBusy(true);
+    setTestMessage("جارٍ الإرسال…");
+    try {
+      const response = await fetch("/api/admin/newsletter-test", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-password": password },
+        body: "{}",
+      });
+      const data = (await response.json().catch(() => ({}))) as { sent?: boolean; error?: string };
+      if (response.ok && data.sent) setTestMessage("تم إرسال رسالة الاختبار إلى عنوان الاختبار المضبوط فقط.");
+      else if (response.status === 401) setTestMessage("كلمة السر غير صحيحة.");
+      else setTestMessage(data.error || "لم تُرسل الرسالة. حاول مرة أخرى لاحقاً.");
+    } catch {
+      setTestMessage("تعذر الاتصال بالخادم.");
+    } finally {
+      setTestBusy(false);
     }
   };
 
@@ -203,6 +227,22 @@ export default function AdminClient() {
           </button>
           {message && <p className="admin-message">{message}</p>}
         </form>
+
+        <div className="admin-card admin-newsletter-test">
+          <p className="admin-intro">
+            اختبار النشرة البريدية: يرسل رسالة تجريبية واحدة بكل ضغطة إلى عنوان الاختبار
+            المضبوط في إعدادات الموقع فقط. لا يُقبل أي عنوان من هذه الصفحة، ولا يُضاف مشترك.
+          </p>
+          <button
+            className="admin-submit"
+            type="button"
+            disabled={!password || testBusy}
+            onClick={sendTest}
+          >
+            {testBusy ? "جارٍ الإرسال…" : "إرسال رسالة اختبار النشرة"}
+          </button>
+          {testMessage && <p className="admin-message" role="status">{testMessage}</p>}
+        </div>
 
         <h2 className="admin-list-title"><StoreIcon size={18} /> المتاجر الحالية ({STORES.length})</h2>
         <ul className="admin-list">

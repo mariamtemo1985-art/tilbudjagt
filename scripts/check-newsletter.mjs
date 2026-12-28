@@ -23,6 +23,9 @@ const emails = read("lib/newsletter-emails.ts");
 const route = read("app/api/newsletter/route.ts");
 const test = read("app/api/newsletter/test/route.ts");
 const vip = read("components/vip-waitlist-form.tsx") + read("app/vip/page.tsx");
+const adminTest = read("app/api/admin/newsletter-test/route.ts");
+const adminClient = read("app/admin/admin-client.tsx");
+const sender = read("lib/newsletter-test-send.ts");
 
 ok(/welcomeEmail\(unsubscribeUrl: string\)/.test(emails), "welcomeEmail must take the unsubscribe URL");
 ok(/href="\$\{unsubscribeUrl\}"/.test(emails), "welcome email has no unsubscribe link");
@@ -38,7 +41,7 @@ ok(/goodbyeEmail\(\)/.test(route), "goodbye mail does not use the shared templat
 ok(/NEWSLETTER_FREE_PROMISE = "gratis tilbudsbrev"/.test(emails), "free promise wording changed");
 ok(/gratis tilbudsbrev/.test(vip), "site no longer promises a gratis tilbudsbrev – wording must match the email");
 
-for (const [name, src] of [["lib/newsletter-emails.ts", emails], ["app/api/newsletter/route.ts", route], ["app/api/newsletter/test/route.ts", test]]) {
+for (const [name, src] of [["lib/newsletter-emails.ts", emails], ["app/api/newsletter/route.ts", route], ["app/api/newsletter/test/route.ts", test], ["lib/newsletter-test-send.ts", sender], ["app/api/admin/newsletter-test/route.ts", adminTest], ["app/admin/admin-client.tsx", adminClient]]) {
   const mails = new Set((src.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? []).filter((m) => !m.endsWith("@resend.com")));
   ok([...mails].every((m) => m === "support@tilbudjagt.dk"), `${name}: unexpected e-mail address ${[...mails].filter((m) => m !== "support@tilbudjagt.dk").join(", ")}`);
   ok(!/(?:\+45|\b\d{2}\s\d{2}\s\d{2}\s\d{2}\b)/.test(src.replace(/\/\/.*$/gm, "")), `${name}: phone number in newsletter code`);
@@ -52,6 +55,20 @@ ok(/body\?\.send !== true/.test(test), "test route sends without an explicit sen
 ok(/typeof body\.to !== "string"/.test(test), "test route accepts non-string «to» values");
 ok(!/rest\/v1\//.test(test), "test route writes to Supabase");
 ok(/RESEND_ENDPOINT/.test(test) && /RESEND_ENDPOINT/.test(route), "email endpoint not centralised");
+
+// Admin newsletter-test button (28 Dec 2026): one sending path, admin password
+// required, no address from the request, recipient only from the env variable.
+ok(/sendNewsletterTest\(\)/.test(test), "cron test route does not use the shared test sender");
+ok(/sendNewsletterTest\(\)/.test(adminTest), "admin test route does not use the shared test sender");
+ok(/RESEND_ENDPOINT/.test(sender), "shared test sender bypasses RESEND_ENDPOINT");
+ok(/process\.env\.NEWSLETTER_TEST_EMAIL/.test(sender), "shared test sender does not read NEWSLETTER_TEST_EMAIL");
+ok(/export async function sendNewsletterTest\(\): Promise/.test(sender), "shared test sender must not accept arguments");
+ok(!/rest\/v1\//.test(sender) && !/rest\/v1\//.test(adminTest), "test sender writes to Supabase");
+ok(/process\.env\.ADMIN_PASSWORD/.test(adminTest) && /timingSafeEqual/.test(adminTest), "admin test route is not protected by the admin password");
+ok(/x-admin-password/.test(adminTest), "admin test route does not read the admin password header");
+ok(/Object\.keys\(body\)\.length > 0/.test(adminTest), "admin test route accepts a request body");
+ok(!/searchParams/.test(adminTest) && !/body\?\.to/.test(adminTest) && !/body\.to/.test(adminTest), "admin test route reads an address from the request");
+ok(/\/api\/admin\/newsletter-test/.test(adminClient) && /x-admin-password/.test(adminClient), "admin page has no guarded newsletter test button");
 
 if (errors.length) {
   console.error("NEWSLETTER GATE BLOCKED:");

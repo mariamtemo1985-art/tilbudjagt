@@ -2,6 +2,7 @@ import { timingSafeEqual } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { RESEND_ENDPOINT, unsubscribeHeaders, welcomeEmail } from "@/lib/newsletter-emails";
 import { tokenFor } from "@/lib/newsletter-token";
+import { sendNewsletterTest } from "@/lib/newsletter-test-send";
 
 /**
  * Safe test send (2026-12-27). Prepared only – nothing is sent until Mariam
@@ -68,14 +69,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ dryRun: true, sent: false, payload });
   }
 
-  const resend = process.env.RESEND_API_KEY;
-  if (!resend || !payload.from) {
+  // One shared sending path (lib/newsletter-test-send.ts): always
+  // NEWSLETTER_TEST_EMAIL, never the address from the request.
+  const result = await sendNewsletterTest();
+  if (!result.ok && result.reason === "not-configured") {
     return NextResponse.json({ error: "RESEND_API_KEY or RESEND_FROM_EMAIL missing. No email was sent." }, { status: 503 });
   }
-  const response = await fetch(RESEND_ENDPOINT, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${resend}`, "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  return NextResponse.json({ dryRun: false, sent: response.ok, status: response.status });
+  return NextResponse.json({ dryRun: false, sent: result.ok, status: result.status });
 }
