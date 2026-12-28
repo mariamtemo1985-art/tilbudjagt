@@ -58,6 +58,14 @@ jobs:
         run: npm run check:pages
       - name: Site integrity gate (privacy, search noindex, sitemap, legacy 404s, private data)
         run: npm run check:integrity
+      # Coupons: every visible code has a dated https source no older than 7
+      # days, no expired code is visible, checkedAt not older than per-code
+      # verifications; and every partner link still resolves.
+      - name: Coupon verification gate
+        run: npm run check:coupons
+      - name: Coupon partner links gate
+        run: npm run check:coupons:links
+
       - name: Newsletter templates, unsubscribe and guarded test route
         run: npm run check:newsletter
       - name: IndexNow pending list (new/changed canonical URLs only)

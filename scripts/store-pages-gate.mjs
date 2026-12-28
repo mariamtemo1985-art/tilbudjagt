@@ -45,7 +45,19 @@ const deals = JSON.parse(read("content/deals.json"));
 const coupons = JSON.parse(read("content/coupons.json"));
 const couponsMeta = JSON.parse(read("content/coupons-meta.json"));
 const MONTH_NAMES = ["januar","februar","marts","april","maj","juni","juli","august","september","oktober","november","december"];
-const couponFor = (slug) => coupons.find((c) => c.slug === slug);
+// Only codes that may be shown count as offers (same rule as lib/coupons
+// ACTIVE_COUPONS): not hidden, verified with a dated source within 7 days.
+const VERIFY_MAX_DAYS = 7;
+const cphToday = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Copenhagen" }).format(new Date());
+const dayDiff = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+const isVisibleCoupon = (c) => {
+  if (c.hidden !== false) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(c.verifiedAt ?? ""))) return false;
+  const age = dayDiff(c.verifiedAt, cphToday);
+  if (!(age >= 0 && age <= VERIFY_MAX_DAYS)) return false;
+  return /^https:\/\//.test(String(c.verifiedSource ?? ""));
+};
+const couponFor = (slug) => coupons.find((c) => c.slug === slug && isVisibleCoupon(c));
 const couponExpired = (c) => {
   const m = /^(\d{1,2})\.\s*([a-zæøå]+)\s*(\d{4})?/i.exec(String(c.expires ?? "").trim());
   if (!m) return false; // «Ingen udløbsdato oplyst», «Løbende»

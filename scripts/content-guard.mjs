@@ -75,6 +75,7 @@ function checkData() {
     if (ENT_RE.test(`${c.title} ${c.description}`)) fail(`raw HTML entity in coupon: ${id}`);
     if (c.expires && /^\d{4}-\d{2}-\d{2}/.test(c.expires) && new Date(c.expires).getTime() < now) fail(`expired coupon still listed: ${id} (${c.expires})`);
     if (!c.expires) fail(`coupon without expiry text: ${id}`);
+    if (c.hidden === false && (!c.verifiedAt || !/^https:\/\//.test(String(c.verifiedSource ?? "")))) fail(`visible coupon without dated source: ${id}`);
     if (!c.code) fail(`coupon without code: ${id}`);
     if (cs.has(id)) fail(`duplicate coupon: ${id}`); else cs.set(id, 1);
   }

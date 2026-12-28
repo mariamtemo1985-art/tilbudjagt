@@ -135,6 +135,7 @@ for (const deal of JSON.parse(read("content/deals.json"))) if (DISCONTINUED.test
 const MONTHS = ["januar","februar","marts","april","maj","juni","juli","august","september","oktober","november","december"];
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Copenhagen" }).format(new Date());
 for (const coupon of JSON.parse(read("content/coupons.json"))) {
+  if (coupon.hidden === true) continue; // hidden codes are not published
   if (!/partner-ads\.com\/dk\/klikbanner\.php\?partnerid=58143/.test(coupon.url || "")) fail(`coupon ${coupon.code} does not use the approved partner link`);
   const m = /(\d{1,2})\.\s*([a-zæøå]+)\s*(\d{4})/i.exec(String(coupon.expires || ""));
   if (m) {

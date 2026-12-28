@@ -39,7 +39,7 @@ ok(/NEWSLETTER_FREE_PROMISE = "gratis tilbudsbrev"/.test(emails), "free promise 
 ok(/gratis tilbudsbrev/.test(vip), "site no longer promises a gratis tilbudsbrev – wording must match the email");
 
 for (const [name, src] of [["lib/newsletter-emails.ts", emails], ["app/api/newsletter/route.ts", route], ["app/api/newsletter/test/route.ts", test]]) {
-  const mails = new Set((src.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? []).filter((m) => !m.endsWith("@resend.com") && !m.endsWith("@example.invalid")));
+  const mails = new Set((src.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? []).filter((m) => !m.endsWith("@resend.com")));
   ok([...mails].every((m) => m === "support@tilbudjagt.dk"), `${name}: unexpected e-mail address ${[...mails].filter((m) => m !== "support@tilbudjagt.dk").join(", ")}`);
   ok(!/(?:\+45|\b\d{2}\s\d{2}\s\d{2}\s\d{2}\b)/.test(src.replace(/\/\/.*$/gm, "")), `${name}: phone number in newsletter code`);
   ok(!/\b(Mariam|Mariem)\s+[A-ZÆØÅ][a-zæøå]+\b/.test(src), `${name}: full name next to Mariam`);
@@ -49,6 +49,7 @@ ok(/process\.env\.CRON_SECRET/.test(test) && /timingSafeEqual/.test(test), "test
 ok(/NEWSLETTER_TEST_EMAIL/.test(test), "test route has no test-address env");
 ok(/if \(to !== testAddress\)/.test(test), "test route does not refuse non-test addresses");
 ok(/body\?\.send !== true/.test(test), "test route sends without an explicit send:true");
+ok(/typeof body\.to !== "string"/.test(test), "test route accepts non-string «to» values");
 ok(!/rest\/v1\//.test(test), "test route writes to Supabase");
 ok(/RESEND_ENDPOINT/.test(test) && /RESEND_ENDPOINT/.test(route), "email endpoint not centralised");
 

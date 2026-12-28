@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import CopyCode from "@/components/copy-code";
 import StoreLogo from "@/components/store-logo";
-import { ACTIVE_COUPONS, COUPONS_CHECKED_DATE, COUPONS_LINK_CHECKED, type Coupon } from "@/lib/coupons";
+import { ACTIVE_COUPONS, COUPONS_ARE_FRESH, COUPONS_CHECKED_DATE, COUPONS_LINK_CHECKED, type Coupon } from "@/lib/coupons";
 import type { Locale } from "@/lib/i18n";
 
 type CouponWithTerms = Coupon & { conditions?: string; exclusions?: string };
@@ -20,6 +20,17 @@ export default function CouponDirectory({ lang = "da" }: { lang?: Locale }) {
   const needle = q.trim().toLocaleLowerCase("da-DK");
   const filtered = coupons.filter((coupon) => (store === "all" || coupon.slug === store) &&
     (!needle || `${coupon.store} ${coupon.title} ${coupon.code} ${coupon.description}`.toLocaleLowerCase("da-DK").includes(needle)));
+  if (coupons.length === 0) {
+    return (
+      <div className="coupon-directory">
+        <p className="ps-empty-box" data-coupons-empty="1">
+          Vi viser ingen rabatkoder lige nu. Vi tager kun en kode med, når den er set med egne øjne i
+          butikkens partnerprogram højst {7} dage før, og koden er trukket ud, indtil den er bekræftet igen.
+          Kig i ugens tilbud nedenfor eller hos butikken.
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="coupon-directory">
       <div className="coupon-controls">
@@ -29,7 +40,7 @@ export default function CouponDirectory({ lang = "da" }: { lang?: Locale }) {
       </div>
       <p className="coupon-result-count" role="status">{filtered.length} af {coupons.length} aktive koder. En kode uden udløbsdato kan stadig udløbe uden varsel.</p>
       <p className="coupon-global-note">
-        Koderne er gennemgået {COUPONS_CHECKED_DATE}.
+        {COUPONS_ARE_FRESH ? `Koderne er gennemgået ${COUPONS_CHECKED_DATE}.` : ""}
         {COUPONS_LINK_CHECKED
           ? ` Links kontrolleret ${COUPONS_LINK_CHECKED}; det bekræfter ikke koden eller rabatten.`
           : ""}{" "}

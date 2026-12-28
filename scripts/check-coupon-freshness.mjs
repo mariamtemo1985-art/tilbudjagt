@@ -1,27 +1,110 @@
 #!/usr/bin/env node
 /**
- * Fail the workflow when the coupon verification date is older than 7 days.
- * This never invents a new checkedAt; it only reports the real one.
+ * Coupon verification gate (root cause of the 27 Dec 2026 review: one global
+ * manual `checkedAt` that nobody renewed, and no rule that stopped an old or
+ * expired code from being published).
+ *
+ * Rules:
+ * 1. Every entry states its state: `hidden: true|false` and, when visible,
+ *    `verifiedAt` (YYYY-MM-DD, Copenhagen) and `verifiedSource` (https URL).
+ *    Hidden entries must explain why (`hiddenReason`).
+ * 2. A visible code must be verified at most 7 days ago and not in the future.
+ * 3. A visible code must not be expired (concrete `expiresAt` or Danish date
+ *    text in `expires`).
+ * 4. While at least one code is visible, `checkedAt` must be at most 7 days old
+ *    and not older than the newest per-code verification date. The gate never
+ *    renews any date itself; it only reports the real ones.
+ * Hidden, expired entries are reported so they can be deleted from the file.
  */
 import { appendFile, readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const MAX_DAYS = 7;
+const MONTHS = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const coupons = JSON.parse(await readFile(resolve(root, "content/coupons.json"), "utf8"));
 const meta = JSON.parse(await readFile(resolve(root, "content/coupons-meta.json"), "utf8"));
-const checked = new Date(meta.checkedAt);
-const ageDays = (Date.now() - checked.getTime()) / 86_400_000;
-const ok = Number.isFinite(ageDays) && ageDays >= 0 && ageDays <= 7;
-const line = `Coupon freshness: expected ≤7 days / actual ${ageDays.toFixed(2)} days (checkedAt ${meta.checkedAt})`;
 
-console.log(line);
+const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Copenhagen" }).format(new Date());
+const dayDiff = (from, to) => {
+  const a = Date.parse(`${from}T00:00:00Z`);
+  const b = Date.parse(`${to}T00:00:00Z`);
+  return Number.isFinite(a) && Number.isFinite(b) ? Math.round((b - a) / 86_400_000) : null;
+};
+const isDay = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(`${v}T00:00:00Z`));
+const danishExpiryDay = (text) => {
+  const m = /(\d{1,2})\.\s*([a-zæøå]+)\s*(\d{4})/i.exec(String(text ?? ""));
+  if (!m) return null;
+  const month = MONTHS.indexOf(m[2].toLowerCase()) + 1;
+  if (!month) return null;
+  return `${m[3]}-${String(month).padStart(2, "0")}-${String(m[1]).padStart(2, "0")}`;
+};
+
+const errors = [];
+const notes = [];
+const fail = (msg) => errors.push(msg);
+const visible = [];
+
+if (!Array.isArray(coupons)) fail("coupons.json is not an array");
+for (const c of coupons ?? []) {
+  const id = `${c.store}: ${c.code}`;
+  if (typeof c.hidden !== "boolean") {
+    fail(`${id}: no «hidden» flag; a code must be explicitly shown or hidden`);
+    continue;
+  }
+  const expiry = c.expiresAt ?? danishExpiryDay(c.expires);
+  const expired = Boolean(expiry && expiry < today);
+  if (c.hidden) {
+    if (!c.hiddenReason) fail(`${id}: hidden without «hiddenReason»`);
+    if (expired) notes.push(`${id}: hidden and expired since ${expiry} – delete the entry from content/coupons.json`);
+    continue;
+  }
+  visible.push(c);
+  if (expired) fail(`${id}: expired code (${expiry}) is visible`);
+  if (!isDay(c.verifiedAt)) fail(`${id}: visible without a valid «verifiedAt» (YYYY-MM-DD)`);
+  else {
+    const age = dayDiff(c.verifiedAt, today);
+    if (age < 0) fail(`${id}: verifiedAt ${c.verifiedAt} is in the future`);
+    else if (age > MAX_DAYS) fail(`${id}: verifiedAt ${c.verifiedAt} is ${age} days old (max ${MAX_DAYS})`);
+  }
+  if (typeof c.verifiedSource !== "string" || !/^https:\/\//.test(c.verifiedSource)) {
+    fail(`${id}: visible without a documented «verifiedSource» (https URL)`);
+  }
+}
+
+let summary;
+if (visible.length > 0) {
+  if (!isDay(String(meta.checkedAt ?? "").slice(0, 10))) fail("coupons-meta.json has no valid checkedAt");
+  else {
+    const checkedDay = String(meta.checkedAt).slice(0, 10);
+    const age = dayDiff(checkedDay, today);
+    if (age === null || age < 0 || age > MAX_DAYS) fail(`checkedAt ${meta.checkedAt} is ${age} days old (max ${MAX_DAYS})`);
+    const newest = visible.map((c) => c.verifiedAt).filter(isDay).sort().at(-1);
+    if (newest && checkedDay < newest) fail(`checkedAt ${checkedDay} is older than the newest per-code verification ${newest}`);
+  }
+  summary = `Coupon verification: ${visible.length} visible, all ≤${MAX_DAYS} days (checkedAt ${meta.checkedAt})`;
+} else {
+  summary = `Coupon verification: 0 visible codes, ${coupons?.length ?? 0} hidden; no code and no check date is published as current`;
+}
+
+const all = Array.isArray(coupons) ? coupons : [];
+if (meta.verifiedCount !== undefined && meta.verifiedCount !== visible.length) fail(`coupons-meta.json verifiedCount=${meta.verifiedCount}, actual ${visible.length}`);
+if (meta.hiddenCount !== undefined && meta.hiddenCount !== all.length - visible.length) {
+  fail(`coupons-meta.json hiddenCount=${meta.hiddenCount}, actual ${all.length - visible.length}`);
+}
+
+const ok = errors.length === 0;
+console.log(`${ok ? "OK" : "FAIL"}: ${summary}`);
+for (const n of notes) console.log(`note: ${n}`);
+for (const e of errors) console.error(`error: ${e}`);
 if (process.env.GITHUB_STEP_SUMMARY) {
   await appendFile(
     process.env.GITHUB_STEP_SUMMARY,
-    `\n### Coupon freshness\n\n- ${ok ? "OK" : "FAIL"}: ${line}\n- This check does not change coupons-meta.json. Verify the codes manually before updating the date.\n`,
+    `\n### Coupon verification\n\n- ${ok ? "OK" : "FAIL"}: ${summary}\n${[...notes, ...errors].map((l) => `- ${l}`).join("\n")}\n- This check does not change coupons.json or coupons-meta.json. A code is shown only with a dated source no older than ${MAX_DAYS} days.\n`,
   );
 }
 if (!ok) {
-  console.error("Coupon data is stale. Verify the codes, update content/coupons-meta.json, and rerun.");
+  console.error("Coupons not verified or expired. Verify each code at its documented source, set verifiedAt/verifiedSource, or set hidden=true with hiddenReason.");
   process.exitCode = 1;
 }

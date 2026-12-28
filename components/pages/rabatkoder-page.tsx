@@ -59,7 +59,7 @@ const COPY: Record<Locale, {
     eyebrow: "RABATKODER",
     title: "Rabatkoder og tjekkede tilbud",
     intro:
-      "Her samler vi officielle rabatkoder fra vores partnerbutikker og et udvalg af nedsatte produkter med dato for pristjek. Priserne kommer direkte fra butikkernes produktfeeds og kan ændre sig, så tjek altid den endelige pris hos butikken.",
+      "Vi viser kun en partnerrabatkode, når vi har bekræftet den i butikkens partnerprogram inden for de seneste 7 dage; koder, vi ikke kan bekræfte, trækker vi ud. Længere nede finder du også et udvalg af nedsatte produkter med dato for pristjek. Priserne kommer direkte fra butikkernes produktfeeds og kan ændre sig, så tjek altid den endelige pris hos butikken.",
     couponGuide: "Sådan bruger du en rabatkode",
     updated: `Opdateret ${COUPONS_PAGE_UPDATED}`,
     disclosure:
@@ -88,7 +88,7 @@ const COPY: Record<Locale, {
     eyebrow: "COUPON CODES",
     title: "Coupon codes and current deals",
     intro:
-      "We collect official coupon codes from our partner stores and a selection of discounted products. Prices come directly from the stores’ product feeds and can change, so always check the final price with the store.",
+      "We only show a partner coupon code when we have confirmed it in the store's partner program within the last 7 days; codes we cannot confirm are withdrawn. Below you also find a selection of discounted products. Prices come directly from the stores’ product feeds and can change, so always check the final price with the store.",
     couponGuide: "How to use a coupon code",
     updated: `Opdateret ${COUPONS_PAGE_UPDATED}`,
     disclosure:
@@ -117,7 +117,7 @@ const COPY: Record<Locale, {
     eyebrow: "أكواد الخصم",
     title: "أكواد الخصم والعروض الحالية",
     intro:
-      "نجمع هنا أكواد خصم رسمية من المتاجر الشريكة ومجموعة مختارة من المنتجات المخفّضة. تأتي الأسعار مباشرة من مصادر المتاجر وقد تتغير، لذا تحقق دائمًا من السعر النهائي عند المتجر.",
+      "لا نعرض أي كود خصم من المتاجر الشريكة إلا بعد تأكيده في برنامج الشراكة خلال آخر 7 أيام؛ والأكواد التي لا يمكن تأكيدها تُسحب. وستجد أدناه أيضاً مجموعة مختارة من المنتجات المخفّضة. تأتي الأسعار مباشرة من مصادر المتاجر وقد تتغير، لذا تحقق دائمًا من السعر النهائي عند المتجر.",
     couponGuide: "كيف تستخدم كود الخصم",
     updated: `Opdateret ${COUPONS_PAGE_UPDATED}`,
     disclosure:

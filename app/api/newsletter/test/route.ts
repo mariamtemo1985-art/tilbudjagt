@@ -5,7 +5,8 @@ import { tokenFor } from "@/lib/newsletter-token";
 
 /**
  * Safe test send (2026-12-27). Prepared only – nothing is sent until Mariam
- * puts her own test address in the Vercel env NEWSLETTER_TEST_EMAIL and calls
+ * the owner (or her helper) puts a test address in the Vercel env
+ * NEWSLETTER_TEST_EMAIL – never in code – and calls
  * this route with {"send":true}.
  *
  * - Requires the existing CRON_SECRET header (x-cron-secret).
@@ -30,6 +31,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
   const body = await request.json().catch(() => ({}));
+  // Only a single plain string is accepted; lists, objects and empty strings
+  // are refused before any comparison.
+  if (body?.to !== undefined && (typeof body.to !== "string" || !body.to.trim())) {
+    return NextResponse.json({ error: "Refused: «to» must be one e-mail address string." }, { status: 400 });
+  }
   const testAddress = (process.env.NEWSLETTER_TEST_EMAIL ?? "").trim().toLowerCase();
   // Without an explicit address the route targets only the configured test
   // address; any other address is still refused below.
