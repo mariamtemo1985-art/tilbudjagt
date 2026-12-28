@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
- * Gate (2026-12-27): "Indeklima om vinteren" has an unpublished edit saved
- * locally. The committed guides file must keep the last published version of
- * that guide; publishing the saved edit needs Mariam's explicit approval and a
- * new baseline (content/indeklima-published.sha1).
+ * Gate (2026-12-27, baseline renewed 2026-12-28): "Indeklima om vinteren" is
+ * published as of fd7f76a's successor (the deeper edit with «Mål og log selv»,
+ * published 28 Dec 2026 with explicit owner approval). The committed guides
+ * file must keep exactly this published version of that guide; any further
+ * edit needs Mariam's explicit approval and a new baseline
+ * (content/indeklima-published.sha1).
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
