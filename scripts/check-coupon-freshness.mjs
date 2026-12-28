@@ -16,7 +16,7 @@
  *    renews any date itself; it only reports the real ones.
  * Hidden, expired entries are reported so they can be deleted from the file.
  */
-import { appendFile, readFile } from "node:fs/promises";
+import { appendFile, readFile, readdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -92,6 +92,40 @@ const all = Array.isArray(coupons) ? coupons : [];
 if (meta.verifiedCount !== undefined && meta.verifiedCount !== visible.length) fail(`coupons-meta.json verifiedCount=${meta.verifiedCount}, actual ${visible.length}`);
 if (meta.hiddenCount !== undefined && meta.hiddenCount !== all.length - visible.length) {
   fail(`coupons-meta.json hiddenCount=${meta.hiddenCount}, actual ${all.length - visible.length}`);
+}
+
+
+// 5. No hidden code may be written as a literal in the UI (e.g. a search placeholder example).
+// 6. A visible code may only link to the store's proven Partner-ads affiliate link.
+const UI_DIRS = ["app", "components", "lib"];
+async function sourceFiles(dir) {
+  const out = [];
+  for (const entry of await readdir(resolve(root, dir), { withFileTypes: true })) {
+    const path = resolve(root, dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await sourceFiles(`${dir}/${entry.name}`)));
+    else if (/\.(tsx?|mjs|jsx?|mdx?)$/.test(entry.name)) out.push(path);
+  }
+  return out;
+}
+const hiddenCodes = (Array.isArray(coupons) ? coupons : []).filter((c) => c.hidden === true && c.code).map((c) => c.code);
+if (hiddenCodes.length) {
+  for (const dir of UI_DIRS) {
+    for (const file of await sourceFiles(dir)) {
+      const text = await readFile(file, "utf8");
+      for (const code of hiddenCodes) {
+        const re = new RegExp(`(?<![A-Za-z0-9])${code.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9])`);
+        if (re.test(text)) fail(`${file.slice(root.length + 1)}: mentions hidden code «${code}»; examples and text may only name visible codes`);
+      }
+    }
+  }
+}
+const storesRaw = JSON.parse(await readFile(resolve(root, "content/stores.json"), "utf8"));
+const storeList = Array.isArray(storesRaw) ? storesRaw : storesRaw.stores ?? [];
+for (const c of visible) {
+  const store = storeList.find((s) => s.slug === c.slug);
+  if (!store) { fail(`${c.store}: ${c.code} – no store entry with slug «${c.slug}»`); continue; }
+  if (!store.affiliateUrl || store.affiliateUrl !== c.url) fail(`${c.store}: ${c.code} – link ${c.url} is not the store's proven Partner-ads link (${store.affiliateUrl ?? "none"})`);
+  else if (!/^https:\/\/www\.partner-ads\.com\/dk\/klikbanner\.php\?.*partnerid=58143/.test(c.url)) fail(`${c.store}: ${c.code} – link is not a Partner-ads klikbanner link for publisher 58143`);
 }
 
 const ok = errors.length === 0;

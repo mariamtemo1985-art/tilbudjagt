@@ -17,6 +17,8 @@ export default function CouponDirectory({ lang = "da" }: { lang?: Locale }) {
     }
     return [...unique.values()];
   }, []);
+  // The example may only name codes that are visible right now (never a hidden one).
+  const placeholder = coupons.length > 1 ? `Fx ${coupons[0].code} eller ${coupons[1].store}` : coupons.length === 1 ? `Fx ${coupons[0].code}` : "Fx butiksnavn";
   const needle = q.trim().toLocaleLowerCase("da-DK");
   const filtered = coupons.filter((coupon) => (store === "all" || coupon.slug === store) &&
     (!needle || `${coupon.store} ${coupon.title} ${coupon.code} ${coupon.description}`.toLocaleLowerCase("da-DK").includes(needle)));
@@ -34,7 +36,7 @@ export default function CouponDirectory({ lang = "da" }: { lang?: Locale }) {
   return (
     <div className="coupon-directory">
       <div className="coupon-controls">
-        <label>Søg efter butik eller kode<input type="search" value={q} onChange={(event) => setQ(event.target.value)} placeholder="Fx Matrivo eller REST10" autoComplete="off" maxLength={80} /></label>
+        <label>Søg efter butik eller kode<input type="search" value={q} onChange={(event) => setQ(event.target.value)} placeholder={placeholder} autoComplete="off" maxLength={80} /></label>
         <label>Butik<select value={store} onChange={(event) => setStore(event.target.value)}><option value="all">Alle butikker</option>{coupons.map((coupon) => <option key={coupon.slug} value={coupon.slug}>{coupon.store}</option>)}</select></label>
         {(q || store !== "all") && <button type="button" onClick={() => { setQ(""); setStore("all"); }}>Nulstil filtre</button>}
       </div>
