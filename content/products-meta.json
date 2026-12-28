@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-28T03:02:22.431Z",
-  "total": 5434,
+  "updatedAt": "2026-12-28T15:00:34.895Z",
+  "total": 5401,
   "stores": {
     "proshop": 1500,
-    "okologisk-supermarked": 638,
+    "okologisk-supermarked": 636,
     "offi": 800,
     "din-printer": 800,
     "bymoller": 55,
@@ -12,7 +12,7 @@
     "care-copenhagen": 7,
     "hugcare": 18,
     "brusefilteret": 20,
-    "fit-fun": 42,
+    "fit-fun": 0,
     "flicks": 12,
     "gucca": 1500,
     "dyson": 0,
