@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-27T15:01:00.486Z",
-  "completedAt": "2026-12-27T15:01:00.486Z",
-  "total": 42,
+  "checkedAt": "2026-12-28T03:02:47.976Z",
+  "completedAt": "2026-12-28T03:02:47.976Z",
+  "total": 43,
   "stores": {
     "beauty4me": 5,
     "brusefilteret": 5,
@@ -10,7 +10,7 @@
     "gucca": 5,
     "hugcare": 5,
     "offi": 3,
-    "okologisk-supermarked": 4,
+    "okologisk-supermarked": 5,
     "soundliving": 5
   },
   "feeds": {
@@ -85,7 +85,6 @@
     "proshop/proshop-3526520: image HTTP 403",
     "proshop/proshop-3443004: image HTTP 403",
     "proshop/proshop-3429030: image HTTP 403",
-    "okologisk-supermarked/okologisk-supermarked-NS-THEMB4-KOPI: fetch failed",
     "proshop/proshop-2912458: image HTTP 403"
   ],
   "generator": "scripts/build-deals-from-feeds.mjs"
