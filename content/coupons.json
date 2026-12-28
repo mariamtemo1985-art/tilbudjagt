@@ -36,16 +36,16 @@
     "slug": "matrivo",
     "title": "5% på Matrivo-glas",
     "code": "Matrivo25",
-    "description": "Officiel partnerkode fra Matrivo. Gælder på matrivo.dk.",
+    "description": "Kode og vilkår matcher ejerens Partner-ads-programoplysninger (set 28. december 2026): Matrivo25 giver 5 % på Matrivo-glas. Ingen udløbsdato oplyst.",
     "expires": "Ingen udløbsdato oplyst",
     "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=104410",
-    "conditions": "Koden hedder Matrivo25, men rabatten er 5 %, ikke 25 %. Gælder på Matrivo-glas.",
+    "conditions": "Gælder på Matrivo-glas ifølge Partner-ads-programoplysningen (bekræftet 28. december 2026). Koden hedder Matrivo25, men rabatten er 5 %, ikke 25 %.",
     "exclusions": "Minimumskøb og undtagelser er ikke bekræftet i vores gemte oplysninger; tjek hos butikken.",
-    "verifiedAt": null,
-    "verifiedSource": null,
+    "verifiedAt": "2026-12-28",
+    "verifiedSource": "https://www.partner-ads.com/dk/programinfo.php",
     "lastKnownVerifiedAt": "2026-12-14",
-    "hidden": true,
-    "hiddenReason": "Ikke bekræftet 27. december 2026: programoplysningen på partner-ads.com kræver login (ikke brugt i denne kontrol), butikkens egen side viser ikke koden, og der findes ingen produktfeed for butikken. Genindsæt først, når koden er set med egne øjne i programoplysningen med dato og kilde."
+    "hidden": false,
+    "lastVerifiedBy": "Ejerens Partner-ads-konto (screenshot 28. december 2026)"
   },
   {
     "store": "restflow.dk",
@@ -61,7 +61,7 @@
     "verifiedSource": null,
     "lastKnownVerifiedAt": "2026-12-14",
     "hidden": true,
-    "hiddenReason": "Ikke bekræftet 27. december 2026: programoplysningen på partner-ads.com kræver login (ikke brugt i denne kontrol), butikkens egen side viser ikke koden, og der findes ingen produktfeed for butikken. Genindsæt først, når koden er set med egne øjne i programoplysningen med dato og kilde."
+    "hiddenReason": "Ejerens Partner-ads-konto (28. december 2026) viser en anden kode/andre vilkår: restflow.dk bruger RES110, gyldig til 08-10-2026 (allerede udløbet). REST10 genåbnes ikke. Ikke bekræftet 27. december 2026: programoplysningen på partner-ads.com kræver login (ikke brugt i denne kontrol), butikkens egen side viser ikke koden, og der findes ingen produktfeed for butikken. Genindsæt først, når koden er set med egne øjne i programoplysningen med dato og kilde."
   },
   {
     "store": "SKNS",
@@ -109,7 +109,7 @@
     "verifiedSource": null,
     "lastKnownVerifiedAt": "2026-12-14",
     "hidden": true,
-    "hiddenReason": "Ikke bekræftet 27. december 2026: programoplysningen på partner-ads.com kræver login (ikke brugt i denne kontrol), butikkens egen side viser ikke koden, og der findes ingen produktfeed for butikken. Genindsæt først, når koden er set med egne øjne i programoplysningen med dato og kilde.",
+    "hiddenReason": "Ejerens Partner-ads-konto (28. december 2026) viser en anden kode/andre vilkår: ÆLOA bruger PLASTIKFRI20 (20 %, til 31-12-2026). PLASTIKFRI26 genåbnes ikke. Ikke bekræftet 27. december 2026: programoplysningen på partner-ads.com kræver login (ikke brugt i denne kontrol), butikkens egen side viser ikke koden, og der findes ingen produktfeed for butikken. Genindsæt først, når koden er set med egne øjne i programoplysningen med dato og kilde.",
     "expiresAt": "2026-12-31"
   },
   {
@@ -126,22 +126,22 @@
     "verifiedSource": null,
     "lastKnownVerifiedAt": "2026-12-14",
     "hidden": true,
-    "hiddenReason": "Ikke bekræftet 27. december 2026: programoplysningen på partner-ads.com kræver login (ikke brugt i denne kontrol), butikkens egen side viser ikke koden, og der findes ingen produktfeed for butikken. Genindsæt først, når koden er set med egne øjne i programoplysningen med dato og kilde."
+    "hiddenReason": "Ejerens Partner-ads-konto (28. december 2026) viser en anden kode/andre vilkår: House Lab bruger 10DISCOUNT. 10RABAT genåbnes ikke. Ikke bekræftet 27. december 2026: programoplysningen på partner-ads.com kræver login (ikke brugt i denne kontrol), butikkens egen side viser ikke koden, og der findes ingen produktfeed for butikken. Genindsæt først, når koden er set med egne øjne i programoplysningen med dato og kilde."
   },
   {
     "store": "AMPMshop.dk",
     "slug": "ampmshop",
     "title": "10% på alle produkter",
     "code": "POWDER10",
-    "description": "Officiel partnerkode fra AMPMshop.dk. Gælder på alle produkter.",
+    "description": "Officiel partnerkode fra AMPMshop.dk fra Partner-ads-programoplysningen (bekræftet 28. december 2026). Gælder på alle produkter.",
     "expires": "Ingen udløbsdato oplyst",
     "url": "https://www.partner-ads.com/dk/klikbanner.php?partnerid=58143&bannerid=110719",
-    "conditions": "10 % rabat; produktbegrænsninger og undtagelser er ikke bekræftet.",
+    "conditions": "10 % rabat på alle produkter ifølge Partner-ads-programoplysningen (bekræftet 28. december 2026). Koden fortsætter uden udløbsdato; minimumskøb er ikke oplyst.",
     "exclusions": "Minimumskøb og undtagelser er ikke bekræftet i vores gemte oplysninger; tjek hos butikken.",
-    "verifiedAt": null,
-    "verifiedSource": null,
+    "verifiedAt": "2026-12-28",
+    "verifiedSource": "https://www.partner-ads.com/dk/programinfo.php",
     "lastKnownVerifiedAt": "2026-12-14",
-    "hidden": true,
-    "hiddenReason": "Ikke bekræftet 27. december 2026: programoplysningen på partner-ads.com kræver login (ikke brugt i denne kontrol), butikkens egen side viser ikke koden, og der findes ingen produktfeed for butikken. Genindsæt først, når koden er set med egne øjne i programoplysningen med dato og kilde."
+    "hidden": false,
+    "lastVerifiedBy": "Ejerens Partner-ads-konto (screenshot 28. december 2026)"
   }
 ]
