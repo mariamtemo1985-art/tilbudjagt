@@ -495,7 +495,9 @@ export default function HomePage({
           <h3>{t.vipWaitlistTitle}</h3>
           <p>{t.vipWaitlistText}</p>
           <form onSubmit={joinVipWaitlist}>
+            <label className="home-newsletter-email-label" htmlFor="home-newsletter-email">{t.emailLabel}</label>
             <input
+              id="home-newsletter-email"
               aria-label={t.emailLabel}
               type="email"
               value={newsletterEmail}
@@ -504,7 +506,7 @@ export default function HomePage({
               required
               disabled={newsletterSubmitting}
             />
-            <label>
+            <label className="home-newsletter-consent">
               <input
                 type="checkbox"
                 checked={newsletterConsent}

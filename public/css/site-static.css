@@ -1,0 +1,71 @@
+/* TilbudJagt static pages (/about.html, /privacy, /cookies.html, /contact.html,
+   /vilkaar.html, /saadan-vaelger-vi-tilbud.html).
+   Round 11 (29 Dec 2026): one template for the whole site. Same tokens,
+   header, cards and footer as the Next.js pages, including dark mode.
+   The light template (blue header band, cream cards) is abolished; the gate
+   check:abolished refuses pages that bring their own <style> again. */
+:root{--ink:#18251e;--muted:#5d6b61;--green:#176b45;--green2:#0e4c32;--lime:#d8f36a;--paper:#f3f6f2;--line:#e3e9e2;--white:#fff;--orange:#b34826}
+@media (prefers-color-scheme: dark){
+  :root{color-scheme:dark;--ink:#e8f0e9;--muted:#a7b6ac;--green:#7fd4a6;--green2:#0b2a1d;--paper:#0f1712;--line:#2a3a30;--white:#17211b;--orange:#ff9a6b}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 'DM Sans',Arial,Helvetica,sans-serif}
+a{color:var(--green);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+h1,h2,h3{color:var(--ink);font-family:'DM Sans',Arial,sans-serif;line-height:1.25}
+h1{margin:18px 0 6px;font-size:clamp(26px,4vw,36px);letter-spacing:-.6px}
+h2{font-size:21px;margin-top:0}
+h3{font-size:17px}
+.wrap{width:min(1120px,calc(100% - 28px));margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:65px;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;font:800 18px 'DM Sans',Arial,sans-serif;letter-spacing:-.5px;white-space:nowrap;color:var(--ink);text-decoration:none}
+.brand-mark{width:32px;height:32px;border-radius:10px;background:var(--lime);color:#0e4c32;display:grid;place-items:center;font-size:15px;transform:rotate(-6deg)}
+.brand-accent{color:var(--green)}
+.brand small{color:var(--muted);font-size:11px;margin-left:2px}
+.nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.header-actions{display:flex;align-items:center;gap:8px}
+.search-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.search-btn svg{flex-shrink:0}
+.vip-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:var(--green);color:#0f1712;font-weight:700;font-size:14px;text-decoration:none}
+.menu-btn{display:none;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;font-size:14px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font-weight:700}
+.menu-btn svg{flex-shrink:0;overflow:visible}
+main.wrap,main{max-width:900px;width:calc(100% - 28px);margin:0 auto;box-sizing:border-box}
+@media (max-width:700px){.tj-legal-table-wrap{position:relative}.tj-legal-table-wrap table{min-width:520px}}
+.tj-legal-updated{color:var(--muted);font-size:13px;font-weight:600;margin:0 0 18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 18px}
+.card.article{border-left:5px solid var(--orange)}
+.small{color:var(--muted);font-size:.95rem}
+.notice{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:12px;padding:16px}
+.button{display:inline-flex;align-items:center;min-height:44px;background:var(--green);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+.author{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tj-legal-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--ink)}
+details summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700}
+.footer{margin-top:40px;padding:26px 0;background:#0d2117;color:#c3d3c7;font-size:13px}
+.footer .wrap{display:flex;flex-direction:column;gap:8px}
+.footer .brand,.footer .brand span{color:#fff}
+.footer .brand small{color:#c3d3c7}
+.footer p{margin:0}
+.footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+.footer nav span{display:inline-flex;align-items:center;white-space:nowrap}
+.footer nav span:not(:last-child)::after{content:"·";padding:0 8px;color:var(--muted)}
+.footer nav a,.footer-cookie-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:inherit;white-space:nowrap}
+.footer a[href^="mailto"]{display:inline-flex;align-items:center;min-height:44px}
+.footer-cookie-btn{border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
+@media (max-width:900px){
+  .nav{display:none;position:absolute;z-index:8;top:73px;left:14px;right:14px;background:var(--white);padding:16px;border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 30px #1d3c2418;flex-direction:column;align-items:stretch}
+  .nav-open{display:flex}
+  .menu-btn{display:inline-flex}
+  .vip-btn{display:none}
+}
+@media (max-width:520px){
+  .search-btn{padding:0}
+  .search-btn .search-btn-text{display:none}
+}
+@media (prefers-color-scheme: dark){.button,.vip-btn{color:#0f1712}}
+
+.tj-legal-table-wrap td,.tj-legal-table-wrap th{white-space:normal;overflow-wrap:anywhere}
+.tj-legal-table-hint{font-size:12px;color:var(--muted);margin:6px 2px 0}

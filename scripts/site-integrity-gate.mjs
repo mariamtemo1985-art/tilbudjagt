@@ -207,9 +207,11 @@ if (errors.length) {
   for (const src of [css, staticCss]) {
     require(src, /\.tj-consent-title\{padding-right:52px\}/, "cookie title keeps clear of the close button");
     require(src, /\.tj-consent-body\{padding-right:40px\}/, "cookie text keeps clear of the close button");
-    require(src, /\.tj-consent-fab\{width:44px/, "cookie tab is a 44px target");
   }
-  require(css, /\.footer nav span\+span::before\{content:"·"/, "footer links have a visible separator");
+  // Round 11: the fixed cookie tab is abolished; consent is opened from a 44px footer link.
+  require(css, /\.footer nav a,\.footer-cookie-btn\{[^}]*min-height:44px/, "footer cookie link is a 44px target");
+  require(css, /\.footer nav span:not\(:last-child\)::after\{content:"·"/, "footer separators trail their item");
+  if (/\.tj-consent-fab\{[^}]*position:fixed/.test(css) || /\.tj-consent-fab\{[^}]*position:fixed/.test(staticCss)) { console.error("SITE INTEGRITY GATE FAIL: fixed cookie tab returned"); process.exit(1); }
   require(css, /\.text-link\{min-height:44px/, "text links are 44px");
   require(css, /\.guides-filter-bar input\{width:100%;min-height:48px/, "guide search is 44px+");
   require(css, /\.home-newsletter-form input\[type=email\]\{flex:0 0 auto/, "newsletter email field is a normal 44px input");
@@ -270,9 +272,9 @@ if (errors.length) {
     const h1s = h.match(/<h1[ >]/g)?.length ?? 0;
     if (h1s !== 1) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} must have exactly one h1 (has ${h1s})`); process.exit(1); }
     if (/<\/a> · <\/span>/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} uses bare footer separators`); process.exit(1); }
-    if (!/\.site-static \.footer nav span\+span::before\{content:"·";/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} footer links are not separated`); process.exit(1); }
-    if (!/\.site-static \.footer nav a\{display:inline-flex;align-items:center;min-height:44px/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} footer links below 44px`); process.exit(1); }
-    if (!/footer a\[href\^="mailto"\]\{display:inline-flex;align-items:center;min-height:44px/.test(h) || !/details summary\{min-height:44px/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} mailto/FAQ toggle below 44px`); process.exit(1); }
+    if (!h.includes('href="/css/site-static.css"') || !/\.footer nav span:not\(:last-child\)::after\{content:"·";/.test(readFileSync(path.join(root, "public/css/site-static.css"), "utf8"))) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} footer links are not separated`); process.exit(1); }
+    if (!/\.footer nav a,\.footer-cookie-btn\{display:inline-flex;align-items:center;min-height:44px/.test(readFileSync(path.join(root, "public/css/site-static.css"), "utf8"))) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} footer links below 44px`); process.exit(1); }
+    if (!/footer a\[href\^="mailto"\]\{display:inline-flex;align-items:center;min-height:44px/.test(readFileSync(path.join(root, "public/css/site-static.css"), "utf8")) || !/details summary\{min-height:44px/.test(readFileSync(path.join(root, "public/css/site-static.css"), "utf8"))) { console.error(`SITE INTEGRITY GATE FAIL: static page ${page} mailto/FAQ toggle below 44px`); process.exit(1); }
     if (/forbrugerGuides/.test(h)) { console.error(`SITE INTEGRITY GATE FAIL: typo forbrugerGuides on ${page}`); process.exit(1); }
   }
   const nextPages = htmlFiles.filter((p) => p.includes("/.next/"));

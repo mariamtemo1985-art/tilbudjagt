@@ -1,4 +1,5 @@
 import HomePage from "@/components/pages/home-page";
+import { isSeasonalPromotionActive } from "@/lib/seasonal";
 import { getDealsBySaving } from "@/lib/deals";
 import { getPublishedGuides } from "@/lib/guides";
 import { getPriceComparisons } from "@/lib/price-comparisons";
@@ -17,7 +18,9 @@ const guideDate = new Intl.DateTimeFormat("da-DK", {
 export default function Page() {
   const weeklyDeals = getDealsBySaving(4);
   const comparisons = getPriceComparisons();
+  // A finished season (lib/seasonal.ts) is never promoted on the homepage.
   const latestGuides = getPublishedGuides()
+    .filter((guide) => isSeasonalPromotionActive(guide.slug))
     .sort((a, b) => (b.publishAt ?? "").localeCompare(a.publishAt ?? ""))
     .slice(0, 3)
     .map((guide) => ({

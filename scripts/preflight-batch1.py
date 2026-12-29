@@ -26,9 +26,13 @@ for name, heading in legal.items():
     if date_match: legal_dates.append(date_match.groups())
     require(s.index('</header>') < s.index('<h1>') < s.index('<section'), f'{name}: H1/date above brand header')
     require(s.index('</header>') < s.index('<p class="tj-legal-updated">') < s.index('<section'), f'{name}: review date outside normal heading order')
-    require('overflow-x:auto' in s and 'tj-legal-table-hint' in s, f'{name}: mobile table wrapper/hint missing')
+    static_css = text('public/css/site-static.css')
+    require('/css/site-static.css' in s, f'{name}: unified static template not loaded')
+    require('<style' not in s, f'{name}: page brings its own template again')
+    require('overflow-x:auto' in static_css and ('tj-legal-table-hint' in s or '<table' not in s), f'{name}: mobile table wrapper/hint missing')
+    require('data-open-consent="1"' in s, f'{name}: footer cookie settings link missing')
     if '<table' in s:
-        require('white-space:normal!important' in s and 'overflow-wrap:anywhere' in s, f'{name}: table clipping risk')
+        require('white-space:normal' in static_css and 'overflow-wrap:anywhere' in static_css, f'{name}: table clipping risk')
         require(s.count('tj-legal-table-wrap') >= s.count('<table'), f'{name}: table not wrapped')
     require(not re.search(r'(?:CVR|cvr-nr|cvr nummer)\s*[:.]?\s*\d{8}', s), f'{name}: unissued CVR exposed')
     require(not re.search(r'(?i)Vandmølle|Vandmoelle|8723', s), f'{name}: private address exposed')
@@ -114,8 +118,8 @@ for label in ('Accepter alle', 'Afvis alle', 'Indstillinger', 'Escape', 'aria-mo
 require('grid-template-columns:repeat(3,minmax(0,1fr))' in static_consent_css and
         'min-height:44px' in static_consent_css and 'tj-consent-actions-save' in static_consent_css,
         'static-page consent choices are not equal buttons')
-require('tj-consent-fab' in static_consent and 'Cookieindstillinger' in static_consent,
-        'static-page cookie settings icon missing')
+require('data-open-consent' in static_consent and 'Cookieindstillinger' in static_consent and 'tj-consent-fab' not in static_consent,
+        'static-page footer cookie settings link missing')
 require(not re.search(r'\b(?:fetch|XMLHttpRequest|sendBeacon)\s*\(|googletagmanager|clarity\.ms|adsbygoogle', static_consent),
         'static-page consent contains tracking or network code')
 for name in legal:
@@ -128,7 +132,8 @@ analytics = text('components/AnalyticsScripts.tsx')
 require(re.search(r'if \(analytics\)\s*\{', analytics) is not None,
         'analytics is not consent-gated')
 require('before AdSense approval' in text('components/ConsentBanner.tsx'), 'AdSense activation wording missing')
-require(not re.search(r'tj-consent-fab[^}]*display\s*:\s*none', css), 'cookie settings icon is hidden on mobile')
+require('CookieSettingsLink' in text('components/site-footer.tsx') and 'label = "Cookieindstillinger"' in text('components/cookie-settings-link.tsx'), 'footer cookie settings link missing')
+require('position:fixed' not in re.search(r'\.tj-consent-fab\{[^}]*\}', css).group(0) if re.search(r'\.tj-consent-fab\{[^}]*\}', css) else True, 'fixed cookie tab returned')
 require('AdSense' in text('public/cookies.html') and 'AdSense' in text('public/privacy.html'),
         'AdSense policy wording missing')
 

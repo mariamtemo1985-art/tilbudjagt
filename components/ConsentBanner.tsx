@@ -165,19 +165,9 @@ export default function ConsentBanner() {
     setExpanded(false);
   };
 
-  if (!open) {
-    return (
-      <button
-        type="button"
-        className="tj-consent-fab"
-        aria-label={t.settings}
-        title={t.settings}
-        onClick={openSettings}
-      >
-        <span className="tj-consent-fab-text" aria-hidden="true">Cookie</span>
-      </button>
-    );
-  }
+  // Closed: nothing fixed on the page edge. Re-opening goes through the
+  // footer link «Cookieindstillinger» (OPEN_CONSENT_EVENT).
+  if (!open) return null;
 
   return (
     <section

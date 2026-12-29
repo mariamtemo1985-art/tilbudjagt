@@ -12,6 +12,7 @@ export type GuideListItem = {
   lead: string;
   meta: string;
   cover: string;
+  seasonalPast?: boolean;
 };
 
 const COPY = {
@@ -108,6 +109,7 @@ export default function GuidesListFilter({
                 <span className="guide-card-badges">
                   <span className="eyebrow">{item.kicker}</span>
                   <span className="guide-format">{item.format}</span>
+                  {item.seasonalPast ? <span className="guide-season-past">Sæsonen er forbi</span> : null}
                 </span>
                 <h2>
                   <a href={item.href}>{item.title}</a>

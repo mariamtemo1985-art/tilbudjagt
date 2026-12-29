@@ -70,6 +70,12 @@ export default function GuidePricePicks({ picks, caption }: { picks: PricePick[]
   });
   const fresh = rows.filter((r) => r.row);
   if (!fresh.length) return null;
+  // A price older than 48 hours is never shown as a current price: it gets a
+  // visible warning, and the gate check:guides fails the build without it.
+  const PRICE_MAX_AGE_MS = 48 * 3600 * 1000;
+  const isStale = (iso: string) => now.getTime() - new Date(iso).getTime() > PRICE_MAX_AGE_MS;
+  const newest = fresh.map((r) => r.row!.checkedAt).sort().at(-1)!;
+  const staleTable = isStale(newest);
   const dk = (iso: string) =>
     new Date(iso).toLocaleString("da-DK", { timeZone: "Europe/Copenhagen", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
   const money = (n: number) => `${n.toLocaleString("da-DK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kr.`;
@@ -84,6 +90,11 @@ export default function GuidePricePicks({ picks, caption }: { picks: PricePick[]
   };
   return (
     <div className="guide-price-picks">
+      {staleTable && (
+        <p className="guide-price-stale" data-price-stale="1" role="alert">
+          Priserne i tabellen er mere end 48 timer gamle og kan være forældede. Kontrollér den aktuelle pris hos butikken, før du køber.
+        </p>
+      )}
       <table>
         <caption>{caption}</caption>
         <thead>
@@ -94,7 +105,7 @@ export default function GuidePricePicks({ picks, caption }: { picks: PricePick[]
             <tr key={pick.label}>
               <td data-label="Produkt">{pick.label}</td>
               <td data-label="Butik">{row ? row.store : "Ikke i vores feeds lige nu"}</td>
-              <td data-label="Pris">{row ? money(row.price) : "–"}</td>
+              <td data-label="Pris">{row ? (isStale(row.checkedAt) ? `${money(row.price)} (ældre end 48 t)` : money(row.price)) : "–"}</td>
               <td data-label="Pris pr. enhed">{row && unitOf(pick.label) ? unitOf(pick.label) : "–"}</td>
               <td data-label="Tjekket">{row ? <time {...{ datetime: row.checkedAt }}>{dk(row.checkedAt)}</time> : "–"}</td>
               <td data-label="Link">{row ? <a className="tj-affiliate-cta" href={row.url} rel="sponsored nofollow noopener" data-affiliate="1" target="_blank">Se hos {row.store}<span className="tj-reklamelink">Reklamelink</span></a> : "–"}</td>

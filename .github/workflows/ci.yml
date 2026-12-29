@@ -46,6 +46,29 @@ jobs:
         run: npm run typecheck
       - name: Build production app
         run: npm run build
+      # Round 11 (29 Dec 2026): abolished elements must never come back — no
+      # fixed cookie tab, no cream cards in dark mode, one static template with
+      # a footer cookie link, seasonal promotion rule, House Lab coupon copy,
+      # visible newsletter label, guide price notice for data older than 48 h.
+      - name: Abolished elements gate
+        run: npm run check:abolished
+      # Visual gate: 390×844 in light and dark on the built site — nothing
+      # fixed covers the edges, every text passes contrast, nothing is clipped,
+      # header/footer/newsletter are complete, CSS is really loaded.
+      - name: Install Playwright Chromium for the 390px visual gate
+        run: npx playwright install --with-deps chromium
+      - name: 390px visual gate (light + dark)
+        run: |
+          (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
+          npm run check:visual
+      - name: Upload 390px screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-390
+          path: shots-390
+          if-no-files-found: ignore
       # Every external commercial link rendered in out/ must carry rel+target and
       # the visible "Reklamelink" label inside the anchor.
       # Reviewed store pages: unique dated content, proven partner status,

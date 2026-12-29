@@ -86,7 +86,7 @@ for f in ('about.html','contact.html','privacy.html','cookies.html','vilkaar.htm
     require('mailto:support@tilbudjagt.dk' in s and '<span>© 2026 TilbudJagt.dk</span>' in s, f+': footer contact/copyright missing')
     footer = re.search(r'<footer[\s\S]*?</footer>', s)
     require(footer is not None and 'href="/sitemap.xml"' in footer[0] and re.search(r'href="/privacy(\.html)?"', footer[0]) is not None, f+': footer clean policy/sitemap link missing')
-    require('Menu</button>' in s and '☰' not in s and '<a href="mailto:<' not in s, f+': unlabeled menu or malformed mailto')
+    require('aria-label="Menu"' in s and '☰' not in s and '<a href="mailto:<' not in s and '>Menu</span></button>' in s, f+': unlabeled menu or malformed mailto')
     require(re.search(r'<link rel="canonical" href="https://www.tilbudjagt.dk/[^"]+">', s) is not None, f+': canonical missing')
     require('Mariam' in s and 'ف/ Mariam' not in s and 'ب/ Mariam' not in s, f+': editor/address inconsistency')
 footer_react = text('components/site-footer.tsx')

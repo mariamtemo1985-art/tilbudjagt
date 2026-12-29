@@ -60,8 +60,8 @@
 
   function render() {
     if (!state.open) {
-      root.innerHTML = `<button type="button" class="tj-consent-fab" aria-label="Cookieindstillinger" title="Cookieindstillinger"><span class="tj-consent-fab-text" aria-hidden="true">Cookie</span></button>`;
-      root.querySelector("button").addEventListener("click", openSettings);
+      // Closed: no fixed tab. The footer link «Cookieindstillinger» re-opens the banner.
+      root.innerHTML = "";
       return;
     }
     const actions = state.expanded
@@ -97,6 +97,11 @@
   }
 
   window.addEventListener(OPEN, openSettings);
+  // The footer link «Cookieindstillinger» re-opens the same banner (no fixed tab).
+  document.addEventListener("click", function (event) {
+    var el = event.target && event.target.closest && event.target.closest("[data-open-consent]");
+    if (el) { event.preventDefault(); openSettings(); }
+  });
   window.addEventListener("storage", function (event) {
     if (event.key !== KEY) return;
     state.choice = readChoice();
