@@ -136,6 +136,9 @@ const AUDIT = () => {
     }
     if (beforeRect.width > innerWidth) out.push("FOOTER span wider than screen");
   }
+  // 1. consent opens from a footer link on every static page; never from the header menu
+  if (document.body.classList.contains("site-static") && !document.querySelector("footer [data-open-consent]")) out.push("COOKIE footer consent link missing");
+  if (document.querySelector(".header [data-open-consent]")) out.push("COOKIE consent link must not sit in the header menu");
   const emailLabel = document.querySelector('label[for="home-newsletter-email"]');
   if (!getComputedStyle(document.body).getPropertyValue("--ink").trim()) out.push("CSS not loaded (token --ink missing)");
   if (location.pathname === "/") {

@@ -30,7 +30,9 @@ for name, heading in legal.items():
     require('/css/site-static.css' in s, f'{name}: unified static template not loaded')
     require('<style' not in s, f'{name}: page brings its own template again')
     require('overflow-x:auto' in static_css and ('tj-legal-table-hint' in s or '<table' not in s), f'{name}: mobile table wrapper/hint missing')
-    require('data-open-consent="1"' in s, f'{name}: footer cookie settings link missing')
+    _foot = re.search(r'<footer[\s\S]*?</footer>', s).group(0)
+    require('data-open-consent="1"' in _foot, f'{name}: footer cookie settings link missing')
+    require('data-open-consent' not in s[:s.index('<footer')], f'{name}: cookie settings link must sit in the footer, not the menu')
     if '<table' in s:
         require('white-space:normal' in static_css and 'overflow-wrap:anywhere' in static_css, f'{name}: table clipping risk')
         require(s.count('tj-legal-table-wrap') >= s.count('<table'), f'{name}: table not wrapped')
