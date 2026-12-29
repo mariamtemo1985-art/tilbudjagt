@@ -79,65 +79,7 @@ const COPY: Record<Locale, {
     footerLinks: "Footer links",
     itemListName: "Rabatkoder og tilbud på TilbudJagt.dk",
   },
-  en: {
-    navCoupons: "Coupon codes",
-    navStores: "Stores",
-    navGuides: "Guides",
-    navContact: "Contact",
-    vip: "Newsletter",
-    eyebrow: "COUPON CODES",
-    title: "Coupon codes and current deals",
-    intro:
-      "We only show a partner coupon code when we have confirmed it in the store's partner program within the last 7 days; codes we cannot confirm are withdrawn. Below you also find a selection of discounted products. Prices come directly from the stores’ product feeds and can change, so always check the final price with the store.",
-    couponGuide: "How to use a coupon code",
-    updated: `Opdateret ${COUPONS_PAGE_UPDATED}`,
-    disclosure:
-      "Affiliate links: We may receive a commission when you shop through our links. It costs you nothing extra.",
-    couponsTitle: "Coupon codes",
-    validUntil: "Valid until",
-    useCode: (store) => `Use the code at ${store}`,
-    dealsTitle: "Current deals from partner stores",
-    dealsNote:
-      "Selected discounted products from recent product feeds. Stock and price are confirmed with the store.",
-    seeDeal: "See deal",
-    ctaTitle: "More stores, more deals",
-    ctaText: "See the stores where we have a working partner link. We do not cover every Danish store.",
-    seeAllStores: "See all stores",
-    footer:
-      "Coupon codes and prices are collected from the stores’ own feeds and can change.",
-    footerLinks: "Footer links",
-    itemListName: "Coupon codes and deals on TilbudJagt.dk",
-  },
-  ar: {
-    navCoupons: "أكواد الخصم",
-    navStores: "المتاجر",
-    navGuides: "الأدلة",
-    navContact: "اتصل بنا",
-    vip: "النشرة البريدية",
-    eyebrow: "أكواد الخصم",
-    title: "أكواد الخصم والعروض الحالية",
-    intro:
-      "لا نعرض أي كود خصم من المتاجر الشريكة إلا بعد تأكيده في برنامج الشراكة خلال آخر 7 أيام؛ والأكواد التي لا يمكن تأكيدها تُسحب. وستجد أدناه أيضاً مجموعة مختارة من المنتجات المخفّضة. تأتي الأسعار مباشرة من مصادر المتاجر وقد تتغير، لذا تحقق دائمًا من السعر النهائي عند المتجر.",
-    couponGuide: "كيف تستخدم كود الخصم",
-    updated: `Opdateret ${COUPONS_PAGE_UPDATED}`,
-    disclosure:
-      "روابط تسويق بالعمولة: قد نحصل على عمولة عندما تتسوق عبر روابطنا. لا يكلفك ذلك أي مبلغ إضافي.",
-    couponsTitle: "أكواد الخصم",
-    validUntil: "صالح حتى",
-    useCode: (store) => `استخدم الكود لدى ${store}`,
-    dealsTitle: "عروض حالية من المتاجر الشريكة",
-    dealsNote:
-      "منتجات مخفّضة مختارة من أحدث مصادر المنتجات. يتم تأكيد التوفر والسعر عند المتجر.",
-    seeDeal: "شاهد العرض",
-    ctaTitle: "متاجر أكثر وعروض أكثر",
-    ctaText: "شاهدي المتاجر التي لدينا رابط شريك فعّال معها. لا نغطي جميع المتاجر الدنماركية.",
-    seeAllStores: "شاهد كل المتاجر",
-    footer:
-      "تم جمع أكواد الخصم والأسعار من مصادر المتاجر نفسها وقد تتغير.",
-    footerLinks: "روابط الفوتر",
-    itemListName: "أكواد الخصم والعروض على TilbudJagt.dk",
-  },
-};
+    };
 
 export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
   const dealList = getActiveDeals();
@@ -147,7 +89,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
   const stores = `${home}#butikker`;
   const guides = localePath(lang, "/guides");
   const formatter = new Intl.NumberFormat(
-    lang === "da" ? "da-DK" : lang === "ar" ? "ar-DK" : "en-DK",
+    "da-DK",
     { style: "currency", currency: "DKK", maximumFractionDigits: 0 },
   );
   const itemList = {
@@ -164,7 +106,7 @@ export default function RabatkoderPage({ lang = "da" }: { lang?: Locale }) {
   };
 
   return (
-    <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+    <main lang={lang} dir={"ltr"}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }}

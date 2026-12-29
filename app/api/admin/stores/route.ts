@@ -158,9 +158,7 @@ export async function POST(request: NextRequest) {
     ...(affiliateUrl ? { affiliateUrl } : {}),
     description: {
       da: descriptionDa || `${name} i TilbudJagts butiksoversigt.`,
-      en: `${name} in the TilbudJagt store directory.`,
-      ar: `${name} في دليل متاجر TilbudJagt.`,
-    },
+                },
     ...(status === "partner" ? { checkedAt: new Date().toISOString() } : {}),
   };
 

@@ -18,7 +18,7 @@ import {
   isAffiliateLink,
 } from "@/lib/stores";
 
-type Language = "da" | "en" | "ar";
+type Language = "da";
 
 const copy = {
   da: {
@@ -74,111 +74,7 @@ const copy = {
     privacy: "Privatlivspolitik",
     language: "Sprog",
   },
-  en: {
-    stores: "Stores",
-    about: "About us",
-    contact: "Contact",
-    vip: "Newsletter",
-    allStores: "All stores",
-    partner: "Approved partner",
-    directory: "Direct link",
-    visitHint: "Click here to open the store’s website:",
-    visit: (name: string) => `Visit ${name}`,
-    share: "Share",
-    shareCopied: "Copied",
-    shareText: (name: string) => `Check out ${name} on TilbudJagt.dk`,
-    shareAria: (name: string) => `Share ${name}`,
-    sharePrompt: "Copy link:",
-    partnerDisclosure: (name: string) =>
-      `Affiliate link: TilbudJagt may receive a commission if you click the link and buy from ${name}. Your price does not change.`,
-    directoryDisclosure: (name: string) =>
-      `Direct link without commission: TilbudJagt does not yet have an approved partner agreement with ${name}. The link goes to the store’s own website.`,
-    noOffersTitle: "No verified offers yet.",
-    noOffersText:
-      "We only show prices and offers when they come from the store’s own data or an approved partner feed. Always check current prices with the store.",
-    offersTitle: "Current offers",
-    priceNote: "Always check the price with the store.",
-    partnerStatusTitle: "Partner status and link details",
-    partnerStatusIntro:
-      "Here you can see how TilbudJagt links to this store and whether we receive a commission.",
-    statusLabel: "Partner agreement",
-    statusPartner: "Approved partner agreement",
-    statusDirect: "Direct link – no partner agreement",
-    commissionLabel: "Commission to TilbudJagt",
-    commissionPartner: "Possible – TilbudJagt may receive a commission if you buy through our partner link. Your price does not change.",
-    commissionNone: "None – direct link without commission",
-    linkTypeLabel: "Link type",
-    linkTypePartner: "Commercial partner link",
-    linkTypeDirect: "Direct link to the store’s own website",
-    trackingLabel: "Tracking parameter",
-    trackingPartner: "Yes, through the partner link",
-    trackingDirect: "No – TilbudJagt adds no tracking parameter",
-    shipLabel: "Shipping and returns",
-    shipValue: "We have not read the store's shipping and return terms. See them in the store's own terms before buying.",
-    shipSet: (d: string) => `– as shown on the store's own site (read ${d}).`,
-    checkedLabel: "Last checked",
-    infoSetLabel: "Store info read",
-    linkCheckedLabel: "Partner link checked",
-    destinationLabel: "Destination",
-    lastChecked: "Last checked",
-    byline: "By the TilbudJagt editorial team",
-    advertising: "Advertising",
-    privacy: "Privacy policy",
-    language: "Language",
-  },
-  ar: {
-    stores: "المتاجر",
-    about: "من نحن",
-    contact: "اتصل بنا",
-    vip: "النشرة البريدية",
-    allStores: "كل المتاجر",
-    partner: "شريك معتمد",
-    directory: "رابط مباشر",
-    visitHint: "اضغط هنا لفتح الموقع الرسمي للمتجر:",
-    visit: (name: string) => `زيارة ${name}`,
-    share: "شارك",
-    shareCopied: "تم النسخ",
-    shareText: (name: string) => `شاهدي ${name} على TilbudJagt.dk`,
-    shareAria: (name: string) => `شارك متجر ${name}`,
-    sharePrompt: "انسخ الرابط:",
-    partnerDisclosure: (name: string) =>
-      `رابط تسويق بالعمولة: قد تحصل TilbudJagt على عمولة إذا ضغطت على الرابط وأتممت شراءً لدى ${name}. السعر عليك لا يتغير.`,
-    directoryDisclosure: (name: string) =>
-      `رابط مباشر بدون عمولة: لا تملك TilbudJagt بعد اتفاقية شراكة معتمدة مع ${name}. ينقلك الرابط إلى الموقع الرسمي للمتجر.`,
-    noOffersTitle: "لا توجد عروض مؤكدة بعد.",
-    noOffersText:
-      "نعرض الأسعار والعروض فقط عندما تأتي من بيانات المتجر نفسه أو من مصدر شركاء معتمد. تحقق دائمًا من السعر الحالي عند المتجر.",
-    offersTitle: "العروض الحالية",
-    priceNote: "تحقق دائمًا من السعر عند المتجر.",
-    partnerStatusTitle: "حالة الشراكة وتفاصيل الرابط",
-    partnerStatusIntro:
-      "هنا يمكنك معرفة كيف يربط TilbudJagt إلى هذا المتجر وما إذا كان يحصل على عمولة.",
-    statusLabel: "اتفاقية الشراكة",
-    statusPartner: "اتفاقية شراكة معتمدة",
-    statusDirect: "رابط مباشر – لا توجد اتفاقية شراكة",
-    commissionLabel: "العمولة إلى TilbudJagt",
-    commissionPartner: "ممكنة – قد تتلقى TilbudJagt عمولة إذا اشتريت عبر رابط الشراكة. السعر عليك لا يتغير.",
-    commissionNone: "لا توجد – رابط مباشر بدون عمولة",
-    linkTypeLabel: "نوع الرابط",
-    linkTypePartner: "رابط تسويق بالعمولة",
-    linkTypeDirect: "رابط مباشر إلى الموقع الرسمي للمتجر",
-    trackingLabel: "معامل التتبع",
-    trackingPartner: "نعم، عبر رابط الشراكة",
-    trackingDirect: "لا – لا يضيف TilbudJagt أي معامل تتبع",
-    shipLabel: "الشحن والاسترجاع",
-    shipValue: "لم نقرأ شروط الشحن والاسترجاع لدى المتجر. راجعي شروط المتجر قبل الشراء.",
-    shipSet: (d: string) => `– بحسب الموقع الرسمي للمتجر (قُرئ في ${d}).`,
-    checkedLabel: "آخر تحقق",
-    infoSetLabel: "قُرئت معلومات المتجر في",
-    linkCheckedLabel: "تم فحص رابط الشراكة في",
-    destinationLabel: "وجهة الرابط",
-    lastChecked: "آخر تحقق",
-    byline: "بقلم فريق تحرير TilbudJagt",
-    advertising: "الإعلان",
-    privacy: "سياسة الخصوصية",
-    language: "اللغة",
-  },
-} as const;
+    } as const;
 
 function formatCheckedAt(value?: string) {
   if (!value) return null;

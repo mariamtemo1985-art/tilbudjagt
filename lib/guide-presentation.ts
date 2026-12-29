@@ -51,19 +51,7 @@ const FORMAT_LABELS: Record<Locale, Record<GuideFormat, string>> = {
     sammenligning: "Sammenligning",
     redegorelse: "Redegørelse",
   },
-  en: {
-    guide: "Guide",
-    tjekliste: "Checklist",
-    sammenligning: "Comparison",
-    redegorelse: "Explainer",
-  },
-  ar: {
-    guide: "دليل",
-    tjekliste: "قائمة تحقق",
-    sammenligning: "مقارنة",
-    redegorelse: "شرح",
-  },
-};
+    };
 
 export const GUIDE_AUTHOR = {
   name: "Mariam",
@@ -71,9 +59,7 @@ export const GUIDE_AUTHOR = {
   page: "/redaktion",
   byline: {
     da: "Af Mariam, redaktør",
-    en: "By Mariam, editor",
-    ar: "بقلم مريم، محررة",
-  },
+          },
 } as const;
 
 export function getGuideCover(guide: Guide): { src: string; alt: string } {

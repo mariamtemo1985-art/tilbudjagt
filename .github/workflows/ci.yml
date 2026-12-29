@@ -52,6 +52,10 @@ jobs:
       # visible newsletter label, guide price notice for data older than 48 h.
       - name: Abolished elements gate
         run: npm run check:abolished
+      # Round 12: Danish only — no Arabic, no English/Arabic summaries, one
+      # footer «Cookieindstillinger», checked in source and in the built pages.
+      - name: Danish-only gate
+        run: npm run check:danish
       # Visual gate: 390×844 in light and dark on the built site — nothing
       # fixed covers the edges, every text passes contrast, nothing is clipped,
       # header/footer/newsletter are complete, CSS is really loaded.
@@ -62,6 +66,13 @@ jobs:
           (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
           npm run check:visual
+      # Round 12: every header, mobile-menu and footer link at 390×844 in light
+      # and dark returns a real page with content; one footer cookie link.
+      - name: Navigation gate 390px (light + dark)
+        run: |
+          (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
+          npm run check:nav
       - name: Upload 390px screenshots
         if: always()
         uses: actions/upload-artifact@v4

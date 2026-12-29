@@ -64,7 +64,7 @@ export default function CouponDirectory({ lang = "da" }: { lang?: Locale }) {
               <p><strong>Betingelser:</strong> {coupon.conditions || "Ikke bekræftet – tjek hos butikken."}</p>
               <p><strong>Undtagelser:</strong> {coupon.exclusions || "Minimumskøb og øvrige undtagelser er ikke bekræftet."}</p>
             </details>
-            <a className="coupon-cta tj-affiliate-cta" href={coupon.url} target="_blank" rel="sponsored nofollow noopener" data-affiliate="1">{lang === "ar" ? "استخدم الكود لدى" : "Brug koden hos"} {coupon.store} <ArrowRight size={15} aria-hidden="true" /><span className="tj-reklamelink">Reklamelink</span></a>
+            <a className="coupon-cta tj-affiliate-cta" href={coupon.url} target="_blank" rel="sponsored nofollow noopener" data-affiliate="1">{"Brug koden hos"} {coupon.store} <ArrowRight size={15} aria-hidden="true" /><span className="tj-reklamelink">Reklamelink</span></a>
           </article>
         ))}
       </div>

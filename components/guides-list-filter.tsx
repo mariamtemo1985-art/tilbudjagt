@@ -24,30 +24,14 @@ const COPY = {
     count: (shown: number, total: number) => `${shown} af ${total} guides`,
     empty: "Ingen guides matcher søgningen. Vælg «Alle emner» og prøv et kortere ord.",
   },
-  en: {
-    label: "Search the guides",
-    placeholder: "E.g. laundry, air or electricity",
-    all: "All topics",
-    read: "Read the guide",
-    count: (shown: number, total: number) => `${shown} of ${total} guides`,
-    empty: "No guides match the search. Choose “All topics” and try a shorter word.",
-  },
-  ar: {
-    label: "ابحث في الأدلة",
-    placeholder: "مثلاً غسيل أو هواء أو كهرباء",
-    all: "كل المواضيع",
-    read: "اقرأ الدليل",
-    count: (shown: number, total: number) => `${shown} من ${total} دليلاً`,
-    empty: "لا توجد أدلة تطابق البحث. اختر «كل المواضيع» وجرّب كلمة أقصر.",
-  },
-} as const;
+    } as const;
 
 export default function GuidesListFilter({
   items,
   lang = "da",
 }: {
   items: GuideListItem[];
-  lang?: "da" | "en" | "ar";
+  lang?: "da";
 }) {
   const t = COPY[lang];
   const [q, setQ] = useState("");

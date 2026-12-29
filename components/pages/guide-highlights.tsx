@@ -2,7 +2,7 @@
 
 import { ArrowRight, BookOpen } from "lucide-react";
 
-type Language = "da" | "en" | "ar";
+type Language = "da";
 type GuideCard = {
   slug: string;
   kicker: string;
@@ -57,84 +57,14 @@ const COPY: Record<
       },
     ],
   },
-  en: {
-    kicker: "GUIDES & NEWS",
-    title: "New guides and news",
-    intro:
-      "Practical advice on deals, prices and smarter shopping – collected in our guides.",
-    read: "Read guide",
-    all: "See all guides",
-    note: "Guides are currently published in Danish and Arabic.",
-    cards: [
-      {
-        slug: "mobilabonnement-sammenlign",
-        kicker: "MOBILE",
-        title: "Compare mobile plans without paying too much",
-        description:
-          "Look at data, coverage, contract length and total price – not just the monthly discount.",
-        date: "12 December 2026",
-      },
-      {
-        slug: "hudpleje-rutine",
-        kicker: "SKINCARE",
-        title: "A simple skincare routine on a budget",
-        description:
-          "What you need and what you can skip – without buying the whole shelf.",
-        date: "12 December 2026",
-      },
-      {
-        slug: "brugt-elektronik-sikkert",
-        kicker: "ELECTRONICS",
-        title: "Buying used electronics safely",
-        description:
-          "A checklist for phones, computers and tablets before you pay.",
-        date: "12 December 2026",
-      },
-    ],
-  },
-  ar: {
-    kicker: "الأدلة والمقالات",
-    title: "أدلة ومقالات جديدة",
-    intro:
-      "نصائح عملية عن العروض والأسعار والتسوق الذكي، جمعناها لك في مكان واحد.",
-    read: "اقرأ الدليل",
-    all: "كل الأدلة",
-    cards: [
-      {
-        slug: "mobilabonnement-sammenlign",
-        kicker: "الجوال",
-        title: "قارن عروض الجوال دون أن تدفع أكثر من اللازم",
-        description:
-          "انظر إلى البيانات والتغطية ومدة الالتزام والسعر الإجمالي، وليس إلى الخصم الشهري فقط.",
-        date: "12 ديسمبر 2026",
-      },
-      {
-        slug: "hudpleje-rutine",
-        kicker: "العناية بالبشرة",
-        title: "روتين بسيط للعناية بالبشرة بميزانية محدودة",
-        description:
-          "ما تحتاجينه وما يمكنك تجنّبه، دون شراء الرف كله.",
-        date: "12 ديسمبر 2026",
-      },
-      {
-        slug: "brugt-elektronik-sikkert",
-        kicker: "إلكترونيات",
-        title: "شراء الإلكترونيات المستعملة بأمان",
-        description:
-          "قائمة فحص للهاتف والحاسوب والجهاز اللوحي قبل الدفع.",
-        date: "12 ديسمبر 2026",
-      },
-    ],
-  },
-};
+    };
 
 type LatestGuide = { slug: string; kicker: string; title: string; date: string };
 
 export default function GuideHighlights({ lang = "da", guides }: { lang?: Language; guides?: LatestGuide[] }) {
   const copy = COPY[lang];
   const cards = guides && guides.length > 0 ? guides : copy.cards;
-  const prefix = lang === "ar" ? "/ar" : "";
-  const allHref = lang === "en" ? "/en/guides" : `${prefix}/guides`;
+  const allHref = "/guides";
 
   return (
     <section className="wrap gh-section" id="guides-news" aria-labelledby="gh-title">
@@ -157,12 +87,12 @@ export default function GuideHighlights({ lang = "da", guides }: { lang?: Langua
           <article className="gh-card" key={card.slug}>
             <span className="gh-card-kicker">{card.kicker}</span>
             <h3>
-              <a href={`${prefix}/guides/${card.slug}`}>{card.title}</a>
+              <a href={`/guides/${card.slug}`}>{card.title}</a>
             </h3>
             {(card as { description?: string }).description ? <p>{(card as { description?: string }).description}</p> : null}
             <div className="gh-card-foot">
               <span>{card.date}</span>
-              <a href={`${prefix}/guides/${card.slug}`}>
+              <a href={`/guides/${card.slug}`}>
                 {copy.read} <ArrowRight size={13} />
               </a>
             </div>

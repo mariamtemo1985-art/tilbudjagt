@@ -258,7 +258,7 @@ async function checkPolicyFiles() {
     const lower = text.toLowerCase();
     add('privacy status', res.status === 200, `HTTP ${res.status}`);
     add('privacy AdSense disclosure', lower.includes('google adsense') || lower.includes('google adSense'.toLowerCase()), 'Google AdSense');
-    add('privacy third-party vendors', lower.includes('third-party vendors') || lower.includes('tredjepartsannoncering') || text.includes('الجهات الخارجية'), 'DA/EN/AR');
+    add('privacy third-party vendors', lower.includes('third-party vendors') || lower.includes('tredjepartsannoncering')', 'DA');
     add('privacy Google ads settings', lower.includes('google.com/settings/ads'), 'google.com/settings/ads');
     add('privacy aboutads opt-out', lower.includes('aboutads.info'), 'aboutads.info');
     add('privacy affiliate disclosure', lower.includes('partner-ads') && (lower.includes('affiliate') || lower.includes('provision')), 'partner-ads');

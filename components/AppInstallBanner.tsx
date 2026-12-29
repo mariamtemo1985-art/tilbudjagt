@@ -6,7 +6,7 @@ const STORAGE_KEY = "tj_app_banner_dismissed_until";
 const DISMISS_DAYS = 14;
 const SHOW_DELAY_MS = 4000;
 
-type Lang = "da" | "en" | "ar";
+type Lang = "da";
 
 const COPY: Record<Lang, { title: string; body: string; install: string; later: string; soon: string }> = {
   da: {
@@ -16,27 +16,11 @@ const COPY: Record<Lang, { title: string; body: string; install: string; later: 
     later: "Senere",
     soon: "Appen kommer snart",
   },
-  en: {
-    title: "Get the TilbudJagt app",
-    body: "Deals and savings right on your phone.",
-    install: "Install",
-    later: "Later",
-    soon: "App coming soon",
-  },
-  ar: {
-    title: "حمّلي تطبيق TilbudJagt",
-    body: "العروض والوفورات مباشرة على هاتفك.",
-    install: "تثبيت",
-    later: "لاحقًا",
-    soon: "التطبيق قريبًا",
-  },
-};
+    };
 
 function detectLang(): Lang {
   if (typeof navigator === "undefined") return "da";
-  const value = (navigator.language || "da").toLowerCase();
-  if (value.startsWith("ar")) return "ar";
-  if (value.startsWith("en")) return "en";
+  // TilbudJagt.dk is Danish only; the install banner is always Danish.
   return "da";
 }
 
@@ -80,14 +64,13 @@ export default function AppInstallBanner() {
 
   if (!visible) return null;
   const text = COPY[lang];
-  const rtl = lang === "ar";
 
   return (
     <div
       role="dialog"
       aria-live="polite"
       aria-label={text.title}
-      dir={rtl ? "rtl" : "ltr"}
+      dir={"ltr"}
       className="tj-app-banner"
     >
       <button type="button" className="tj-app-banner__close" aria-label="Luk" onClick={dismiss}>

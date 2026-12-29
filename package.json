@@ -42,7 +42,9 @@
     "check:newsletter": "node scripts/check-newsletter.mjs",
     "check:indeklima": "node scripts/check-indeklima-published.mjs",
     "check:abolished": "node scripts/check-abolished.mjs",
-    "check:visual": "node scripts/check-visual-390.mjs"
+    "check:visual": "node scripts/check-visual-390.mjs",
+    "check:danish": "node scripts/check-danish-only.mjs",
+    "check:nav": "node scripts/check-nav-links.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

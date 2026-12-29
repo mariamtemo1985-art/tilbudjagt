@@ -92,65 +92,7 @@ const COPY: Record<Locale, {
     footer: "Guiderne er generel forbrugerinformation, ikke personlig rådgivning.",
     footerLinks: "Footer links",
   },
-  en: {
-    navStores: "Stores",
-    navGuides: "Guides",
-    navContact: "Contact",
-    vip: "Newsletter",
-    allGuides: "All guides",
-    updated: "Updated",
-    readAlso: "Read also",
-    readGuide: "Read the guide",
-    share: "Share guide",
-    seeStores: "See stores",
-    seeCoupons: "See coupon codes",
-    readMore: "Read more guides",
-    relatedStoresTitle: "Stores to compare",
-    visitStore: "View store",
-    faqTitle: "Frequently asked questions",
-    methodology: "How we check offers",
-    sourcesTitle: "Sources and further reading",
-    sourcesIntro:
-      "This guide is general consumer information. Use the official sources below to check rules, rights or a store's own information.",
-    authorTitle: "About the editorial team",
-    authorText:
-      "The TilbudJagt editorial team writes about offers, prices and consumer rights. The responsible publisher is Mariam. We correct mistakes when we find them.",
-    byline: "By the TilbudJagt editorial team",
-    disclaimer:
-      "This guide is general consumer information, not personal advice. Always check price, stock and terms with the store before buying.",
-    footer: "The guides are general consumer information, not personal advice.",
-    footerLinks: "Footer links",
-  },
-  ar: {
-    navStores: "المتاجر",
-    navGuides: "الأدلة",
-    navContact: "اتصل بنا",
-    vip: "النشرة البريدية",
-    allGuides: "كل الأدلة",
-    updated: "آخر تحديث",
-    readAlso: "اقرأ أيضًا",
-    readGuide: "اقرأ الدليل",
-    share: "شارك الدليل",
-    seeStores: "شاهد المتاجر",
-    seeCoupons: "شاهد أكواد الخصم",
-    readMore: "اقرأ المزيد من الأدلة",
-    relatedStoresTitle: "متاجر يمكنك مقارنتها",
-    visitStore: "شاهد المتجر",
-    faqTitle: "الأسئلة الشائعة",
-    methodology: "كيف نتحقق من العروض",
-    sourcesTitle: "المصادر وقراءات إضافية",
-    sourcesIntro:
-      "هذا الدليل معلومات عامة للمستهلك. استخدم المصادر الرسمية أدناه للتحقق من القواعد أو الحقوق أو معلومات المتجر نفسه.",
-    authorTitle: "عن فريق التحرير",
-    authorText:
-      "يكتب فريق تحرير TilbudJagt عن العروض والأسعار وحقوق المستهلك. الناشر المسؤول هو مريم صبري تيمو. ونصحح الأخطاء عندما نكتشفها.",
-    byline: "بقلم فريق تحرير TilbudJagt",
-    disclaimer:
-      "هذا الدليل معلومات عامة للمستهلك وليس نصيحة شخصية. تحقق دائمًا من السعر والتوفر والشروط عند المتجر قبل الشراء.",
-    footer: "الأدلة معلومات عامة للمستهلك وليست نصيحة شخصية.",
-    footerLinks: "روابط الفوتر",
-  },
-};
+    };
 
 function guideHref(lang: Locale, slug: string) {
   return lang === "da" ? `/guides/${slug}` : localePath(lang, `/guides/${slug}`);
@@ -248,7 +190,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
         description: guide.description,
         datePublished: published,
 
-        inLanguage: lang === "ar" ? "ar" : "da-DK",
+        inLanguage: "da-DK",
         image: `https://www.tilbudjagt.dk${cover.src}`,
         author: {
           "@type": "Person",
@@ -283,13 +225,13 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
           {
             "@type": "ListItem",
             position: 1,
-            name: lang === "ar" ? "الرئيسية" : "Forside",
+            name: "Forside",
             item: homeUrl,
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: lang === "ar" ? "الأدلة" : "Guides",
+            name: "Guides",
             item: guidesUrl,
           },
           {
@@ -305,7 +247,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
   };
 
   return (
-    <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+    <main lang={lang} dir={"ltr"}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -326,12 +268,8 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
           <img src={cover.src} alt={cover.alt} width={800} height={450} />
         </figure>
         <p className="affiliate-note">
-          <strong>{lang === "ar" ? "روابط تسويقية:" : lang === "en" ? "Affiliate links:" : "Reklamelinks:"}</strong>{" "}
-          {lang === "ar"
-            ? "بعض الروابط في هذا الدليل روابط تسويقية. إذا اشتريت عبرها فقد تحصل TilbudJagt على عمولة، وسعرك لا يتغير."
-            : lang === "en"
-              ? "Some links in this guide are affiliate links. If you buy through them, TilbudJagt may receive a commission; your price stays the same."
-              : "Nogle links i denne guide er affiliate-links. Hvis du køber via dem, kan TilbudJagt modtage en provision – din pris ændres ikke."}
+          <strong>{"Reklamelinks:"}</strong>{" "}
+          {"Nogle links i denne guide er affiliate-links. Hvis du køber via dem, kan TilbudJagt modtage en provision – din pris ændres ikke."}
         </p>
         {guide.sections.length >= 4 && (
           <nav className="guide-toc" aria-label="Indhold">

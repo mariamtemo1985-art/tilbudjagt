@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { readConsent, saveConsent } from "@/lib/consent";
 
-type Lang = "da" | "en" | "ar";
+type Lang = "da";
 
 const COPY: Record<
   Lang,
@@ -22,21 +22,7 @@ const COPY: Record<
     cancel: "Annuller",
     more: "Læs om cookies",
   },
-  en: {
-    title: "Advertising link to a partner store",
-    body: "If you continue, the store or its partner network may set a cookie to register a possible purchase. We may receive a commission, at no extra cost to you.",
-    allow: "Allow and continue",
-    cancel: "Cancel",
-    more: "About cookies",
-  },
-  ar: {
-    title: "رابط إعلاني إلى متجر شريك",
-    body: "إذا تابعت، قد يضع المتجر أو شبكة الشركاء ملف تعريف ارتباط لتسجيل أي عملية شراء. قد نحصل على عمولة دون أي تكلفة إضافية عليك.",
-    allow: "السماح والمتابعة",
-    cancel: "إلغاء",
-    more: "سياسة الكوكيز",
-  },
-};
+    };
 
 const AFFILIATE_HOSTS = [
   "partner-ads.com",

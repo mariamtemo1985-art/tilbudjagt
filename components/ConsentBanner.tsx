@@ -8,7 +8,7 @@ import {
   type ConsentChoice,
 } from "@/lib/consent";
 
-type Lang = "da" | "en" | "ar";
+type Lang = "da";
 
 const COPY: Record<
   Lang,
@@ -45,39 +45,7 @@ const COPY: Record<
     more: "Cookiepolitik",
     settings: "Cookieindstillinger",
   },
-  en: {
-    title: "We use cookies",
-    body: "Necessary cookies keep the site working. Analytics and partner links require your choice. Ads do not load before AdSense approval and an active consent solution.",
-    accept: "Accepter alle",
-    necessary: "Afvis alle",
-    customize: "Indstillinger",
-    analytics: "Analytics",
-    analyticsDesc: "Google Analytics and Microsoft Clarity help us understand how the site is used.",
-    marketing: "Marketing",
-    marketingDesc: "Used only to measure partner links after your choice.",
-    necessaryTitle: "Necessary",
-    necessaryDesc: "Required for the site and your choices to work. Always on.",
-    save: "Save choices",
-    more: "Cookie policy",
-    settings: "Cookie settings",
-  },
-  ar: {
-    title: "نستخدم ملفات تعريف الارتباط",
-    body: "الملفات الضرورية تُبقي الموقع يعمل. الإحصاء وروابط الشركاء بحاجة إلى اختيارك. لا تُحمّل الإعلانات قبل اعتماد AdSense وتفعيل حل الموافقة.",
-    accept: "Accepter alle",
-    necessary: "Afvis alle",
-    customize: "Indstillinger",
-    analytics: "الإحصاء",
-    analyticsDesc: "يساعدنا Google Analytics وMicrosoft Clarity على فهم طريقة استخدام الموقع.",
-    marketing: "التسويق",
-    marketingDesc: "يُستخدم فقط لقياس روابط الشركاء بعد اختيارك.",
-    necessaryTitle: "ضروري",
-    necessaryDesc: "مطلوب لعمل الموقع وحفظ اختياراتك، ولا يمكن تعطيله.",
-    save: "حفظ الاختيار",
-    more: "سياسة الكوكيز",
-    settings: "إعدادات الكوكيز",
-  },
-};
+    };
 
 function readLang(): Lang {
   // Danish only. The English and Arabic routes redirect to the Danish

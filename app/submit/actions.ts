@@ -20,16 +20,16 @@ export async function submitOfferAction(formData: FormData) {
   const rawOldPrice = String(formData.get("original_price") ?? "").trim();
 
   if (title.length < 5 || title.length > 120 || description.length > 2000 || !allowedCategories.has(category)) {
-    redirect(submitError("تحقق من عنوان العرض والتصنيف والشرح."));
+    redirect(submitError("Tjek tilbudstitel, kategori og beskrivelse."));
   }
   let parsedUrl: URL;
   try {
     parsedUrl = new URL(productUrl);
   } catch {
-    redirect(submitError("رابط المنتج غير صحيح."));
+    redirect(submitError("Produktlinket er ugyldigt."));
   }
   if (parsedUrl.protocol !== "https:" || !parsedUrl.hostname.includes(".")) {
-    redirect(submitError("استخدم رابط متجر آمن يبدأ بـ https."));
+    redirect(submitError("Brug et sikkert butikslink, der starter med https."));
   }
 
   const parsePrice = (value: string) => {
@@ -42,17 +42,17 @@ export async function submitOfferAction(formData: FormData) {
   const originalPrice = parsePrice(rawOldPrice);
   if ((price !== null && (!Number.isFinite(price) || price < 0)) ||
       (originalPrice !== null && (!Number.isFinite(originalPrice) || originalPrice < 0))) {
-    redirect(submitError("أدخل السعر بالأرقام وبالكرونة الدنماركية."));
+    redirect(submitError("Skriv prisen i tal i danske kroner."));
   }
 
   let supabase;
   try {
     supabase = await createSupabaseServerClient();
   } catch {
-    redirect(submitError("قاعدة البيانات غير مربوطة حالياً."));
+    redirect(submitError("Databasen er ikke koblet på endnu."));
   }
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect(`/login?error=${encodeURIComponent("سجّل الدخول قبل إضافة عرض.")}`);
+  if (!user) redirect(`/login?error=${encodeURIComponent("Log ind for at tilføje et tilbud.")}`);
 
   const { error } = await supabase.from("offers").insert({
     created_by: user.id,
@@ -66,6 +66,6 @@ export async function submitOfferAction(formData: FormData) {
     status: "pending",
     is_sponsored: false,
   });
-  if (error) redirect(submitError("لم نتمكن من إرسال العرض. حاول مرة أخرى."));
+  if (error) redirect(submitError("Vi kunne ikke sende tilbuddet. Prøv igen."));
   redirect("/submit?success=1");
 }

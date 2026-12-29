@@ -4,11 +4,9 @@ import { useState } from "react";
 
 const LABELS = {
   da: { copy: "Kopier", copied: "Kopieret", aria: (code: string) => `Kopier rabatkode ${code}` },
-  en: { copy: "Copy", copied: "Copied", aria: (code: string) => `Copy coupon code ${code}` },
-  ar: { copy: "نسخ", copied: "تم النسخ", aria: (code: string) => `نسخ كود الخصم ${code}` },
-} as const;
+    } as const;
 
-export default function CopyCode({ code, lang = "da" }: { code: string; lang?: "da" | "en" | "ar" }) {
+export default function CopyCode({ code, lang = "da" }: { code: string; lang?: "da" }) {
   const [copied, setCopied] = useState(false);
   const labels = LABELS[lang];
 

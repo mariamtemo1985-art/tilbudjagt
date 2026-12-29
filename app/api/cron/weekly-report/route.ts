@@ -99,7 +99,7 @@ function row(cells: string[]): string {
   return `<tr>${cells.map((c) => `<td style="padding:7px 9px;border-bottom:1px solid #e5e7eb;font-size:13px">${c}</td>`).join("")}</tr>`;
 }
 
-function table(headers: string[], rows: string[][], empty = "لا توجد بيانات بعد"): string {
+function table(headers: string[], rows: string[][], empty = "Ingen data endnu"): string {
   if (!rows.length) return `<p style="color:#6b7280;font-size:13px">${empty}</p>`;
   return `<table style="width:100%;border-collapse:collapse;margin:8px 0 18px">${row(headers.map((h) => `<b>${h}</b>`))}${rows.map(row).join("")}</table>`;
 }
@@ -154,19 +154,19 @@ export async function GET(request: Request) {
   const headerMap = new Map<string, string>();
   home?.headers.forEach((value, key) => headerMap.set(key.toLowerCase(), value));
   const securityHeaders: Check[] = [
-    { name: "HSTS", ok: !!headerMap.get("strict-transport-security"), detail: headerMap.get("strict-transport-security") || "غير موجود" },
-    { name: "CSP", ok: !!headerMap.get("content-security-policy"), detail: headerMap.get("content-security-policy") ? "موجود" : "غير موجود" },
-    { name: "X-Content-Type-Options", ok: headerMap.get("x-content-type-options") === "nosniff", detail: headerMap.get("x-content-type-options") || "غير موجود" },
-    { name: "Referrer-Policy", ok: !!headerMap.get("referrer-policy"), detail: headerMap.get("referrer-policy") || "غير موجود" },
-    { name: "Permissions-Policy", ok: !!headerMap.get("permissions-policy"), detail: headerMap.get("permissions-policy") ? "موجود" : "غير موجود" },
+    { name: "HSTS", ok: !!headerMap.get("strict-transport-security"), detail: headerMap.get("strict-transport-security") || "Mangler" },
+    { name: "CSP", ok: !!headerMap.get("content-security-policy"), detail: headerMap.get("content-security-policy") ? "Findes" : "Mangler" },
+    { name: "X-Content-Type-Options", ok: headerMap.get("x-content-type-options") === "nosniff", detail: headerMap.get("x-content-type-options") || "Mangler" },
+    { name: "Referrer-Policy", ok: !!headerMap.get("referrer-policy"), detail: headerMap.get("referrer-policy") || "Mangler" },
+    { name: "Permissions-Policy", ok: !!headerMap.get("permissions-policy"), detail: headerMap.get("permissions-policy") ? "Findes" : "Mangler" },
   ];
 
   const dnsChecks: Check[] = [
-    { name: "SPF للنطاق", ok: spfRoot.some((x) => x.toLowerCase().startsWith("v=spf1")), detail: spfRoot.find((x) => x.toLowerCase().startsWith("v=spf1")) || "غير موجود" },
-    { name: "DMARC", ok: dmarcRoot.some((x) => x.toLowerCase().startsWith("v=dmarc1")), detail: dmarcRoot.find((x) => x.toLowerCase().startsWith("v=dmarc1")) || "غير موجود" },
-    { name: "SPF للإرسال", ok: spfSend.some((x) => x.toLowerCase().startsWith("v=spf1")), detail: spfSend.find((x) => x.toLowerCase().startsWith("v=spf1")) || "غير موجود" },
-    { name: "DKIM Resend", ok: dkimSend.some((x) => /p=/i.test(x)), detail: dkimSend.length ? "موجود" : "غير موجود" },
-    { name: "حماية لوحة الإدارة", ok: adminStatus === 401, detail: adminStatus === 401 ? "تطلب كلمة سر (401)" : `الحالة ${adminStatus || "غير متاحة"}` },
+    { name: "SPF for domænet", ok: spfRoot.some((x) => x.toLowerCase().startsWith("v=spf1")), detail: spfRoot.find((x) => x.toLowerCase().startsWith("v=spf1")) || "Mangler" },
+    { name: "DMARC", ok: dmarcRoot.some((x) => x.toLowerCase().startsWith("v=dmarc1")), detail: dmarcRoot.find((x) => x.toLowerCase().startsWith("v=dmarc1")) || "Mangler" },
+    { name: "SPF for afsendelse", ok: spfSend.some((x) => x.toLowerCase().startsWith("v=spf1")), detail: spfSend.find((x) => x.toLowerCase().startsWith("v=spf1")) || "Mangler" },
+    { name: "DKIM Resend", ok: dkimSend.some((x) => /p=/i.test(x)), detail: dkimSend.length ? "Findes" : "Mangler" },
+    { name: "Beskyttelse af admin-panel", ok: adminStatus === 401, detail: adminStatus === 401 ? "kræver adgangskode (401)" : `Status ${adminStatus || "ikke tilgængelig"}` },
   ];
 
   const visits = counts?.data || { visitors: 0, pageviews: 0 };
@@ -175,49 +175,49 @@ export async function GET(request: Request) {
   const referrerRows = (byReferrer?.data || []).map((r: any) => [esc(r.referrerHostname || "—"), esc(r.pageviews ?? 0), esc(r.visitors ?? 0)]);
   const countryRows = (byCountry?.data || []).map((r: any) => [esc(r.country || "—"), esc(r.pageviews ?? 0), esc(r.visitors ?? 0)]);
 
-  const pageRows = pages.map((p) => [`<span dir="ltr">${esc(p.path)}</span>`, p.status ? esc(p.status) : "خطأ", `${esc(p.ms)} ms`, p.ok ? "سليم" : "يحتاج فحص"]);
-  const securityRows = securityHeaders.map((c) => [esc(c.name), c.ok ? "سليم" : "ناقص", esc(c.detail).slice(0, 160)]);
-  const dnsRows = dnsChecks.map((c) => [esc(c.name), c.ok ? "سليم" : "يحتاج فحص", esc(c.detail).slice(0, 160)]);
+  const pageRows = pages.map((p) => [`${esc(p.path)}`, p.status ? esc(p.status) : "Fejl", `${esc(p.ms)} ms`, p.ok ? "OK" : "Bør tjekkes"]);
+  const securityRows = securityHeaders.map((c) => [esc(c.name), c.ok ? "OK" : "Mangler", esc(c.detail).slice(0, 160)]);
+  const dnsRows = dnsChecks.map((c) => [esc(c.name), c.ok ? "OK" : "Bør tjekkes", esc(c.detail).slice(0, 160)]);
 
   const allPagesOk = pages.every((p) => p.ok);
   const allHeadersOk = securityHeaders.every((c) => c.ok);
   const allDnsOk = dnsChecks.every((c) => c.ok);
-  const overall = allPagesOk && allHeadersOk && allDnsOk ? "سليم" : "يحتاج متابعة";
+  const overall = allPagesOk && allHeadersOk && allDnsOk ? "OK" : "Kræver opfølgning";
 
   const html = `<!doctype html>
-<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>TilbudJagt التقرير الأسبوعي</title></head>
+<html lang="da"><head><meta charset="utf-8"><title>TilbudJagt ugentlig rapport</title></head>
 <body style="margin:0;background:#f3f4f6;font-family:Arial,Tahoma,sans-serif;color:#111827">
 <div style="max-width:720px;margin:0 auto;padding:22px">
   <div style="background:#0f766e;color:#fff;border-radius:14px;padding:18px 20px">
     <div style="font-size:12px;opacity:.85">TilbudJagt.dk</div>
-    <h1 style="margin:6px 0 4px;font-size:21px">التقرير الأسبوعي: الأمان والزيارات</h1>
-    <div style="font-size:13px;opacity:.9">الفترة ${esc(since)} إلى ${esc(until)} · الحالة العامة: <b>${overall}</b></div>
+    <h1 style="margin:6px 0 4px;font-size:21px">Ugentlig rapport: sikkerhed og besøg</h1>
+    <div style="font-size:13px;opacity:.9">Periode ${esc(since)} – ${esc(until)} · Samlet status: <b>${overall}</b></div>
   </div>
   <div style="background:#fff;border-radius:14px;padding:18px 20px;margin-top:14px">
-    <h2 style="font-size:17px;margin:0 0 10px">الزيارات</h2>
+    <h2 style="font-size:17px;margin:0 0 10px">Besøg</h2>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <div style="flex:1;min-width:130px;background:#ecfdf5;border-radius:10px;padding:12px"><div style="font-size:12px;color:#047857">الزوار</div><div style="font-size:26px;font-weight:bold">${esc(visits.visitors ?? 0)}</div></div>
-      <div style="flex:1;min-width:130px;background:#eff6ff;border-radius:10px;padding:12px"><div style="font-size:12px;color:#1d4ed8">مشاهدات الصفحات</div><div style="font-size:26px;font-weight:bold">${esc(visits.pageviews ?? 0)}</div></div>
+      <div style="flex:1;min-width:130px;background:#ecfdf5;border-radius:10px;padding:12px"><div style="font-size:12px;color:#047857">Besøgende</div><div style="font-size:26px;font-weight:bold">${esc(visits.visitors ?? 0)}</div></div>
+      <div style="flex:1;min-width:130px;background:#eff6ff;border-radius:10px;padding:12px"><div style="font-size:12px;color:#1d4ed8">Sidevisninger</div><div style="font-size:26px;font-weight:bold">${esc(visits.pageviews ?? 0)}</div></div>
     </div>
-    <h3 style="font-size:14px;margin:18px 0 4px">أكثر الصفحات زيارة</h3>
-    ${table(["الصفحة", "مشاهدات", "زوار"], routeRows)}
-    <h3 style="font-size:14px;margin:18px 0 4px">الزيارات اليومية</h3>
-    ${table(["اليوم", "مشاهدات", "زوار"], dayRows)}
-    <h3 style="font-size:14px;margin:18px 0 4px">مصادر الزيارات</h3>
-    ${table(["المصدر", "مشاهدات", "زوار"], referrerRows)}
-    <h3 style="font-size:14px;margin:18px 0 4px">الدول</h3>
-    ${table(["الدولة", "مشاهدات", "زوار"], countryRows)}
+    <h3 style="font-size:14px;margin:18px 0 4px">Mest besøgte sider</h3>
+    ${table(["Side", "Visninger", "Besøgende"], routeRows)}
+    <h3 style="font-size:14px;margin:18px 0 4px">Besøg pr. dag</h3>
+    ${table(["Dag", "Visninger", "Besøgende"], dayRows)}
+    <h3 style="font-size:14px;margin:18px 0 4px">Trafikkilder</h3>
+    ${table(["Kilde", "Visninger", "Besøgende"], referrerRows)}
+    <h3 style="font-size:14px;margin:18px 0 4px">Lande</h3>
+    ${table(["Land", "Visninger", "Besøgende"], countryRows)}
   </div>
   <div style="background:#fff;border-radius:14px;padding:18px 20px;margin-top:14px">
-    <h2 style="font-size:17px;margin:0 0 10px">فحص الصفحات</h2>
-    ${table(["الصفحة", "الحالة", "السرعة", "النتيجة"], pageRows)}
-    <h2 style="font-size:17px;margin:18px 0 10px">رؤوس الأمان</h2>
-    ${table(["الرأس", "النتيجة", "التفصيل"], securityRows)}
-    <h2 style="font-size:17px;margin:18px 0 10px">البريد و DNS والحماية</h2>
-    ${table(["الفحص", "النتيجة", "التفصيل"], dnsRows)}
-    <p style="font-size:13px;color:#374151">شهادة SSL: <b>${tlsDays === null ? "تعذر الفحص" : `${esc(tlsDays)} يومًا متبقيًا`}</b></p>
+    <h2 style="font-size:17px;margin:0 0 10px">Sidekontrol</h2>
+    ${table(["Side", "Status", "Hastighed", "Resultat"], pageRows)}
+    <h2 style="font-size:17px;margin:18px 0 10px">Sikkerhedsheadere</h2>
+    ${table(["Header", "Resultat", "Detalje"], securityRows)}
+    <h2 style="font-size:17px;margin:18px 0 10px">Mail, DNS og beskyttelse</h2>
+    ${table(["Kontrol", "Resultat", "Detalje"], dnsRows)}
+    <p style="font-size:13px;color:#374151">SSL-certifikat: <b>${tlsDays === null ? "Kunne ikke tjekkes" : `${esc(tlsDays)} dage tilbage`}</b></p>
   </div>
-  <p style="font-size:12px;color:#6b7280;text-align:center;margin:16px 0">تقرير تلقائي كل يوم إثنين من TilbudJagt.dk. لا تشارك هذا البريد علنًا.</p>
+  <p style="font-size:12px;color:#6b7280;text-align:center;margin:16px 0">Automatisk rapport hver mandag fra TilbudJagt.dk. Del ikke denne mail offentligt.</p>
 </div></body></html>`;
 
   // Reports go only to the official site inbox; never to a personal address.
@@ -232,7 +232,7 @@ export async function GET(request: Request) {
     body: JSON.stringify({
       from: process.env.RESEND_FROM_EMAIL || "TilbudJagt <support@tilbudjagt.dk>",
       to,
-      subject: `TilbudJagt – التقرير الأسبوعي ${until}`,
+      subject: `TilbudJagt – ugentlig rapport ${until}`,
       html,
     }),
     signal: AbortSignal.timeout(9000),

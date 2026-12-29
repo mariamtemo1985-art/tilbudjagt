@@ -41,42 +41,38 @@ export type Store = {
   website?: string;
   network?: StoreNetwork;
   affiliateUrl?: string;
-  description: { da: string; en: string; ar: string };
+  description: { da: string; };
   checkedAt?: string;
 };
 
 export const STORE_CATEGORIES: Record<
   StoreCategory,
-  { da: string; en: string; ar: string }
+  { da: string; }
 > = {
-  dagligvarer: { da: "Supermarkeder", en: "Supermarkets", ar: "سوبرماركت" },
-  elektronik: { da: "Elektronik", en: "Electronics", ar: "إلكترونيات" },
-  hjem: { da: "Hjem & bolig", en: "Home", ar: "المنزل" },
-  mode: { da: "Mode", en: "Fashion", ar: "أزياء" },
-  skoenhed: { da: "Skønhed", en: "Beauty", ar: "جمال" },
-  sport: { da: "Sport & fritid", en: "Sports", ar: "رياضة" },
-  stormagasin: { da: "Stormagasin", en: "Department store", ar: "متجر شامل" },
-  pleje: { da: "Personlig pleje", en: "Personal care", ar: "العناية الشخصية" },
+  dagligvarer: { da: "Supermarkeder", },
+  elektronik: { da: "Elektronik", },
+  hjem: { da: "Hjem & bolig", },
+  mode: { da: "Mode", },
+  skoenhed: { da: "Skønhed", },
+  sport: { da: "Sport & fritid", },
+  stormagasin: { da: "Stormagasin", },
+  pleje: { da: "Personlig pleje", },
 };
 
 export const STORE_SPECIALTIES: Record<
   StoreSpecialty,
-  { da: string; en: string; ar: string }
+  { da: string; }
 > = {
-  "tv-lyd": { da: "TV & lyd", en: "TV & audio", ar: "تلفزيونات وصوتيات" },
+  "tv-lyd": { da: "TV & lyd", },
   computer: {
     da: "Computere & tilbehør",
-    en: "Computers & accessories",
-    ar: "كمبيوترات وملحقات",
-  },
-  mobil: { da: "Mobil & tablet", en: "Mobile & tablets", ar: "موبايلات وأجهزة لوحية" },
-  printer: { da: "Printer & blæk", en: "Printers & ink", ar: "طابعات وأحبار" },
+          },
+  mobil: { da: "Mobil & tablet", },
+  printer: { da: "Printer & blæk", },
   batterier: {
     da: "Batterier & ladere",
-    en: "Batteries & chargers",
-    ar: "بطاريات وشواحن",
-  },
-  kamera: { da: "Kamera & foto", en: "Cameras & photo", ar: "كاميرات وتصوير" },
+          },
+  kamera: { da: "Kamera & foto", },
 };
 
 import { isRetiredStore } from "./retired-affiliates";
@@ -90,7 +86,7 @@ export function getStore(slug: string): Store | undefined {
 
 export function getStoreCategoryLabel(
   store: Store,
-  lang: "da" | "en" | "ar",
+  lang: "da" = "da",
 ): string {
   if (store.specialty) return STORE_SPECIALTIES[store.specialty][lang];
   return STORE_CATEGORIES[store.category][lang];

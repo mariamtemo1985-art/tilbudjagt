@@ -2,9 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import SiteHeader from "@/components/site-header";
-import { ArrowRight, Check, KeyRound, Store as StoreIcon, Tag } from "lucide-react";
+import { ArrowRight, Check, KeyRound, Store as StoreIcon } from "lucide-react";
 import { STORES, STORE_CATEGORIES, type StoreCategory } from "@/lib/stores";
-import SiteNav from "@/components/site-nav";
 import { isIndexableStore } from "@/lib/indexable-stores";
 
 const CATEGORY_KEYS = Object.keys(STORE_CATEGORIES) as StoreCategory[];
@@ -64,9 +63,9 @@ export default function AdminClient() {
       });
       const data = (await response.json().catch(() => ({}))) as { error?: string };
       if (!response.ok) {
-        setMessage(response.status === 401 ? "كلمة السر غير صحيحة." : data.error || "لم يتم الحفظ. تحقق من البيانات.");
+        setMessage(response.status === 401 ? "Forkert adgangskode." : data.error || "Ikke gemt. Tjek felterne.");
       } else {
-        setMessage("تم الحفظ. سيظهر المتجر على الموقع بعد دقيقة تقريبًا.");
+        setMessage("Gemt. Butikken vises på sitet om ca. et minut.");
         setName("");
         setSlug("");
         setWebsite("");
@@ -74,7 +73,7 @@ export default function AdminClient() {
         setDescriptionDa("");
       }
     } catch {
-        setMessage("تعذر الاتصال بالخادم. حاول مرة أخرى.");
+      setMessage("Ingen forbindelse til serveren. Prøv igen.");
     } finally {
       setBusy(false);
     }
@@ -84,7 +83,7 @@ export default function AdminClient() {
   // NEWSLETTER_TEST_EMAIL.
   const sendTest = async () => {
     setTestBusy(true);
-    setTestMessage("جارٍ الإرسال…");
+    setTestMessage("Sender…");
     try {
       const response = await fetch("/api/admin/newsletter-test", {
         method: "POST",
@@ -92,62 +91,62 @@ export default function AdminClient() {
         body: "{}",
       });
       const data = (await response.json().catch(() => ({}))) as { sent?: boolean; error?: string };
-      if (response.ok && data.sent) setTestMessage("تم إرسال رسالة الاختبار إلى عنوان الاختبار المضبوط فقط.");
-      else if (response.status === 401) setTestMessage("كلمة السر غير صحيحة.");
-      else setTestMessage(data.error || "لم تُرسل الرسالة. حاول مرة أخرى لاحقاً.");
+      if (response.ok && data.sent) setTestMessage("Testmailen er sendt til det indstillede testadresse alene.");
+      else if (response.status === 401) setTestMessage("Forkert adgangskode.");
+      else setTestMessage(data.error || "Mailen blev ikke sendt. Prøv igen senere.");
     } catch {
-      setTestMessage("تعذر الاتصال بالخادم.");
+      setTestMessage("Ingen forbindelse til serveren.");
     } finally {
       setTestBusy(false);
     }
   };
 
   return (
-    <main dir="rtl">
+    <main lang="da">
       <SiteHeader />
 
       <section className="wrap admin-section">
         <span className="eyebrow muted">ADMIN</span>
-        <h1>إدارة المتاجر</h1>
+        <h1>Administration af butikker</h1>
         <p className="admin-intro">
-          تُحفظ البيانات في ملف المتاجر داخل الموقع ثم يُعيد Vercel نشر الموقع
-          تلقائيًا خلال دقيقة تقريبًا. أدخل كلمة سر الإدارة مرة واحدة؛ تبقى في هذا
-          المتصفح فقط ولا تُحفظ في الخادم.
+          Data gemmes i sitets butiksfil, og Vercel genudsender sitet automatisk
+          inden for ca. et minut. Skriv administratorens adgangskode én gang. Den
+          bliver kun liggende i denne browser og gemmes ikke på serveren.
         </p>
 
         <form className="admin-card" onSubmit={submit}>
           <label className="admin-field">
-            <span><KeyRound size={14} /> كلمة سر الإدارة</span>
+            <span><KeyRound size={14} /> Adgangskode</span>
             <div className="admin-token-row">
               <input
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                placeholder="كلمة السر"
+                placeholder="Adgangskode"
                 autoComplete="current-password"
                 required
               />
               <button type="button" onClick={() => setShowPassword(!showPassword)}>
-                {showPassword ? "إخفاء" : "إظهار"}
+                {showPassword ? "Skjul" : "Vis"}
               </button>
             </div>
           </label>
 
           <div className="admin-grid">
             <label className="admin-field">
-              <span>اسم المتجر</span>
+              <span>Butikkens navn</span>
               <input
                 value={name}
                 onChange={(event) => {
                   setName(event.target.value);
                   setSlug(slugify(event.target.value));
                 }}
-                placeholder="مثال: Normal"
+                placeholder="Fx Normal"
                 required
               />
             </label>
             <label className="admin-field">
-              <span>الرابط في الموقع (slug)</span>
+              <span>Link på sitet (slug)</span>
               <input
                 value={slug}
                 onChange={(event) => setSlug(slugify(event.target.value))}
@@ -156,7 +155,7 @@ export default function AdminClient() {
               />
             </label>
             <label className="admin-field">
-              <span>التصنيف</span>
+              <span>Kategori</span>
               <select
                 value={category}
                 onChange={(event) => setCategory(event.target.value as StoreCategory)}
@@ -167,19 +166,19 @@ export default function AdminClient() {
               </select>
             </label>
             <label className="admin-field">
-              <span>الحالة</span>
+              <span>Status</span>
               <select
                 value={status}
                 onChange={(event) => setStatus(event.target.value as "partner" | "directory")}
               >
-                <option value="directory">رابط مباشر (بلا عمولة)</option>
-                <option value="partner">شريك معتمد (رابط عمولة)</option>
+                <option value="directory">Direkte link (uden provision)</option>
+                <option value="partner">Godkendt partner (affiliatelink)</option>
               </select>
             </label>
           </div>
 
           <label className="admin-field">
-            <span>موقع المتجر (https)</span>
+            <span>Butikkens website (https)</span>
             <input
               type="url"
               value={website}
@@ -192,7 +191,7 @@ export default function AdminClient() {
           {status === "partner" && (
             <div className="admin-grid">
               <label className="admin-field">
-                <span>رابط العمولة (https)</span>
+                <span>Affiliatelink (https)</span>
                 <input
                   type="url"
                   value={affiliateUrl}
@@ -202,7 +201,7 @@ export default function AdminClient() {
                 />
               </label>
               <label className="admin-field">
-                <span>الشبكة</span>
+                <span>Netværk</span>
                 <input
                   value={network}
                   onChange={(event) => setNetwork(event.target.value)}
@@ -213,7 +212,7 @@ export default function AdminClient() {
           )}
 
           <label className="admin-field">
-            <span>وصف مختصر بالدنماركية</span>
+            <span>Kort beskrivelse (dansk)</span>
             <textarea
               value={descriptionDa}
               onChange={(event) => setDescriptionDa(event.target.value)}
@@ -223,15 +222,16 @@ export default function AdminClient() {
           </label>
 
           <button className="admin-submit" type="submit" disabled={busy}>
-            {busy ? "جارٍ الحفظ…" : "حفظ المتجر"} <ArrowRight size={16} />
+            {busy ? "Gemmer…" : "Gem butik"} <ArrowRight size={16} />
           </button>
           {message && <p className="admin-message">{message}</p>}
         </form>
 
         <div className="admin-card admin-newsletter-test">
           <p className="admin-intro">
-            اختبار النشرة البريدية: يرسل رسالة تجريبية واحدة بكل ضغطة إلى عنوان الاختبار
-            المضبوط في إعدادات الموقع فقط. لا يُقبل أي عنوان من هذه الصفحة، ولا يُضاف مشترك.
+            Test af nyhedsbrev: ét tryk sender én testmail til det testadresse,
+            der er sat i sitets indstillinger. Ingen adresse kan indtastes her,
+            og der tilføjes ingen abonnent.
           </p>
           <button
             className="admin-submit"
@@ -239,24 +239,24 @@ export default function AdminClient() {
             disabled={!password || testBusy}
             onClick={sendTest}
           >
-            {testBusy ? "جارٍ الإرسال…" : "إرسال رسالة اختبار النشرة"}
+            {testBusy ? "Sender…" : "Send testmail til nyhedsbrev"}
           </button>
           {testMessage && <p className="admin-message" role="status">{testMessage}</p>}
         </div>
 
-        <h2 className="admin-list-title"><StoreIcon size={18} /> المتاجر الحالية ({STORES.length})</h2>
+        <h2 className="admin-list-title"><StoreIcon size={18} /> Nuværende butikker ({STORES.length})</h2>
         <ul className="admin-list">
           {STORES.map((store) => (
             <li key={store.slug}>
               <strong>{store.name}</strong>
               <small>{STORE_CATEGORIES[store.category].da}</small>
               <span className={store.status === "partner" ? "status-badge partner" : "status-badge directory"}>
-                {store.status === "partner" ? <><Check size={11} /> شريك</> : "رابط مباشر"}
+                {store.status === "partner" ? <><Check size={11} /> Partner</> : "Direkte link"}
               </span>
               {isIndexableStore(store.slug) ? (
-                <a href={`/butikker/${store.slug}`}>عرض</a>
+                <a href={`/butikker/${store.slug}`}>Vis</a>
               ) : (
-                <a href={store.website} target="_blank" rel="noopener noreferrer">الموقع</a>
+                <a href={store.website} target="_blank" rel="noopener noreferrer">Website</a>
               )}
             </li>
           ))}

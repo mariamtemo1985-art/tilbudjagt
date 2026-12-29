@@ -156,7 +156,7 @@ export async function runAdSenseGuard(): Promise<GuardResult> {
     const words = htmlToText(text).split(/\s+/).filter(Boolean).length;
     add("privacy status", res.status === 200, `HTTP ${res.status}`);
     add("privacy AdSense disclosure", lower.includes("google adsense"), "Google AdSense");
-    add("privacy third-party vendors", lower.includes("third-party vendors") || lower.includes("tredjepartsannoncering") || text.includes("الجهات الخارجية"), "DA/EN/AR");
+    add("privacy third-party vendors", lower.includes("third-party vendors") || lower.includes("tredjepartsannoncering"), "DA");
     add("privacy Google ads settings", lower.includes("google.com/settings/ads"), "google.com/settings/ads");
     add("privacy aboutads opt-out", lower.includes("aboutads.info"), "aboutads.info");
     add("privacy affiliate disclosure", lower.includes("partner-ads") && (lower.includes("affiliate") || lower.includes("provision")), "partner-ads");
@@ -314,11 +314,11 @@ export async function sendAdSenseGuardAlert(result: GuardResult): Promise<boolea
     .filter((check) => !check.ok && isCriticalFailure(check.name))
     .map((check) => `<tr><td style="padding:6px 8px;border-bottom:1px solid #eee">${check.name}</td><td style="padding:6px 8px;border-bottom:1px solid #eee;color:#b91c1c">${check.detail}</td></tr>`)
     .join("");
-  const html = `<!doctype html><html dir="rtl" lang="ar"><body style="font-family:Arial,Tahoma,sans-serif;color:#111827">
-    <h2 style="color:#b91c1c">تنبيه: عطل حقيقي يؤثر على زائر TilbudJagt</h2>
-    <p>الوقت: ${new Date().toISOString()} · مدة الفحص: ${result.durationMs} ms · روابط sitemap: ${result.sitemapUrls}</p>
-    <table style="border-collapse:collapse;width:100%"><thead><tr><th align="right">الفحص</th><th align="right">التفصيل</th></tr></thead><tbody>${rows}</tbody></table>
-    <p style="color:#6b7280;font-size:12px">هذا تنبيه تلقائي من TilbudJagt.dk. لا تشاركه علنًا.</p>
+  const html = `<!doctype html><html lang="da"><body style="font-family:Arial,Tahoma,sans-serif;color:#111827">
+    <h2 style="color:#b91c1c">Advarsel: reel fejl, der påvirker en besøgende på TilbudJagt</h2>
+    <p>Tid: ${new Date().toISOString()} · Kontrolvarighed: ${result.durationMs} ms · sitemap-links: ${result.sitemapUrls}</p>
+    <table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">Kontrol</th><th align="left">Detalje</th></tr></thead><tbody>${rows}</tbody></table>
+    <p style="color:#6b7280;font-size:12px">Dette er en automatisk advarsel fra TilbudJagt.dk. Del den ikke offentligt.</p>
   </body></html>`;
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -327,7 +327,7 @@ export async function sendAdSenseGuardAlert(result: GuardResult): Promise<boolea
       body: JSON.stringify({
         from: process.env.RESEND_FROM_EMAIL || "TilbudJagt <support@tilbudjagt.dk>",
         to: ["support@tilbudjagt.dk"],
-        subject: "TilbudJagt – عطل حقيقي على الموقع (يحتاج إصلاح)",
+        subject: "TilbudJagt – reel fejl på sitet (kræver rettelse)",
         html,
       }),
       signal: AbortSignal.timeout(9000),

@@ -66,51 +66,10 @@ const COPY: Record<Locale, {
     footer: "Guiderne er generel forbrugerinformation, ikke personlig rådgivning.",
     footerLinks: "Footer links",
   },
-  en: {
-    navStores: "Stores",
-    navGuides: "Guides",
-    navCoupons: "Coupon codes",
-    navContact: "Contact",
-    vip: "Newsletter",
-    eyebrow: "GUIDES",
-    title: "Make better sense of deals",
-    intro:
-      "Prices and offers are updated from the stores' own feeds when we have an approved agreement. Our guides help you judge them before you buy.",
-    countLabel: (count) => `${count} editorial guides`,
-    readGuide: "Read the guide",
-    readingTime: (minutes) => `${minutes} min read`,
-    methodology: "How we check offers and stores",
-    ctaTitle: "Find the stores behind the deals",
-    ctaText: "Search by name or category and see which stores are approved partners.",
-    seeStores: "See stores",
-    footer: "The guides are general consumer information, not personal advice.",
-    footerLinks: "Footer links",
-  },
-  ar: {
-    navStores: "المتاجر",
-    navGuides: "الأدلة",
-    navCoupons: "أكواد الخصم",
-    navContact: "اتصل بنا",
-    vip: "النشرة البريدية",
-    eyebrow: "أدلة",
-    title: "افهم العروض قبل أن تشتري",
-    intro:
-      "تُحدَّث الأسعار والعروض من مصادر المتاجر نفسها عندما تكون لدينا اتفاقية معتمدة. وتساعدك أدلتنا على تقييمها قبل الشراء.",
-    countLabel: (count) => `${count} دليلاً تحريرياً`,
-    readGuide: "اقرأ الدليل",
-    readingTime: (minutes) => `${minutes} دقائق قراءة`,
-    methodology: "كيف نتحقق من العروض والمتاجر",
-    ctaTitle: "اكتشف المتاجر وراء العروض",
-    ctaText: "ابحث بالاسم أو الفئة وتعرّف على المتاجر الشريكة المعتمدة.",
-    seeStores: "شاهد المتاجر",
-    footer: "الأدلة معلومات عامة للمستهلك وليست نصيحة شخصية.",
-    footerLinks: "روابط الفوتر",
-  },
-};
+    };
 
 function guideHref(locale: Locale, slug: string) {
-  // English guide bodies are not translated yet; keep English readers on the Danish original.
-  return locale === "en" ? `/guides/${slug}` : localePath(locale, `/guides/${slug}`);
+  return localePath(locale, `/guides/${slug}`);
 }
 
 export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
@@ -147,7 +106,7 @@ export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
   });
 
   return (
-    <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+    <main lang={lang} dir={"ltr"}>
       <SiteHeader />
       <section className="wrap guides-hero">
         <span className="eyebrow muted"><BookOpen size={14} /> {t.eyebrow}</span>

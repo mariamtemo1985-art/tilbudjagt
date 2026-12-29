@@ -17,7 +17,7 @@ import type { CrossComparison, UnitComparison } from "@/lib/price-comparisons";
 
 type LatestGuide = { slug: string; kicker: string; title: string; date: string };
 
-type Language = "da" | "en" | "ar";
+type Language = "da";
 
 const copy = {
   da: {
@@ -89,143 +89,7 @@ const copy = {
     editorialLink: "Læs om vores arbejde",
     editorialPoints: ["Vi skriver selv vores guides", "Vi viser dato og ansvarlig udgiver", "Vi retter fejl, når vi opdager dem"],
   },
-  en: {
-    tagline: "The hunt for great deals starts here",
-    search: "Search a store, e.g. Netto, Elgiganten, JYSK…",
-    categories: "Categories", storesTitle: "Stores in the directory",
-    allStores: "See all stores", safe: "Clear and safer links",
-    hero: "The best deals. All in one place.",
-    heroText: "Find Danish stores and deals. We only show prices when the store itself provides them.",
-    explore: "Browse stores", hot: "How it works",
-    howTitle: "How TilbudJagt works",
-    howText: "We collect stores and approved partners. When a store shares its prices, we show them – otherwise we link directly without guessing.",
-    partnerTitle: "Featured partner", partnerText: "Bazta DK is our featured partner. See all approved partners below.",
-    partnerCta: "Visit Bazta",
-    partnerDisclosure: "Affiliate links: TilbudJagt may receive a commission if you click a partner link and buy from that partner. Your price does not change.",
-    vipTitle: "Free deals newsletter", vipText: "Get selected offers, discount codes and guides from Danish shops in your inbox.",
-    vipList: ["Selected offers from Danish shops", "Discount codes and practical guides", "Free signup – unsubscribe anytime"],
-    close: "Close", login: "Log in", account: "Create account",
-    footer: "TilbudJagt makes it easier to find stores and deals. Always check prices and terms with the retailer.",
-    partnerLabel: "Approved partner", directoryLabel: "Direct link",
-    noOffers: "No verified offers yet – we show them when the store shares its data.",
-    eyebrow: "DENMARK'S STORE DIRECTORY",
-    storesEyebrow: "STORES", partnerEyebrow: "PARTNER",
-    visit: "Visit", storeInfo: "Store info", newTab: "opens the store website in a new tab",
-    navProducts: "Products", navGuides: "Guides", navAbout: "About us", navContact: "Contact",
-    menu: "Menu", language: "Language", footerAria: "Footer links",
-    vipWaitlistTitle: "Join the newsletter",
-    vipWaitlistText: "Enter your email and we will send a free newsletter with relevant offers and guides. No account, no payment.",
-    emailLabel: "Email", emailPlaceholder: "Your email address",
-    consent: "I agree to receive the free TilbudJagt newsletter with selected offers, discount codes and guides.",
-    submit: "Sign up", sending: "Sending…", success: "Thanks! You are on the list. Check your inbox for the welcome email.", already: "You're already subscribed to the newsletter.", error: "Could not send yet. Please try again later.",
-    vipEyebrow: "FREE NEWSLETTER", vipCta: "Join for free", vipPrice: "Free", perMonth: "",
-    vipModalNote: "Signup is free with no payment. You can unsubscribe at any time.",
-    footerProducts: "Products", footerStores: "Stores", footerGuides: "Guides", footerAbout: "About us",
-    footerAds: "Advertising", footerContact: "Contact", footerPrivacy: "Privacy policy",
-    footerTerms: "Terms", footerCookies: "Cookies",
-    homeEyebrow: "EDITORIAL GUIDE",
-    homeTitle: "Find a better deal — not just a lower price.",
-    homeText: "TilbudJagt is a Danish editorial guide to offers, prices and smarter shopping. We explain what to check before you buy and clearly label links that may earn us a commission.",
-    homePrimary: "Read our guides",
-    homeSecondary: "Browse stores",
-    homeTrust: ["Danish editorial focus", "Clear advertising labels", "No invented prices"],
-    methodEyebrow: "HOW WE ASSESS A DEAL",
-    methodTitle: "Four checks before a deal is worth following",
-    methodIntro: "A discounted price tag is not enough. We look at price, terms and the store's own information before calling something a good deal.",
-    methodSteps: [
-      { title: "1. Compare the price", text: "Check the previous price, unit price and the price you can actually buy at today." },
-      { title: "2. Read the terms", text: "Check delivery, stock, returns and warranty before you add the item to your basket." },
-      { title: "3. Check the store", text: "Read the store's own information and see whether the link may earn us a commission." },
-      { title: "4. Buy with a plan", text: "Use a list and let a weak offer go. New offers will come." },
-    ],
-    methodLink: "Read our editorial principles",
-    homeStoresTitle: "Selected stores",
-    homeStoresText: "A small selection of stores with store information and a buying guide. \"Partner\" means we have an agreement and may earn a commission; \"Direct link\" means we have no agreement and the link goes straight to the store.",
-    homeStoresAll: "See all stores",
-    partnerBadge: "Partner",
-    directBadge: "Direct link",
-    weeklyEyebrow: "THIS WEEK'S DEALS",
-    weeklyTitle: "Fire udvalgte tilbud",
-    weeklyText: "Et lille, håndplukket udvalg fra partnernes egne produktfeeds. Hvert pristjek er dateret, så du kan se, hvornår vi sidst har kontrolleret pris og lager.",
-    weeklyAll: "See the weekly deals",
-    weeklyVisit: "See the offer",
-    weeklyNote: "Priserne kan ændre sig. Tjek altid den endelige pris og lagerstatus hos butikken. Links kan give os en provision.",
-    editorialEyebrow: "ABOUT THE EDITORIAL TEAM",
-    editorialTitle: "We explain what to check before you buy.",
-    editorialText: "TilbudJagt does more than collect links. We write guides about prices, returns, delivery and the pitfalls that can make an offer worse than it looks.",
-    editorialByline: "Publisher: Mariam",
-    editorialLink: "Read how we work",
-    editorialPoints: ["We write our own guides", "We show the date and responsible publisher", "We correct mistakes when we find them"],
-  },
-  ar: {
-    tagline: "صيد أفضل العروض يبدأ من هون",
-    search: "ابحث عن متجر، مثل Netto أو Elgiganten أو JYSK…",
-    categories: "التصنيفات", storesTitle: "متاجر في الدليل",
-    allStores: "شاهد كل المتاجر", safe: "روابط واضحة وموثوقة",
-    hero: "أقوى العروض… كلها بمكان واحد.",
-    heroText: "اكتشف المتاجر والعروض في الدنمارك. لا نعرض الأسعار إلا عندما يوفّرها المتجر نفسه.",
-    explore: "استعرض المتاجر", hot: "كيف يعمل",
-    howTitle: "كيف تعمل TilbudJagt",
-    howText: "نجمع المتاجر والشركاء المعتمدين. عندما يشارك المتجر أسعاره نعرضها، وإلا نضع رابطًا مباشرًا دون تخمين.",
-    partnerTitle: "شريك مختار", partnerText: "Bazta DK هو شريكنا المختار. شاهد جميع الشركاء المعتمدين أدناه.",
-    partnerCta: "زيارة Bazta",
-    partnerDisclosure: "روابط تسويق بالعمولة: قد تحصل TilbudJagt على عمولة إذا ضغطت على رابط شريك وأتممت شراءً لديه. السعر عليك لا يتغير.",
-    vipTitle: "نشرة العروض المجانية", vipText: "تصلك عروض مختارة وأكواد خصم وأدلة من متاجر دنماركية إلى بريدك.",
-    vipList: ["عروض مختارة من متاجر دنماركية", "أكواد خصم وأدلة عملية", "تسجيل مجاني – إلغاء متى شئت"],
-    close: "إغلاق", login: "تسجيل الدخول", account: "إنشاء حساب",
-    footer: "TilbudJagt تساعدك تكتشف المتاجر والعروض. تحقق دائماً من السعر والشروط عند المتجر.",
-    partnerLabel: "شريك معتمد", directoryLabel: "رابط مباشر",
-    noOffers: "لا توجد عروض مؤكدة بعد – نعرضها عندما يشارك المتجر بياناته.",
-    eyebrow: "دليل المتاجر في الدنمارك",
-    storesEyebrow: "المتاجر", partnerEyebrow: "شريك",
-    visit: "زيارة", storeInfo: "تفاصيل المتجر", newTab: "يفتح موقع المتجر في تبويب جديد",
-    navProducts: "المنتجات", navGuides: "الأدلة", navAbout: "من نحن", navContact: "اتصل بنا",
-    menu: "القائمة", language: "اللغة", footerAria: "روابط الفوتر",
-    vipWaitlistTitle: "سجّلي في النشرة",
-    vipWaitlistText: "أدخلي بريدك لنرسل نشرة مجانية بعروض وأدلة مناسبة. بدون حساب وبدون دفع.",
-    emailLabel: "البريد الإلكتروني", emailPlaceholder: "بريدك الإلكتروني",
-    consent: "أوافق على تلقي نشرة TilbudJagt المجانية بعروض مختارة وأكواد خصم وأدلة.",
-    submit: "تسجيل", sending: "جارٍ الإرسال…", success: "شكرًا! أنت الآن في القائمة. تحققي من بريدك لرسالة الترحيب.", already: "أنت مشترك بالفعل في النشرة.", error: "لم نتمكن من الإرسال بعد. حاولي لاحقًا.",
-    vipEyebrow: "نشرة مجانية", vipCta: "سجّل مجانًا", vipPrice: "مجانًا", perMonth: "",
-    vipModalNote: "التسجيل مجاني وبدون دفع. يمكنك إلغاء الاشتراك متى شئت.",
-    footerProducts: "المنتجات", footerStores: "المتاجر", footerGuides: "الأدلة", footerAbout: "من نحن",
-    footerAds: "الإعلان", footerContact: "اتصل بنا", footerPrivacy: "سياسة الخصوصية",
-    footerTerms: "الشروط", footerCookies: "الكوكيز",
-    homeEyebrow: "دليل تحريري",
-    homeTitle: "ابحث عن عرض أفضل، لا عن سعر أقل فقط.",
-    homeText: "TilbudJagt دليل دنماركي تحريري للعروض والأسعار والتسوق الذكي. نشرح ما يجب أن تتحقق منه قبل الشراء، ونوضح بوضوح متى قد يعطينا الرابط عمولة.",
-    homePrimary: "اقرأ الأدلة",
-    homeSecondary: "استعرض المتاجر",
-    homeTrust: ["تركيز تحريري دنماركي", "وسم واضح للإعلانات", "لا أسعار مختلقة"],
-    methodEyebrow: "كيف نقيّم العرض",
-    methodTitle: "أربعة فحوص قبل أن يستحق العرض المتابعة",
-    methodIntro: "لافتة السعر المخفض ليست كافية. ننظر إلى السعر والشروط ومعلومات المتجر قبل أن نسمي شيئًا عرضًا جيدًا.",
-    methodSteps: [
-      { title: "1. قارن السعر", text: "تحقق من السعر السابق وسعر الوحدة والسعر الذي يمكنك الشراء به فعلاً اليوم." },
-      { title: "2. اقرأ الشروط", text: "تحقق من التوصيل والمخزون والإرجاع والضمان قبل إضافة المنتج إلى السلة." },
-      { title: "3. تحقق من المتجر", text: "اقرأ معلومات المتجر نفسه واعرف ما إذا كان الرابط قد يعطينا عمولة." },
-      { title: "4. اشترِ بخطة", text: "استخدم قائمة، واترك العرض الضعيف. ستأتي عروض جديدة." },
-    ],
-    methodLink: "اقرأ مبادئنا التحريرية",
-    homeStoresTitle: "متاجر مختارة",
-    homeStoresText: "مجموعة صغيرة من المتاجر مع معلومات ودليل شراء. \"شريك\" تعني أن لدينا اتفاقية وقد نحصل على عمولة، و\"رابط مباشر\" تعني أننا لا نملك اتفاقية وأن الرابط يذهب مباشرة إلى المتجر.",
-    homeStoresAll: "شاهد كل المتاجر",
-    partnerBadge: "شريك",
-    directBadge: "رابط مباشر",
-    weeklyEyebrow: "عروض الأسبوع",
-    weeklyTitle: "أربعة عروض مختارة الآن",
-    weeklyText: "مجموعة صغيرة منتقاة من مصادر أسعار المتاجر الشريكة نفسها. نختار بضعة منتجات فقط ونشرح ما يجب التحقق منه قبل الشراء.",
-    weeklyAll: "شاهد عروض الأسبوع",
-    weeklyVisit: "اعرض العرض",
-    weeklyNote: "الأسعار تأتي من مصادر المتاجر وقد تتغير. تحقق دائمًا من السعر النهائي والتوفر عند المتجر. قد نحصل على عمولة من الروابط.",
-    editorialEyebrow: "عن فريق التحرير",
-    editorialTitle: "نشرح ما يجب التحقق منه قبل الشراء.",
-    editorialText: "TilbudJagt لا تجمع الروابط فقط. نكتب أدلة عن الأسعار والإرجاع والتوصيل والمزالق التي قد تجعل العرض أسوأ مما يبدو.",
-    editorialByline: "الناشر: مريم",
-    editorialLink: "اقرأ كيف نعمل",
-    editorialPoints: ["نكتب أدلتنا بأنفسنا", "نعرض التاريخ والناشر المسؤول", "نصحح الأخطاء عندما نكتشفها"],
-  },
-} as const;
+    } as const;
 
 const HOME_STORE_SLUGS = [
   "power",
@@ -270,7 +134,6 @@ export default function HomePage({
   const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
   const newsletterSubmittingRef = useRef(false);
   const t = copy[lang];
-  const rtl = false;
   const localHref = (path: string) => path;
 
   const joinVipWaitlist = async (event: FormEvent<HTMLFormElement>) => {
@@ -303,7 +166,7 @@ export default function HomePage({
   };
 
   return (
-    <main lang={lang} dir={rtl ? "rtl" : "ltr"} data-no-translate>
+    <main lang={lang} data-no-translate>
       <div className="top-strip">
         <span><Zap size={14} /> {t.tagline}</span>
         <span><ShieldCheck size={14} /> {t.safe}</span>

@@ -133,7 +133,7 @@ for name in legal:
 analytics = text('components/AnalyticsScripts.tsx')
 require(re.search(r'if \(analytics\)\s*\{', analytics) is not None,
         'analytics is not consent-gated')
-require('before AdSense approval' in text('components/ConsentBanner.tsx'), 'AdSense activation wording missing')
+require('AdSense-godkendelse' in text('components/ConsentBanner.tsx') and 'AdSense-godkendelse' in text('public/js/consent-static.js'), 'AdSense activation wording missing')
 require('CookieSettingsLink' in text('components/site-footer.tsx') and 'label = "Cookieindstillinger"' in text('components/cookie-settings-link.tsx'), 'footer cookie settings link missing')
 require('position:fixed' not in re.search(r'\.tj-consent-fab\{[^}]*\}', css).group(0) if re.search(r'\.tj-consent-fab\{[^}]*\}', css) else True, 'fixed cookie tab returned')
 require('AdSense' in text('public/cookies.html') and 'AdSense' in text('public/privacy.html'),

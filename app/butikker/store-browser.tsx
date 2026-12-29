@@ -13,7 +13,7 @@ import ShareStoreButton from "@/components/ShareStoreButton";
 import { sortStoresByCommission } from "@/lib/store-commissions";
 
 type CategoryKey = "alle" | StoreCategory;
-type Language = "da" | "en" | "ar";
+type Language = "da";
 
 const COPY: Record<
   Language,
@@ -112,123 +112,7 @@ const COPY: Record<
     featuredDescription:
       "Et udvalg af vores godkendte partnere samlet øverst. Links er reklame, og vi kan få provision, hvis du køber.",
   },
-  en: {
-    all: "All",
-    supermarkets: "Supermarkets",
-    electronicsKicker: "ELECTRONICS",
-    electronicsTitle: "Electronics",
-    electronicsDescription: (count) =>
-      `${count} electronics stores in one overview. Use the specialty label on each card to find the right type of store.`,
-    visit: "Visit",
-    external: "External link – opens in a new tab",
-    noWebsite: "Website does not respond",
-    storeInfo: "Store info",
-    share: "Share",
-    shareCopied: "Copied",
-    shareText: (name) => `Check out ${name} on TilbudJagt.dk`,
-    shareAria: (name) => `Share ${name}`,
-    sharePrompt: "Copy link:",
-    partner: "Approved partner",
-    direct: "Direct link",
-    searchPlaceholder: "Search a store, e.g. Netto, Elgiganten, JYSK…",
-    searchAria: "Search stores",
-    categoriesAria: "Categories",
-    empty: "No stores match your search. Try another name or category.",
-    supermarketKicker: "STORES",
-    supermarketTitle: "Supermarkets",
-    supermarketDescription:
-      "Grocery stores and supermarkets in one place. Click a logo to open the store.",
-    partnersKicker: "PARTNERS",
-    partnersTitle: "Other approved partners",
-    partnersDescription:
-      "Stores outside groceries and electronics with an approved partner agreement. Links are advertising and may earn us a commission.",
-    othersKicker: "OTHERS",
-    othersTitle: "Other stores",
-    othersDescription:
-      "Other stores without an approved partner agreement. The link goes directly to the store without commission.",
-    categoryKicker: "CATEGORY",
-    categoryDescriptions: {
-      dagligvarer:
-        "Supermarkets and grocery chains for the weekly shop. Open the store's own page for opening hours, offers and range.",
-      elektronik:
-        "Phones, computers, TVs and white goods. Compare each store's range and service before choosing where to buy.",
-      hjem:
-        "Furniture, kitchenware, textiles and interiors for the home. Here you will find both everyday buys and larger projects.",
-      mode:
-        "Clothes, shoes and accessories for everyday and occasions. Find stores with womenswear, menswear or childrenswear.",
-      skoenhed:
-        "Perfume, makeup and skincare. Look for stores with a physical shop if you want to try a product first.",
-      stormagasin:
-        "Department stores bring fashion, beauty, home and electronics together. Check the store's own range and opening hours.",
-      pleje:
-        "Personal care and daily hygiene. Here you will find stores with skin, hair and dental care.",
-      sport:
-        "Sport, training and outdoor gear. Find stores by activity, whether you run, cycle or hike.",
-    },
-    featuredKicker: "FEATURED",
-    featuredTitle: "Featured partner stores",
-    featuredDescription:
-      "A selection of our approved partners at the top. Links are advertising and we may earn a commission if you buy.",
-  },
-  ar: {
-    all: "الكل",
-    supermarkets: "محلات السوبر ماركت",
-    electronicsKicker: "إلكترونيات",
-    electronicsTitle: "إلكترونيات",
-    electronicsDescription: (count) =>
-      `${count} متجر إلكترونيات في نظرة واحدة. استخدم اختصاص المتجر الظاهر على البطاقة للعثور على النوع المناسب.`,
-    visit: "زيارة",
-    external: "رابط خارجي – يفتح في تبويب جديد",
-    noWebsite: "الموقع لا يستجيب",
-    storeInfo: "تفاصيل المتجر",
-    share: "شارك",
-    shareCopied: "تم النسخ",
-    shareText: (name) => `شاهدي ${name} على TilbudJagt.dk`,
-    shareAria: (name) => `شارك متجر ${name}`,
-    sharePrompt: "انسخ الرابط:",
-    partner: "شريك معتمد",
-    direct: "رابط مباشر",
-    searchPlaceholder: "ابحث عن متجر، مثل Netto أو Elgiganten أو JYSK…",
-    searchAria: "ابحث عن متجر",
-    categoriesAria: "التصنيفات",
-    empty: "لا توجد متاجر مطابقة. جرّب اسمًا أو تصنيفًا آخر.",
-    supermarketKicker: "متاجر",
-    supermarketTitle: "محلات السوبر ماركت",
-    supermarketDescription:
-      "متاجر المواد الغذائية والسوبر ماركت في مكان واحد. اضغط على الشعار لفتح المتجر.",
-    partnersKicker: "شركاء",
-    partnersTitle: "شركاء معتمدون آخرون",
-    partnersDescription:
-      "متاجر خارج المواد الغذائية والإلكترونيات لديها اتفاقية شراكة معتمدة. الروابط إعلانية وقد تدرّ علينا عمولة.",
-    othersKicker: "أخرى",
-    othersTitle: "متاجر أخرى",
-    othersDescription:
-      "متاجر أخرى دون اتفاقية شراكة معتمدة. يفتح الرابط المتجر مباشرة دون عمولة.",
-    categoryKicker: "تصنيف",
-    categoryDescriptions: {
-      dagligvarer:
-        "محلات السوبر ماركت وسلاسل المواد الغذائية لشراء الأسبوع. افتح صفحة المتجر لمعرفة ساعات العمل والعروض والتشكيلة.",
-      elektronik:
-        "هواتف وحواسيب وتلفزيونات وأجهزة منزلية. قارن تشكيلة كل متجر وخدمته قبل اختيار مكان الشراء.",
-      hjem:
-        "أثاث ومطبخ ومنسوجات وديكور المنزل. ستجد هنا مشتريات يومية صغيرة ومشاريع تجهيز أكبر.",
-      mode:
-        "ملابس وأحذية وإكسسوارات لكل يوم والمناسبات. ابحث عن متاجر لملابس النساء أو الرجال أو الأطفال.",
-      skoenhed:
-        "عطور ومكياج وعناية بالبشرة. ابحث عن متجر له فرع فعلي إذا أردت تجربة المنتج قبل الشراء.",
-      stormagasin:
-        "متاجر متعددة الأقسام تجمع الأزياء والتجميل والمنزل والإلكترونيات. راجع تشكيلة المتجر وساعات عمله.",
-      pleje:
-        "العناية الشخصية والنظافة اليومية. ستجد هنا متاجر للعناية بالبشرة والشعر والأسنان.",
-      sport:
-        "الرياضة والتدريب والأنشطة الخارجية. اختر المتجر حسب نشاطك، سواء كنت تركض أو تركب الدراجة أو تمشي.",
-    },
-    featuredKicker: "مختارة",
-    featuredTitle: "متاجر شركاء مميزة",
-    featuredDescription:
-      "مجموعة مختارة من شركائنا المعتمدين في الأعلى. الروابط إعلانية وقد نحصل على عمولة إذا اشتريت.",
-  },
-};
+    };
 
 const CATEGORY_ORDER: CategoryKey[] = [
   "alle",
@@ -340,11 +224,7 @@ function StoreCard({
               </span>
               <small className="store-external-note">{copy.external}</small>
               <span className="sr-only">
-                {lang === "ar"
-                  ? "يفتح موقع المتجر في تبويب جديد"
-                  : lang === "en"
-                    ? "opens the store website in a new tab"
-                    : "åbner butikkens hjemmeside i ny fane"}
+                {"åbner butikkens hjemmeside i ny fane"}
               </span>
             </>
           ) : (
