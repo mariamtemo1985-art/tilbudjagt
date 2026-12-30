@@ -1448,10 +1448,12 @@ a.tj-affiliate-cta:hover{background:var(--paper);border-color:var(--green)}
   .store-card-body .store-visit{white-space:normal;overflow-wrap:anywhere}
   /* One menu entry point: the full nav on desktop, the Menu button on mobile. */
   .header .menu-btn{display:none}
-  /* Cookie banner is a compact top bar on desktop and never covers the price search. */
-  .tj-consent{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;top:10px;bottom:auto;left:8px;right:8px;max-width:1120px;margin:0 auto;padding:10px 56px 10px 18px}
-  .tj-consent-title{margin:0;padding-right:0}
+  /* Round 14 (30 Dec 2026): bottom bar on desktop (the owner rejected the
+     top bar: it covered the header). One row, ~56px high, so it never reaches
+     the header, the logo, the nav, «Tilbudsbrev» or the price search field. */
+  .tj-consent{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;top:auto;bottom:12px;left:8px;right:8px;max-width:960px;margin:0 auto;padding:10px 56px 10px 18px}
+  .tj-consent-title{margin:0;padding-right:0;flex:0 0 auto}
   .tj-consent-body{flex:1 1 320px;margin:0;padding-right:0}
   .tj-consent-options{flex:1 1 100%;margin:4px 0 0}
-  .tj-consent-actions{flex:0 0 auto;min-width:360px;gap:8px}
+  .tj-consent-actions{flex:0 0 auto;min-width:340px;gap:8px}
 }

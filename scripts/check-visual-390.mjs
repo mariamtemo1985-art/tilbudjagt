@@ -165,18 +165,37 @@ for (const scheme of ["light", "dark"]) {
     for (const f of found) problems.push(`${scheme} ${WIDTH}px ${route}: ${f}`);
     if (shotsDir) await page.screenshot({ path: `${shotsDir}/${scheme}${route.replace(/[\/.]/g, "_")}.png`, fullPage: true });
   }
-  // first visit with the consent banner open: must not cover the edge as a tab
+  // first visit with the consent banner open (round 14): bottom bar, never
+  // covering the header, logo, nav, menu/search buttons or the price search.
   const fresh = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, colorScheme: scheme });
   const page2 = await fresh.newPage();
-  await page2.goto(BASE + "/", { waitUntil: "networkidle" });
-  checks += 1;
-  const banner = await page2.evaluate(() => {
-    const d = document.querySelector(".tj-consent");
-    if (!d) return "no banner";
-    const r = d.getBoundingClientRect();
-    return r.height <= innerHeight * 0.6 ? "ok" : `banner covers ${Math.round((r.height / innerHeight) * 100)}%`;
-  });
-  if (banner !== "ok") problems.push(`${scheme}: consent banner ${banner}`);
+  for (const route of ["/", "/about.html"]) {
+    await page2.goto(BASE + route, { waitUntil: "networkidle" });
+    checks += 1;
+    const found = await page2.evaluate(() => {
+      const out = [];
+      const d = document.querySelector(".tj-consent");
+      if (!d) return ["no banner"];
+      const b = d.getBoundingClientRect();
+      if (b.height > innerHeight * 0.5) out.push(`banner covers ${Math.round((b.height / innerHeight) * 100)}% of the screen`);
+      if (b.bottom < innerHeight - 24) out.push(`banner is not a bottom bar (bottom ${Math.round(b.bottom)})`);
+      const header = document.querySelector("header[data-site-header]");
+      if (header && b.top < header.getBoundingClientRect().bottom) out.push("banner covers the header");
+      for (const sel of [".header .brand", ".brand-mark", ".header .nav", ".header .vip-btn", ".header .menu-btn", ".header .search-btn", "#prissammenligning input", ".ps-form input", ".ps-row input"]) {
+        for (const el of document.querySelectorAll(sel)) {
+          const cs = getComputedStyle(el);
+          if (cs.display === "none" || cs.visibility === "hidden") continue;
+          const r = el.getBoundingClientRect();
+          const vTop = Math.max(r.top, 0), vBottom = Math.min(r.bottom, innerHeight);
+          if (r.width <= 0 || vBottom <= vTop) continue;
+          if (!(b.right <= r.left || b.left >= r.right || b.bottom <= vTop || b.top >= vBottom))
+            out.push(`banner intersects ${sel} (${Math.round(b.top)}–${Math.round(b.bottom)} vs ${Math.round(r.top)}–${Math.round(r.bottom)})`);
+        }
+      }
+      return out;
+    });
+    for (const f of found) problems.push(`${scheme} ${WIDTH}px ${route} first visit: consent ${f}`);
+  }
   await context.close();
 }
 await browser.close();
