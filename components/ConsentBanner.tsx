@@ -31,7 +31,7 @@ const COPY: Record<
 > = {
   da: {
     title: "Vi bruger cookies",
-    body: "Nødvendige cookies får siden til at virke. Statistik og partnerlinks kræver dit valg. Annoncer indlæses ikke før AdSense-godkendelse og aktiv samtykkeløsning.",
+    body: "Nødvendige cookies får siden til at virke. Statistik og markedsføring bruges kun, hvis du accepterer.",
     accept: "Accepter alle",
     necessary: "Afvis alle",
     customize: "Indstillinger",

@@ -1,4 +1,5 @@
 import "server-only";
+import { tokenMatches } from "./search-match.mjs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { MAX_DEAL_AGE_HOURS } from "@/lib/deals";
@@ -140,11 +141,12 @@ export function searchPrices(query: string, now = new Date()): SearchResult {
     let hit = 0;
     const sugToks = qtoks.filter((t) => /[a-zæøå]/.test(t) && t.length >= 3);
     for (const qt of qtoks) {
-      const ok = toks.some((t) => (qt.length >= 4 ? t.startsWith(qt) : t === qt));
-      if (ok) hit += 1;
+      // Single-token prefix match, or a compound split over consecutive
+      // words (lib/search-match.mjs): «spejlæg» finds «Spejle æg» (round 13).
+      if (tokenMatches(qt, toks)) hit += 1;
     }
     if (hit === qtoks.length) direct.push({ it, toks, key: keyOf(it[1]), hit });
-    const sugHit = sugToks.filter((qt) => toks.some((t) => t.startsWith(qt))).length;
+    const sugHit = sugToks.filter((qt) => tokenMatches(qt, toks)).length;
     if (sugHit > 0) partial.push({ it, toks, key: keyOf(it[1]), hit: sugHit });
   }
 

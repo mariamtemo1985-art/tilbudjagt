@@ -42,6 +42,11 @@ jobs:
       - name: Guide quality gate
         run: npm run check:guides
 
+      # Round 13: compound search matching («spejlæg» finds «Spejle æg») and
+      # weekly deals never show colour variants of one product back to back.
+      - name: Search matching and deal variety tests
+        run: npm run test:search && npm run test:variety
+
       - name: Type-check
         run: npm run typecheck
       - name: Build production app
@@ -66,6 +71,15 @@ jobs:
           (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
           npm run check:visual
+      # Round 13: desktop gate at 1280×900 and 1280×700, light and dark —
+      # store cards never clip names/descriptions, no duplicate Menu button,
+      # first-visit cookie banner never covers the price search, guides pill
+      # spacing, same guide dates as /guides, no adjacent colour variants.
+      - name: Desktop visual gate 1280px (light + dark)
+        run: |
+          (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
+          npm run check:visual:desktop
       # Round 12: every header, mobile-menu and footer link at 390×844 in light
       # and dark returns a real page with content; one footer cookie link.
       - name: Navigation gate 390px (light + dark)

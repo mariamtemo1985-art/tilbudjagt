@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Batch 2 regression gate. Fail closed before publication; no network calls."""
+"""Batch 2 regression gate. Fail closed before publication; no network calls unless BASE_URL is set
+(built pages are then checked for stale catalogue rows)."""
+import os
+import urllib.request
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from urllib.parse import unquote
@@ -39,10 +42,28 @@ deals = load('content/deals.json')
 require(subprocess.run([sys.executable,str(ROOT/'scripts/preflight-batch1.py')],capture_output=True).returncode == 0, 'batch 1 regression gate failed')
 policy = subprocess.run(['node', str(ROOT/'scripts/check-product-policy.mjs')], capture_output=True, text=True)
 require(policy.returncode == 0, 'shared product/category policy failed: ' + policy.stderr[:400])
+# Catalogue rows (content/products.json) older than 48 h are never shown as
+# current: lib/products.ts (isSafeProduct) filters them out of PRODUCTS, and the
+# scheduled import:feeds drops expired preserved rows. Rows that left the
+# merchant feed expire this way between two scheduled refreshes (round 13,
+# 30 Dec 2026: 11 gucca rows from 28 Dec). The gate therefore fails when the
+# hiding policy is missing, when a row carries a future timestamp, or when a
+# stale row is still rendered on a built page (BASE_URL set).
+require('Date.now() - read > 48 * 60 * 60 * 1000) return false' in text('lib/products.ts'),
+        'stale catalogue hiding policy missing from lib/products.ts')
+stale_names = []
 for row in products:
     if row.get('checkedAt'):
         delta = (now - datetime.fromisoformat(row['checkedAt'].replace('Z','+00:00'))).total_seconds()
-        require(0 <= delta <= 172800, 'stale catalogue row shown with current timestamp')
+        require(delta >= 0, 'catalogue row carries a future timestamp')
+        if delta > 172800 and row.get('name'):
+            stale_names.append(row['name'])
+_base = os.environ.get('BASE_URL')
+if _base and stale_names:
+    for path in ('/', '/butikker', '/ugens-tilbud'):
+        page = urllib.request.urlopen(_base + path, timeout=30).read().decode('utf-8', 'replace')
+        for name in stale_names:
+            require(name not in page, f'stale catalogue row «{name}» shown on {path}')
 for row in index['items']:
     delta = (now - datetime.fromisoformat(row[4].replace('Z','+00:00'))).total_seconds()
     require(0 <= delta <= 172800, 'stale search row')

@@ -8,26 +8,20 @@ import { getPriceComparisons } from "@/lib/price-comparisons";
 // filtered out by lib/deals.ts even before the next deploy.
 export const revalidate = 3600;
 
-const guideDate = new Intl.DateTimeFormat("da-DK", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Europe/Copenhagen",
-});
-
 export default function Page() {
   const weeklyDeals = getDealsBySaving(4);
   const comparisons = getPriceComparisons();
   // A finished season (lib/seasonal.ts) is never promoted on the homepage.
+  // Same date as /guides and the article: guide.updated (round 13).
   const latestGuides = getPublishedGuides()
     .filter((guide) => isSeasonalPromotionActive(guide.slug))
-    .sort((a, b) => (b.publishAt ?? "").localeCompare(a.publishAt ?? ""))
+    .sort((a, b) => b.updated.localeCompare(a.updated))
     .slice(0, 3)
     .map((guide) => ({
       slug: guide.slug,
       kicker: guide.kicker,
       title: guide.title,
-      date: guide.publishAt ? guideDate.format(new Date(guide.publishAt)) : guide.updated,
+      date: guide.updated,
     }));
   return (
     <HomePage

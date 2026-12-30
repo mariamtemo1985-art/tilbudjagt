@@ -33,6 +33,8 @@
     "check:stores": "node scripts/store-pages-gate.mjs",
     "check:pages": "node scripts/site-pages-gate.mjs",
     "test:store-offers": "node scripts/store-offers.test.mjs",
+    "test:search": "node scripts/search-match.test.mjs",
+    "test:variety": "node scripts/deal-variety.test.mjs",
     "check:integrity": "node scripts/site-integrity-gate.mjs",
     "indexnow:plan": "node scripts/indexnow-plan.mjs",
     "indexnow:plan:write": "node scripts/indexnow-plan.mjs --write-pending",
@@ -43,6 +45,7 @@
     "check:indeklima": "node scripts/check-indeklima-published.mjs",
     "check:abolished": "node scripts/check-abolished.mjs",
     "check:visual": "node scripts/check-visual-390.mjs",
+    "check:visual:desktop": "node scripts/check-visual-1280.mjs",
     "check:danish": "node scripts/check-danish-only.mjs",
     "check:nav": "node scripts/check-nav-links.mjs"
   },

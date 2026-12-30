@@ -1004,7 +1004,7 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
 .guide-toc ol{margin:0;padding-inline-start:20px}
 .guide-toc li{font-size:12.5px;line-height:1.8}
 .guide-toc a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.guides-count{display:inline-block;font:800 12px Manrope;letter-spacing:.4px;color:#0b3d27;background:#d8f36a;border-radius:999px;padding:5px 10px;margin:2px 0 0}
+.guides-count{display:inline-block;font:800 12px Manrope;letter-spacing:.4px;color:#0b3d27;background:#d8f36a;border-radius:999px;padding:5px 10px;margin:16px 0 8px}
 .guides-hero .guides-count{color:#0b3d27;background:#d8f36a}
 @media (prefers-color-scheme: dark){
   .affiliate-note,.guide-toc{background:#17211b;border-color:var(--line);color:var(--muted)}
@@ -1432,3 +1432,26 @@ a.tj-affiliate-cta:hover{background:var(--paper);border-color:var(--green)}
 /* 8 (cont.): compact guide covers are decorative — no cropped label text fragment. */
 @media (max-width:700px){.guides-list .guide-card-cover img{visibility:hidden}}
 .guide-season-past{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+
+/* Round 13 (30 Dec 2026) desktop fixes. Gate: scripts/check-visual-1280.mjs */
+@media (min-width:651px){
+  /* Store cards: «Reklamelink» is the full-width bottom bar of the card again
+     (absolute, out of the flex flow) and never squeezes or covers the name,
+     description or «Eksternt link – åbner i ny fane» above it. */
+  .store-card-main .tj-reklamelink{position:absolute;left:0;right:0;bottom:0;margin:0;z-index:3}
+  .store-card-main{padding-bottom:40px}
+}
+@media (min-width:901px){
+  /* Names and descriptions are shown in full (wrap), never clipped. */
+  .store-card-body strong{display:block;-webkit-line-clamp:none;-webkit-box-orient:initial;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+  .store-card-body small,.store-card-body .store-external-note{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .store-card-body .store-visit{white-space:normal;overflow-wrap:anywhere}
+  /* One menu entry point: the full nav on desktop, the Menu button on mobile. */
+  .header .menu-btn{display:none}
+  /* Cookie banner is a compact top bar on desktop and never covers the price search. */
+  .tj-consent{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;top:10px;bottom:auto;left:8px;right:8px;max-width:1120px;margin:0 auto;padding:10px 56px 10px 18px}
+  .tj-consent-title{margin:0;padding-right:0}
+  .tj-consent-body{flex:1 1 320px;margin:0;padding-right:0}
+  .tj-consent-options{flex:1 1 100%;margin:4px 0 0}
+  .tj-consent-actions{flex:0 0 auto;min-width:360px;gap:8px}
+}

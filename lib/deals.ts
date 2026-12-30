@@ -1,3 +1,4 @@
+import { diversify } from "./search-match.mjs";
 import rawDeals from "@/content/deals.json";
 import rawMeta from "@/content/deals-meta.json";
 
@@ -150,16 +151,17 @@ export function dealReason(deal: { discount: number; oldPrice: number; price: nu
  * is removed by the merchant. `limit` is only for teasers (homepage).
  */
 export function getDealsBySaving(limit = Number.POSITIVE_INFINITY, now = new Date()): DealCard[] {
-  return getActiveDeals(now)
+  const sorted = getActiveDeals(now)
     .filter((deal) => deal.oldPrice >= 80 && deal.discount >= 12 && deal.discount <= 80)
     .sort(
       (a, b) =>
         (b.oldPrice - b.price) - (a.oldPrice - a.price) ||
         b.discount - a.discount ||
         a.price - b.price,
-    )
-    .slice(0, limit)
-    .map(toDealCard);
+    );
+  // Round 13: colour variants of one product are never shown back to back.
+  // Stable reorder only (same deals, same prices, nothing dropped).
+  return diversify(sorted).slice(0, limit).map(toDealCard);
 }
 
 export function getDealsByStore(

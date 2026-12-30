@@ -73,7 +73,7 @@
       <section class="tj-consent" role="dialog" aria-modal="true" aria-label="Vi bruger cookies">
         <button type="button" class="tj-consent-close" id="tj-static-close" aria-label="Luk cookiebanner" title="Luk">×</button>
         <h2 class="tj-consent-title">Vi bruger cookies</h2>
-        <p class="tj-consent-body">Nødvendige cookies får siden til at virke. Statistik og partnerlinks kræver dit valg. Annoncer indlæses ikke før AdSense-godkendelse og aktiv samtykkeløsning. <a href="/cookies.html" class="tj-consent-link">Cookiepolitik</a></p>
+        <p class="tj-consent-body">Nødvendige cookies får siden til at virke. Statistik og markedsføring bruges kun, hvis du accepterer. <a href="/cookies.html" class="tj-consent-link">Cookiepolitik</a></p>
         ${state.expanded ? settingsHtml() : ""}
         <div class="tj-consent-actions${state.expanded ? " tj-consent-actions-save" : ""}">${actions}</div>
       </section>`;

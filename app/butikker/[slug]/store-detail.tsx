@@ -155,7 +155,7 @@ export default function StoreDetail({
     <main lang="da">
       <SiteHeader />
       <section className="wrap store-detail">
-        <a className="text-link" href={`${prefix}/#butikker`}>
+        <a className="text-link" href={`${prefix}/butikker`}>
           <ArrowLeft size={16} /> {t.allStores}
         </a>
         <div className="store-detail-card">
