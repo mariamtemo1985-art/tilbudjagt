@@ -87,6 +87,13 @@ jobs:
           (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
           npm run check:nav
+      # Round 16: robots -> sitemap, every sitemap URL indexable, ?q noindex,follow
+      # with canonical /, and no thin or template-only store/category page.
+      - name: Indexability gate (sitemap, search noindex, thin pages)
+        run: |
+          (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
+          npm run check:indexable
       - name: Upload 390px screenshots
         if: always()
         uses: actions/upload-artifact@v4
