@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import CookieSettingsLink from "@/components/cookie-settings-link";
-import { isSeasonalPromotionActive, seasonalRank } from "@/lib/seasonal";
+import { isSeasonalPromotionActive } from "@/lib/seasonal";
 import { ArrowRight, BookOpen, Tag } from "lucide-react";
 import { getPublishedGuides } from "@/lib/guides";
 import { localizeGuide } from "@/lib/guides-i18n";
@@ -68,6 +68,15 @@ const COPY: Record<Locale, {
   },
     };
 
+const DA_MONTHS = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
+/** "18. december 2026" → timestamp; unreadable dates sort last. */
+function guideUpdatedMs(value: string) {
+  const m = /(\d{1,2})\.\s+([a-zæøå]+)\s+(\d{4})/i.exec(value || "");
+  const month = m ? DA_MONTHS.indexOf(m[2].toLowerCase()) : -1;
+  if (!m || month < 0) return 0;
+  return Date.UTC(Number(m[3]), month, Number(m[1]));
+}
+
 function guideHref(locale: Locale, slug: string) {
   return localePath(locale, `/guides/${slug}`);
 }
@@ -79,12 +88,10 @@ export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
   const guidesPath = localePath(lang, "/guides");
   const guides = getPublishedGuides()
     // Finished seasons sink to the end of the list instead of being promoted first.
-    .sort((a, b) => seasonalRank(a.slug) - seasonalRank(b.slug))
-    .sort(
-      (a, b) =>
-        new Date(b.publishAt ?? "2026-11-19").getTime() -
-        new Date(a.publishAt ?? "2026-11-19").getTime(),
-    )
+    // Round 17: the list follows the update date shown on every card,
+    // newest first. A finished season is still labelled (seasonalPast) and is
+    // never promoted on the homepage or in a hero banner.
+    .sort((a, b) => guideUpdatedMs(b.updated) - guideUpdatedMs(a.updated))
     .map((guide) => localizeGuide(guide, lang));
   const items: GuideListItem[] = guides.map((guide) => {
     const words = guide.sections.reduce(

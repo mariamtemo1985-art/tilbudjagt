@@ -35,6 +35,7 @@ const COPY: Record<
     partner: string;
     direct: string;
     searchPlaceholder: string;
+    searchPlaceholderShort: string;
     searchAria: string;
     categoriesAria: string;
     empty: string;
@@ -73,6 +74,8 @@ const COPY: Record<
     partner: "Godkendt partner",
     direct: "Direkte link",
     searchPlaceholder: "Søg butik, fx Netto, Elgiganten, JYSK…",
+    // Round 17: on phones the long placeholder was cut at the Søg button.
+    searchPlaceholderShort: "Søg butik eller kategori…",
     searchAria: "Søg butik",
     categoriesAria: "Kategorier",
     empty: "Ingen butikker matcher søgningen. Prøv et andet navn eller en anden kategori.",
@@ -299,6 +302,16 @@ export default function StoreBrowser({
   indexableSlugs?: string[];
 }) {
   const [query, setQuery] = useState("");
+  // Phones get the short placeholder, so the text is never cut by the button.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(max-width: 520px)");
+    const apply = () => setNarrow(mq.matches);
+    apply();
+    mq.addEventListener?.("change", apply);
+    return () => mq.removeEventListener?.("change", apply);
+  }, []);
   const [category, setCategory] = useState<CategoryKey>("alle");
   const lang: Language = "da";
   const copy = COPY[lang];
@@ -403,7 +416,7 @@ export default function StoreBrowser({
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={copy.searchPlaceholder}
+            placeholder={narrow ? copy.searchPlaceholderShort : copy.searchPlaceholder}
             aria-label={copy.searchAria}
           />
           <button type="button" aria-label={copy.searchAria}>

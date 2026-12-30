@@ -97,7 +97,11 @@ const seasons = [...seasonalSrc.matchAll(/slug:\s*"([^"]+)",\s*until:\s*"([^"]+)
 if (!seasons.length) fail("lib/seasonal.ts: no seasonal promotions defined (expected at least the Christmas guides)");
 const homeSrc = read("app/page.tsx");
 if (!homeSrc.includes("isSeasonalPromotionActive")) fail("app/page.tsx: homepage must drop finished-season guides (isSeasonalPromotionActive)");
-if (!read("components/pages/guides-page.tsx").includes("seasonalRank")) fail("components/pages/guides-page.tsx: finished-season guides must sink to the end (seasonalRank)");
+// Round 17: the guide list follows the update date (newest first) instead of
+// sinking a finished season to the end; it must still never be promoted.
+const gsrc = read("components/pages/guides-page.tsx");
+if (!gsrc.includes("guideUpdatedMs(b.updated) - guideUpdatedMs(a.updated)")) fail("components/pages/guides-page.tsx: guides must be sorted by update date, newest first");
+if (!gsrc.includes("!isSeasonalPromotionActive(guide.slug)")) fail("components/pages/guides-page.tsx: finished-season guides must never be featured/promoted");
 const guidesSrc = read("components/pages/guides-page.tsx");
 if (!guidesSrc.includes("seasonalPast: !isSeasonalPromotionActive")) fail("components/pages/guides-page.tsx: finished-season guides must be labelled (seasonalPast)");
 if (!read("components/guides-list-filter.tsx").includes("guide-season-past")) fail("components/guides-list-filter.tsx: finished-season badge «Sæsonen er forbi» missing");

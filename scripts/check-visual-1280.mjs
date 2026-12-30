@@ -27,6 +27,7 @@
  */
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
+import { ROUND17_AUDIT } from "./round17-audits.mjs";
 import { dealFamily } from "../lib/search-match.mjs";
 
 const BASE = process.argv[2] ?? process.env.VISUAL_BASE ?? "http://127.0.0.1:3100";
@@ -219,6 +220,8 @@ for (const scheme of ["light", "dark"]) {
       if (!(await go(route))) return null;
       const r = await page.evaluate(fn);
       for (const f of Array.isArray(r) ? r : r.problems) problems.push(`${scheme} ${WIDTH}×${HEIGHT} ${route}: ${f}`);
+      const r17 = await page.evaluate(ROUND17_AUDIT, route);
+      for (const f of r17) problems.push(`${scheme} ${WIDTH}×${HEIGHT} ${route} r17: ${f}`);
       return r;
     };
     await run("/butikker", AUDIT_STORES);
@@ -239,6 +242,10 @@ for (const scheme of ["light", "dark"]) {
     }
 
     await run("/guides", AUDIT_GUIDES);
+    for (const route of ["/ugens-tilbud", "/guides", "/butikker", "/rabatkoder"]) {
+      if (!(await go(route))) continue;
+      for (const f of await page.evaluate(ROUND17_AUDIT, route)) problems.push(`${scheme} ${WIDTH}×${HEIGHT} ${route} r17: ${f}`);
+    }
 
     // first visit: bottom banner must not cover header/logo/nav/buttons/search
     for (const route of ["/", "/about.html"]) {

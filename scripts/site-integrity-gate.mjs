@@ -295,7 +295,10 @@ if (errors.length) {
       const re = new RegExp(`class="${card}[^"]*"[\\s\\S]*?<\\/article>`, "g");
       for (const m of h.matchAll(re)) {
         const n = (m[0].match(/class="tj-reklamelink"/g) ?? []).length;
-        if (n > 1) { console.error(`SITE INTEGRITY GATE FAIL: ${card} repeats the Reklamelink label ${n} times in`, f); process.exit(1); }
+        // Round 17: a weekly deal card carries the label twice on purpose —
+        // once as the image strip, once in the «Se tilbud» link (as on home).
+        const max = card === "deal-card" ? 2 : 1;
+        if (n > max) { console.error(`SITE INTEGRITY GATE FAIL: ${card} repeats the Reklamelink label ${n} times in`, f); process.exit(1); }
       }
     }
     if (/Direkte link uden provision/.test(h) && /Direkte link – ingen partneraftale/.test(h)) {

@@ -14,6 +14,7 @@
  */
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { ROUND17_AUDIT } from "./round17-audits.mjs";
 
 const BASE = process.argv[2] ?? process.env.VISUAL_BASE ?? "http://127.0.0.1:3100";
 const WIDTH = 390;
@@ -163,6 +164,8 @@ for (const scheme of ["light", "dark"]) {
     if (!res || !res.ok()) { problems.push(`${scheme} ${route}: HTTP ${res?.status()}`); continue; }
     const found = await page.evaluate(AUDIT);
     for (const f of found) problems.push(`${scheme} ${WIDTH}px ${route}: ${f}`);
+    const r17 = await page.evaluate(ROUND17_AUDIT, route);
+    for (const f of r17) problems.push(`${scheme} ${WIDTH}px ${route} r17: ${f}`);
     if (shotsDir) await page.screenshot({ path: `${shotsDir}/${scheme}${route.replace(/[\/.]/g, "_")}.png`, fullPage: true });
   }
   // first visit with the consent banner open (round 14): bottom bar, never
