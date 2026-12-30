@@ -175,6 +175,14 @@ const AUDIT_GUIDES = () => {
   if (!pill) return ["GUIDES count pill missing"];
   const gap = intro ? pill.getBoundingClientRect().top - intro.getBoundingClientRect().bottom : 0;
   if (gap < 10) out.push(`GUIDES count pill glued to intro (gap ${Math.round(gap)}px < 10px)`);
+  // round 15: 12px horizontal gap between the pill and «Sådan tjekker vi tilbud og butikker»
+  const link = pill.nextElementSibling;
+  if (!link || !link.matches("a.text-link")) return [...out, "GUIDES method link missing after count pill"];
+  const p = pill.getBoundingClientRect(), l = link.getBoundingClientRect();
+  const hGap = l.left - p.right;
+  if (hGap < 11) out.push(`GUIDES pill/method link horizontal gap ${Math.round(hGap)}px < 12px`);
+  if (hGap > 16) out.push(`GUIDES pill/method link horizontal gap ${Math.round(hGap)}px > 12px`);
+  if (l.top >= p.bottom || l.bottom <= p.top) out.push("GUIDES method link not on the pill's line");
   return out;
 };
 

@@ -70,17 +70,34 @@ const commonChecks = (label, content) => {
   for (const [re, name] of LANG_MARKERS) if (re.test(content)) fail(`${label}: ${name} found`);
 };
 
+// Round 15: static footers carry exactly the Next.js footer links, in order.
+const FOOTER_TSX = read("components/site-footer.tsx");
+const afterLinks = FOOTER_TSX.slice(FOOTER_TSX.indexOf("export const FOOTER_LINKS"));
+const canonicalFooter = [.../export const FOOTER_LINKS[\s\S]*?\];/.exec(FOOTER_TSX)?.[0].matchAll(/href: "([^"]+)", label: "([^"]+)"/g)].map((m) => `${m[2]}|${m[1]}`);
+const sitemapLink = /<a href="(\/sitemap\.xml)">([^<]+)<\/a>/.exec(afterLinks);
+if (!sitemapLink) fail("components/site-footer.tsx: Sitemap link missing");
+else canonicalFooter.push(`${sitemapLink[2]}|${sitemapLink[1]}`);
+if (canonicalFooter.length < 14 || !canonicalFooter.includes("Alle tilbud|/tilbud")) fail("components/site-footer.tsx: FOOTER_LINKS missing «Alle tilbud» (/tilbud) or links");
+
 // 1) Static pages in public/
 const staticPages = ["about.html", "contact.html", "cookies.html", "privacy.html", "saadan-vaelger-vi-tilbud.html", "vilkaar.html"];
 for (const page of staticPages) {
   const s = read(`public/${page}`);
   commonChecks(`public/${page}`, s);
   if (/id="(?:english|arabic)"/.test(s)) fail(`public/${page}: English/Arabic summary section is back`);
+  if (/Sådan gennemskue du\b/.test(visibleText(s))) fail(`public/${page}: misspelling «Sådan gennemskue du» (expected «Sådan gennemskuer du»)`);
   const footer = /<footer\b[\s\S]*?<\/footer>/i.exec(s)?.[0] ?? "";
   if (!footer) fail(`public/${page}: footer missing`);
   const labels = (footer.match(/>Cookieindstillinger</g) ?? []).length;
   if (labels !== 1) fail(`public/${page}: footer has ${labels} «Cookieindstillinger» links (expected exactly 1)`);
   if (!/data-open-consent="1"[^>]*>Cookieindstillinger</.test(footer)) fail(`public/${page}: the single footer «Cookieindstillinger» is not the consent button`);
+  const nav = /<nav[^>]*data-site-footer-links="1"[^>]*>([\s\S]*?)<\/nav>/i.exec(footer)?.[1] ?? "";
+  const staticFooter = [...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((m) => `${m[2]}|${m[1]}`);
+  const missing = canonicalFooter.filter((l) => !staticFooter.includes(l));
+  const extra = staticFooter.filter((l) => !canonicalFooter.includes(l));
+  if (missing.length) fail(`public/${page}: footer missing main-site link(s): ${missing.join(", ")}`);
+  if (extra.length) fail(`public/${page}: footer link(s) not on main site: ${extra.join(", ")}`);
+  if (!missing.length && !extra.length && staticFooter.join() !== canonicalFooter.join()) fail(`public/${page}: footer link order differs from main site`);
   const hits = englishHits(visibleText(s));
   if (hits.length) fail(`public/${page}: English text in visible page: ${hits.join(", ")}`);
 }
@@ -137,4 +154,4 @@ if (fails.length) {
   for (const f of fails.slice(0, 80)) console.error(" - " + f);
   process.exit(1);
 }
-console.log(`DANISH-ONLY GATE OK: ${staticPages.length} static pages, ${sourceFiles.length} source/data files, one «Cookieindstillinger» per footer, no Arabic, no English/Arabic summaries`);
+console.log(`DANISH-ONLY GATE OK: ${staticPages.length} static pages, ${sourceFiles.length} source/data files, one «Cookieindstillinger» per footer, footers match main site (${canonicalFooter.length} links incl. Alle tilbud), no misspelled «gennemskue du», no Arabic, no English/Arabic summaries`);
