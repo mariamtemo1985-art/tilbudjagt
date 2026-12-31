@@ -49,7 +49,8 @@
     "check:danish": "node scripts/check-danish-only.mjs",
     "check:nav": "node scripts/check-nav-links.mjs",
     "check:indexable": "node scripts/check-indexable.mjs",
-    "check:visual:r18": "node scripts/check-visual-r18.mjs"
+    "check:visual:r18": "node scripts/check-visual-r18.mjs",
+    "check:r19": "node scripts/check-r19.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

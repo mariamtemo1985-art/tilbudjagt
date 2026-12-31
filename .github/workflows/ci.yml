@@ -89,6 +89,11 @@ jobs:
           (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
           npm run check:visual:r18
+      # Round 19 (31 Dec 2026): honest AdSense/CMP text (no claim of active ads
+      # while no ad code is in the build), affiliate direct-link guard wired on
+      # every page, fresh direct-link map, tj_consent Secure on HTTPS writers.
+      - name: Round-19 static gate (privacy text, affiliate map, Secure cookie)
+        run: npm run check:r19
       # Round 12: every header, mobile-menu and footer link at 390×844 in light
       # and dark returns a real page with content; one footer cookie link.
       - name: Navigation gate 390px (light + dark)

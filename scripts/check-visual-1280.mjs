@@ -207,7 +207,7 @@ for (const scheme of ["light", "dark"]) {
   for (const [WIDTH, HEIGHT] of VIEWPORTS) {
     const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, colorScheme: scheme, deviceScaleFactor: 1 });
     await context.addInitScript(() => {
-      localStorage.setItem("tilbudjagt_consent", JSON.stringify({ v: 1, analytics: false, marketing: false, ts: new Date().toISOString() }));
+      localStorage.setItem("tilbudjagt_consent", JSON.stringify({ v: 1, analytics: false, marketing: true, ts: new Date().toISOString() }));
     });
     const page = await context.newPage();
     const go = async (route) => {

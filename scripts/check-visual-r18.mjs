@@ -12,10 +12,22 @@
  *    CMP purposes;
  *  - /favicon.ico and the icon links return 200.
  *
+ * Round 19 (31 Dec 2026, second review):
+ *  - no marketing consent: every affiliate link is a direct store link
+ *    (no partner-ads.com / awin1.com / Adtraction host, no blocked link,
+ *    «Direkte link» instead of «Reklamelink»); clicking one sends zero
+ *    requests to the networks; after «Accepter alle» the network links and
+ *    «Reklamelink» labels are back;
+ *  - tj_consent cookie carries Secure on HTTPS (live domain, or a local
+ *    HTTPS proxy in front of the test server).
+ *
  * Usage: node scripts/check-visual-r18.mjs [baseUrl]   (default http://127.0.0.1:3100)
  *        SHOTS_DIR=/tmp/shots saves PNG screenshots.
  */
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
+import http from "node:http";
+import https from "node:https";
+import { spawnSync } from "node:child_process";
 import { chromium } from "playwright";
 import { ROUND18_AUDIT } from "./round18-audits.mjs";
 
@@ -36,10 +48,13 @@ if (shotsDir) mkdirSync(shotsDir, { recursive: true });
 const ANALYTICS_HOSTS = ["googletagmanager.com", "clarity.ms", "_vercel/insights", "pagead2.googlesyndication.com"];
 const isAnalytics = (url) => ANALYTICS_HOSTS.some((h) => url.includes(h));
 const problems = [];
-const checked = { consent: false, tcf: false, favicon: false };
+const checked = { consent: false, tcf: false, favicon: false, affiliate: false, secure: false };
 
+// Round 19: the page audits run as a visitor who accepted marketing cookies,
+// so the R18 «Reklamelink» disclosure is checked in its normal state; the
+// gated state (no consent -> direct links) is proven in section 5.
 const seedConsent = () =>
-  localStorage.setItem("tilbudjagt_consent", JSON.stringify({ v: 1, analytics: false, marketing: false, ts: new Date().toISOString() }));
+  localStorage.setItem("tilbudjagt_consent", JSON.stringify({ v: 1, analytics: false, marketing: true, ts: new Date().toISOString() }));
 
 const browser = await chromium.launch();
 const heightFor = (w) => (w <= 390 ? 844 : w <= 768 ? 1024 : 900);
@@ -109,7 +124,9 @@ for (const width of [320, 390, 768]) {
         insights: performance.getEntriesByType("resource").some((r) => r.name.includes("/_vercel/insights")),
       }));
       if (!loaded.ga || !loaded.clarity) problems.push(`consent ${width}: GA/Clarity not loaded after accept (${JSON.stringify(loaded)})`);
-      if (!loaded.insights) problems.push(`consent ${width}: Vercel Analytics not loaded after accept`);
+      // Vercel Web Analytics: on the live domain Vercel defines its own window.va stub and
+      // the script does not load; the live check then relies on GA + Clarity, local/CI checks all three.
+      if (!loaded.insights && /^https?:\/\/(127\.0\.0\.1|localhost)/.test(BASE)) problems.push(`consent ${width}: Vercel Analytics not loaded after accept`);
     }
     checked.consent = true;
     await context.close();
@@ -167,9 +184,153 @@ for (const granted of [true, false]) {
   }
 }
 
+// 5) Round 19: affiliate links without marketing consent (fresh context).
+const AFF_ROUTES = ["/", "/butikker", "/butikker/hugcare", "/butikker/house-lab", "/butikker/vinkoleskabet", "/butikker/dyson", "/rabatkoder", "/ugens-tilbud", "/guides/indeklima-om-vinteren-paa-budget"];
+const isNetworkHost = (h, path = "/") => /(^|\.)(partner-ads\.com|awin1\.com|adtraction\.com)$/i.test(h) || (/^\/t\/t$/.test(path) && /^[a-z]{2,3}\.[^.]+\./i.test(h));
+const AFF_AUDIT = () => {
+  const host = (u) => { try { return new URL(u, location.href).hostname; } catch { return ""; } };
+  const net = (u) => { try { const x = new URL(u, location.href); return /(^|\.)(partner-ads\.com|awin1\.com|adtraction\.com)$/i.test(x.hostname) || (/^\/t\/t$/.test(x.pathname) && /^[a-z]{2,3}\.[^.]+\./i.test(x.hostname)); } catch { return false; } };
+  const aff = [...document.querySelectorAll('a[data-affiliate="1"], a[rel~="sponsored"]')];
+  const visible = (el) => {
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden" || el.closest(".sr-only, [hidden]")) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const a0 = aff.find((x) => x.dataset.tjDirect === "1");
+  return {
+    aff: aff.length,
+    networkHref: aff.filter((a) => net(a.getAttribute("href") || "")).map((a) => a.href),
+    blocked: aff.filter((a) => a.dataset.tjBlocked === "1" || !a.getAttribute("href")).map((a) => a.textContent.trim().slice(0, 40)),
+    visibleReklamelink: [...document.querySelectorAll(".tj-reklamelink")].filter(visible).length,
+    visibleDirect: [...document.querySelectorAll(".tj-direct-label")].filter(visible).length,
+    directHosts: [...new Set(aff.filter((a) => a.dataset.tjDirect === "1").map((a) => host(a.getAttribute("href"))))],
+    firstDirect: a0 ? { href: a0.getAttribute("href"), host: host(a0.getAttribute("href")), rel: a0.getAttribute("rel"), text: a0.innerText.replace(/\s+/g, " ").trim().slice(0, 60) } : null,
+  };
+};
+for (const width of [390, 1280]) {
+  for (const route of AFF_ROUTES) {
+    const context = await browser.newContext({ viewport: { width, height: heightFor(width) }, colorScheme: "light" });
+    const externalHosts = [];
+    await context.route("**/*", (r) => {
+      const u = r.request().url();
+      if (u.startsWith(BASE)) return r.continue();
+      try { const x = new URL(u); externalHosts.push([x.hostname, x.pathname]); } catch { externalHosts.push([u, "/"]); }
+      return r.abort();
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e).slice(0, 120)));
+    const tag = `r19 affiliate ${width}px ${route}`;
+    await page.goto(BASE + route, { waitUntil: "load", timeout: 45000 });
+    await page.waitForTimeout(1200);
+    const gated = await page.evaluate(AFF_AUDIT);
+    if (gated.aff === 0) problems.push(`${tag}: no affiliate link found (gate not applicable)`);
+    if (gated.networkHref.length) problems.push(`${tag}: ${gated.networkHref.length} affiliate href(s) still on a network host without consent (${gated.networkHref[0]})`);
+    if (gated.blocked.length) problems.push(`${tag}: ${gated.blocked.length} gated link(s) without a direct URL (${gated.blocked[0]})`);
+    if (gated.visibleReklamelink) problems.push(`${tag}: ${gated.visibleReklamelink} visible «Reklamelink» label(s) before consent`);
+    if (gated.directHosts.length && !gated.visibleDirect) problems.push(`${tag}: «Direkte link» label not visible on the gated links`);
+    if (gated.directHosts.some((h) => !h)) problems.push(`${tag}: gated link with an invalid direct URL`);
+    if (gated.firstDirect && /sponsored/.test(gated.firstDirect.rel || "")) problems.push(`${tag}: gated direct link keeps rel=sponsored (${gated.firstDirect.rel})`);
+    if (errors.length) problems.push(`${tag}: page error ${errors[0]}`);
+    // Click the first gated link: only the store host may be requested.
+    if (gated.firstDirect) {
+      externalHosts.length = 0;
+      const before = page.url();
+      const [popup] = await Promise.all([
+        page.waitForEvent("popup", { timeout: 3000 }).catch(() => null),
+        page.evaluate(() => document.querySelector("a[data-tj-direct='1']").click()),
+      ]);
+      await page.waitForTimeout(700);
+      const pairs = [...externalHosts];
+      if (popup) { try { const x = new URL(popup.url()); pairs.push([x.hostname, x.pathname]); } catch { /* aborted */ } await popup.close().catch(() => {}); }
+      if (page.url() !== before) { try { const x = new URL(page.url()); pairs.push([x.hostname, x.pathname]); } catch { /* aborted */ } }
+      const touched = [...new Set(pairs.map(([h]) => h))].filter(Boolean);
+      const toNetwork = pairs.filter(([h, p]) => isNetworkHost(h, p)).map(([h]) => h);
+      if (toNetwork.length) problems.push(`${tag}: click without consent reached ${toNetwork[0]}`);
+      else if (gated.firstDirect.host && !touched.includes(gated.firstDirect.host)) problems.push(`${tag}: click did not open the direct store link (${touched.join(", ") || "no request"})`);
+    }
+    else if (gated.networkHref.length) {
+      // Guard missing/gutted: a real click must still be proven not to track.
+      externalHosts.length = 0;
+      const [popup] = await Promise.all([
+        page.waitForEvent("popup", { timeout: 3000 }).catch(() => null),
+        page.evaluate(() => document.querySelector('a[data-affiliate="1"]').click()),
+      ]);
+      await page.waitForTimeout(700);
+      const pairs = [...externalHosts];
+      if (popup) { try { const x = new URL(popup.url()); pairs.push([x.hostname, x.pathname]); } catch { /* aborted */ } await popup.close().catch(() => {}); }
+      const toNetwork = pairs.filter(([h, p]) => isNetworkHost(h, p)).map(([h]) => h);
+      if (toNetwork.length) problems.push(`${tag}: click without consent reached ${toNetwork[0]}`);
+    }
+    // Accept all: network links and «Reklamelink» come back.
+    await page.goto(BASE + route, { waitUntil: "load", timeout: 45000 }).catch(() => {});
+    await page.waitForTimeout(400);
+    const accepted = await page.evaluate(() => {
+      const b = [...document.querySelectorAll(".tj-consent button")].find((x) => x.textContent.trim() === "Accepter alle");
+      if (b) b.click();
+      return Boolean(b);
+    });
+    if (!accepted) problems.push(`${tag}: «Accepter alle» button missing on first visit`);
+    await page.waitForTimeout(800);
+    if (accepted) {
+      const restored = await page.evaluate(() => [...document.querySelectorAll('a[data-affiliate="1"]')].map((a) => a.getAttribute("href") || ""));
+      const notBack = restored.filter((u) => { try { const x = new URL(u, BASE); return !(/(^|\.)(partner-ads\.com|awin1\.com|adtraction\.com)$/i.test(x.hostname) || (/^\/t\/t$/.test(x.pathname) && /^[a-z]{2,3}\.[^.]+\./i.test(x.hostname))); } catch { return true; } });
+      if (!restored.length || notBack.length) problems.push(`${tag}: after «Accepter alle» ${notBack.length}/${restored.length} affiliate link(s) not back on the network URL (${notBack[0] ?? ""})`);
+      const after = await page.evaluate(AFF_AUDIT);
+      if (after.visibleReklamelink === 0 && gated.visibleDirect > 0) problems.push(`${tag}: after «Accepter alle» the «Reklamelink» label did not come back`);
+      const cookie = (await context.cookies()).find((c) => c.name === "tj_consent");
+      if (!cookie || !cookie.value.startsWith("a1m1")) problems.push(`${tag}: cookie after accept = ${cookie?.value ?? "none"}`);
+    }
+    checked.affiliate = true;
+    await context.close();
+  }
+}
+
+// 6) Round 19: tj_consent must be Secure on HTTPS (live domain or local proxy).
+async function secureCookieCheck(httpsBase) {
+  for (const [route, label] of [["/", "Next.js banner"], ["/cookies.html", "static banner"]]) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
+    await context.route("**/*", (r) => (r.request().url().startsWith(httpsBase) ? r.continue() : r.abort()));
+    const page = await context.newPage();
+    await page.goto(httpsBase + route, { waitUntil: "load", timeout: 45000 });
+    await page.waitForTimeout(500);
+    await page.evaluate(() => [...document.querySelectorAll(".tj-consent button")].find((x) => x.textContent.trim() === "Accepter alle")?.click());
+    await page.waitForTimeout(500);
+    const cookie = (await context.cookies()).find((c) => c.name === "tj_consent");
+    if (!cookie || !cookie.value.startsWith("a1m1")) problems.push(`r19 secure ${label} ${route}: cookie after accept = ${cookie?.value ?? "none"}`);
+    else if (cookie.secure !== true) problems.push(`r19 secure ${label} ${route}: tj_consent without Secure on HTTPS`);
+    else checked.secure = true;
+    await context.close();
+  }
+}
+if (new URL(BASE).protocol === "https:") {
+  await secureCookieCheck(BASE);
+} else {
+  const dir = "/tmp/r19-https";
+  mkdirSync(dir, { recursive: true });
+  const gen = spawnSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj", "/CN=127.0.0.1",
+    "-keyout", `${dir}/key.pem`, "-out", `${dir}/cert.pem`], { encoding: "utf8" });
+  if (gen.status !== 0) problems.push(`r19 secure: openssl cert generation failed (${String(gen.stderr).slice(0, 120)})`);
+  else {
+    const target = new URL(BASE);
+    const proxy = https.createServer({ key: readFileSync(`${dir}/key.pem`), cert: readFileSync(`${dir}/cert.pem`) }, (req, res) => {
+      const up = http.request({ hostname: target.hostname, port: target.port, path: req.url, method: req.method,
+        headers: { ...req.headers, host: target.host, "x-forwarded-proto": "https" } }, (r) => {
+        res.writeHead(r.statusCode ?? 502, r.headers);
+        r.pipe(res);
+      });
+      up.on("error", () => { res.statusCode = 502; res.end(); });
+      req.pipe(up);
+    });
+    await new Promise((ok) => proxy.listen(3143, "127.0.0.1", ok));
+    try { await secureCookieCheck("https://127.0.0.1:3143"); } finally { proxy.close(); }
+  }
+}
+
 await browser.close();
 
-if (!checked.consent || !checked.tcf || !checked.favicon) problems.push("gate did not complete all checks");
+if (!checked.consent || !checked.tcf || !checked.favicon || !checked.affiliate || !checked.secure) problems.push(`gate did not complete all checks (${JSON.stringify(checked)})`);
 if (problems.length) {
   console.error(`FAIL: round-18 gate found ${problems.length} problem(s):`);
   const shown = problems.length > 400 ? [...problems.slice(0, 340), `… ${problems.length - 400} more page-audit problem(s)`, ...problems.slice(-60)] : problems;
@@ -177,3 +338,4 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(`ROUND 18 GATE OK: ${WIDTHS.join("/")} px light+dark, ${ROUTES.length} routes, consent flows (no analytics before choice), TCF CMP deferral, favicon`);
+console.log(`ROUND 19 CHECKS OK: affiliate links direct without marketing consent at 390/1280 px (${AFF_ROUTES.length} routes, click reaches no network), restored after accept; tj_consent Secure on HTTPS`);

@@ -21,7 +21,7 @@
     const choice = { v: 1, analytics: analytics, marketing: marketing, ts: new Date().toISOString() };
     try {
       localStorage.setItem(KEY, JSON.stringify(choice));
-      document.cookie = "tj_consent=a" + (analytics ? "1" : "0") + "m" + (marketing ? "1" : "0") + "; Max-Age=31536000; Path=/; SameSite=Lax";
+      document.cookie = "tj_consent=a" + (analytics ? "1" : "0") + "m" + (marketing ? "1" : "0") + "; Max-Age=31536000; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
     } catch (_) { /* The current page still respects this choice. */ }
     state.choice = choice;
     window.dispatchEvent(new CustomEvent(CHANGE, { detail: choice }));
@@ -81,7 +81,7 @@
       <section class="tj-consent" role="dialog" aria-modal="true" aria-label="Vi bruger cookies">
         <button type="button" class="tj-consent-close" id="tj-static-close" aria-label="Luk cookiebanner" title="Luk">×</button>
         <h2 class="tj-consent-title">Vi bruger cookies</h2>
-        <p class="tj-consent-body">Nødvendige cookies får siden til at virke. Statistik og markedsføring bruges kun, hvis du accepterer. <a href="/cookies.html" class="tj-consent-link">Cookiepolitik</a></p>
+        <p class="tj-consent-body">Nødvendige cookies får siden til at virke. Statistik og markedsføring bruges kun, hvis du accepterer. Partnerlinks åbnes direkte uden sporing, indtil du accepterer. <a href="/cookies.html" class="tj-consent-link">Cookiepolitik</a></p>
         ${state.expanded ? settingsHtml() : ""}
         <div class="tj-consent-actions${state.expanded ? " tj-consent-actions-save" : ""}">${actions}</div>
       </section>`;

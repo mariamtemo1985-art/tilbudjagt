@@ -43,7 +43,9 @@ export function saveConsent(analytics: boolean, marketing: boolean): ConsentChoi
   try {
     window.localStorage.setItem(CONSENT_KEY, JSON.stringify(choice));
     const value = `a${analytics ? 1 : 0}m${marketing ? 1 : 0}`;
-    document.cookie = `tj_consent=${value}; Max-Age=31536000; Path=/; SameSite=Lax`;
+    // Round 19: Secure on HTTPS only (an http preview keeps a usable cookie).
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `tj_consent=${value}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
   } catch {
     /* storage can be unavailable in private mode; the session still works */
   }

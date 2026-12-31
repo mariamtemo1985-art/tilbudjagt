@@ -103,7 +103,8 @@ export const ROUND18_AUDIT = (route) => {
   if (dealsPage) {
     const visibleText = (el) => el && visible(el);
     const affiliate = [...document.querySelectorAll('a[data-affiliate="1"]')].filter(visibleText);
-    const hasRk = [...document.querySelectorAll(".tj-reklamelink")].some(visibleText);
+    // Round 19: a gated link (no marketing consent) shows «Direkte link» instead.
+    const hasRk = [...document.querySelectorAll(".tj-reklamelink, .tj-direct-label")].some(visibleText);
     // Directory store pages (no affiliate link) say «Direkte link uden provision».
     if (affiliate.length > 0 && !hasRk) out.push("deals/store page: no visible Reklamelink on affiliate links");
     if (affiliate.length === 0 && !/Direkte link uden provision/.test(body) && !/Ingen verificerede tilbud/.test(body)) out.push("store page: no-partner disclosure missing");

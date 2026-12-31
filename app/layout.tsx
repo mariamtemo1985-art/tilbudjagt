@@ -5,7 +5,6 @@ import "./submit.css";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
 import ConsentedAnalytics from "@/components/ConsentedAnalytics";
 import ConsentBanner from "@/components/ConsentBanner";
-import AffiliateLinkGuard from "@/components/AffiliateLinkGuard";
 import { languageAlternates } from "@/lib/i18n";
 
 const SITE = "https://www.tilbudjagt.dk";
@@ -120,6 +119,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: consentDefaults }} />
+        <script src="/js/affiliate-guard.js" defer />
       </head>
       <body>
         <script
@@ -130,7 +130,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ConsentedAnalytics />
         <AnalyticsScripts />
         <ConsentBanner />
-        <AffiliateLinkGuard />
       </body>
     </html>
   );
