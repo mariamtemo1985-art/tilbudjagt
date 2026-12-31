@@ -19,6 +19,7 @@
   var KEY = "tilbudjagt_consent";
   var NETWORK = /(^|\.)(partner-ads\.com|awin1\.com|adtraction\.com)$/i;
   var map = null; // {links:{}, banners:{}}
+  var mapGen = 0; // bumped when the map arrives; blocked links are re-resolved
   var tcfState = null; // null = unknown / no CMP, true/false = TCF purpose consent
   var applying = false;
 
@@ -152,6 +153,7 @@
     if (a.dataset.tjOriginalRel === undefined) a.dataset.tjOriginalRel = a.getAttribute("rel") || "";
     var direct = directFor(href);
     a.dataset.tjGated = "1";
+    a.dataset.tjMapGen = String(mapGen);
     a.setAttribute("rel", "nofollow noopener");
     if (direct) {
       a.setAttribute("href", direct);
@@ -206,7 +208,24 @@
         var a = list[i];
         if (!isAffiliateAnchor(a)) continue;
         if (ok) { restore(a); continue; }
-        if (a.dataset.tjGated === "1" && !a.dataset.tjPending) continue;
+        if (a.dataset.tjGated === "1" && !a.dataset.tjPending) {
+          // Gated before the map arrived: resolve again now that it is here.
+          if (a.dataset.tjBlocked === "1" && map && a.dataset.tjMapGen !== String(mapGen)) {
+            var orig = a.dataset.tjOriginalHref || "";
+            var d = directFor(orig);
+            a.dataset.tjMapGen = String(mapGen);
+            if (d) {
+              delete a.dataset.tjBlocked;
+              a.removeAttribute("role");
+              a.removeAttribute("title");
+              a.setAttribute("href", d);
+              a.dataset.tjDirect = "1";
+              setLabel(a, "direct");
+              setHostText(a, orig, d);
+            }
+          }
+          continue;
+        }
         if (a.dataset.tjPending === "1") {
           // Blocked before the map loaded: resolve to a direct link now.
           delete a.dataset.tjPending;
@@ -273,7 +292,7 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) { map = data && data.links ? data : { links: {}, banners: {} }; })
     .catch(function () { map = { links: {}, banners: {} }; })
-    .then(function () { if (started) apply(); });
+    .then(function () { mapGen += 1; if (started) apply(); });
 
   // 3) Consent changes (banner, settings, TCF CMP, other tab).
   window.addEventListener("tilbudjagt:consentchange", apply);

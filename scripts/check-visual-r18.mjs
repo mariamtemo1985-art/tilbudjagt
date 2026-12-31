@@ -224,6 +224,9 @@ for (const width of [390, 1280]) {
     const tag = `r19 affiliate ${width}px ${route}`;
     await page.goto(BASE + route, { waitUntil: "load", timeout: 45000 });
     await page.waitForTimeout(1200);
+    // Direct-link map may load a little later on the live site: wait until no link is pending.
+    await page.waitForFunction(() => !document.querySelector("a[data-tj-gated][data-tj-pending]") || ![...document.querySelectorAll("a[data-tj-gated]")].some((a) => !a.getAttribute("href")), null, { timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(150);
     const gated = await page.evaluate(AFF_AUDIT);
     if (gated.aff === 0) problems.push(`${tag}: no affiliate link found (gate not applicable)`);
     if (gated.networkHref.length) problems.push(`${tag}: ${gated.networkHref.length} affiliate href(s) still on a network host without consent (${gated.networkHref[0]})`);
