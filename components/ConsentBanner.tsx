@@ -93,6 +93,14 @@ export default function ConsentBanner() {
   }, []);
 
   useEffect(() => {
+    // Round 19: effects only run after React hydration, so this tells
+    // public/js/affiliate-guard.js that it may rewrite link labels now
+    // (rewriting before hydration causes React hydration text errors).
+    document.documentElement.dataset.tjHydrated = "1";
+    window.dispatchEvent(new Event("tilbudjagt:hydrated"));
+  }, []);
+
+  useEffect(() => {
     const stored = readConsent();
     setChoice(stored);
     if (stored) setOpen(false);

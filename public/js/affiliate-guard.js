@@ -282,10 +282,21 @@
     // New or re-rendered links (filtering, sorting, client navigation).
     observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
   }
-  if (document.readyState === "complete") setTimeout(start, 60);
-  else window.addEventListener("load", function () {
-    requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(start, 60); }); });
-  });
+  // Start only when React has hydrated (html[data-tj-hydrated], set by a
+  // ConsentBanner effect), so label rewrites can never break hydration.
+  // Static pages have no React and start after load; a 4 s fallback keeps a
+  // failed hydration from leaving the labels unswapped (clicks stay blocked
+  // by the capture listener until start()).
+  var isNext = !!document.querySelector('script[src^="/_next/"]');
+  var loaded = document.readyState === "complete";
+  var begin = function () {
+    if (document.documentElement.dataset.tjHydrated === "1" || !isNext) { setTimeout(start, 60); return true; }
+    return false;
+  };
+  var onLoad = function () { loaded = true; begin(); };
+  if (loaded) onLoad(); else window.addEventListener("load", onLoad);
+  window.addEventListener("tilbudjagt:hydrated", function () { if (loaded) begin(); });
+  setTimeout(function () { if (!started) { document.removeEventListener("click", blockEvent, true); document.removeEventListener("auxclick", blockEvent, true); start(); } }, 4000);
 
   // 2) Load the direct-link map in parallel; resolve once started.
   fetch("/data/affiliate-direct.json", { cache: "no-cache", credentials: "same-origin" })

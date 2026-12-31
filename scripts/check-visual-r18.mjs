@@ -224,8 +224,10 @@ for (const width of [390, 1280]) {
     const tag = `r19 affiliate ${width}px ${route}`;
     await page.goto(BASE + route, { waitUntil: "load", timeout: 45000 });
     await page.waitForTimeout(1200);
-    // Direct-link map may load a little later on the live site: wait until no link is pending.
-    await page.waitForFunction(() => !document.querySelector("a[data-tj-gated][data-tj-pending]") || ![...document.querySelectorAll("a[data-tj-gated]")].some((a) => !a.getAttribute("href")), null, { timeout: 8000 }).catch(() => {});
+    // Gating starts after React hydration and the map may load later on the
+    // live site: wait until every affiliate link is gated and resolved.
+    const gatedInTime = await page.waitForFunction(() => [...document.querySelectorAll('a[data-affiliate="1"], a[rel~="sponsored"]')].every((a) => a.dataset.tjGated === "1" && a.dataset.tjPending !== "1"), null, { timeout: 12000 }).then(() => true).catch(() => false);
+    if (!gatedInTime) problems.push(`${tag}: affiliate links not gated within 12 s (hydration/map too slow or guard missing)`);
     await page.waitForTimeout(150);
     const gated = await page.evaluate(AFF_AUDIT);
     if (gated.aff === 0) problems.push(`${tag}: no affiliate link found (gate not applicable)`);
