@@ -73,9 +73,13 @@ for base in ('components', 'app'):
                     f'{p_.relative_to(ROOT)}: commercial rel/target incomplete')
 require(sponsored >= 12 and inline_labels >= 12, 'affiliate label coverage incomplete')
 css = text('app/globals.css')
-require('.tj-reklamelink{' in css and 'a[data-affiliate="1"]::after' not in css,
+# Round 20: the label is styled for both its consent states (tj-reklamelink,
+# and the gated tj-direct-label); check:r20 enforces that every rule covers both.
+LABEL = r'(?:\.tj-reklamelink|:is\(\.tj-reklamelink,\.tj-direct-label\))'
+require(re.search(r'(?:^|[}{\s,;])' + LABEL + r'\{', css) is not None and 'a[data-affiliate="1"]::after' not in css,
         'affiliate disclosure still outside button bounds')
-require('.deal-image .tj-reklamelink' in css and '.home-weekly-image .tj-reklamelink' in css and 'position:absolute' in css,
+require(re.search(r'\.deal-image ' + LABEL + r'[^{}]*\{[^}]*position:absolute', css) is not None and
+        re.search(r'\.home-weekly-image ' + LABEL + r'[^{}]*\{[^}]*position:absolute', css) is not None,
         'image-button disclosure placement missing')
 require('.text-link,.coupon-cta,.home-weekly-link{flex-wrap:wrap}' in css and
         '.home-weekly-image{position:relative;display:block' in css,

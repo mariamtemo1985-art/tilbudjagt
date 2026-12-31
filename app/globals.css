@@ -1152,9 +1152,9 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
 .store-seo-links-all{margin-top:8px;font-size:.9rem}
 
 /* Commercial disclosure is inside the anchor's visible text. */
-.tj-reklamelink{display:inline-flex;align-items:center;font-size:9px;line-height:1.3;font-weight:800;color:inherit;background:#eef3e9;border:1px solid #bfd0ba;border-radius:5px;padding:2px 5px;white-space:nowrap;vertical-align:middle;letter-spacing:0;margin-inline-start:3px}
+:is(.tj-reklamelink,.tj-direct-label){display:inline-flex;align-items:center;font-size:9px;line-height:1.3;font-weight:800;color:inherit;background:#eef3e9;border:1px solid #bfd0ba;border-radius:5px;padding:2px 5px;white-space:nowrap;vertical-align:middle;letter-spacing:0;margin-inline-start:3px}
 .text-link,.coupon-cta,.home-weekly-link{flex-wrap:wrap}
-.deal-image .tj-reklamelink,.home-weekly-image .tj-reklamelink,.store-card-main .tj-reklamelink{position:absolute;right:8px;bottom:8px;z-index:3;color:#243b2c;background:#fff;margin:0}
+.deal-image :is(.tj-reklamelink,.tj-direct-label),.home-weekly-image :is(.tj-reklamelink,.tj-direct-label),.store-card-main :is(.tj-reklamelink,.tj-direct-label){position:absolute;right:8px;bottom:8px;z-index:3;color:#243b2c;background:#fff;margin:0}
 .store-card-main{position:relative}
 
 /* Search: readable controls, never browser search-result strike-through. */
@@ -1177,8 +1177,8 @@ a.tj-affiliate-cta{display:inline-flex;align-items:center;justify-content:center
 /* Batch 2: a commercial CTA is one visible control, not a naked text link. */
 a.tj-affiliate-cta{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:fit-content;max-width:100%;min-height:44px;padding:9px 12px;margin:8px 0 0;background:#edf4e9;border:1px solid #a8c1ad;border-radius:10px;color:#125538;font-size:12px;font-weight:800;line-height:1.35;text-decoration:none;white-space:normal}
 a.tj-affiliate-cta:hover{background:#e3eedc;border-color:#7d9e84;text-decoration:none}
-.tj-affiliate-cta .tj-reklamelink{background:#fff;color:#183e29;border-color:#a8c1ad;margin-inline-start:2px}
-.deal-image .tj-reklamelink,.home-weekly-image .tj-reklamelink,.store-card-main .tj-reklamelink{left:0;right:0;bottom:0;justify-content:center;padding:7px 8px;border:0;border-top:1px solid #bfd0ba;border-radius:0 0 10px 10px;background:#fff;color:#183e29}
+.tj-affiliate-cta :is(.tj-reklamelink,.tj-direct-label){background:#fff;color:#183e29;border-color:#a8c1ad;margin-inline-start:2px}
+.deal-image :is(.tj-reklamelink,.tj-direct-label),.home-weekly-image :is(.tj-reklamelink,.tj-direct-label),.store-card-main :is(.tj-reklamelink,.tj-direct-label){left:0;right:0;bottom:0;justify-content:center;padding:7px 8px;border:0;border-top:1px solid #bfd0ba;border-radius:0 0 10px 10px;background:#fff;color:#183e29}
 
 /* Coupon search: same 44px control size on phones. */
 .coupon-directory .coupon-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
@@ -1408,14 +1408,14 @@ details summary{min-height:44px;padding-top:10px;padding-bottom:10px;box-sizing:
 .guide-article-lead{color:var(--muted)}
 a.tj-affiliate-cta{background:var(--white);border-color:var(--line);color:var(--green)}
 a.tj-affiliate-cta:hover{background:var(--paper);border-color:var(--green)}
-.tj-affiliate-cta .tj-reklamelink{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.tj-affiliate-cta :is(.tj-reklamelink,.tj-direct-label){background:var(--paper);color:var(--ink);border-color:var(--line)}
 @media (prefers-color-scheme: dark){
   .tj-sponsored__cta,.tj-sponsored__cta:hover{color:#0f1712}
   .advertise-icon{background:#0f1712}
   .tj-affiliate-more{color:var(--green)}
 }
 /* 7 (cont.): the «Reklamelink» badge on store cards sits in normal flow below «Eksternt link» instead of covering it. */
-.store-card-main .tj-reklamelink{position:static;margin:8px auto 0;border-radius:6px;padding:3px 8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.store-card-main :is(.tj-reklamelink,.tj-direct-label){position:static;margin:8px auto 0;border-radius:6px;padding:3px 8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
 .store-card-main{padding-bottom:12px}
 .compare-examples-note{background:var(--white);color:var(--ink);border-color:var(--line)}
 .compare-examples-note strong{color:var(--green)}
@@ -1428,7 +1428,7 @@ a.tj-affiliate-cta:hover{background:var(--paper);border-color:var(--green)}
   /* Store cards: «Reklamelink» is the full-width bottom bar of the card again
      (absolute, out of the flex flow) and never squeezes or covers the name,
      description or «Eksternt link – åbner i ny fane» above it. */
-  .store-card-main .tj-reklamelink{position:absolute;left:0;right:0;bottom:0;margin:0;z-index:3}
+  .store-card-main :is(.tj-reklamelink,.tj-direct-label){position:absolute;left:0;right:0;bottom:0;margin:0;z-index:3}
   .store-card-main{padding-bottom:40px}
 }
 @media (min-width:901px){
@@ -1479,7 +1479,7 @@ a.tj-affiliate-cta:hover{background:var(--paper);border-color:var(--green)}
 .store-card-body .store-external-note{margin-top:0}
 .store-card-body .store-visit + .store-external-note{margin-top:4px}
 @media(max-width:650px){.store-card .store-avatar{height:62px}.store-card .store-avatar img{max-height:100%}}
-@media(max-width:650px){.store-card-main .tj-reklamelink{position:absolute;left:0;right:0;bottom:0;margin:0;z-index:3}.store-card-main{position:relative}}
+@media(max-width:650px){.store-card-main :is(.tj-reklamelink,.tj-direct-label){position:absolute;left:0;right:0;bottom:0;margin:0;z-index:3}.store-card-main{position:relative}}
 @media(min-width:651px){.store-card-body .store-external-note{height:32px;min-height:32px;overflow:hidden}}
 
 /* Round 18 (31 Dec 2026): audit fixes — 320 px header, 768 px footer, readable secondary text. */
@@ -1510,7 +1510,7 @@ p.result-count,span.result-count,.deal-store,.store-card-info,.store-deals-note,
 .tj-consent-row strong{font-size:13px}
 .tj-consent-btn{font-size:13px}
 @media(max-width:520px){.tj-consent-btn{font-size:13px;white-space:nowrap}.tj-consent{font-size:13px;padding:10px 10px 10px}}
-.tj-reklamelink{font-size:11px}
+:is(.tj-reklamelink,.tj-direct-label){font-size:11px}
 .deal-badge,.home-weekly-badge,.eyebrow,.status-badge,.guide-format,.gh-card-kicker,.compare-example-badge,.filter-chip,.status-pill{font-size:11px}
 .store-op{font-size:13px;line-height:1.55;color:var(--muted)}
 .tj-method{display:grid;gap:10px;margin:0 0 18px}
@@ -1521,7 +1521,7 @@ p.result-count,span.result-count,.deal-store,.store-card-info,.store-deals-note,
 .store-seo-byline{margin:10px 0 0;font-size:13px;color:var(--muted);font-weight:700}.tj-method dd{font-size:15px;line-height:1.6;color:var(--ink)}.tj-method dt{font-size:15px;margin:0 0 2px}
 /* Round 18: no secondary text below 13 px anywhere; labels below 11 px. */
 body p,body li,body dd,body dt,body summary,body td,body th,body label,body time{font-size:max(13px,1em)!important;line-height:1.5}
-body span.tj-reklamelink{font-size:11px!important}
+body span:is(.tj-reklamelink,.tj-direct-label){font-size:11px!important}
 body span.deal-badge,body span.home-weekly-badge,body p.eyebrow,body span.eyebrow,body span.status-badge,body span.guide-format,body span.gh-card-kicker,body span.compare-example-badge,body button.filter-chip,body span.status-pill,body small{font-size:11px!important}
 
 /* Round 18: at 320 px the header becomes two rows instead of clipping. */

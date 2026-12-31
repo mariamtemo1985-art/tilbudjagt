@@ -94,6 +94,11 @@ jobs:
       # every page, fresh direct-link map, tj_consent Secure on HTTPS writers.
       - name: Round-19 static gate (privacy text, affiliate map, Secure cookie)
         run: npm run check:r19
+      # Round 20 (31 Dec 2026): static-page title and date inside the content
+      # column; the disclosure-label CSS covers the gated «Direkte link» class.
+      # Browser proof is section 7 of the Round-18 gate above.
+      - name: Round-20 static gate (title in content column, label CSS)
+        run: npm run check:r20
       # Round 12: every header, mobile-menu and footer link at 390×844 in light
       # and dark returns a real page with content; one footer cookie link.
       - name: Navigation gate 390px (light + dark)

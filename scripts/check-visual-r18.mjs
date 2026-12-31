@@ -21,6 +21,13 @@
  *  - tj_consent cookie carries Secure on HTTPS (live domain, or a local
  *    HTTPS proxy in front of the test server).
  *
+ * Round 20 (31 Dec 2026, live visual check):
+ *  - static pages: <h1> and «Senest opdateret» sit inside the centred
+ *    content column (same left edge as the cards) at every width;
+ *  - deal / weekly / store cards: the disclosure label (gated «Direkte
+ *    link») never overlaps the -NN % badge, the product image never covers
+ *    the store name, no store name is clipped, and no label is covered.
+ *
  * Usage: node scripts/check-visual-r18.mjs [baseUrl]   (default http://127.0.0.1:3100)
  *        SHOTS_DIR=/tmp/shots saves PNG screenshots.
  */
@@ -292,6 +299,100 @@ for (const width of [390, 1280]) {
   }
 }
 
+// 7) Round 20: title/date in the content column; card layout without overlap.
+// A visitor who answered the cookie banner (analytics only) — no marketing
+// consent, so every label is the gated «Direkte link» — and no banner on top.
+const R20_STATIC = ["/about.html", "/contact.html", "/privacy", "/cookies.html", "/vilkaar.html", "/saadan-vaelger-vi-tilbud.html"];
+const R20_CARDS = ["/", "/ugens-tilbud", "/butikker"];
+const seedAnalyticsOnly = () =>
+  localStorage.setItem("tilbudjagt_consent", JSON.stringify({ v: 1, analytics: true, marketing: false, ts: new Date().toISOString() }));
+const R20_AUDIT = async () => {
+  const issues = [];
+  const R = (e) => e && e.getBoundingClientRect();
+  const ov = (a, c) => a && c && a.width > 0 && c.width > 0 && a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1;
+  const inView = (r) => r && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  if (document.body.classList.contains("site-static")) {
+    const m = document.querySelector("main.wrap") || document.querySelector("main");
+    const h = document.querySelector("h1");
+    const t = document.querySelector(".tj-legal-updated");
+    const card = m && (m.querySelector(".card") || m);
+    const mr = R(m), cr = R(card);
+    if (!h) issues.push("no <h1>");
+    else {
+      if (!m.contains(h)) issues.push("<h1> outside <main class=\"wrap\">");
+      else if (cr && Math.abs(R(h).left - cr.left) > 1) issues.push(`<h1> left ${Math.round(R(h).left)} ≠ content ${Math.round(cr.left)}`);
+      if (h.scrollWidth > h.clientWidth + 1) issues.push("<h1> clipped");
+    }
+    if (t) {
+      if (!m.contains(t)) issues.push("«Senest opdateret» outside <main class=\"wrap\">");
+      else if (cr && Math.abs(R(t).left - cr.left) > 1) issues.push(`date left ${Math.round(R(t).left)} ≠ content ${Math.round(cr.left)}`);
+    }
+    if (mr && (mr.left < 0 || mr.right > innerWidth + 1)) issues.push("<main> outside the viewport");
+    return { cards: 0, issues };
+  }
+  const cards = [...document.querySelectorAll(".deal-card, .home-weekly-card, .store-card")];
+  let labelled = 0, expected = 0;
+  for (const card of cards) {
+    card.scrollIntoView({ block: "center" });
+    await new Promise((r) => setTimeout(r, 25));
+    const box = R(card);
+    const image = card.querySelector(".deal-image, .home-weekly-image, .store-card-main");
+    const label = image && image.querySelector(".tj-reklamelink, .tj-direct-label");
+    const badge = card.querySelector(".deal-badge, .home-weekly-badge");
+    const name = card.querySelector(".deal-store, .home-weekly-store, .store-card-body strong");
+    const storeCard = card.classList.contains("store-card");
+    const nm = (name && (name.textContent || "").trim().slice(0, 24)) || "?";
+    const ir = R(image), lr = R(label), br = R(badge), nr = R(name);
+    const imgr = image && R(image.querySelector("img"));
+    // Non-affiliate (directory) stores carry no affiliate link, so no label;
+    // home weekly cards carry their visible label in the CTA below the picture.
+    const isAffiliate = Boolean(card.querySelector('a[data-affiliate="1"], a[rel~="sponsored"]'));
+    if (isAffiliate && !card.classList.contains("home-weekly-card")) expected++;
+    if (!label) {
+      if (isAffiliate && !card.classList.contains("home-weekly-card")) issues.push(`${nm}: no disclosure label in the picture area`);
+      continue;
+    }
+    labelled++;
+    if (getComputedStyle(label).visibility === "hidden" || lr.width === 0 || lr.height === 0) issues.push(`${nm}: disclosure label not visible`);
+    if (badge && ov(lr, br)) issues.push(`${nm}: badge overlaps the label`);
+    if (imgr && ir && imgr.bottom > ir.bottom + 1) issues.push(`${nm}: picture overflows its box by ${Math.round(imgr.bottom - ir.bottom)} px`);
+    if (!storeCard && ov(ir, nr)) issues.push(`${nm}: picture overlaps the store name`);
+    if (ov(lr, nr)) issues.push(`${nm}: label overlaps the store name`);
+    if (name) {
+      if (name.scrollWidth > name.clientWidth + 1) issues.push(`${nm}: store name clipped (${name.scrollWidth} > ${name.clientWidth})`);
+      if (box && (nr.left < box.left - 1 || nr.right > box.right + 1)) issues.push(`${nm}: store name outside its card`);
+    }
+    if (inView(lr)) {
+      const el = document.elementFromPoint((lr.left + lr.right) / 2, (lr.top + lr.bottom) / 2);
+      if (el && !label.contains(el)) issues.push(`${nm}: label covered by «${(el.className || el.tagName).toString().slice(0, 30)}»`);
+    }
+  }
+  return { cards: cards.length, labelled, expected, issues };
+};
+for (const scheme of ["light", "dark"]) {
+  for (const width of WIDTHS) {
+    const context = await browser.newContext({ viewport: { width, height: heightFor(width) }, colorScheme: scheme });
+    await context.addInitScript(seedAnalyticsOnly);
+    const page = await context.newPage();
+    for (const route of [...R20_STATIC, ...R20_CARDS]) {
+      const res = await page.goto(BASE + route, { waitUntil: "load", timeout: 45000 });
+      const tag = `r20 ${scheme} ${width}px ${route}`;
+      if (!res || !res.ok()) { problems.push(`${tag}: HTTP ${res?.status()}`); continue; }
+      await page.waitForTimeout(300);
+      if (R20_CARDS.includes(route)) {
+        const gatedInTime = await page.waitForFunction(() => [...document.querySelectorAll('a[data-affiliate="1"], a[rel~="sponsored"]')].every((a) => a.dataset.tjGated === "1"), null, { timeout: 12000 }).then(() => true).catch(() => false);
+        if (!gatedInTime) problems.push(`${tag}: affiliate links not gated within 12 s`);
+      }
+      const r = await page.evaluate(R20_AUDIT);
+      if (R20_CARDS.includes(route) && r.cards === 0) problems.push(`${tag}: no cards found`);
+      if (R20_CARDS.includes(route) && r.cards > 0 && r.labelled !== r.expected) problems.push(`${tag}: ${r.expected - r.labelled} affiliate card(s) without a disclosure label`);
+      for (const i of r.issues.slice(0, 8)) problems.push(`${tag}: ${i}`);
+      checked.r20 = (checked.r20 ?? 0) + 1;
+    }
+    await context.close();
+  }
+}
+
 // 6) Round 19: tj_consent must be Secure on HTTPS (live domain or local proxy).
 async function secureCookieCheck(httpsBase) {
   for (const [route, label] of [["/", "Next.js banner"], ["/cookies.html", "static banner"]]) {
@@ -335,7 +436,7 @@ if (new URL(BASE).protocol === "https:") {
 
 await browser.close();
 
-if (!checked.consent || !checked.tcf || !checked.favicon || !checked.affiliate || !checked.secure) problems.push(`gate did not complete all checks (${JSON.stringify(checked)})`);
+if (!checked.consent || !checked.tcf || !checked.favicon || !checked.affiliate || !checked.secure || !checked.r20) problems.push(`gate did not complete all checks (${JSON.stringify(checked)})`);
 if (problems.length) {
   console.error(`FAIL: round-18 gate found ${problems.length} problem(s):`);
   const shown = problems.length > 400 ? [...problems.slice(0, 340), `… ${problems.length - 400} more page-audit problem(s)`, ...problems.slice(-60)] : problems;
@@ -344,3 +445,4 @@ if (problems.length) {
 }
 console.log(`ROUND 18 GATE OK: ${WIDTHS.join("/")} px light+dark, ${ROUTES.length} routes, consent flows (no analytics before choice), TCF CMP deferral, favicon`);
 console.log(`ROUND 19 CHECKS OK: affiliate links direct without marketing consent at 390/1280 px (${AFF_ROUTES.length} routes, click reaches no network), restored after accept; tj_consent Secure on HTTPS`);
+console.log(`ROUND 20 CHECKS OK: title + date inside the content column on ${R20_STATIC.length} static pages; ${R20_CARDS.join(", ")} cards at ${WIDTHS.join("/")} px light+dark — no badge over the «Direkte link» label, no picture over a store name, no clipped store name (${checked.r20} page checks)`);
