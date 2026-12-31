@@ -80,6 +80,15 @@ jobs:
           (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
           npm run check:visual:desktop
+      # Round 18 (31 Dec 2026): 320/390/768/1280/1920 px in light and dark —
+      # no horizontal overflow, header controls fit, secondary text ≥ 13 px and
+      # 4.5:1, disclosure on deals/store pages, method block, operator summary,
+      # no analytics before a consent choice, TCF CMP deferral, favicon 200.
+      - name: Round-18 gate (320–1920 px, consent, TCF, favicon)
+        run: |
+          (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
+          npm run check:visual:r18
       # Round 12: every header, mobile-menu and footer link at 390×844 in light
       # and dark returns a real page with content; one footer cookie link.
       - name: Navigation gate 390px (light + dark)

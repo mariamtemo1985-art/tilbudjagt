@@ -78,7 +78,7 @@ for coupon in load('content/coupons.json'):
     expiry = re.search(r'(\d{1,2})\. (januar|februar|marts|april|maj|juni|juli|august|september|oktober|november|december) (\d{4})', coupon['expires'])
     if expiry:
         months = ['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december']
-        end = datetime(int(expiry[3]), months.index(expiry[2])+1, int(expiry[1]), tzinfo=timezone(timedelta(hours=1)))
+        end = datetime(int(expiry[3]), months.index(expiry[2])+1, int(expiry[1]), 23, 59, 59, tzinfo=timezone(timedelta(hours=1)))  # valid through the stated day, like the site
         require(end >= now, f'{coupon["code"]}: expired coupon remains published')
 
 search = text('components/pages/price-search.tsx')

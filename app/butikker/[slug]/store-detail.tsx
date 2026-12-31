@@ -39,7 +39,7 @@ const copy = {
     partnerDisclosure: (name: string) =>
       `Reklamelink: TilbudJagt kan modtage provision, hvis du klikker på linket og handler hos ${name}. Din pris ændres ikke.`,
     directoryDisclosure: (name: string) =>
-      `Direkte link uden provision: TilbudJagt har endnu ikke en godkendt partneraftale med ${name}. Linket går til butikkens egen hjemmeside.`,
+      `Direkte link uden provision: TilbudJagt har endnu ikke en godkendt partneraftale med ${name}. Linket går til butikkens egen hjemmeside, og din pris ændres ikke af os.`,
     noOffersTitle: "Ingen verificerede tilbud endnu.",
     noOffersText:
       "Vi viser først priser og tilbud, når de kommer fra butikkens egne data eller et godkendt partnerfeed. Kontroller altid aktuelle priser hos butikken.",

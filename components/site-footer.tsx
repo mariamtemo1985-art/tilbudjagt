@@ -38,6 +38,13 @@ export default function SiteFooter() {
           <span><a href="/sitemap.xml">Sitemap</a></span>
           <span className="footer-cookie-wrap"><CookieSettingsLink /></span>
         </nav>
+        {/* Round 18 (31 Dec 2026): operator summary (art. 5 information), never in the intro. */}
+        <p className="store-op" data-operator="1">
+          TilbudJagt v/ Mariam, Hedensted Kommune, Danmark · <a href="mailto:support@tilbudjagt.dk">support@tilbudjagt.dk</a>
+        </p>
+        <p className="store-op" data-no-sales="1">
+          TilbudJagt sælger og køber ikke varer. Siden viser annoncer og tilbud fra butikker; køb, betaling og levering sker hos butikken.
+        </p>
         <span>Ansvarlig redaktør: Mariam · <a href="mailto:support@tilbudjagt.dk">support@tilbudjagt.dk</a></span>
         <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
       </div>

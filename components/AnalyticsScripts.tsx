@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { CONSENT_EVENT, readConsent } from "@/lib/consent";
+import { onConsentChange, resolveConsent } from "@/lib/consent-runtime";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-JVQTBLSE68";
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "ziyhrr1h8i";
@@ -69,13 +69,15 @@ export default function AnalyticsScripts() {
   const firstPath = useRef(true);
 
   useEffect(() => {
+    // Round 18: analytics follows the site's own choice or the TCF CMP.
+    // Nothing is loaded while there is no choice.
     const sync = () => {
-      const choice = readConsent();
-      if (choice) applyConsent(choice.analytics, choice.marketing);
+      const c = resolveConsent();
+      if (c.source === "none") return;
+      applyConsent(c.analytics, c.marketing);
     };
     sync();
-    window.addEventListener(CONSENT_EVENT, sync);
-    return () => window.removeEventListener(CONSENT_EVENT, sync);
+    return onConsentChange(sync);
   }, []);
 
   useEffect(() => {

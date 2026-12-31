@@ -44,7 +44,11 @@ for (const g of guides) {
   const where = g.slug;
   if (guides.filter((x) => x.slug === g.slug).length > 1) errors.push(`${where}: duplicate slug`);
   if (!/^[a-z0-9-]+$/.test(g.slug)) errors.push(`${where}: slug not url-safe`);
-  const isNewBatch = (parseDa(g.updated) ?? "0000") >= BATCH_DATE || (g.publishAt ?? "") >= BATCH_DATE;
+  // Round 18 (31 Dec 2026): a guide is "new in the batch" only when it was
+  // first published in/after the batch. An older guide that gets an editorial
+  // update keeps its publishAt, so the new-source visit-date rule (meant for
+  // newly added guides) does not retroactively flag older sources.
+  const isNewBatch = (g.publishAt ?? parseDa(g.updated) ?? "0000") >= BATCH_DATE;
   if (isNewBatch && !g.publishAt) errors.push(`${where}: new/updated guide has no real publishAt`);
   // 1. sources + visit dates
   const ids = sources.byGuide[g.slug];
@@ -113,6 +117,19 @@ for (const g of guides) {
       }
     }
   }
+}
+// Round 18: the two weakest guides live in lib/guides.ts and were deepened on
+// 31 Dec 2026. They must keep ≥1200 words of real text and the new date.
+const legacySource = read("lib/guides.ts");
+for (const slug of ["fortrydelsesret-og-retur", "elektroniktilbud-tjekliste"]) {
+  const i = legacySource.indexOf(`slug: "${slug}"`);
+  if (i < 0) { errors.push(`lib/guides.ts: guide ${slug} not found`); continue; }
+  const next = legacySource.indexOf('slug: "', i + 10);
+  const seg = legacySource.slice(i, next < 0 ? legacySource.length : next);
+  const text = (seg.match(/"[^"\n]*"|`[^`]*`/g) || []).join(" ");
+  const words = text.split(/\s+/).filter(Boolean).length;
+  if (words < 1250) errors.push(`${slug}: round-18 deepened guide too short (${words} words, min 1250)`);
+  if (!/updated:\s*"31\. december 2026"/.test(seg)) errors.push(`${slug}: round-18 deepened guide must show 31. december 2026`);
 }
 if (errors.length) {
   console.error("GUIDE GATE BLOCKED:\n - " + [...new Set(errors)].join("\n - "));

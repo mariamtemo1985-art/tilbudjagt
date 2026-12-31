@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./auth.css";
 import "./submit.css";
-import { Analytics } from "@vercel/analytics/next";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
+import ConsentedAnalytics from "@/components/ConsentedAnalytics";
 import ConsentBanner from "@/components/ConsentBanner";
 import AffiliateLinkGuard from "@/components/AffiliateLinkGuard";
 import { languageAlternates } from "@/lib/i18n";
@@ -127,7 +127,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
         {children}
-        <Analytics />
+        <ConsentedAnalytics />
         <AnalyticsScripts />
         <ConsentBanner />
         <AffiliateLinkGuard />

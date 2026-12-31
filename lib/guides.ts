@@ -199,7 +199,8 @@ export const GUIDES: Guide[] = [
       "Elektronik har store prisforskelle og hyppige kampagner. En kort tjekliste hjælper dig med at undgå at købe en ældre model til ny pris.",
     lead:
       "Elektronik er et af de områder, hvor tilbud oftest ser bedre ud, end de er. Tjek modelnummer, garanti og samlet pris, før du køber.",
-    updated: "19. november 2026",
+    updated: "31. december 2026",
+    publishAt: "2026-11-19",
     sections: [
       {
         heading: "Find det præcise modelnummer",
@@ -250,6 +251,36 @@ export const GUIDES: Guide[] = [
           "Gem emballage, manualer og kvittering, indtil du er sikker på, at varen fungerer efter hensigten. Det gør både en eventuel returnering og en senere reklamation nemmere at håndtere.",
         ],
       },
+      {
+        heading: "Januarudsalg: hvorfor førprisen kan snyde",
+        paragraphs: [
+          "Mange elektronikbutikker viser en førpris, som varen har haft kort tid eller i en anden konfiguration. En rabatprocent er kun nyttig, hvis du kender den pris, varen normalt sælges til. Se derfor på prisen uden stregen, og sammenlign den med den samme model hos en anden forhandler.",
+          "Se også på modelår. Et tv eller en bærbar fra en tidligere årgang kan have en lavere pris, uden at det er et særligt godt tilbud. Producenterne skifter ofte modeller i starten af året, så januar kan være et tidspunkt, hvor forhandlere tømmer lageret af de ældre modeller.",
+          "På TilbudJagt beregner vi besparelsen som (førpris − tilbudspris) ÷ førpris × 100. Det fortæller dig kun, hvor meget prisen er sænket i forhold til den førpris, butikken selv oplyser i sit feed.",
+        ],
+      },
+      {
+        heading: "Software, apps og smart-funktioner",
+        paragraphs: [
+          "Mange produkter afhænger af software, der opdateres efter købet. Før du vælger, så se på producentens produktside: hvor længe opdateringer er lovet, om der kræves en app eller en brugerkonto, og om vigtige funktioner bliver låst bag et abonnement. En lav pris på selve varen kan betyde mindre, hvis en funktion, du regner med at bruge, kræver et løbende tilvalg.",
+          "Tjek også, om apparatet passer til dit hjem. Det gælder eksempelvis, om robotstøvsugeren kan komme ind under møbler, om højttaleren virker med den telefon og det system, du allerede bruger, og om der er ledige stikkontakter og plads til kabler. Det er lettere at tage stilling til på forhånd end efter, at pakken er åbnet.",
+        ],
+      },
+      {
+        heading: "Hvis varen går i stykker: dokumentér fra første dag",
+        paragraphs: [
+          "Notér serienummeret, og gem ordrebekræftelse og emballage, til du er sikker på, at varen fungerer. Hvis der senere opstår en fejl, skal du kontakte sælgeren inden for rimelig tid. Som forbruger betragtes en reklamation normalt som afgivet i tide, hvis den gives senest to måneder efter, at du opdagede fejlen.",
+          "Tag billeder eller en kort video, der viser fejlen, og beskriv hvornår den opstod. Skriv kort til butikken, og nævn ordrenummeret. En skriftlig reklamation er nemmere at følge op på end en telefonisk samtale, og den giver dig et tidspunkt at henvise til, hvis sagen trækker ud.",
+        ],
+      },
+      {
+        heading: "Før du betaler: en kort tjekliste",
+        paragraphs: [
+          "Skriv modelnummeret og konfigurationen ned. Tjek, om der er kabel, fjernbetjening, filter eller batteri med, og om montering eller afhentning af den gamle vare koster ekstra. Sammenlign den samlede pris inklusive levering.",
+          "Læs energimærke, støjniveau og mål. Mål den plads, apparatet skal stå på, og tjek, om døren kan åbnes frit. Ved større hvidevarer er det ofte plads og installation, der giver de største problemer bagefter.",
+          "Læs til sidst returvilkår og garanti, og gem en kopi af ordrebekræftelsen. Hvis et af punkterne ikke er oplyst, så spørg butikken skriftligt, før du køber.",
+        ],
+      },
     ],
     faq: [
       {
@@ -263,9 +294,29 @@ export const GUIDES: Guide[] = [
           "Nej. Rabatten kan være regnet ud fra en førpris, der ikke har været gældende længe. Vurder den faktiske pris, modelårgangen og de samlede omkostninger i stedet for at se på rabatprocenten alene.",
       },
       {
+        question: "Er januarudsalg et godt tidspunkt at købe elektronik?",
+        answer:
+          "Det kan være. Januar er ofte, når forhandlere sælger rester af sidste års modeller. Sammenlign modelår, konfiguration og pris uden stregen, så du ved, om det er en nyere model til en fair pris eller en ældre model med en kortvarig rabat.",
+      },
+      {
+        question: "Hvordan beregnes en elektronikrabat på TilbudJagt?",
+        answer:
+          "Vi regner rabatten som (førpris − tilbudspris) ÷ førpris × 100, rundet til nærmeste hele procent. Førprisen er butikkens egen førpris i partnerfeedet, og prisen i butikkens kurv er altid den gældende.",
+      },
+      {
         question: "Hvilke regler gælder, når jeg køber elektronik fra udlandet?",
         answer:
           "Reglerne kan være anderledes, når sælgeren ligger uden for Danmark. Læs leverings- og returvilkårene, og vær opmærksom på eventuel import, fragt og hvem der håndterer garantien. Danske forbrugerregler gælder ikke nødvendigvis på samme måde.",
+      },
+      {
+        question: "Skal jeg gemme emballagen til et elektronikprodukt?",
+        answer:
+          "Gem den, til du er sikker på, at varen fungerer efter hensigten. Emballagen beskytter ved retur og reklamation og gør det lettere at sende varen sikkert tilbage. Ved fortrydelse kan butikken ikke kræve, at du bruger den originale emballage, men varen skal returneres i væsentligt samme stand og mængde.",
+      },
+      {
+        question: "Gælder reklamationsretten, hvis jeg køber brugt elektronik?",
+        answer:
+          "Køber du hos en forhandler, kan der gælde andre vilkår, end når du køber nyt. Kontrollér, om forhandleren kalder sig selv erhvervsdrivende og sælger med henblik på handel, og læs vilkårene før købet. Køber du derimod brugt af en privatperson, gælder forbrugerreglerne om reklamationsret som udgangspunkt ikke.",
       },
     ],
   },
@@ -355,7 +406,8 @@ export const GUIDES: Guide[] = [
       "Hvornår har du 14 dages fortrydelsesret, hvad er undtaget, og hvem betaler returfragten? En kort guide til returreglerne ved onlinekøb.",
     lead:
       "Når du handler online, har du som udgangspunkt 14 dages fortrydelsesret. Men der er undtagelser, og det er værd at kende dem, før du klikker køb.",
-    updated: "19. november 2026",
+    updated: "31. december 2026",
+    publishAt: "2026-11-19",
     sections: [
       {
         heading: "14 dage fra modtagelsen",
@@ -406,6 +458,42 @@ export const GUIDES: Guide[] = [
           "Ved køb fra en udenlandsk webshop kan reglerne være anderledes. Tjek, om butikken oplyser en fortrydelsesret, hvem der betaler returfragten, og hvilket land du skal sende varen til. En billig pris kan blive dyr, hvis returen skal sendes langt væk.",
         ],
       },
+      {
+        heading: "Julegaver: hvem kan fortryde, og hvor længe?",
+        paragraphs: [
+          "Har du fået en julegave, der er købt i en netbutik, er det den, der har købt varen, som skal fortryde. Fristen løber stadig fra den dag, hvor varen blev modtaget, og ikke fra den 24. december. Har køberen modtaget gaven tidligt i december, kan de 14 dage derfor være ved at løbe ud omkring nytår.",
+          "Tal med den, der har købt gaven, før du tager den i brug. Så er der tid til at skrive til butikken inden fristen, og modtageren skal ikke selv finde ordrenummeret frem. Mange butikker udvider returperioden i julen, men det er frivilligt fra butikkens side og skal stå i deres vilkår.",
+        ],
+      },
+      {
+        heading: "Gavekort, byttelapper og udsalg i januar",
+        paragraphs: [
+          "Et gavekort er ikke en vare, du kan fortryde. Du kan derimod bruge det som betaling, og hvis du køber noget for det, gælder den almindelige fortrydelsesret for de varer, du køber. Tjek udløbsdatoen og eventuelle vilkår på gavekortet, før du gemmer det til næste år.",
+          "Butikker, der sælger både i fysiske butikker og online, tilbyder ofte byttelapper, som gør, at modtageren kan bytte i butikken. Det er en service fra butikken og ikke en lovbestemt ret. Fortrydelsesretten er knyttet til købet online og gælder ikke for varer, der er købt i en fysisk butik.",
+          "Januarudsalg ændrer ikke din ret til at fortryde. Du kan fortryde en vare, der er købt på udsalg, på samme vilkår som en vare til fuld pris, og du får den pris tilbage, som du faktisk betalte.",
+        ],
+      },
+      {
+        heading: "Hvis butikken ikke oplyser om fortrydelsesretten",
+        paragraphs: [
+          "Sælgeren skal oplyse om fortrydelsesretten, før du køber, og igen i ordrebekræftelsen. Står der intet om den, eller er oplysningerne uklare, forlænges fortrydelsesfristen. Den kan i så fald vare op til 12 måneder efter modtagelsen af varen. Fortryder du efter de almindelige 14 dage i den forlængede frist, skal sælgeren typisk betale returfragten.",
+          "Hvis sælgeren først oplyser om fortrydelsesretten efter modtagelsen, løber de 14 dage fra den dag, oplysningen kom. Gem derfor ordrebekræftelsen som den kom, og noter datoen for, hvornår du eventuelt fik et svar. Det gør det lettere at dokumentere, hvornår fristen begyndte.",
+        ],
+      },
+      {
+        heading: "Brug den europæiske fortrydelsesformular",
+        paragraphs: [
+          "Du kan fortryde med en almindelig besked, men EU har en standardfortrydelsesformular, som mange butikker lægger på deres hjemmeside. Formularen er ikke påkrævet, men den indeholder de felter, butikken har brug for: dit navn og adresse, ordrenummeret, og hvornår du modtog varen. Vil du holde det kort, så skriv ordlyden «Jeg fortryder hermed denne aftale», og tilføj de samme oplysninger.",
+          "Send beskeden til den adresse, butikken har oplyst til fortrydelser. Det kan være en e-mail, en formular på hjemmesiden eller en adresse i handelsbetingelserne. Gem en kopi af det, du sendte, og noter tidspunktet. Har butikken kun oplyst et telefonnummer, kan du med fordel skrive for at få svaret skriftligt.",
+        ],
+      },
+      {
+        heading: "Efter du har sendt pakken",
+        paragraphs: [
+          "Gem afsendelseskvitteringen, indtil pengene er kommet tilbage på kontoen. Sælgeren skal betale købsprisen tilbage senest 14 dage efter, at beskeden om fortrydelse blev modtaget, men kan vente, indtil varen er modtaget, eller du har sendt dokumentation for, at den er sendt retur. Mange butikker bruger returportaler, hvor du kan følge pakken.",
+          "Hvis beløbet ikke kommer, så skriv en kort påmindelse med kopi af fortrydelsen og afsendelsesbeviset. Sker der stadig intet, kan du klage til Forbrugerklagenævnet via forbrug.dk. Det kræver normalt, at du først har reklameret skriftligt til sælgeren.",
+        ],
+      },
     ],
     faq: [
       {
@@ -417,6 +505,26 @@ export const GUIDES: Guide[] = [
         question: "Skal jeg begrunde, hvorfor jeg fortryder?",
         answer:
           "Nej. Du behøver ikke give en begrundelse, men du skal give butikken besked inden for fristen og sende varen retur inden for de næste 14 dage. Gem dokumentation for både beskeden og afsendelsen.",
+      },
+      {
+        question: "Kan jeg fortryde en julegave, hvis fristen snart udløber?",
+        answer:
+          "Fortrydelsen skal sendes af den, der har købt gaven, og fristen regnes fra modtagelsen – ikke fra jul. Skriv til butikken, før fristen løber ud, og gem en kopi. Butikker kan give længere tid i julen, men det skal stå i deres egne vilkår.",
+      },
+      {
+        question: "Hvad sker der, hvis butikken ikke nævner fortrydelsesretten?",
+        answer:
+          "Så forlænges fristen, og den kan løbe op til 12 måneder efter modtagelsen. Fortryder du efter de almindelige 14 dage i den forlængede frist, betaler sælgeren normalt returfragten. Gem ordrebekræftelsen og noter, hvornår du eventuelt fik oplysningen efterfølgende.",
+      },
+      {
+        question: "Hvor lang tid går der, før pengene er tilbage?",
+        answer:
+          "Sælgeren skal tilbagebetale senest 14 dage efter at have modtaget din fortrydelse. Betalingen kan dog afvente, at varen er modtaget, eller at du har sendt dokumentation for, at den er sendt retur. Gem afsendelseskvitteringen, indtil pengene er på kontoen.",
+      },
+      {
+        question: "Gælder fortrydelsesretten også for gavekort?",
+        answer:
+          "Nej. Et gavekort er betaling og ikke en vare, så du kan ikke fortryde selve gavekortet. Køber du varer for gavekortet, gælder den almindelige fortrydelsesret for dem, som for andre onlinekøb.",
       },
       {
         question: "Hvem betaler returfragten?",

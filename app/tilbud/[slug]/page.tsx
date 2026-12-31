@@ -15,6 +15,8 @@ import {
 } from "@/lib/deal-categories";
 import { PRODUCTS_UPDATED } from "@/lib/products";
 import { SITE_URL } from "@/lib/i18n";
+import ReadMethod from "@/components/read-method";
+import { getCategoryEditorialNote } from "@/lib/store-editorial-notes";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -140,6 +142,16 @@ export default async function CategoryPage({ params }: PageProps) {
         {presentation.intro.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
+      </section>
+
+      <section className="wrap category-intro">
+        <ReadMethod
+          kind="category"
+          name={category.h1}
+          pricesRead={PRODUCTS_UPDATED}
+          acrossStores={Boolean(presentation.comparison)}
+          editorialNote={getCategoryEditorialNote(category.slug)}
+        />
       </section>
 
       <section className="wrap category-intro" aria-labelledby="category-method">

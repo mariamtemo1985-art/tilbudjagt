@@ -7,6 +7,7 @@ import {
   saveConsent,
   type ConsentChoice,
 } from "@/lib/consent";
+import { openTcfCmp, tcfApiPresent, waitForTcfApi } from "@/lib/tcf";
 
 type Lang = "da";
 
@@ -65,13 +66,30 @@ export default function ConsentBanner() {
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
 
+  const [tcfMode, setTcfMode] = useState(false);
+
   const openSettings = useCallback(() => {
+    // Round 18: with a Google-certified TCF CMP the CMP's own message is the
+    // settings screen; the first-party banner never shows alongside it.
+    if (tcfApiPresent() && openTcfCmp()) return;
     const current = readConsent();
     setChoice(current);
     setAnalytics(current?.analytics ?? false);
     setMarketing(current?.marketing ?? false);
     setExpanded(true);
     setOpen(true);
+  }, []);
+
+  useEffect(() => {
+    // A CMP can register a moment after load; when it does, step aside.
+    let alive = true;
+    if (tcfApiPresent()) setTcfMode(true);
+    void waitForTcfApi(3000).then((present) => {
+      if (alive && present) setTcfMode(true);
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -135,7 +153,7 @@ export default function ConsentBanner() {
 
   // Closed: nothing fixed on the page edge. Re-opening goes through the
   // footer link «Cookieindstillinger» (OPEN_CONSENT_EVENT).
-  if (!open) return null;
+  if (tcfMode || !open) return null;
 
   return (
     <section

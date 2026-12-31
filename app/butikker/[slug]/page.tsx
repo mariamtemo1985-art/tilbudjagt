@@ -9,6 +9,7 @@ import { getFallbackStoreSeoContent } from "@/lib/store-seo-fallback";
 import { POWER_LOCATIONS } from "@/lib/store-locations";
 import { isIndexableStore } from "@/lib/indexable-stores";
 import { getDealsByStore } from "@/lib/deals";
+import { getStoreEditorialNote } from "@/lib/store-editorial-notes";
 import {
   getStoreDeepContent,
   mergeStoreDeepContent,
@@ -98,6 +99,26 @@ export default async function StorePage({ params }: PageProps) {
     .map((source) => source.visited)
     .sort()
     .at(-1);
+  // Round 18: written method block with real dates from our own data only.
+  const dk = (value?: string | null) => {
+    if (!value) return null;
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return null;
+    return `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.${d.getUTCFullYear()}`;
+  };
+  const dkIso = (value?: string | null) =>
+    value && /^\d{4}-\d{2}-\d{2}$/.test(value)
+      ? `${value.slice(8, 10)}.${value.slice(5, 7)}.${value.slice(0, 4)}`
+      : null;
+  const readMethod = {
+    infoSet: dk(store.checkedAt) ?? dkIso(sourceVisited),
+    linkChecked: dk(store.checkedAt),
+    pricesRead: storeDeals.length > 0 ? dk(storeDeals[0].checkedAt) : null,
+    couponsReviewed: storeCoupons.length > 0 ? dkIso(COUPONS_CHECKED_AT) : null,
+    shipping: seo.shipping ?? null,
+    shippingSet: dkIso(seo.shipping?.set ?? null),
+    editorialNote: getStoreEditorialNote(store.slug),
+  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -213,6 +234,7 @@ export default async function StorePage({ params }: PageProps) {
           storeName={store.name}
           slug={store.slug}
           content={seo}
+          method={readMethod}
         />
       </StoreDetail>
     </>

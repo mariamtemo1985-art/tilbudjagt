@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CONSENT_EVENT, hasMarketingConsent } from "@/lib/consent";
+import { marketingAllowed, onConsentChange } from "@/lib/consent-runtime";
 
 declare global {
   interface Window {
@@ -26,6 +26,8 @@ type AdSlotProps = {
  *   NEXT_PUBLIC_ADSENSE_CMP_READY=true are all present.
  * - The CMP flag means a Google-certified consent solution is configured in
  *   AdSense. Do not set it before that is true.
+ * - Marketing consent comes from the site banner or, when a TCF CMP is
+ *   active, from TCF Purposes 2–4 (lib/consent-runtime.ts).
  * - The slot is always labelled "Annonce" and must not be styled as a store
  *   link, navigation button or editorial recommendation.
  */
@@ -40,10 +42,9 @@ export default function AdSlot({
   const cmpReady = process.env.NEXT_PUBLIC_ADSENSE_CMP_READY === "true";
   const [consented, setConsented] = useState(false);
   useEffect(() => {
-    const sync = () => setConsented(hasMarketingConsent());
+    const sync = () => setConsented(marketingAllowed());
     sync();
-    window.addEventListener(CONSENT_EVENT, sync);
-    return () => window.removeEventListener(CONSENT_EVENT, sync);
+    return onConsentChange(sync);
   }, []);
   const enabled = Boolean(client && slot && cmpReady && consented);
 

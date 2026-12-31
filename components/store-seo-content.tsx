@@ -1,10 +1,13 @@
 import { INDEXABLE_STORE_SLUGS } from "@/lib/indexable-stores";
+import ReadMethod, { type ReadMethodProps } from "@/components/read-method";
 import type { StoreSeoContent as StoreSeoContentType } from "@/lib/store-seo-content";
 
 type Props = {
   storeName: string;
   slug: string;
   content: StoreSeoContentType;
+  /** Round 18: written method block (compare, discount, dates, shipping, note). */
+  method?: Omit<ReadMethodProps, "kind" | "name">;
 };
 
 /** Generic links are shown once under the list instead of repeating in every store. */
@@ -25,11 +28,13 @@ export default function StoreSeoContent({
   storeName,
   slug,
   content,
+  method,
 }: Props) {
   const headingId = `store-seo-${slug}`;
 
   return (
     <section className="store-seo" aria-labelledby={headingId}>
+      {method && <ReadMethod kind="store" name={storeName} {...method} />}
       <div className="store-seo-block">
         <h2 id={headingId}>{`Om ${storeName}`}</h2>
         <p>{content.intro}</p>

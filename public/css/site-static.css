@@ -6,7 +6,7 @@
    check:abolished refuses pages that bring their own <style> again. */
 :root{--ink:#18251e;--muted:#5d6b61;--green:#176b45;--green2:#0e4c32;--lime:#d8f36a;--paper:#f3f6f2;--line:#e3e9e2;--white:#fff;--orange:#b34826}
 @media (prefers-color-scheme: dark){
-  :root{color-scheme:dark;--ink:#e8f0e9;--muted:#a7b6ac;--green:#7fd4a6;--green2:#0b2a1d;--paper:#0f1712;--line:#2a3a30;--white:#17211b;--orange:#ff9a6b}
+  :root{color-scheme:dark;--ink:#e8f0e9;--muted:#b9c9be;--green:#7fd4a6;--green2:#0b2a1d;--paper:#0f1712;--line:#2a3a30;--white:#17211b;--orange:#ff9a6b}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 'DM Sans',Arial,Helvetica,sans-serif}
@@ -39,8 +39,10 @@ h3{font-size:17px}
   .menu-btn{display:inline-flex}
 }
 @media (max-width:760px){.search-btn{display:inline-flex}}
-@media (max-width:430px){
+@media (max-width:520px){
   .search-btn .search-btn-text,.vip-btn .vip-btn-text{display:none}
+  .menu-btn span{display:none}
+  .menu-btn{min-width:44px}
   .search-btn,.vip-btn{min-width:44px;padding-left:10px;padding-right:10px}
   .header-actions{gap:6px}
 }
@@ -75,3 +77,27 @@ details summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700}
 
 .tj-legal-table-wrap td,.tj-legal-table-wrap th{white-space:normal;overflow-wrap:anywhere}
 .tj-legal-table-hint{font-size:12px;color:var(--muted);margin:6px 2px 0}
+
+/* Round 18: 320 px header fits, footer wraps at 768 px, operator summary. */
+.header,.header-actions{min-width:0}
+@media (max-width:360px){
+  .search-btn,.vip-btn,.menu-btn{min-width:44px;width:44px;padding-left:0;padding-right:0}
+  .header-actions{gap:4px}
+}
+.footer .wrap{flex-wrap:wrap}
+.footer>p,.footer .wrap>span,.footer .wrap>p{min-width:0;overflow-wrap:anywhere}
+.footer{font-size:13px}
+.footer .store-op{font-size:13px;line-height:1.55;color:#c3d3c7}
+/* Round 18: secondary text minimum size on static pages. */
+.site-static p,.site-static li,.site-static dd,.site-static dt,.site-static summary,.site-static td,.site-static th,.site-static time{font-size:max(13px,1em)!important;line-height:1.55}
+
+/* Round 18: at 320 px the header becomes two rows instead of clipping. */
+@media(max-width:360px){
+  .header{flex-wrap:wrap;height:auto;min-height:65px;row-gap:6px;padding:8px 0}
+  .header .brand{flex:1 1 100%}
+  .header-actions{flex:1 1 100%;justify-content:flex-end}
+}
+
+/* Round 18: ≤360 px the icon+text status lines may wrap their text, never overflow, icon stays with text. */
+@media(max-width:360px){.nowrap,.deals-updated,.text-link{white-space:normal!important;max-width:100%;min-width:0;overflow-wrap:anywhere}.nowrap{display:inline-flex;flex-wrap:nowrap;align-items:flex-start}.nowrap svg{flex-shrink:0;margin-top:2px}}
+

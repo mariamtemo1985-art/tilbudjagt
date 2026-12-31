@@ -29,7 +29,14 @@
     return choice;
   }
 
-  const state = { choice: readChoice(), open: !readChoice(), expanded: false };
+  // Round 18: a Google-certified TCF CMP (AdSense «Privatliv og beskeder»)
+  // replaces this banner. When window.__tcfapi registers, the banner steps
+  // aside and «Cookieindstillinger» opens the CMP's own message.
+  function tcfPresent() { return typeof window.__tcfapi === "function"; }
+  function openCmp() {
+    try { window.__tcfapi("displayConsentUI", 2.2, function () {}); return true; } catch (_) { return false; }
+  }
+  const state = { choice: readChoice(), open: !readChoice() && !tcfPresent(), expanded: false, tcf: tcfPresent() };
   const root = document.createElement("div");
   root.id = "tj-static-consent-root";
   document.body.appendChild(root);
@@ -42,6 +49,7 @@
   }
 
   function openSettings() {
+    if (state.tcf || tcfPresent()) { state.tcf = true; state.open = false; render(); openCmp(); return; }
     if (!state.open) previousFocus = document.activeElement;
     state.choice = readChoice();
     state.open = true;
@@ -134,4 +142,15 @@
     }
   });
   render();
+  // Watch briefly for a CMP that registers after this script runs.
+  var tcfTries = 0;
+  var tcfTimer = setInterval(function () {
+    tcfTries += 1;
+    if (tcfPresent()) {
+      clearInterval(tcfTimer);
+      if (!state.tcf) { state.tcf = true; state.open = false; state.expanded = false; render(); }
+    } else if (tcfTries > 20) {
+      clearInterval(tcfTimer);
+    }
+  }, 150);
 })();
