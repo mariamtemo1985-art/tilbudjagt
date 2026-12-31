@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-31T03:01:14.302Z",
-  "completedAt": "2026-12-31T03:01:14.302Z",
+  "checkedAt": "2026-12-31T15:01:00.051Z",
+  "completedAt": "2026-12-31T15:01:00.051Z",
   "total": 42,
   "stores": {
     "beauty4me": 6,
@@ -14,13 +14,13 @@
   },
   "feeds": {
     "proshop": {
-      "scanned": 358,
+      "scanned": 593,
       "eligible": 40,
       "error": null
     },
     "okologisk-supermarked": {
-      "scanned": 8913,
-      "eligible": 82,
+      "scanned": 8922,
+      "eligible": 81,
       "error": null
     },
     "offi": {
@@ -39,8 +39,8 @@
       "error": null
     },
     "soundliving": {
-      "scanned": 83,
-      "eligible": 26,
+      "scanned": 73,
+      "eligible": 16,
       "error": null
     },
     "beauty4me": {
@@ -74,18 +74,18 @@
       "error": null
     },
     "gucca": {
-      "scanned": 925,
+      "scanned": 999,
       "eligible": 20,
       "error": null
     }
   },
   "errors": [
+    "proshop/proshop-3416290: image HTTP 403",
+    "proshop/proshop-3485654: image HTTP 403",
     "proshop/proshop-3485648: image HTTP 403",
     "proshop/proshop-3361853: image HTTP 403",
-    "proshop/proshop-3520419: image HTTP 403",
     "proshop/proshop-3485651: image HTTP 403",
-    "proshop/proshop-3235292: image HTTP 403",
-    "proshop/proshop-3437536: image HTTP 403"
+    "proshop/proshop-3235292: image HTTP 403"
   ],
   "generator": "scripts/build-deals-from-feeds.mjs"
 }

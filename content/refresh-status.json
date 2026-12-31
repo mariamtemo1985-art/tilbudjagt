@@ -1,11 +1,11 @@
 {
-  "lastSuccessAt": "2026-12-31T03:01:14.302Z",
-  "slot": "morning",
+  "lastSuccessAt": "2026-12-31T15:01:00.051Z",
+  "slot": "evening",
   "source": "schedule",
-  "runUrl": "https://github.com/mariamtemo1985-art/tilbudjagt/actions/runs/52882308220",
+  "runUrl": "https://github.com/mariamtemo1985-art/tilbudjagt/actions/runs/52942755073",
   "priceRead": {
-    "deals": "2026-12-31T03:01:14.302Z",
-    "products": "2026-12-31T03:00:39.532Z"
+    "deals": "2026-12-31T15:01:00.051Z",
+    "products": "2026-12-31T15:00:33.920Z"
   },
   "dealsTotal": 42,
   "dealStores": 8
