@@ -132,9 +132,15 @@ for (const name of htmlFiles) {
   if (!/class="site-static"/.test(html)) continue;
   const main = (/<main\b[\s\S]*?<\/main>/.exec(html) || [html])[0].replace(/<footer\b[\s\S]*$/, "");
   const dates = new Set();
+  let dateMentions = 0;
   for (const m of main.matchAll(/<p class="(?:tj-legal-updated|small)">[^<]*?(?:opdateret|Opdateret)[^<]*?(?:<time[^>]*>)?[^<]*?(\d{1,2})\.\s*([a-zæøå]+)\s+(\d{4})/gi)) {
+    dateMentions++;
     dates.add(isoOf(m[1], m[2], m[3]));
   }
+  // R22: an update date is shown once per page, never twice (about.html showed it twice).
+  const updateWords = (main.match(/(?:senest|sidst)\s+opdateret/gi) || []).length;
+  if (dateMentions > 1 || updateWords > 1) fail(`public/${name}: update date appears ${Math.max(dateMentions, updateWords)} times (once per page)`);
+  if (name === "about.html" && dateMentions !== 1) fail(`public/about.html: expected exactly one update date, found ${dateMentions}`);
   for (const m of main.matchAll(/<time datetime="(\d{4}-\d{2}-\d{2})">(\d{1,2})\.\s*([a-zæøå]+)\s+(\d{4})<\/time>/gi)) {
     if (isoOf(m[2], m[3], m[4]) !== m[1]) fail(`public/${name}: <time datetime="${m[1]}"> does not match its text`);
   }

@@ -621,6 +621,10 @@ const R21_STATIC_AUDIT = (year) => {
     dates.add(`${mm[2].toLowerCase()} ${mm[3]}`);
   }
   if (dates.size > 1) issues.push(`contradicting dates (${[...dates].join(" / ")})`);
+  // R22: one visible update date per page, never repeated.
+  const updateLines = (main.innerText.match(/(?:senest|sidst)\s+opdateret:?\s*\d{1,2}\.\s+[a-zæøå]+\s+\d{4}/gi) || []).length;
+  if (updateLines > 1) issues.push(`update date shown ${updateLines} times`);
+  if (location.pathname === "/about.html" && updateLines !== 1) issues.push(`about.html shows ${updateLines} update dates (expected 1)`);
   if (location.pathname === "/about.html" && dates.size && ![...dates].every((d) => d === "december 2026")) issues.push(`about.html dates ${[...dates].join(" / ")}`);
   return issues;
 };
