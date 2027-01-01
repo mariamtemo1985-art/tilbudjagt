@@ -54,7 +54,7 @@ export default function CouponDirectory({ lang = "da" }: { lang?: Locale }) {
           <article className="coupon-card" key={coupon.slug}>
             <div className="coupon-head">
               <StoreLogo slug={coupon.slug} name={coupon.store} />
-              <div><strong>{coupon.store}</strong><p>{coupon.title}</p></div>
+              <div><h3 className="coupon-store-name">{coupon.store}</h3><p>{coupon.title}</p></div>
             </div>
             <CopyCode code={coupon.code} lang={lang} />
             <p className="coupon-desc">{coupon.description}</p>

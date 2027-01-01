@@ -104,7 +104,7 @@ require(len(ogs) >= 12 and len({hashlib.sha256(p.read_bytes()).hexdigest() for p
 
 for f in ('about.html','contact.html','privacy.html','cookies.html','vilkaar.html','saadan-vaelger-vi-tilbud.html'):
     s = text('public/'+f)
-    require('mailto:support@tilbudjagt.dk' in s and '<span>© 2026 TilbudJagt.dk</span>' in s, f+': footer contact/copyright missing')
+    require('mailto:support@tilbudjagt.dk' in s and re.search(r'<span>© (?:<span data-tj-year>\d{4}</span>|20\d{2}) TilbudJagt.dk</span>', s), f+': footer contact/copyright missing')
     footer = re.search(r'<footer[\s\S]*?</footer>', s)
     require(footer is not None and 'href="/sitemap.xml"' in footer[0] and re.search(r'href="/privacy(\.html)?"', footer[0]) is not None, f+': footer clean policy/sitemap link missing')
     require('aria-label="Menu"' in s and '☰' not in s and '<a href="mailto:<' not in s and '>Menu</span></button>' in s, f+': unlabeled menu or malformed mailto')

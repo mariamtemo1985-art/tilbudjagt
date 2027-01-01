@@ -13,6 +13,7 @@
  *
  * Exit codes: 0 = enough verified deals, 1 = guard failed (nothing written).
  */
+import { priceReadAt } from "./lib/price-read.mjs";
 import { mkdir, readdir, unlink, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -109,7 +110,7 @@ function stockAvailable(value) {
 }
 
 async function fetchFeed(feed) {
-  feed.readAt = new Date().toISOString();
+  feed.readAt = priceReadAt();
   const url = `https://www.partner-ads.com/dk/feed_udlaes.php?partnerid=58143&bannerid=${feed.bannerid}&feedid=${feed.feedid}`;
   const response = await fetch(url, {
     headers: { "user-agent": "TilbudJagt/1.0 (support@tilbudjagt.dk)", accept: "application/xml,text/xml,*/*" },
@@ -264,7 +265,7 @@ async function downloadImage(deal, index) {
 }
 
 async function main() {
-  const startedAt = new Date().toISOString();
+  const startedAt = priceReadAt();
   const all = [];
   const feeds = {};
   const errors = [];
@@ -369,7 +370,7 @@ async function main() {
   // One exact price-read time for the whole batch: every row and the metadata
   // carry the same instant, so the page header, each card and the CI gate
   // ("deal timestamp differs from metadata") always agree.
-  const completedAt = new Date().toISOString();
+  const completedAt = priceReadAt();
   const checkedAt = completedAt;
   for (const deal of deals) deal.checkedAt = checkedAt;
   const meta = {

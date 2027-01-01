@@ -44,6 +44,14 @@ jobs:
 
       # The generator refuses to write fewer than 10 deals from 3 stores,
       # stamps every row with the real feed-read time and never invents one.
+      # One price-read time for the whole refresh (round 21).
+      - name: Fix one price-read time for the whole refresh
+        run: echo "TJ_PRICE_READ=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" >> "$GITHUB_ENV"
+
+      # Owner rule: expired codes are removed automatically (round 21).
+      - name: Remove expired coupon codes
+        run: node scripts/expire-coupons.mjs
+
       - name: Build dated deals
         shell: bash
         run: |

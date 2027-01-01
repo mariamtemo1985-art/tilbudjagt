@@ -138,6 +138,22 @@ jobs:
         name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      # One price-read time for the whole refresh (round 21): import, price
+      # index and deals all use it, so «kl. 16.00» in the guides can never
+      # differ from «kl. 16.01» on the deals of the same run.
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Fix one price-read time for the whole refresh
+        run: echo "TJ_PRICE_READ=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" >> "$GITHUB_ENV"
+
+      # Owner rule (28 Dec 2026): a code is removed after it expires. On
+      # 1 Jan 2027 the expired PLASTIKFRI20 stayed in coupons.json, the site
+      # pages gate below failed and the refresh committed nothing, so the
+      # price read froze at 31 Dec 16.01. Expired codes are now deleted here,
+      # before import, indexes, build and gates.
+      - if: steps.gate.outputs.refresh == 'true'
+        name: Remove expired coupon codes
+        run: node scripts/expire-coupons.mjs
+
       - if: steps.gate.outputs.refresh == 'true'
         name: Import approved partner feeds
         run: npm run import:feeds

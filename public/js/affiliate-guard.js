@@ -197,6 +197,28 @@
     setLabel(a, "pending");
   }
 
+  // Round 21 (1 Jan 2027): while partner links are shown as «Direkte link»,
+  // one visible note on the page explains why (before, the labels said
+  // «Direkte link» while static texts said «Reklamelink»). Removed as soon as
+  // no link is gated any more.
+  var NOTE = "Indtil du har valgt i cookieindstillingerne, vises partnerlinks som »Direkte link«: de fører direkte til butikkens egen side uden sporing. Efter dit valg vises de som »Reklamelink«, og TilbudJagt kan da få provision, hvis du handler. Din pris ændres ikke.";
+  function syncNote(gated) {
+    var note = document.querySelector("[data-tj-direct-note]");
+    if (!gated) { if (note) note.parentNode.removeChild(note); return; }
+    if (note) return;
+    note = document.createElement("p");
+    note.className = "tj-direct-note";
+    note.setAttribute("data-tj-direct-note", "1");
+    note.textContent = NOTE;
+    var first = document.querySelector('a[data-tj-gated="1"]');
+    var disc = first && first.closest ? first.closest(".partner-disclosure") : null;
+    if (disc) { disc.parentNode.insertBefore(note, disc.nextSibling); return; }
+    var block = first && first.closest ? first.closest(".deal-grid, .coupon-grid, .store-grid, .home-weekly-grid, section") : null;
+    if (block && block.parentNode) { block.parentNode.insertBefore(note, block.nextSibling); return; }
+    var main = document.querySelector("main") || document.body;
+    main.insertBefore(note, main.firstChild);
+  }
+
   function apply() {
     if (applying) return;
     if (!started) return; // hydration not finished: DOM untouched (clicks blocked)
@@ -235,6 +257,7 @@
         }
         gate(a);
       }
+      syncNote(document.querySelectorAll('a[data-tj-gated="1"]').length);
     } finally {
       applying = false;
     }

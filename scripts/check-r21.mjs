@@ -16,7 +16,7 @@
  *    stamps <span data-tj-year> with the current Copenhagen year and the
  *    updater script is loaded; the Next footer uses Europe/Copenhagen.
  * 4. Contradicting dates on /about.html: one update date per static page,
- *    <time datetime> matching the text, /about.html = 31. december 2026.
+ *    <time datetime> matching the text, /about.html = 17. december 2026 (same review date as the other legal pages).
  * 5. Store pages: one Danish long date format (lib/da-date.ts) in the store
  *    detail and the method block; no dd.mm.yyyy date in store copy; no store
  *    CVR, phone, address or store e-mail in content/store-pages.json (owner
@@ -109,6 +109,7 @@ const cphYear = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Copenhagen"
 const staticJs = read("public/js/consent-static.js");
 if (!/function stampYear\(\)/.test(staticJs) || !/\[data-tj-year\]/.test(staticJs)) fail("public/js/consent-static.js: footer year updater (data-tj-year) missing");
 const htmlFiles = readdirSync(join(root, "public")).filter((n) => n.endsWith(".html")).sort();
+const legalSeen = new Map();
 for (const name of htmlFiles) {
   const html = read("public/" + name);
   if (!/class="site-static"/.test(html)) continue;
@@ -138,9 +139,11 @@ for (const name of htmlFiles) {
     if (isoOf(m[2], m[3], m[4]) !== m[1]) fail(`public/${name}: <time datetime="${m[1]}"> does not match its text`);
   }
   if (dates.size > 1) fail(`public/${name}: contradicting update dates (${[...dates].join(", ")})`);
-  if (name === "about.html" && (dates.size !== 1 || !dates.has("2026-12-31"))) fail(`public/about.html: update date must be 2026-12-31 (last content change), found ${[...dates].join(", ") || "none"}`);
+  if (name === "about.html" && (dates.size !== 1 || !dates.has("2026-12-17"))) fail(`public/about.html: update date must be 2026-12-17 (same as the legal pages), found ${[...dates].join(", ") || "none"}`);
+  if (["about.html", "contact.html", "privacy.html", "cookies.html", "vilkaar.html"].includes(name) && dates.size === 1) legalSeen.set(name, [...dates][0]);
 }
-if (!problems.some((p) => /opdateret|update dates|<time/.test(p))) ok.push("one update date per static page; /about.html = 31. december 2026");
+if (legalSeen.size === 5 && new Set(legalSeen.values()).size !== 1) fail(`legal pages carry different review dates: ${[...legalSeen].map(([k, v]) => `${k} ${v}`).join(", ")}`);
+if (!problems.some((p) => /opdateret|update dates|<time/.test(p))) ok.push("one update date per static page; /about.html = 17. december 2026");
 
 // ---------- 5. Store pages: Danish dates, no store CVR/phone ----------
 const daDate = read("lib/da-date.ts");

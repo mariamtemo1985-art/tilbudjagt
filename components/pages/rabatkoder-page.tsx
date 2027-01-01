@@ -63,7 +63,7 @@ const COPY: Record<Locale, {
     couponGuide: "Sådan bruger du en rabatkode",
     updated: `Opdateret ${COUPONS_PAGE_UPDATED}`,
     disclosure:
-      "Reklamelinks: Vi kan modtage provision, når du handler via vores links. Det koster ikke ekstra for dig.",
+      "Partnerlinks: Vi kan modtage provision, når du handler via vores links. Det koster ikke ekstra for dig. Før dit cookievalg vises de som »Direkte link« uden sporing.",
     couponsTitle: "Rabatkoder",
     validUntil: "Gyldig til",
     useCode: (store) => `Brug koden hos ${store}`,
