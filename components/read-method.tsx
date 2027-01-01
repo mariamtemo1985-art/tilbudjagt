@@ -12,7 +12,7 @@ export type ReadMethodProps = {
   /** "store" or "category": used by check-visual (round18) to assert presence. */
   kind: "store" | "category";
   name: string;
-  /** Dates already formatted for readers, e.g. «27.12.2026». */
+  /** Dates already formatted for readers, e.g. «19. december 2026». */
   infoSet?: string | null;
   linkChecked?: string | null;
   pricesRead?: string | null;

@@ -99,6 +99,12 @@ jobs:
       # Browser proof is section 7 of the Round-18 gate above.
       - name: Round-20 static gate (title in content column, label CSS)
         run: npm run check:r20
+      # Round 21 (1 Jan 2027): expired coupons removed before the refresh,
+      # one price-read time, footer year, one update date, Danish store dates,
+      # no store CVR/phone, «Direkte link» note, consent dialog, coupon titles.
+      # Browser proof is section 8 of the Round-18 gate above.
+      - name: Round-21 static gate (refresh root cause, year, dates, labels, consent)
+        run: npm run check:r21
       # Round 12: every header, mobile-menu and footer link at 390×844 in light
       # and dark returns a real page with content; one footer cookie link.
       - name: Navigation gate 390px (light + dark)

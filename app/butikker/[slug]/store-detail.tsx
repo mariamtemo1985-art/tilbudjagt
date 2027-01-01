@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import { ArrowLeft, ArrowRight, Store as StoreIcon, Tag } from "lucide-react";
+import { formatDanishDate } from "@/lib/da-date";
 import ShareStoreButton from "@/components/ShareStoreButton";
 import StoreLogo from "@/components/store-logo";
 import AdSlot from "@/components/AdSlot";
@@ -37,7 +38,7 @@ const copy = {
     shareAria: (name: string) => `Del ${name}`,
     sharePrompt: "Kopiér linket:",
     partnerDisclosure: (name: string) =>
-      `Reklamelink: TilbudJagt kan modtage provision, hvis du klikker på linket og handler hos ${name}. Din pris ændres ikke.`,
+      `Partnerlink: TilbudJagt kan modtage provision, hvis du klikker på linket og handler hos ${name}. Din pris ændres ikke. Før dit cookievalg vises det som »Direkte link« uden sporing.`,
     directoryDisclosure: (name: string) =>
       `Direkte link uden provision: TilbudJagt har endnu ikke en godkendt partneraftale med ${name}. Linket går til butikkens egen hjemmeside, og din pris ændres ikke af os.`,
     noOffersTitle: "Ingen verificerede tilbud endnu.",
@@ -76,20 +77,8 @@ const copy = {
   },
     } as const;
 
-function formatCheckedAt(value?: string) {
-  if (!value) return null;
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return null;
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  return `${day}.${month}.${date.getUTCFullYear()}`;
-}
-
-function formatIsoDate(value?: string) {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-  const [y, m, d] = value.split("-");
-  return `${d}.${m}.${y}`;
-}
+const formatCheckedAt = (value?: string) => formatDanishDate(value);
+const formatIsoDate = (value?: string) => formatDanishDate(value);
 
 function formatDealDate(value: string) {
   return new Intl.DateTimeFormat("da-DK", {

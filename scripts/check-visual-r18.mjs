@@ -393,6 +393,478 @@ for (const scheme of ["light", "dark"]) {
   }
 }
 
+// 8) Round 21 (1 Jan 2027, whole-site audit): every rule below failed once
+//    with the defect named; it fails again if the defect comes back.
+//    8a consent dialog: first visit + «Indstillinger» (and the footer
+//       «Cookieindstillinger») in light and dark — title, text, policy link
+//       and all three buttons ≥ 4.5:1, «Cookiepolitik» visible and outside
+//       the clamped paragraph, Accepter alle / Afvis alle / Gem valg all shown;
+//    8b «Direkte link» before consent comes with exactly one visible note
+//       that explains it and names «Reklamelink»; no static «Reklamelink:»
+//       text next to gated links; note removed after «Accepter alle»;
+//    8c footer year on every static page = current Copenhagen year (© 2026 vs
+//       © 2027), and only one update date per static page (/about.html);
+//    8d store pages: Danish long dates only, no store CVR or phone;
+//    8e every coupon card shows a visible store name (<h3>).
+const R21_YEAR = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Copenhagen", year: "numeric" }).format(new Date());
+const R21_STATIC = ["/about.html", "/contact.html", "/privacy", "/cookies.html", "/vilkaar.html", "/saadan-vaelger-vi-tilbud.html"];
+const R21_DIALOG_ROUTES = ["/", "/rabatkoder", "/butikker/soundliving", "/about.html", "/cookies.html"];
+const R21_NOTE_ROUTES = ["/", "/rabatkoder", "/ugens-tilbud", "/butikker/soundliving", "/guides/indeklima-om-vinteren-paa-budget"];
+const R21_DIALOG_AUDIT = async () => {
+  const parse = (c) => {
+    const m = /rgba?\(([^)]+)\)/.exec(c || "");
+    if (!m) return null;
+    const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+    return { r: p[0], g: p[1], b: p[2], a: p[3] === undefined ? 1 : p[3] };
+  };
+  const lum = ({ r, g, b }) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const over = (top, bot) => ({ r: top.r * top.a + bot.r * (1 - top.a), g: top.g * top.a + bot.g * (1 - top.a), b: top.b * top.a + bot.b * (1 - top.a), a: 1 });
+  const bgOf = (el) => {
+    let cur = el, acc = null;
+    while (cur) {
+      const c = parse(getComputedStyle(cur).backgroundColor);
+      if (c && c.a > 0) {
+        if (c.a >= 0.999) return acc ? over(acc, c) : c;
+        acc = acc ? over(acc, c) : c;
+      }
+      cur = cur.parentElement;
+    }
+    return acc || parse(getComputedStyle(document.body).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+  };
+  const ratio = (el) => {
+    const fg = parse(getComputedStyle(el).color);
+    if (!fg) return 0;
+    const bg = bgOf(el);
+    const f = fg.a >= 1 ? fg : over(fg, bg);
+    const l1 = lum(f), l2 = lum(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const visible = (el) => {
+    if (!el) return false;
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const labelOf = (el) => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 28);
+  const issues = [];
+  const dialog = () => document.querySelector(".tj-consent");
+  let d = dialog();
+  if (!d) return { issues: ["first-visit banner missing"], stage: "first" };
+  for (const [what, el] of [["banner title", d.querySelector(".tj-consent-title")], ["banner body", d.querySelector(".tj-consent-body")], ["banner button", [...d.querySelectorAll("button")].find((b) => b.textContent.trim() === "Accepter alle")]]) {
+    if (!el) { issues.push(`${what} missing`); continue; }
+    const r = ratio(el);
+    if (r < 4.5) issues.push(`${what} contrast ${r.toFixed(2)}:1 < 4.5`);
+  }
+  const settings = [...d.querySelectorAll("button")].find((b) => b.textContent.trim() === "Indstillinger");
+  if (!settings) return { issues: [...issues, "«Indstillinger» missing"], stage: "first" };
+  settings.click();
+  await new Promise((r) => setTimeout(r, 120));
+  d = dialog();
+  if (!d || !d.querySelector(".tj-consent-options")) return { issues: [...issues, "settings view did not open"], stage: "settings" };
+  const btn = (t) => [...d.querySelectorAll("button")].find((b) => b.textContent.trim() === t);
+  let buttons = 0;
+  for (const t of ["Accepter alle", "Afvis alle", "Gem valg"]) {
+    const b = btn(t);
+    if (!b || !visible(b)) { issues.push(`settings view: «${t}» missing`); continue; }
+    buttons++;
+    const br = b.getBoundingClientRect();
+    if (br.height < 44) issues.push(`«${t}» target ${Math.round(br.height)} px < 44`);
+    const r = ratio(b);
+    if (r < 4.5) issues.push(`button «${t}» contrast ${r.toFixed(2)}:1 < 4.5`);
+  }
+  const link = d.querySelector(".tj-consent-link");
+  if (!link) issues.push("«Cookiepolitik» link missing");
+  else {
+    const more = link.closest("p") || link;
+    const clamp = getComputedStyle(more).webkitLineClamp || getComputedStyle(more).lineClamp;
+    if (clamp === "2") issues.push("«Cookiepolitik» sits in the line-clamped paragraph");
+    const lr = link.getBoundingClientRect(), dr = d.getBoundingClientRect();
+    if (!visible(link)) issues.push("«Cookiepolitik» not visible");
+    else {
+      if (lr.bottom > dr.bottom + 1 || lr.top < dr.top - 1 || lr.right > innerWidth + 1 || lr.left < -1) issues.push("«Cookiepolitik» outside the dialog or the screen");
+      link.scrollIntoView({ block: "center" });
+      const el = document.elementFromPoint((lr.left + lr.right) / 2, (lr.top + lr.bottom) / 2);
+      if (el && !link.contains(el) && el !== link) issues.push(`«Cookiepolitik» covered by «${labelOf(el)}»`);
+    }
+    const r = ratio(link);
+    if (r < 4.5) issues.push(`«Cookiepolitik» contrast ${r.toFixed(2)}:1 < 4.5`);
+  }
+  for (const [what, el] of [["title", d.querySelector(".tj-consent-title")], ["body", d.querySelector(".tj-consent-body")], ["option text", d.querySelector(".tj-consent-row strong")], ["option note", d.querySelector(".tj-consent-row p")], ["close", d.querySelector(".tj-consent-close")]]) {
+    if (!el) { issues.push(`${what} missing`); continue; }
+    const r = ratio(el);
+    if (r < 4.5) issues.push(`${what} contrast ${r.toFixed(2)}:1 < 4.5`);
+  }
+  const bg = getComputedStyle(d).backgroundColor;
+  const ink = getComputedStyle(d).color;
+  return { issues, buttons, bg, ink, stage: "settings" };
+};
+const R21_NOTE_AUDIT = () => {
+  const parse = (c) => {
+    const m = /rgba?\(([^)]+)\)/.exec(c || "");
+    if (!m) return null;
+    const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+    return { r: p[0], g: p[1], b: p[2], a: p[3] === undefined ? 1 : p[3] };
+  };
+  const lum = ({ r, g, b }) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const over = (top, bot) => ({ r: top.r * top.a + bot.r * (1 - top.a), g: top.g * top.a + bot.g * (1 - top.a), b: top.b * top.a + bot.b * (1 - top.a), a: 1 });
+  const bgOf = (el) => {
+    let cur = el, acc = null;
+    while (cur) {
+      const c = parse(getComputedStyle(cur).backgroundColor);
+      if (c && c.a > 0) {
+        if (c.a >= 0.999) return acc ? over(acc, c) : c;
+        acc = acc ? over(acc, c) : c;
+      }
+      cur = cur.parentElement;
+    }
+    return acc || parse(getComputedStyle(document.body).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+  };
+  const ratio = (el) => {
+    const fg = parse(getComputedStyle(el).color);
+    if (!fg) return 0;
+    const bg = bgOf(el);
+    const f = fg.a >= 1 ? fg : over(fg, bg);
+    const l1 = lum(f), l2 = lum(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const visible = (el) => {
+    if (!el) return false;
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const labelOf = (el) => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 28);
+  const issues = [];
+  const notes = [...document.querySelectorAll("[data-tj-direct-note]")];
+  const vis = (sel) => [...document.querySelectorAll(sel)].filter(visible).length;
+  if (notes.length !== 1) issues.push(`${notes.length} «Direkte link» explanation notes (expected exactly 1)`);
+  if (notes.length === 1) {
+    const n = notes[0];
+    if (!visible(n)) issues.push("explanation note not visible");
+    const t = n.textContent || "";
+    if (!t.includes("Direkte link") || !t.includes("Reklamelink")) issues.push("note does not name both «Direkte link» and «Reklamelink»");
+    if (!/cookieindstilling/i.test(t)) issues.push("note does not point to the cookie settings");
+    const r = ratio(n);
+    if (r < 4.5) issues.push(`note contrast ${r.toFixed(2)}:1 < 4.5`);
+    const box = n.getBoundingClientRect();
+    if (box.right > innerWidth + 1 || box.left < -1) issues.push("note outside the viewport");
+    n.scrollIntoView({ block: "center" });
+    const el = document.elementFromPoint((box.left + box.right) / 2, (box.top + box.bottom) / 2);
+    if (el && !n.contains(el) && el !== n) issues.push(`note covered by «${labelOf(el)}»`);
+  }
+  const direct = vis(".tj-direct-label");
+  const reklame = vis(".tj-reklamelink");
+  if (direct === 0) issues.push("no visible «Direkte link» label before consent");
+  if (reklame > 0) issues.push(`${reklame} visible «Reklamelink» label(s) before consent`);
+  const text = document.body.innerText;
+  const bad = text.match(/Reklamelinks?:[^\n]{0,40}/);
+  if (bad) issues.push(`static text «${bad[0].slice(0, 50)}» next to gated links`);
+  return { issues, direct, reklame };
+};
+const R21_STATIC_AUDIT = (year) => {
+  const parse = (c) => {
+    const m = /rgba?\(([^)]+)\)/.exec(c || "");
+    if (!m) return null;
+    const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+    return { r: p[0], g: p[1], b: p[2], a: p[3] === undefined ? 1 : p[3] };
+  };
+  const lum = ({ r, g, b }) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const over = (top, bot) => ({ r: top.r * top.a + bot.r * (1 - top.a), g: top.g * top.a + bot.g * (1 - top.a), b: top.b * top.a + bot.b * (1 - top.a), a: 1 });
+  const bgOf = (el) => {
+    let cur = el, acc = null;
+    while (cur) {
+      const c = parse(getComputedStyle(cur).backgroundColor);
+      if (c && c.a > 0) {
+        if (c.a >= 0.999) return acc ? over(acc, c) : c;
+        acc = acc ? over(acc, c) : c;
+      }
+      cur = cur.parentElement;
+    }
+    return acc || parse(getComputedStyle(document.body).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+  };
+  const ratio = (el) => {
+    const fg = parse(getComputedStyle(el).color);
+    if (!fg) return 0;
+    const bg = bgOf(el);
+    const f = fg.a >= 1 ? fg : over(fg, bg);
+    const l1 = lum(f), l2 = lum(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const visible = (el) => {
+    if (!el) return false;
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const labelOf = (el) => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 28);
+  const issues = [];
+  const m = document.body.innerText.match(/©\s*(\d{4})\s*TilbudJagt/);
+  if (!m) issues.push("footer © year missing");
+  else if (m[1] !== year) issues.push(`footer © ${m[1]} ≠ ${year}`);
+  for (const s of document.querySelectorAll("[data-tj-year]")) if (s.textContent.trim() !== year) issues.push(`data-tj-year = ${s.textContent.trim()} ≠ ${year}`);
+  const main = document.querySelector("main") || document.body;
+  const dates = new Set();
+  for (const mt of (main.innerText.match(/(\d{1,2})\.\s+([a-zæøå]+)\s+(\d{4})/gi) || [])) {
+    const mm = /(\d{1,2})\.\s+([a-zæøå]+)\s+(\d{4})/i.exec(mt);
+    dates.add(`${mm[2].toLowerCase()} ${mm[3]}`);
+  }
+  if (dates.size > 1) issues.push(`contradicting dates (${[...dates].join(" / ")})`);
+  if (location.pathname === "/about.html" && dates.size && ![...dates].every((d) => d === "december 2026")) issues.push(`about.html dates ${[...dates].join(" / ")}`);
+  return issues;
+};
+const R21_STORE_AUDIT = () => {
+  const parse = (c) => {
+    const m = /rgba?\(([^)]+)\)/.exec(c || "");
+    if (!m) return null;
+    const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+    return { r: p[0], g: p[1], b: p[2], a: p[3] === undefined ? 1 : p[3] };
+  };
+  const lum = ({ r, g, b }) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const over = (top, bot) => ({ r: top.r * top.a + bot.r * (1 - top.a), g: top.g * top.a + bot.g * (1 - top.a), b: top.b * top.a + bot.b * (1 - top.a), a: 1 });
+  const bgOf = (el) => {
+    let cur = el, acc = null;
+    while (cur) {
+      const c = parse(getComputedStyle(cur).backgroundColor);
+      if (c && c.a > 0) {
+        if (c.a >= 0.999) return acc ? over(acc, c) : c;
+        acc = acc ? over(acc, c) : c;
+      }
+      cur = cur.parentElement;
+    }
+    return acc || parse(getComputedStyle(document.body).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+  };
+  const ratio = (el) => {
+    const fg = parse(getComputedStyle(el).color);
+    if (!fg) return 0;
+    const bg = bgOf(el);
+    const f = fg.a >= 1 ? fg : over(fg, bg);
+    const l1 = lum(f), l2 = lum(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const visible = (el) => {
+    if (!el) return false;
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const labelOf = (el) => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 28);
+  const issues = [];
+  const main = document.querySelector("main") || document.body;
+  const text = main.innerText;
+  const num = text.match(/\b\d{1,2}\.\d{2}\.\d{4}\b/);
+  if (num) issues.push(`numeric date «${num[0]}» on a store page (Danish long dates expected)`);
+  if (/\+45[\s\d]/.test(text)) issues.push("phone number +45 on a store page");
+  if (/\bCVR\b/.test(text)) issues.push("store CVR on a store page");
+  const long = (text.match(/\d{1,2}\.\s+(januar|februar|marts|april|maj|juni|juli|august|september|oktober|november|december)\s+\d{4}/gi) || []);
+  if (!long.length) issues.push("no dated store information found");
+  const bad = text.match(/Reklamelinks?:[^\n]{0,40}/);
+  if (bad) issues.push(`static text «${bad[0].slice(0, 50)}» on the store page`);
+  return issues;
+};
+const R21_COUPON_AUDIT = async () => {
+  const parse = (c) => {
+    const m = /rgba?\(([^)]+)\)/.exec(c || "");
+    if (!m) return null;
+    const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+    return { r: p[0], g: p[1], b: p[2], a: p[3] === undefined ? 1 : p[3] };
+  };
+  const lum = ({ r, g, b }) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const over = (top, bot) => ({ r: top.r * top.a + bot.r * (1 - top.a), g: top.g * top.a + bot.g * (1 - top.a), b: top.b * top.a + bot.b * (1 - top.a), a: 1 });
+  const bgOf = (el) => {
+    let cur = el, acc = null;
+    while (cur) {
+      const c = parse(getComputedStyle(cur).backgroundColor);
+      if (c && c.a > 0) {
+        if (c.a >= 0.999) return acc ? over(acc, c) : c;
+        acc = acc ? over(acc, c) : c;
+      }
+      cur = cur.parentElement;
+    }
+    return acc || parse(getComputedStyle(document.body).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+  };
+  const ratio = (el) => {
+    const fg = parse(getComputedStyle(el).color);
+    if (!fg) return 0;
+    const bg = bgOf(el);
+    const f = fg.a >= 1 ? fg : over(fg, bg);
+    const l1 = lum(f), l2 = lum(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const visible = (el) => {
+    if (!el) return false;
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const labelOf = (el) => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 28);
+  const issues = [];
+  const cards = [...document.querySelectorAll(".coupon-card")];
+  for (const card of cards) {
+    card.scrollIntoView({ block: "center" });
+    await new Promise((r) => setTimeout(r, 20));
+    const h = card.querySelector("h3.coupon-store-name");
+    const name = h ? h.textContent.trim() : "";
+    if (!h) { issues.push("coupon card without <h3> store name"); continue; }
+    if (!name) issues.push("coupon card with empty store name");
+    if (!visible(h)) { issues.push(`${name || "?"}: store name not visible`); continue; }
+    const hr = h.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    if (hr.right > cr.right + 1 || hr.left < cr.left - 1) issues.push(`${name}: store name outside its card`);
+    if (h.scrollWidth > h.clientWidth + 1) issues.push(`${name}: store name clipped`);
+    const el = document.elementFromPoint((hr.left + hr.right) / 2, (hr.top + hr.bottom) / 2);
+    if (el && !h.contains(el) && el !== h) issues.push(`${name}: store name covered by «${(el.className || el.tagName).toString().slice(0, 30)}»`);
+    const r = ratio(h);
+    if (r < 4.5) issues.push(`${name}: store name contrast ${r.toFixed(2)}:1`);
+  }
+  return { cards: cards.length, issues };
+};
+
+// 8a) consent dialog, first visit → «Indstillinger»; also via the footer link.
+for (const scheme of ["light", "dark"]) {
+  for (const width of WIDTHS) {
+    for (const route of R21_DIALOG_ROUTES) {
+      const context = await browser.newContext({ viewport: { width, height: heightFor(width) }, colorScheme: scheme });
+      const page = await context.newPage();
+      const res = await page.goto(BASE + route, { waitUntil: "load", timeout: 45000 });
+      const tag = `r21 dialog ${scheme} ${width}px ${route}`;
+      if (!res || !res.ok()) { problems.push(`${tag}: HTTP ${res?.status()}`); await context.close(); continue; }
+      await page.waitForTimeout(900);
+      const r = await page.evaluate(R21_DIALOG_AUDIT);
+      if (r.stage !== "settings") problems.push(`${tag}: ${r.issues[0] ?? "settings view not reached"}`);
+      for (const i of r.issues.slice(0, 8)) problems.push(`${tag}: ${i}`);
+      if (r.buttons === 3) checked.r21Dialog = (checked.r21Dialog ?? 0) + 1;
+      if (scheme === "dark" && width === 390 && shotsDir) await page.screenshot({ path: `${shotsDir}/r21_dialog_dark_390${route.replace(/[\/.]/g, "_")}.png` });
+      await context.close();
+    }
+  }
+}
+// Footer «Cookieindstillinger» after a choice re-opens the same three-button view.
+for (const route of ["/about.html", "/cookies.html", "/rabatkoder"]) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "dark" });
+  await context.addInitScript(seedAnalyticsOnly);
+  const page = await context.newPage();
+  const tag = `r21 dialog reopen dark 390px ${route}`;
+  await page.goto(BASE + route, { waitUntil: "load", timeout: 45000 });
+  await page.waitForTimeout(900);
+  const clicked = await page.evaluate(() => {
+    const b = document.querySelector("footer [data-open-consent]");
+    if (!b) return false;
+    b.scrollIntoView({ block: "center" });
+    b.click();
+    return true;
+  });
+  if (!clicked) problems.push(`${tag}: footer «Cookieindstillinger» missing`);
+  await page.waitForTimeout(250);
+  const r = await page.evaluate(R21_DIALOG_AUDIT);
+  for (const i of r.issues.filter((x) => !/«Indstillinger»/.test(x)).slice(0, 8)) problems.push(`${tag}: ${i}`);
+  if (r.buttons === 3) checked.r21Dialog = (checked.r21Dialog ?? 0) + 1;
+  await context.close();
+}
+
+// 8b) «Direkte link» explanation note without consent; gone after accept.
+for (const scheme of ["light", "dark"]) {
+  for (const width of [390, 1280]) {
+    for (const route of R21_NOTE_ROUTES) {
+      const context = await browser.newContext({ viewport: { width, height: heightFor(width) }, colorScheme: scheme });
+      const page = await context.newPage();
+      const tag = `r21 note ${scheme} ${width}px ${route}`;
+      await page.goto(BASE + route, { waitUntil: "load", timeout: 45000 });
+      await page.waitForTimeout(300);
+      const gatedInTime = await page.waitForFunction(() => [...document.querySelectorAll('a[data-affiliate="1"], a[rel~="sponsored"]')].every((a) => a.dataset.tjGated === "1"), null, { timeout: 12000 }).then(() => true).catch(() => false);
+      if (!gatedInTime) problems.push(`${tag}: affiliate links not gated within 12 s`);
+      await page.waitForTimeout(200);
+      const r = await page.evaluate(R21_NOTE_AUDIT);
+      if (r.direct === 0) problems.push(`${tag}: no gated «Direkte link» label (gate not applicable)`);
+      for (const i of r.issues.slice(0, 6)) problems.push(`${tag}: ${i}`);
+      if (shotsDir && scheme === "dark" && width === 390) await page.screenshot({ path: `${shotsDir}/r21_note_dark_390${route.replace(/[\/.]/g, "_")}.png`, fullPage: false });
+      const accepted = await page.evaluate(() => {
+        const b = [...document.querySelectorAll(".tj-consent button")].find((x) => x.textContent.trim() === "Accepter alle");
+        if (!b) return false;
+        b.click();
+        return true;
+      });
+      if (!accepted) problems.push(`${tag}: «Accepter alle» missing`);
+      await page.waitForTimeout(900);
+      const after = await page.evaluate(() => ({ notes: document.querySelectorAll("[data-tj-direct-note]").length, reklame: [...document.querySelectorAll(".tj-reklamelink")].filter((x) => { const cs = getComputedStyle(x); const r = x.getBoundingClientRect(); return cs.display !== "none" && cs.visibility !== "hidden" && r.width > 0; }).length }));
+      if (after.notes) problems.push(`${tag}: explanation note not removed after «Accepter alle»`);
+      if (r.reklame === 0 && after.reklame === 0 && r.direct > 0) problems.push(`${tag}: «Reklamelink» did not come back after accept`);
+      checked.r21Note = (checked.r21Note ?? 0) + 1;
+      await context.close();
+    }
+  }
+}
+
+// 8c) footer year and single update date on static pages.
+for (const scheme of ["light", "dark"]) {
+  for (const width of WIDTHS) {
+    const context = await browser.newContext({ viewport: { width, height: heightFor(width) }, colorScheme: scheme });
+    await context.addInitScript(seedConsent);
+    const page = await context.newPage();
+    for (const route of R21_STATIC) {
+      const res = await page.goto(BASE + route, { waitUntil: "load", timeout: 45000 });
+      if (!res || !res.ok()) { problems.push(`r21 year ${scheme} ${width}px ${route}: HTTP ${res?.status()}`); continue; }
+      await page.waitForTimeout(150);
+      const issues = await page.evaluate(R21_STATIC_AUDIT, R21_YEAR);
+      for (const i of issues) problems.push(`r21 year ${scheme} ${width}px ${route}: ${i}`);
+      checked.r21Year = (checked.r21Year ?? 0) + 1;
+    }
+    await context.close();
+  }
+}
+
+// 8d) store pages (incl. house-lab and soundliving): Danish dates, no store CVR/phone.
+for (const scheme of ["light", "dark"]) {
+  for (const width of [390, 1280, 1920]) {
+    const context = await browser.newContext({ viewport: { width, height: heightFor(width) }, colorScheme: scheme });
+    await context.addInitScript(seedConsent);
+    const page = await context.newPage();
+    for (const route of ["/butikker/soundliving", "/butikker/house-lab"]) {
+      const res = await page.goto(BASE + route, { waitUntil: "load", timeout: 45000 });
+      if (!res || !res.ok()) { problems.push(`r21 store ${scheme} ${width}px ${route}: HTTP ${res?.status()}`); continue; }
+      await page.waitForTimeout(150);
+      for (const i of await page.evaluate(R21_STORE_AUDIT)) problems.push(`r21 store ${scheme} ${width}px ${route}: ${i}`);
+      checked.r21Store = (checked.r21Store ?? 0) + 1;
+    }
+    await context.close();
+  }
+}
+
+// 8e) coupon cards: visible store name on every card.
+for (const scheme of ["light", "dark"]) {
+  for (const width of [390, 1280, 1920]) {
+    const context = await browser.newContext({ viewport: { width, height: heightFor(width) }, colorScheme: scheme });
+    await context.addInitScript(seedConsent);
+    const page = await context.newPage();
+    const tag = `r21 coupon ${scheme} ${width}px /rabatkoder`;
+    await page.goto(BASE + "/rabatkoder", { waitUntil: "load", timeout: 45000 });
+    await page.waitForTimeout(250);
+    const r = await page.evaluate(R21_COUPON_AUDIT);
+    if (r.cards === 0) problems.push(`${tag}: no coupon cards`);
+    for (const i of r.issues.slice(0, 8)) problems.push(`${tag}: ${i}`);
+    if (r.cards) checked.r21Coupon = Math.max(checked.r21Coupon ?? 0, r.cards);
+    await context.close();
+  }
+}
+
 // 6) Round 19: tj_consent must be Secure on HTTPS (live domain or local proxy).
 async function secureCookieCheck(httpsBase) {
   for (const [route, label] of [["/", "Next.js banner"], ["/cookies.html", "static banner"]]) {
@@ -436,7 +908,7 @@ if (new URL(BASE).protocol === "https:") {
 
 await browser.close();
 
-if (!checked.consent || !checked.tcf || !checked.favicon || !checked.affiliate || !checked.secure || !checked.r20) problems.push(`gate did not complete all checks (${JSON.stringify(checked)})`);
+if (!checked.consent || !checked.tcf || !checked.favicon || !checked.affiliate || !checked.secure || !checked.r20 || !checked.r21Dialog || !checked.r21Note || !checked.r21Year || !checked.r21Store || !checked.r21Coupon) problems.push(`gate did not complete all checks (${JSON.stringify(checked)})`);
 if (problems.length) {
   console.error(`FAIL: round-18 gate found ${problems.length} problem(s):`);
   const shown = problems.length > 400 ? [...problems.slice(0, 340), `… ${problems.length - 400} more page-audit problem(s)`, ...problems.slice(-60)] : problems;
@@ -446,3 +918,4 @@ if (problems.length) {
 console.log(`ROUND 18 GATE OK: ${WIDTHS.join("/")} px light+dark, ${ROUTES.length} routes, consent flows (no analytics before choice), TCF CMP deferral, favicon`);
 console.log(`ROUND 19 CHECKS OK: affiliate links direct without marketing consent at 390/1280 px (${AFF_ROUTES.length} routes, click reaches no network), restored after accept; tj_consent Secure on HTTPS`);
 console.log(`ROUND 20 CHECKS OK: title + date inside the content column on ${R20_STATIC.length} static pages; ${R20_CARDS.join(", ")} cards at ${WIDTHS.join("/")} px light+dark — no badge over the «Direkte link» label, no picture over a store name, no clipped store name (${checked.r20} page checks)`);
+console.log(`ROUND 21 CHECKS OK: consent dialog (light+dark, ${WIDTHS.join("/")} px, ${R21_DIALOG_ROUTES.length} routes + footer reopen) with 4.5:1 text and all three buttons (${checked.r21Dialog} checks); «Direkte link» explanation note on ${R21_NOTE_ROUTES.length} routes at 390/1280 px light+dark, removed after accept (${checked.r21Note}); footer © ${R21_YEAR} and one date on ${R21_STATIC.length} static pages (${checked.r21Year}); store pages Danish dates, no store CVR/phone (${checked.r21Store}); coupon store names visible (${checked.r21Coupon} cards)`);

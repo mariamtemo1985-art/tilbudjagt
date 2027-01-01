@@ -2,9 +2,9 @@
   "checkedAt": "2026-12-28T04:55:00+01:00",
   "linksCheckedAt": "2026-12-31T15:01:28.135Z",
   "linksOk": true,
-  "linksCheckedCount": 16,
+  "linksCheckedCount": 15,
   "lastReviewAt": "2026-12-28T04:55:00+01:00",
-  "lastReviewResult": "Ejeren har bekræftet 11 koder i Partner-ads 28. december 2026. 10 vises med verifiedAt 2026-12-28: Matrivo25, POWDER10, SALE, WELCOME10, 10DISCOUNT, Hugge5, Happy10, NYKUNDE10, MYSPORTS10, PLASTIKFRI20 (udløber 31. december 2026 og skjules automatisk). RES110 er udløbet 8. oktober 2026 og er ikke lagt ind. 6 koder forbliver skjult: REST10, 10RABAT (afviger fra ejerens liste), Sundhed5, Deepbalance10, TRYSKNS, spar10nu (ikke på ejerens liste). PLASTIKFRI26 er slettet.",
-  "verifiedCount": 10,
+  "lastReviewResult": "Ejeren har bekræftet 11 koder i Partner-ads 28. december 2026. 9 vises med verifiedAt 2026-12-28: Matrivo25, POWDER10, SALE, WELCOME10, 10DISCOUNT, Hugge5, Happy10, NYKUNDE10, MYSPORTS10. PLASTIKFRI20 (ÆLOA) udløb 31. december 2026 og er fjernet automatisk 1. januar 2027 (scripts/expire-coupons.mjs). RES110 er udløbet 8. oktober 2026 og er ikke lagt ind. 6 koder forbliver skjult: REST10, 10RABAT (afviger fra ejerens liste), Sundhed5, Deepbalance10, TRYSKNS, spar10nu (ikke på ejerens liste). PLASTIKFRI26 er slettet.",
+  "verifiedCount": 9,
   "hiddenCount": 6
 }

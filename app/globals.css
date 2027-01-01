@@ -485,7 +485,7 @@
   .partner-disclosure { color: #f0c36a; }
   .deals-hero p { color: var(--muted); }
   .coupon-card, .deal-card { background: var(--white); border-color: var(--line); }
-  .coupon-head strong, .deal-body h3 { color: var(--ink); }
+  .coupon-head strong, .coupon-head h3.coupon-store-name, .deal-body h3 { color: var(--ink); }
   .coupon-head p, .coupon-desc { color: var(--muted); }
   .code-copy { background: #1f3a2b; border-color: #3f6b52; color: var(--green); }
   .code-copy.is-copied { background: #223329; }
@@ -583,7 +583,7 @@ html[dir="rtl"] .tj-consent-row input{margin-left:0}
 .coupon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .coupon-card{background:var(--white);border:1px solid #e0e9df;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:9px}
 .coupon-head{display:flex;align-items:center;gap:10px}
-.coupon-head strong{display:block;font:800 14px Manrope,sans-serif;color:#15251b}
+.coupon-head strong,.coupon-head h3.coupon-store-name{display:block;margin:0;font:800 14px/1.25 Manrope,sans-serif;color:#15251b;overflow-wrap:anywhere;-webkit-line-clamp:unset;overflow:visible}
 .coupon-head p{margin:1px 0 0;font-size:11px;color:#5d6f63}
 .code-copy{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:1px dashed #9fc29f;background:#f3f8f1;border-radius:9px;padding:10px 12px;cursor:pointer;color:#176b45}
 .code-copy code{font:800 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.4px}
@@ -844,7 +844,7 @@ html[dir="rtl"] .deal-badge{left:auto;right:8px}
   .partner-copy .partner-disclosure, .partner-disclosure { color: #f0c36a; }
   .deals-hero p { color: var(--muted); }
   .coupon-card, .deal-card { background: var(--white); border-color: var(--line); }
-  .coupon-head strong, .deal-body h3 { color: var(--ink); }
+  .coupon-head strong, .coupon-head h3.coupon-store-name, .deal-body h3 { color: var(--ink); }
   .coupon-head p, .coupon-desc { color: var(--muted); }
   .code-copy { background: #1f3a2b; border-color: #3f6b52; color: var(--green); }
   .code-copy.is-copied { background: #223329; }
@@ -1185,7 +1185,7 @@ a.tj-affiliate-cta:hover{background:#e3eedc;border-color:#7d9e84;text-decoration
 .coupon-controls label{display:flex;flex-direction:column;gap:5px;flex:1 1 220px;font-size:12px;font-weight:800;color:var(--ink)}
 .coupon-controls input,.coupon-controls select{width:100%;min-height:44px;border:1px solid #9fb0a4;border-radius:8px;background:var(--paper);color:var(--ink);padding:10px;font:500 14px Arial,sans-serif}
 .coupon-controls button{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;color:var(--green);font:800 12px Arial,sans-serif;padding:10px 12px;cursor:pointer}
-.coupon-result-count{margin:0 0 12px;font-size:12px;color:var(--muted)}.coupon-card{min-width:0}.coupon-head{min-width:0}.coupon-head strong,.coupon-head p{overflow-wrap:anywhere}
+.coupon-result-count{margin:0 0 12px;font-size:12px;color:var(--muted)}.coupon-card{min-width:0}.coupon-head{min-width:0}.coupon-head strong,.coupon-head h3,.coupon-head p{overflow-wrap:anywhere}
 @media(max-width:560px){.coupon-controls label{flex:1 1 100%}.coupon-result-count{font-size:11px}.coupon-card{padding:14px}}
 
 .header .menu-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:80px;white-space:nowrap}
@@ -1458,7 +1458,7 @@ a.tj-affiliate-cta:hover{background:var(--paper);border-color:var(--green)}
 .text-link{flex-wrap:nowrap;min-width:0}
 .text-link svg{flex-shrink:0}
 .deals-updated{row-gap:2px}
-.guide-card h3,.guide-card .guide-title,.coupon-head strong{overflow-wrap:anywhere;-webkit-line-clamp:unset}
+.guide-card h3,.guide-card .guide-title,.coupon-head strong,.coupon-head h3.coupon-store-name{overflow-wrap:anywhere;-webkit-line-clamp:unset}
 /* Round 17: the note under «Besøg/Se tilbud» always takes two lines on phones,
    so the visit button sits on one line across each store row. */
 @media(max-width:650px){.store-card-body .store-external-note{min-height:2.6em}.store-visit{margin-top:auto}}
@@ -1545,4 +1545,48 @@ body a.tj-affiliate-cta,body a.text-link,body a.partner-cta,body a.store-direct-
   .tj-consent-actions{gap:6px}
   .tj-consent-btn{font-size:13px!important;min-height:44px;padding:0 4px;white-space:normal}
   .tj-consent-close{top:4px;right:4px}
+}
+
+/* Round 21 (1 Jan 2027): the consent card follows the page theme. Before this
+   it was a hard-coded white card on dark pages (white title on white, the
+   «Cookiepolitik» link invisible, and the expanded view showed only
+   «Gem valg»). Dark values are fixed literals in both themes (audit 1 Jan,
+   dark 443 px): card #17211b, text #e8f0e9 (≈13:1), secondary #c3d2c8
+   (≈10:1), button text #9fe3bd on #1d2d24 (≈9:1), primary #0f1712 on
+   #7fd4a6 (≈9:1). */
+.tj-consent{--tj-consent-bg:#fff;--tj-consent-ink:#15251b;--tj-consent-muted:#41534a;--tj-consent-line:#dfe8de;--tj-consent-btn-bg:#f4f8f2;--tj-consent-btn-ink:#176b45;--tj-consent-btn-line:#cfdccd;--tj-consent-primary-bg:#176b45;--tj-consent-primary-ink:#fff;background:var(--tj-consent-bg);color:var(--tj-consent-ink);border-color:var(--tj-consent-line)}
+.tj-consent-title,.tj-consent-row strong{color:var(--tj-consent-ink)}
+.tj-consent-body,.tj-consent-row p{color:var(--tj-consent-muted)}
+.tj-consent-options{border-top-color:var(--tj-consent-line)}
+.tj-consent-close{color:var(--tj-consent-muted)}
+.tj-consent-link{color:var(--tj-consent-btn-ink)}
+.tj-consent-btn{background:var(--tj-consent-btn-bg);color:var(--tj-consent-btn-ink);border-color:var(--tj-consent-btn-line)}
+.tj-consent-btn:hover{border-color:var(--tj-consent-btn-ink)}
+.tj-consent-btn-primary{background:var(--tj-consent-primary-bg);color:var(--tj-consent-primary-ink);border-color:var(--tj-consent-primary-bg)}
+/* Accept/Reject/Save are always all three visible, also in the expanded view. */
+.tj-consent-actions-save{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* The «Cookiepolitik» link lives outside the clamped paragraph, so it is never cut. */
+.tj-consent-more{margin:0 0 8px;font-size:13px}
+@media (prefers-color-scheme: dark){
+  .tj-consent{--tj-consent-bg:#17211b;--tj-consent-ink:#e8f0e9;--tj-consent-muted:#c3d2c8;--tj-consent-line:#2a3a30;--tj-consent-btn-bg:#1d2d24;--tj-consent-btn-ink:#9fe3bd;--tj-consent-btn-line:#3f6b52;--tj-consent-primary-bg:#7fd4a6;--tj-consent-primary-ink:#0f1712;box-shadow:0 18px 50px #0009}
+  .tj-consent-row input{accent-color:#7fd4a6}
+}
+@media (min-width:901px){.tj-consent-more{flex:0 0 auto;margin:0}}
+@media (max-width:520px){.tj-consent-more{margin:0 0 6px}}
+
+/* Round 21 (1 Jan 2027): one visible explanation while partner links are
+   shown as «Direkte link» (inserted by public/js/affiliate-guard.js,
+   removed when consent restores «Reklamelink»). Readable in both themes. */
+.tj-direct-note{margin:10px 0 14px;padding:10px 12px;border:1px solid #cfe0d4;border-left:4px solid #176b45;border-radius:10px;background:#f4f9ef;color:#1f3527;font-size:13px;line-height:1.55}
+@media (prefers-color-scheme: dark){.tj-direct-note{background:#12241a;border-color:#2f4a3a;border-left-color:#7fd4a6;color:#d7e6dc}}
+/* Round 21: on phones the «Cookiepolitik» link sits on the title line (next
+   to the close button) instead of below the text, so the first-visit bar
+   keeps its compact height and never covers the price search. */
+@media (max-width:520px){
+  .tj-consent-more{position:absolute;top:12px;right:56px;margin:0;font-size:13px;line-height:1.2}
+  .tj-consent-title{padding-right:150px}
+}
+@media (max-width:520px){
+  .tj-consent-more{top:11px;right:54px}
+  .tj-consent-title{padding-right:170px}
 }

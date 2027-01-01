@@ -1,3 +1,4 @@
+import { formatDanishDate } from "@/lib/da-date";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { STORES, getStore } from "@/lib/stores";
@@ -100,18 +101,13 @@ export default async function StorePage({ params }: PageProps) {
     .sort()
     .at(-1);
   // Round 18: written method block with real dates from our own data only.
-  const dk = (value?: string | null) => {
-    if (!value) return null;
-    const d = new Date(value);
-    if (Number.isNaN(d.getTime())) return null;
-    return `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.${d.getUTCFullYear()}`;
-  };
-  const dkIso = (value?: string | null) =>
-    value && /^\d{4}-\d{2}-\d{2}$/.test(value)
-      ? `${value.slice(8, 10)}.${value.slice(5, 7)}.${value.slice(0, 4)}`
-      : null;
+  // Round 21: one Danish long date format («19. december 2026») on store pages;
+  // «Butiksinfo set» is the latest of our partner-link check and source visit.
+  const dk = (value?: string | null) => formatDanishDate(value);
+  const dkIso = (value?: string | null) => formatDanishDate(value);
+  const latest = [store.checkedAt, sourceVisited].filter(Boolean).sort().at(-1) ?? null;
   const readMethod = {
-    infoSet: dk(store.checkedAt) ?? dkIso(sourceVisited),
+    infoSet: dk(latest),
     linkChecked: dk(store.checkedAt),
     pricesRead: storeDeals.length > 0 ? dk(storeDeals[0].checkedAt) : null,
     couponsReviewed: storeCoupons.length > 0 ? dkIso(COUPONS_CHECKED_AT) : null,

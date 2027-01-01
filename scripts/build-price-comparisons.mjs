@@ -14,6 +14,7 @@
  *
  * Usage: node scripts/build-price-comparisons.mjs [--write]
  */
+import { priceReadAt } from "./lib/price-read.mjs";
 import { writeFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -128,7 +129,7 @@ async function fetchFeed(feed) {
           oldPrice: round2(oldPrice),
           stock: stockOk(text(b, "lagerantal")),
           url: tracking,
-          checkedAt: new Date().toISOString(),
+          checkedAt: priceReadAt(),
           sourceFeed: `partner-ads:feed:${feed.feedid}`,
         });
       }
@@ -200,7 +201,7 @@ async function main() {
     return;
   }
   const payload = {
-    checkedAt: new Date().toISOString(),
+    checkedAt: priceReadAt(),
     source: "partner-ads",
     generator: "scripts/build-price-comparisons.mjs",
     comparisons,

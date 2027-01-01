@@ -11,6 +11,7 @@
  * Usage: node scripts/build-price-search-index.mjs [--write]
  * Exit codes: 0 = index written (with --write) or dry run ok; 1 = guard failed.
  */
+import { priceReadAt } from "./lib/price-read.mjs";
 import { writeFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -77,7 +78,7 @@ async function fetchFeed(feed) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const reader = res.body.getReader();
   const dec = new TextDecoder("iso-8859-1");
-  const checkedAt = new Date().toISOString();
+  const checkedAt = priceReadAt();
   const rows = [];
   let buf = "";
   try {

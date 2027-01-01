@@ -1,3 +1,4 @@
+import { formatDanishDate } from "./da-date";
 import type { Store } from "@/lib/stores";
 import { getStoreCategoryLabel } from "@/lib/stores";
 import type { StoreSeoContent } from "@/lib/store-seo-content";
@@ -124,14 +125,7 @@ const GUIDES: Record<Store["category"], CategoryGuide> = {
   },
 };
 
-function formatCheckedAt(value?: string): string {
-  if (!value) return "ikke oplyst";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "ikke oplyst";
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  return `${day}.${month}.${date.getUTCFullYear()}`;
-}
+const formatCheckedAt = (value?: string): string => formatDanishDate(value) ?? "ikke oplyst";
 
 export function getFallbackStoreSeoContent(store: Store): StoreSeoContent {
   const guide = GUIDES[store.category];

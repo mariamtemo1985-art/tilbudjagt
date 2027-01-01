@@ -46,7 +46,7 @@ export default function SiteFooter() {
           TilbudJagt sælger og køber ikke varer. Siden viser annoncer og tilbud fra butikker; køb, betaling og levering sker hos butikken.
         </p>
         <span>Ansvarlig redaktør: Mariam · <a href="mailto:support@tilbudjagt.dk">support@tilbudjagt.dk</a></span>
-        <span>© {new Date().getFullYear()} TilbudJagt.dk</span>
+        <span>© {new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Copenhagen", year: "numeric" }).format(new Date())} TilbudJagt.dk</span>
       </div>
     </footer>
   );

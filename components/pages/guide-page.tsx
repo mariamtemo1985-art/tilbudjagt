@@ -268,8 +268,8 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
           <img src={cover.src} alt={cover.alt} width={800} height={450} />
         </figure>
         <p className="affiliate-note">
-          <strong>{"Reklamelinks:"}</strong>{" "}
-          {"Nogle links i denne guide er affiliate-links. Hvis du køber via dem, kan TilbudJagt modtage en provision – din pris ændres ikke."}
+          <strong>{"Partnerlinks:"}</strong>{" "}
+          {"Nogle links i denne guide er affiliate-links. Hvis du køber via dem, kan TilbudJagt modtage en provision – din pris ændres ikke. Før dit cookievalg vises de som »Direkte link« uden sporing."}
         </p>
         {guide.sections.length >= 4 && (
           <nav className="guide-toc" aria-label="Indhold">

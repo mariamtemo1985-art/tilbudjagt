@@ -5,6 +5,7 @@
  * The feed URLs are affiliate feed URLs supplied by Partner-ads. They are
  * fetched server-side only; product images stay on the advertiser's CDN.
  */
+import { priceReadAt } from "./lib/price-read.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -231,7 +232,7 @@ function acceptProduct(product, feed, seen) {
 }
 
 async function fetchFeed(feed) {
-  feed.readAt = new Date().toISOString();
+  feed.readAt = priceReadAt();
   const response = await fetch(feed.url, {
     headers: {
       "user-agent": "TilbudJagt/1.0 (support@tilbudjagt.dk)",
@@ -360,7 +361,7 @@ async function main() {
   }
 
   if (errors.length === FEEDS.length) throw new Error("No successful feed snapshots. Refusing publication.");
-  const updatedAt = new Date().toISOString();
+  const updatedAt = priceReadAt();
   await writeFile(resolve(root, "content/products.json"), `${JSON.stringify(products)}\n`);
   await writeFile(
     resolve(root, "content/products-meta.json"),

@@ -173,8 +173,10 @@ export default function ConsentBanner() {
     >
       <button ref={closeRef} type="button" className="tj-consent-close" aria-label="Luk cookiebanner" title="Luk" onClick={() => { setOpen(false); setExpanded(false); }}>×</button>
       <h2 className="tj-consent-title">{t.title}</h2>
-      <p className="tj-consent-body">
-        {t.body}{" "}
+      <p className="tj-consent-body">{t.body}</p>
+      {/* Round 21: the policy link sits outside the clamped paragraph, so it is
+          never cut on phones. */}
+      <p className="tj-consent-more">
         <a href="/cookies.html" className="tj-consent-link">
           {t.more}
         </a>
@@ -214,39 +216,40 @@ export default function ConsentBanner() {
         </div>
       )}
 
+      {/* Round 21: Accepter alle and Afvis alle stay visible in the expanded
+          view next to «Gem valg»; a visitor never has to save a choice to
+          get the equal accept/reject buttons back. */}
       <div className={`tj-consent-actions${expanded ? " tj-consent-actions-save" : ""}`}>
+        <button
+          type="button"
+          className="tj-consent-btn tj-consent-btn-primary"
+          onClick={() => decide(true, true)}
+        >
+          {t.accept}
+        </button>
+        <button
+          type="button"
+          className="tj-consent-btn"
+          onClick={() => decide(false, false)}
+        >
+          {t.necessary}
+        </button>
         {expanded ? (
           <button
             type="button"
-            className="tj-consent-btn tj-consent-btn-primary"
+            className="tj-consent-btn"
             onClick={() => decide(analytics, marketing)}
           >
             {t.save}
           </button>
         ) : (
-          <>
-            <button
-              type="button"
-              className="tj-consent-btn tj-consent-btn-primary"
-              onClick={() => decide(true, true)}
-            >
-              {t.accept}
-            </button>
-            <button
-              type="button"
-              className="tj-consent-btn"
-              onClick={() => decide(false, false)}
-            >
-              {t.necessary}
-            </button>
-            <button
-              type="button"
-              className="tj-consent-btn"
-              onClick={() => setExpanded(true)}
-            >
-              {t.customize}
-            </button>
-          </>
+          <button
+            type="button"
+            className="tj-consent-btn"
+            onClick={() => setExpanded(true)}
+          >
+            {t.customize}
+          </button>
         )}
       </div>
     </section>
