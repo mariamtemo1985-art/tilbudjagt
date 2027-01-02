@@ -254,7 +254,7 @@ export default async function GuidePage({ slug, lang = "da" }: GuidePageProps) {
       />
       <SiteHeader />
       <article className="wrap guide-article">
-        <a className="text-link" href={guidesPath}>
+        <a className="text-link back-link" href={guidesPath}>
           <ArrowLeft size={15} /> {t.allGuides}
         </a>
         <span className="eyebrow muted"><BookOpen size={14} /> {guide.kicker}</span>

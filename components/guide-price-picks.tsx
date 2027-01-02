@@ -95,24 +95,28 @@ export default function GuidePricePicks({ picks, caption }: { picks: PricePick[]
           Priserne i tabellen er mere end 48 timer gamle og kan være forældede. Kontrollér den aktuelle pris hos butikken, før du køber.
         </p>
       )}
+      {/* Round 23: only real feed prices are listed; empty «ikke i feeds» rows
+          made the table look mostly empty. The table scrolls in its own box. */}
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={caption}>
       <table>
         <caption>{caption}</caption>
         <thead>
           <tr><th scope="col">Produkt</th><th scope="col">Butik</th><th scope="col">Pris</th><th scope="col">Pris pr. enhed</th><th scope="col">Tjekket</th><th scope="col">Link</th></tr>
         </thead>
         <tbody>
-          {rows.map(({ pick, row }) => (
+          {fresh.map(({ pick, row }) => (
             <tr key={pick.label}>
               <td data-label="Produkt">{pick.label}</td>
-              <td data-label="Butik">{row ? row.store : "Ikke i vores feeds lige nu"}</td>
-              <td data-label="Pris">{row ? (isStale(row.checkedAt) ? `${money(row.price)} (ældre end 48 t)` : money(row.price)) : "–"}</td>
-              <td data-label="Pris pr. enhed">{row && unitOf(pick.label) ? unitOf(pick.label) : "–"}</td>
-              <td data-label="Tjekket">{row ? <time {...{ datetime: row.checkedAt }}>{dk(row.checkedAt)}</time> : "–"}</td>
-              <td data-label="Link">{row ? <a className="tj-affiliate-cta" href={row.url} rel="sponsored nofollow noopener" data-affiliate="1" target="_blank">Se hos {row.store}<span className="tj-reklamelink">Reklamelink</span></a> : "–"}</td>
+              <td data-label="Butik">{row!.store}</td>
+              <td data-label="Pris">{isStale(row!.checkedAt) ? `${money(row!.price)} (ældre end 48 t)` : money(row!.price)}</td>
+              <td data-label="Pris pr. enhed">{unitOf(pick.label) ?? "–"}</td>
+              <td data-label="Tjekket"><time {...{ datetime: row!.checkedAt }}>{dk(row!.checkedAt)}</time></td>
+              <td data-label="Link"><a className="tj-affiliate-cta" href={row!.url} rel="sponsored nofollow noopener" data-affiliate="1" target="_blank">Se hos <span translate="no">{row!.store}</span><span className="tj-reklamelink">Reklamelink</span></a></td>
             </tr>
           ))}
         </tbody>
       </table>
+      </div>
       <p className="guide-price-note">Enhedsprisen er regnet ud af prisen og størrelsen i produktnavnet. Priser er læst fra butikkernes feeds på det viste tidspunkt og kan ændre sig. Fragt er ikke med i feedet. Links til butikker kan give TilbudJagt en kommission, uden at du betaler mere.</p>
     </div>
   );

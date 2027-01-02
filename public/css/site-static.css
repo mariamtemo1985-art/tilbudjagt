@@ -5,9 +5,7 @@
    The light template (blue header band, cream cards) is abolished; the gate
    check:abolished refuses pages that bring their own <style> again. */
 :root{--ink:#18251e;--muted:#5d6b61;--green:#176b45;--green2:#0e4c32;--lime:#d8f36a;--paper:#f3f6f2;--line:#e3e9e2;--white:#fff;--orange:#b34826}
-@media (prefers-color-scheme: dark){
-  :root{color-scheme:dark;--ink:#e8f0e9;--muted:#b9c9be;--green:#7fd4a6;--green2:#0b2a1d;--paper:#0f1712;--line:#2a3a30;--white:#17211b;--orange:#ff9a6b}
-}
+@media (prefers-color-scheme: dark){html:not([data-tj-theme="light"]){color-scheme:dark;--ink:#e8f0e9;--muted:#b9c9be;--green:#7fd4a6;--green2:#0b2a1d;--paper:#0f1712;--line:#2a3a30;--white:#17211b;--orange:#ff9a6b}}html[data-tj-theme="dark"]{color-scheme:dark;--ink:#e8f0e9;--muted:#b9c9be;--green:#7fd4a6;--green2:#0b2a1d;--paper:#0f1712;--line:#2a3a30;--white:#17211b;--orange:#ff9a6b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 'DM Sans',Arial,Helvetica,sans-serif}
 a{color:var(--green);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
@@ -46,7 +44,7 @@ h3{font-size:17px}
   .search-btn,.vip-btn{min-width:44px;padding-left:10px;padding-right:10px}
   .header-actions{gap:6px}
 }
-@media (prefers-color-scheme: dark){.vip-btn{background:var(--green);color:#0f1712}.menu-btn{color:var(--ink)}.brand small{color:var(--muted)}.nav{color:var(--muted)}}
+@media (prefers-color-scheme: dark){html:not([data-tj-theme="light"]) .vip-btn{background:var(--green);color:#0f1712}html:not([data-tj-theme="light"]) .menu-btn{color:var(--ink)}html:not([data-tj-theme="light"]) .brand small{color:var(--muted)}html:not([data-tj-theme="light"]) .nav{color:var(--muted)}}html[data-tj-theme="dark"] .vip-btn{background:var(--green);color:#0f1712}html[data-tj-theme="dark"] .menu-btn{color:var(--ink)}html[data-tj-theme="dark"] .brand small{color:var(--muted)}html[data-tj-theme="dark"] .nav{color:var(--muted)}
 main.wrap,main{max-width:900px;width:calc(100% - 28px);margin:0 auto;box-sizing:border-box}
 @media (max-width:700px){.tj-legal-table-wrap{position:relative}.tj-legal-table-wrap table{min-width:520px}}
 .tj-legal-updated{color:var(--muted);font-size:13px;font-weight:600;margin:0 0 18px}
@@ -73,7 +71,7 @@ details summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700}
 .footer nav a,.footer-cookie-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:inherit;white-space:nowrap}
 .footer a[href^="mailto"]{display:inline-flex;align-items:center;min-height:44px}
 .footer-cookie-btn{border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
-@media (prefers-color-scheme: dark){.button{color:#0f1712}}
+@media (prefers-color-scheme: dark){html:not([data-tj-theme="light"]) .button{color:#0f1712}}html[data-tj-theme="dark"] .button{color:#0f1712}
 
 .tj-legal-table-wrap td,.tj-legal-table-wrap th{white-space:normal;overflow-wrap:anywhere}
 .tj-legal-table-hint{font-size:12px;color:var(--muted);margin:6px 2px 0}
@@ -101,3 +99,42 @@ details summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700}
 /* Round 18: ≤360 px the icon+text status lines may wrap their text, never overflow, icon stays with text. */
 @media(max-width:360px){.nowrap,.deals-updated,.text-link{white-space:normal!important;max-width:100%;min-width:0;overflow-wrap:anywhere}.nowrap{display:inline-flex;flex-wrap:nowrap;align-items:flex-start}.nowrap svg{flex-shrink:0;margin-top:2px}}
 
+/* Round 23 (2 Jan 2027): no «Reklamelink» before marketing consent. The SSR
+   label is hidden until affiliate-guard.js confirms consent (data-tj-links=on);
+   before that the guard shows «Direkte link» / «Åbnes efter samtykke». */
+:is(.tj-reklamelink,.tj-direct-label){display:none}
+html[data-tj-links="on"] :is(.tj-reklamelink,.tj-direct-label){display:inline-flex}
+html:not([data-tj-links="on"]) :is(.tj-reklamelink,.tj-direct-label){display:none!important}
+
+/* Round 23: manual light/dark switch. The header button sets
+   data-tj-theme="dark" or "light" on <html>; without a stored choice the
+   operating system decides (the media blocks below). */
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.theme-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.theme-btn svg{width:17px;height:17px}
+@media (max-width:650px){.theme-btn .theme-btn-text{display:none}.theme-btn{padding:0 8px}}
+.table-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.back-link{white-space:nowrap;margin-right:8px;display:inline-block}
+.nowrap-arrow{white-space:nowrap}
+
+/* Round 23: the cookie text is never clamped (it was cut to two lines on
+   phones); the close button carries the word «Luk». */
+.tj-consent-close{display:inline-flex!important;align-items:center;justify-content:center;gap:4px;width:auto!important;min-width:44px;height:44px;padding:0 10px;font-size:14px;font-weight:700;line-height:1}
+.tj-consent-close-text{font-size:13px}
+@media (max-width:900px){.tj-consent-body{display:block!important;-webkit-line-clamp:none!important;-webkit-box-orient:horizontal!important;overflow:visible!important}.tj-consent-body{padding-right:84px}}
+@media (max-width:520px){.tj-consent-body{font-size:12.5px!important;line-height:1.45!important}}
+
+/* Round 23: back links never glue to the title below, their arrow never breaks
+   alone; an email field is only marked invalid after the visitor interacted. */
+:is(.guide-article,.store-detail) > .text-link{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:0 0 10px}
+:is(.guide-article,.store-detail) > .text-link + *{display:inline-block}
+input[type="email"]:invalid:not(:user-invalid){box-shadow:none!important}
+input[type="email"]:user-invalid{outline:2px solid #b42318;outline-offset:1px}
+input[type="email"]:invalid{outline:2px solid #b42318;outline-offset:1px}
+/* Round 23: compact first-visit bar on phones (never over the price-search box). */
+.tj-consent-body-short{display:none}
+@media (max-width:520px){.tj-consent-body-long{display:none}.tj-consent-body-short{display:inline}}
+/* Round 23: «Direkte link» (guard-swapped label) stays visible before consent. */
+html:not([data-tj-links="on"]) .tj-direct-label{display:inline-flex!important}
+/* Round 23: with the theme switch the phone header row got 11px wider than its wrap; let it wrap. */
+@media (max-width:650px){.header-actions{flex-wrap:wrap;row-gap:6px}.header-actions>*{min-width:0}}

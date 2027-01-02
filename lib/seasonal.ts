@@ -15,6 +15,8 @@ export type SeasonalPromotion = {
 
 export const SEASONAL_PROMOTIONS: SeasonalPromotion[] = [
   { slug: "julegaver-under-300-kroner", until: "2026-12-26T23:59:59+01:00", season: "jul 2026" },
+  // Round 23: the Christmas-food guide was still at the top of /guides in January.
+  { slug: "julemad-uden-overforbrug", until: "2026-12-26T23:59:59+01:00", season: "jul 2026" },
 ];
 
 /** True while the guide may still be promoted (before its season ends). */

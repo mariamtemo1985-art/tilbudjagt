@@ -52,7 +52,9 @@
     "check:visual:r18": "node scripts/check-visual-r18.mjs",
     "check:r19": "node scripts/check-r19.mjs",
     "check:r20": "node scripts/check-r20.mjs",
-    "check:r21": "node scripts/check-r21.mjs"
+    "check:r21": "node scripts/check-r21.mjs",
+    "check:r23": "node scripts/check-r23.mjs",
+    "check:visual:r23": "node scripts/check-visual-r23.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

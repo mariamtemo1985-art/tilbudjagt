@@ -160,7 +160,7 @@ if (!existsSync(path.join(root, ".next/server/app/butikker"))) {
     let ok = false;
     if (clean === "/") ok = existsSync(path.join(builtDir, "index.html"));
     else if (clean.startsWith("/butikker/")) ok = builtStores.includes(clean.slice("/butikker/".length));
-    else if (clean === "/butikker" || clean === "/tilbud" || clean === "/guides" || clean === "/rabatkoder" || clean === "/ugens-tilbud" || clean === "/redaktion" || clean === "/annoncering") ok = existsSync(path.join(builtDir, `${clean.slice(1)}.html`));
+    else if (clean === "/butikker" || clean === "/tilbud" || clean === "/guides" || clean === "/rabatkoder" || clean === "/ugens-tilbud" || clean === "/redaktion" || clean === "/annoncering" || clean === "/vip") ok = existsSync(path.join(builtDir, `${clean.slice(1)}.html`));
     else if (clean === "/privacy") ok = existsSync(path.join(root, "public/privacy.html"));
     else if (clean.startsWith("/guides/")) ok = existsSync(path.join(builtDir, "guides", `${clean.slice("/guides/".length)}.html`));
     else if (clean.startsWith("/tilbud/")) ok = existsSync(path.join(builtDir, "tilbud", `${clean.slice("/tilbud/".length)}.html`));

@@ -171,9 +171,10 @@ export default function ConsentBanner() {
       aria-modal="true"
       aria-label={t.title}
     >
-      <button ref={closeRef} type="button" className="tj-consent-close" aria-label="Luk cookiebanner" title="Luk" onClick={() => { setOpen(false); setExpanded(false); }}>×</button>
+      {/* Round 23: the close button says «Luk» in words; × alone was unclear. */}
+      <button ref={closeRef} type="button" className="tj-consent-close" aria-label="Luk cookiebanner uden at vælge" title="Luk cookiebanner" onClick={() => { setOpen(false); setExpanded(false); }}><span aria-hidden="true">×</span><span className="tj-consent-close-text">Luk</span></button>
       <h2 className="tj-consent-title">{t.title}</h2>
-      <p className="tj-consent-body">{t.body}</p>
+      <p className="tj-consent-body"><span className="tj-consent-body-long">{t.body}</span><span className="tj-consent-body-short">Vi bruger nødvendige cookies. Statistik og markedsføring bruges kun med dit samtykke.</span></p>
       {/* Round 21: the policy link sits outside the clamped paragraph, so it is
           never cut on phones. */}
       <p className="tj-consent-more">

@@ -153,6 +153,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Linked from the site footer and indexable, but missing from the
     // sitemap until 2026-12-25 (61 -> 62 URLs).
+    // Round 23: «Tilbudsbrev» is linked from the header on every page but was
+    // missing from the sitemap.
+    {
+      url: "https://www.tilbudjagt.dk/vip",
+      lastModified: new Date("2026-12-16T05:00:00+01:00"),
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
     {
       url: "https://www.tilbudjagt.dk/annoncering",
       lastModified: new Date("2026-12-16T05:00:00+01:00"),

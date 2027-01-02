@@ -119,6 +119,19 @@ jobs:
           (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
           npm run check:indexable
+      # Round 23 (2 Jan 2027): labels before consent, cookie banner, search,
+      # coupons, guides, menu + theme switch, sitemap/404/dates, headers.
+      - name: Round-23 static gate
+        run: |
+          (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
+          npm run check:r23
+      # Round 23 browser proof at 320/390/768/1280/1920 px, light + dark.
+      - name: Round-23 visual gate (320-1920 px, light + dark)
+        run: |
+          (npx next start -p 3100 > /tmp/tj-next.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
+          npm run check:visual:r23
       - name: Upload 390px screenshots
         if: always()
         uses: actions/upload-artifact@v4

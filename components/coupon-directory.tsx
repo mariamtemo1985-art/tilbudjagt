@@ -58,13 +58,14 @@ export default function CouponDirectory({ lang = "da" }: { lang?: Locale }) {
             </div>
             <CopyCode code={coupon.code} lang={lang} />
             <p className="coupon-desc">{coupon.description}</p>
-            {/\d/.test(coupon.expires) && <p className="coupon-expiry">Gyldig til: {coupon.expires}</p>}
+            {/* Round 23: every card states its expiry, also when the program gives none. */}
+            <p className="coupon-expiry">{/\d/.test(coupon.expires) ? `Gyldig til: ${coupon.expires}` : "Udløbsdato: ikke oplyst i partnerprogrammet – koden kan udløbe uden varsel."}</p>
             <details className="coupon-details">
               <summary>Betingelser og undtagelser</summary>
               <p><strong>Betingelser:</strong> {coupon.conditions || "Ikke bekræftet – tjek hos butikken."}</p>
               <p><strong>Undtagelser:</strong> {coupon.exclusions || "Minimumskøb og øvrige undtagelser er ikke bekræftet."}</p>
             </details>
-            <a className="coupon-cta tj-affiliate-cta" href={coupon.url} target="_blank" rel="sponsored nofollow noopener" data-affiliate="1">{"Brug koden hos"} {coupon.store} <ArrowRight size={15} aria-hidden="true" /><span className="tj-reklamelink">Reklamelink</span></a>
+            <a className="coupon-cta tj-affiliate-cta" href={coupon.url} target="_blank" rel="sponsored nofollow noopener" data-affiliate="1">Brug koden hos <span translate="no">{coupon.store}</span> <ArrowRight size={15} aria-hidden="true" /><span className="tj-reklamelink">Reklamelink</span></a>
           </article>
         ))}
       </div>

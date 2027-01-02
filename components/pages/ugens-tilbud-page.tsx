@@ -46,16 +46,22 @@ export const metadata: Metadata = {
   },
 };
 
-function getIsoWeek(date: Date): number {
+// Round 23: «Uge 53» alone was ambiguous at New Year; the ISO week year is
+// shown next to the number (uge 53 hører til 2026, uge 1 til 2027).
+export function getIsoWeekYear(date: Date): { week: number; year: number } {
   const current = new Date(
     Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()),
   );
   const day = current.getUTCDay() || 7;
   current.setUTCDate(current.getUTCDate() + 4 - day);
-  const yearStart = new Date(Date.UTC(current.getUTCFullYear(), 0, 1));
-  return Math.ceil(
-    ((current.getTime() - yearStart.getTime()) / 86_400_000 + 1) / 7,
-  );
+  const year = current.getUTCFullYear();
+  const yearStart = new Date(Date.UTC(year, 0, 1));
+  return {
+    week: Math.ceil(
+      ((current.getTime() - yearStart.getTime()) / 86_400_000 + 1) / 7,
+    ),
+    year,
+  };
 }
 
 const faq = [
@@ -84,7 +90,8 @@ const faq = [
 export default function UgensTilbudPage() {
   // The week label follows the real calendar, not the last feed read: after a
   // missed scheduled refresh the page must not look like it belongs to last week.
-  const week = getIsoWeek(new Date());
+  const isoWeek = getIsoWeekYear(new Date());
+  const weekLabel = `uge ${isoWeek.week}, ${isoWeek.year}`;
   const updated = formatDealCheckedAt(DEALS_META.checkedAt);
   const latestRead = DEALS_META.checkedAt ? new Date(DEALS_META.checkedAt) : null;
   const latestReadIsFresh = latestRead
@@ -101,7 +108,7 @@ export default function UgensTilbudPage() {
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `Ugens tilbud – uge ${week}`,
+    name: `Ugens tilbud – ${weekLabel}`,
     numberOfItems: deals.length,
     itemListElement: deals.map((deal, index) => ({
       "@type": "ListItem",
@@ -139,7 +146,7 @@ export default function UgensTilbudPage() {
 
       <section className="wrap deals-hero">
         <span className="eyebrow muted">
-          <CalendarDays size={14} /> UGENS TILBUD · UGE {week}
+          <CalendarDays size={14} /> UGENS TILBUD · {weekLabel.toLocaleUpperCase("da-DK")}
         </span>
         <h1>
           {deals.length > 0
@@ -154,7 +161,7 @@ export default function UgensTilbudPage() {
             : latestReadIsFresh
               ? `Ingen friske pristjek lige nu`
               : `Ingen friske pristjek lige nu – seneste læsning var ${updated}, den vises ikke som aktuel`}</span>{" "}
-          · Uge {week} ·{" "}
+          · {weekLabel.charAt(0).toLocaleUpperCase("da-DK")}{weekLabel.slice(1)} ·{" "}
           <span>
             Vi kan modtage provision, når du handler via et partnerlink. Din
             pris ændres ikke.

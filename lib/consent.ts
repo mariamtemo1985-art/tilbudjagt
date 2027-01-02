@@ -11,13 +11,23 @@ export const CONSENT_KEY = "tilbudjagt_consent";
 export const CONSENT_EVENT = "tilbudjagt:consentchange";
 export const OPEN_CONSENT_EVENT = "tilbudjagt:openconsent";
 
+// Round 23: a choice is valid for 365 days; after that the banner asks again
+// on the next page view (a missing or unreadable date counts as expired).
+const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
+function freshTs(ts: unknown): boolean {
+  if (typeof ts !== "string") return false;
+  const t = Date.parse(ts);
+  return Number.isFinite(t) && Date.now() - t >= 0 && Date.now() - t <= CONSENT_MAX_AGE_MS;
+}
+
 function isValid(value: unknown): value is ConsentChoice {
   if (!value || typeof value !== "object") return false;
   const c = value as Partial<ConsentChoice>;
   return (
     c.v === 1 &&
     typeof c.analytics === "boolean" &&
-    typeof c.marketing === "boolean"
+    typeof c.marketing === "boolean" &&
+    freshTs(c.ts)
   );
 }
 

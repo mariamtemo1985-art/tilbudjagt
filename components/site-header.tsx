@@ -2,10 +2,13 @@
 
 import { useState } from "react";
 import { Bell, Menu, Search, Tag, X } from "lucide-react";
+import ThemeToggle from "@/components/theme-toggle";
 
 export const NAV_LINKS: { href: string; label: string }[] = [
   { href: "/rabatkoder", label: "Rabatkoder" },
   { href: "/ugens-tilbud", label: "Ugens tilbud" },
+  // Round 23: the menu was missing a page the footer has («Alle tilbud»).
+  { href: "/tilbud", label: "Alle tilbud" },
   { href: "/#prissammenligning", label: "Prissammenligning" },
   { href: "/butikker", label: "Se butikker" },
   { href: "/guides", label: "Guides" },
@@ -28,6 +31,7 @@ export default function SiteHeader() {
         ))}
       </nav>
       <div className="header-actions">
+        <ThemeToggle />
         <a className="search-btn" href="/#prissammenligning" aria-label="Søg og sammenlign priser">
           <Search size={17} aria-hidden="true" /><span className="search-btn-text">Søg</span>
         </a>

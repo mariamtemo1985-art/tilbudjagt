@@ -186,7 +186,7 @@ for (const [what, re] of [
 for (const css of ["app/globals.css", "public/css/consent-static.css"]) {
   const s = read(css);
   if (!/\.tj-direct-note\{[^}]*color:#1f3527/.test(s)) fail(`${css}: .tj-direct-note style missing`);
-  if (!/@media \(prefers-color-scheme: dark\)\{\.tj-direct-note\{[^}]*color:#d7e6dc/.test(s)) fail(`${css}: .tj-direct-note has no dark-mode style`);
+  if (!/@media \(prefers-color-scheme: dark\)\{(?:html:not\(\[data-tj-theme="light"\]\) )?\.tj-direct-note\{[^}]*color:#d7e6dc/.test(s)) fail(`${css}: .tj-direct-note has no dark-mode style`);
 }
 const textFiles = ["components/pages/rabatkoder-page.tsx", "components/pages/guide-page.tsx", "app/butikker/[slug]/store-detail.tsx"];
 if (!/data-affiliate="1"[\s\S]{0,200}tj-reklamelink">Reklamelink/.test(read("components/coupon-directory.tsx"))) fail("components/coupon-directory.tsx: coupon CTA lost its «Reklamelink» label");
@@ -207,7 +207,7 @@ if (!problems.some((p) => p.includes("Direkte link") || p.includes("syncNote") |
 // ---------- 7. Consent dialog ----------
 for (const css of ["app/globals.css", "public/css/consent-static.css"]) {
   const s = read(css);
-  if (!/@media \(prefers-color-scheme: dark\)\{\s*\.tj-consent\{[^}]*--tj-consent-bg:#17211b/.test(s)) fail(`${css}: consent card has no dark-mode colours (white card on dark page)`);
+  if (!/@media \(prefers-color-scheme: dark\)\{\s*(?:html:not\(\[data-tj-theme="light"\]\) )?\.tj-consent\{[^}]*--tj-consent-bg:#17211b/.test(s)) fail(`${css}: consent card has no dark-mode colours (white card on dark page)`);
   if (!/\.tj-consent-actions-save\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/.test(s)) fail(`${css}: expanded consent view does not keep all three buttons in a row`);
   if (!/\.tj-consent-more\{/.test(s)) fail(`${css}: .tj-consent-more (policy link outside the clamped paragraph) missing`);
 }

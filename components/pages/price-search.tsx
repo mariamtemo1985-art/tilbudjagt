@@ -16,14 +16,18 @@ const cleanName = (n: string) => n.replace(/&quot;/g, '"').replace(/&amp;/g, "&"
 const normalize = (n: string) => cleanName(n).toLocaleLowerCase("da-DK").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 /** Danish plurals for counts shown in the result text ("1 butik", "3 butikker"). */
 const stores = (n: number) => `${n} ${n === 1 ? "butik" : "butikker"}`;
-function updateQueryUrl(query: string) {
+// Round 23: typing no longer rewrites the address while the visitor writes;
+// only a submitted search (or clearing a submitted one) updates /?q=.
+function updateQueryUrl(query: string, push: boolean) {
   const url = new URL(window.location.href);
   if (query.trim().length >= 2) url.searchParams.set("q", query.trim());
   else url.searchParams.delete("q");
-  window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  if (push) window.history.pushState(window.history.state, "", next);
+  else window.history.replaceState(window.history.state, "", next);
 }
 
-export default function PriceSearch({ onActiveChange }: { onActiveChange?: (active: boolean) => void }) {
+export default function PriceSearch({ onActiveChange, directoryCount = 0, feedStoreCount = 0 }: { onActiveChange?: (active: boolean) => void; directoryCount?: number; feedStoreCount?: number }) {
   const [q, setQ] = useState("");
   const [data, setData] = useState<Result | null>(null);
   const [busy, setBusy] = useState(false);
@@ -130,7 +134,6 @@ export default function PriceSearch({ onActiveChange }: { onActiveChange?: (acti
     setFailed(false);
     setStore("all");
     setMaxPrice("all");
-    updateQueryUrl(q);
     const text = q.trim();
     if (text.length < 2) { setBusy(false); return; }
     setBusy(true);
@@ -140,7 +143,11 @@ export default function PriceSearch({ onActiveChange }: { onActiveChange?: (acti
     return () => { if (timer.current) clearTimeout(timer.current); };
   }, [q, runQuery]);
 
-  const onSubmit = (event: FormEvent) => { event.preventDefault(); void runQuery(q); };
+  const onSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    updateQueryUrl(q, true);
+    void runQuery(q);
+  };
   const Link = ({ row, label }: { row: Row; label: string }) => (
     <a className="ps-link tj-affiliate-cta" href={row.url} target="_blank" rel="sponsored nofollow noopener noreferrer" data-affiliate="1" aria-label={`${label} hos ${row.store} – Reklamelink`}>
       Se hos {row.store}<span className="tj-reklamelink">Reklamelink</span><ArrowRight size={12} aria-hidden="true" />
@@ -177,11 +184,11 @@ export default function PriceSearch({ onActiveChange }: { onActiveChange?: (acti
         {data && data.ok && groups.length > 0 && (
           <>
             <h3 className="ps-title">Resultater for «{cleanName(data.query)}»</h3>
-            <p className="ps-meta">Søgt i produktfeeds fra {stores(data.storesChecked)}. {matchedItems} prissvar fra {stores(matchedStores)} matcher «{cleanName(data.query)}». Ikke alle danske butikker er med.</p>
+            <p className="ps-meta">Søgt i produktfeeds fra {stores(data.storesChecked)}. {matchedItems} prissvar fra {stores(matchedStores)} matcher «{cleanName(data.query)}».{directoryCount > 0 ? ` Butiksoversigten på /butikker viser alle ${directoryCount} butikker på TilbudJagt; søgningen her dækker kun de${feedStoreCount > 0 ? ` ${feedStoreCount}` : ""} butikker, der deler produktfeeds.` : " Ikke alle danske butikker er med."}</p>
             <div className="ps-controls" aria-label="Sortér og filtrer resultater">
-              <label>Butik<select value={store} onChange={(event) => setStore(event.target.value)}><option value="all">Alle resultatbutikker</option>{storeOptions.map(([slug, name]) => <option key={slug} value={slug}>{name}</option>)}</select></label>
-              <label>Højeste pris<select value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)}><option value="all">Alle</option><option value="250">250 kr.</option><option value="500">500 kr.</option><option value="1000">1.000 kr.</option><option value="2000">2.000 kr.</option></select></label>
-              <label>Sortér<select value={sort} onChange={(event) => setSort(event.target.value as Sort)}><option value="price">Laveste pris først</option><option value="stores">Flest butikker først</option><option value="name">Produktnavn</option></select></label>
+              <label htmlFor="ps-store">Butik<select id="ps-store" value={store} onChange={(event) => setStore(event.target.value)}><option value="all">Alle resultatbutikker</option>{storeOptions.map(([slug, name]) => <option key={slug} value={slug}>{name}</option>)}</select></label>
+              <label htmlFor="ps-max">Højeste pris<select id="ps-max" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)}><option value="all">Alle</option><option value="250">250 kr.</option><option value="500">500 kr.</option><option value="1000">1.000 kr.</option><option value="2000">2.000 kr.</option></select></label>
+              <label htmlFor="ps-sort">Sortér<select id="ps-sort" value={sort} onChange={(event) => setSort(event.target.value as Sort)}><option value="price">Laveste pris først</option><option value="stores">Flest butikker først</option><option value="name">Produktnavn</option></select></label>
               {(store !== "all" || maxPrice !== "all" || sort !== "price") && <button type="button" className="ps-reset" onClick={() => { setStore("all"); setMaxPrice("all"); setSort("price"); }}>Nulstil filtre</button>}
             </div>
             <ul className="ps-groups">

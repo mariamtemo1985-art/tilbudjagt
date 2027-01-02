@@ -9,7 +9,9 @@
   function readChoice() {
     try {
       const value = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (value && value.v === 1 && typeof value.analytics === "boolean" && typeof value.marketing === "boolean") {
+      // Round 23: a choice older than 365 days is asked again.
+      var ts = value && Date.parse(value.ts || "");
+      if (value && value.v === 1 && typeof value.analytics === "boolean" && typeof value.marketing === "boolean" && ts && Date.now() - ts >= 0 && Date.now() - ts <= 31536000000) {
         return value;
       }
     } catch (_) { /* Storage may be unavailable in private mode. */ }
@@ -83,9 +85,9 @@
          <button type="button" class="tj-consent-btn" id="tj-static-settings">Indstillinger</button>`;
     root.innerHTML = `
       <section class="tj-consent" role="dialog" aria-modal="true" aria-label="Vi bruger cookies">
-        <button type="button" class="tj-consent-close" id="tj-static-close" aria-label="Luk cookiebanner" title="Luk">×</button>
+        <button type="button" class="tj-consent-close" id="tj-static-close" aria-label="Luk cookiebanner uden at vælge" title="Luk cookiebanner"><span aria-hidden="true">×</span><span class="tj-consent-close-text">Luk</span></button>
         <h2 class="tj-consent-title">Vi bruger cookies</h2>
-        <p class="tj-consent-body">Nødvendige cookies får siden til at virke. Statistik og markedsføring bruges kun, hvis du accepterer. Partnerlinks åbnes direkte uden sporing, indtil du accepterer.</p><p class="tj-consent-more"><a href="/cookies.html" class="tj-consent-link">Cookiepolitik</a></p>
+        <p class="tj-consent-body"><span class="tj-consent-body-long">Nødvendige cookies får siden til at virke. Statistik og markedsføring bruges kun, hvis du accepterer. Partnerlinks åbnes direkte uden sporing, indtil du accepterer.</span><span class="tj-consent-body-short">Vi bruger nødvendige cookies. Statistik og markedsføring bruges kun med dit samtykke.</span></p><p class="tj-consent-more"><a href="/cookies.html" class="tj-consent-link">Cookiepolitik</a></p>
         ${state.expanded ? settingsHtml() : ""}
         <div class="tj-consent-actions${state.expanded ? " tj-consent-actions-save" : ""}">${actions}</div>
       </section>`;

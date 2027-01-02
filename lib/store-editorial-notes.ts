@@ -59,7 +59,7 @@ export const CATEGORY_EDITORIAL_NOTES: Record<string, string> = {
   mobiltelefoner:
     "Vi sammenligner kun samme modelnummer og lager. Lager og farve kan ændre sig mellem to hentninger, så prisen på butikkens side er den gældende.",
   "printere-og-blaek":
-    "Bækpatroner til samme printer kan hedde næsten det samme, men have forskellige ydelser. Sammenlign sidetal pr. patron, ikke kun pris.",
+    "Blækpatroner til samme printer kan hedde næsten det samme, men have forskellige ydelser. Sammenlign sidetal pr. patron, ikke kun pris.",
   luftrensere:
     "Luftrensere har forskellig kapacitet til rumstørrelse. Vælg ud fra det rum, den skal stå i, og filterprisen over tid — ikke kun dagens pris.",
   headset:

@@ -25,7 +25,7 @@ export default function RedaktionPage() {
       <SiteHeader />
 
       <article className="wrap guide-article">
-        <Link className="text-link" href="/">
+        <Link className="text-link back-link" href="/">
           <ArrowLeft size={15} /> Tilbage til forsiden
         </Link>
         <span className="eyebrow muted">

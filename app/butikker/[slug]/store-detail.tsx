@@ -19,6 +19,9 @@ import {
   isAffiliateLink,
 } from "@/lib/stores";
 
+// Round 23: prices always use Danish thousand separators (1.249 kr.).
+const krFormat = new Intl.NumberFormat("da-DK", { style: "currency", currency: "DKK", maximumFractionDigits: 0 });
+
 type Language = "da";
 
 const copy = {
@@ -144,7 +147,7 @@ export default function StoreDetail({
     <main lang="da">
       <SiteHeader />
       <section className="wrap store-detail">
-        <a className="text-link" href={`${prefix}/butikker`}>
+        <a className="text-link back-link" href={`${prefix}/butikker`}>
           <ArrowLeft size={16} /> {t.allStores}
         </a>
         <div className="store-detail-card">
@@ -185,16 +188,17 @@ export default function StoreDetail({
             <p className="visit-hint" data-no-website="1">{t.noWebsite}</p>
           ) : (
           <a
-            className={partner ? "partner-cta" : "store-direct-cta"}
+            className={partner ? "partner-cta tj-affiliate-cta" : "store-direct-cta"}
             href={href}
             target="_blank"
+            data-affiliate={partner ? "1" : undefined}
             rel={
               partner
                 ? "sponsored nofollow noopener noreferrer"
                 : "noopener noreferrer"
             }
           >
-            {t.visit(store.name)} <ArrowRight size={16} />
+            {t.visit(store.name)} {partner && <span className="tj-reklamelink">Reklamelink</span>} <ArrowRight size={16} />
           </a>
           )}
           <ShareStoreButton
@@ -295,7 +299,7 @@ export default function StoreDetail({
                     >
                       <span className="store-deal-title">{title}</span>
                       <span className="store-deal-price">
-                        {deal.price} kr. <s>{deal.oldPrice} kr.</s>
+                        <span translate="no">{krFormat.format(deal.price)}</span> <s><span translate="no">{krFormat.format(deal.oldPrice)}</span></s>
                       </span>
                       <span className="store-deal-discount">
                         -{deal.discount}%

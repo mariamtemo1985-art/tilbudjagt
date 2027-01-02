@@ -26,9 +26,11 @@ const dateFmt = new Intl.DateTimeFormat("da-DK", {
 type Props = {
   cross: CrossComparison[];
   unit: UnitComparison[];
+  directoryCount?: number;
+  feedStoreCount?: number;
 };
 
-export default function PriceCompare({ cross, unit }: Props) {
+export default function PriceCompare({ cross, unit, directoryCount = 0, feedStoreCount = 0 }: Props) {
   const [searchActive, setSearchActive] = useState(false);
   const money = (n: number) => (Number.isInteger(n) ? kr0.format(n) : kr.format(n));
 
@@ -44,11 +46,11 @@ export default function PriceCompare({ cross, unit }: Props) {
         </div>
       </div>
 
-      <PriceSearch onActiveChange={setSearchActive} />
+      <PriceSearch onActiveChange={setSearchActive} directoryCount={directoryCount} feedStoreCount={feedStoreCount} />
 
       {!searchActive && (cross.length > 0 || unit.length > 0) && (
         <p className="compare-examples-note">
-          <strong>Eksempler</strong> fra vores feeds – søg efter et produkt for at se dine egne resultater.
+          <strong>Eksempler – ikke aktuelle tilbud</strong> fra vores feeds (fx fra tidligere læsninger). Søg efter et produkt for at se dine egne resultater.
         </p>
       )}
 

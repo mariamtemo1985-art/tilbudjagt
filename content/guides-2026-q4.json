@@ -1346,7 +1346,10 @@
         "heading": "3. Gavekort og toldregler – de to ting, der oftest overrasker",
         "paragraphs": [
           "Gavekort er som udgangspunkt gyldige i tre år. Kortere frister skal fremgå tydeligt af betingelserne og må ikke være urimeligt korte. Elektroniske gavekort med chip, stregkode eller QR-kode kan du som udgangspunkt få udbetalt op til et år efter, at kortet er udløbet, mens papirgavekort ikke kan indløses på samme måde. Gavekortets værdi går tabt, hvis butikken går konkurs, så brug dem helst hurtigt.",
-          "Køb fra lande uden for EU kan udløse told, moms og håndteringsgebyr. Tjek altid de aktuelle regler og den samlede pris hos toldmyndigheden og butikken, før du køber; vi angiver her ingen fast eurotakst."
+          "Køb fra lande uden for EU kan udløse told, moms og håndteringsgebyr. Tjek altid de aktuelle regler og den samlede pris hos toldmyndigheden og butikken, før du køber; vi angiver her ingen fast eurotakst.",
+          "Forbrug.dk oplyser (siden blev besøgt 18. december 2026), at et gavekort har en gyldighed på tre år, medmindre der er aftalt en kortere frist, og at fristen ikke må være urimelig kort. Hvis butikken nægter at indløse et gavekort, der er udløbet inden den almindelige treårige forældelse, kan du klage til Mæglingsteamet for Forbrugerklager.",
+          "Et elektronisk gavekort kan som udgangspunkt indløses til kontanter, hvis modtageren ikke vil bruge det. Butikken kan kræve et gebyr, men det skal være aftalt og svare til de faktiske omkostninger. Forbrug.dk skriver, at et gebyr på 25 kroner efter Forbrugerombudsmandens opfattelse næppe er i strid med betalingsloven, hvis det svarer til omkostningerne. Er gavekortet ikke elektronisk, kan modtageren som udgangspunkt ikke forlange pengene retur.",
+          "Hvis butikken lukker eller skifter ejer, kan værdien gå tabt. Forbrug.dk anbefaler at bruge beviset så hurtigt som muligt. Et oplevelsesgavekort kan have en kort frist for selve oplevelsen, men værdien skal stadig bevares i en rimelig periode. Tænk på, om modtageren kan bytte eller få pengene tilbage, før du køber."
         ],
         "links": [
           {
@@ -1373,14 +1376,6 @@
         "heading": "6. Brugt, genbrug og oplevelser",
         "paragraphs": [
           "En brugt bog, et genbrugt legetøj eller en gennemtænkt oplevelse kan være en bedre gave end noget nyt. Køber du brugt, så spørg til stand, mangler og om emballagen findes. Gem annoncen, så du kan dokumentere, hvad der blev lovet. For oplevelser skal modtageren kunne bruge gaven inden for kort tid, ellers risikerer du at betale for noget, der aldrig bliver brugt."
-        ]
-      },
-      {
-        "heading": "7. Gavekort og oplevelsesgaver: reglerne, før du køber",
-        "paragraphs": [
-          "Forbrug.dk oplyser (siden blev besøgt 18. december 2026), at et gavekort har en gyldighed på tre år, medmindre der er aftalt en kortere frist, og at fristen ikke må være urimelig kort. Hvis butikken nægter at indløse et gavekort, der er udløbet inden den almindelige treårige forældelse, kan du klage til Mæglingsteamet for Forbrugerklager.",
-          "Et elektronisk gavekort kan som udgangspunkt indløses til kontanter, hvis modtageren ikke vil bruge det. Butikken kan kræve et gebyr, men det skal være aftalt og svare til de faktiske omkostninger. Forbrug.dk skriver, at et gebyr på 25 kroner efter Forbrugerombudsmandens opfattelse næppe er i strid med betalingsloven, hvis det svarer til omkostningerne. Er gavekortet ikke elektronisk, kan modtageren som udgangspunkt ikke forlange pengene retur.",
-          "Hvis butikken lukker eller skifter ejer, kan værdien gå tabt. Forbrug.dk anbefaler at bruge beviset så hurtigt som muligt. Et oplevelsesgavekort kan have en kort frist for selve oplevelsen, men værdien skal stadig bevares i en rimelig periode. Tænk på, om modtageren kan bytte eller få pengene tilbage, før du køber."
         ]
       },
       {
@@ -1488,27 +1483,6 @@
           {
             "label": "OBH Nordica badevægt BMI Scale",
             "query": "OBH Nordica Badevægt",
-            "maxPrice": 300
-          }
-        ]
-      },
-      {
-        "caption": "Strømbanker til under 300 kroner fra butiksfeedene – læst med tidspunkt",
-        "afterSection": 7,
-        "picks": [
-          {
-            "label": "Sandberg Magnet Powerbank 5000 Saver – 5 Ah",
-            "query": "Sandberg Magnet Powerbank 5000",
-            "maxPrice": 300
-          },
-          {
-            "label": "Sandberg Saver Powerbank 20000 mAh",
-            "query": "Sandberg Saver Powerbank 20000",
-            "maxPrice": 300
-          },
-          {
-            "label": "Sandberg Powerbank USB-C PD 20W 20000 mAh",
-            "query": "Sandberg Powerbank USB-C PD 20W",
             "maxPrice": 300
           }
         ]

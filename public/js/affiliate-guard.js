@@ -26,7 +26,9 @@
   function siteMarketing() {
     try {
       var v = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (v && v.v === 1 && typeof v.marketing === "boolean") return v.marketing;
+      // Round 23: same 365-day rule as lib/consent.ts; an expired choice counts as none.
+      var ts = v && Date.parse(v.ts || "");
+      if (v && v.v === 1 && typeof v.marketing === "boolean" && ts && Date.now() - ts >= 0 && Date.now() - ts <= 31536000000) return v.marketing;
     } catch (_) { /* private mode */ }
     var m = document.cookie.match(/(?:^|;\s*)tj_consent=a[01]m([01])(?:;|$)/);
     return m ? m[1] === "1" : false;
@@ -258,6 +260,9 @@
         gate(a);
       }
       syncNote(document.querySelectorAll('a[data-tj-gated="1"]').length);
+      // Round 23: the SSR label «Reklamelink» is hidden by CSS until the
+      // visitor has accepted marketing; only then is it a true label.
+      document.documentElement.setAttribute("data-tj-links", ok ? "on" : "off");
     } finally {
       applying = false;
     }

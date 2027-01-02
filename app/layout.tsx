@@ -118,6 +118,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <meta name="google-adsense-account" content="ca-pub-6832134002041834" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <script
+          // Round 23: apply a stored light/dark choice before first paint.
+          id="tjThemeInit"
+          dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("tilbudjagt_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-tj-theme",t)}catch(e){}` }}
+        />
         <script dangerouslySetInnerHTML={{ __html: consentDefaults }} />
         <script src="/js/affiliate-guard.js" defer />
       </head>

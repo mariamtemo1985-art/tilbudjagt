@@ -442,6 +442,8 @@ export default function StoreBrowser({
                 : key === "dagligvarer"
                   ? copy.supermarkets
                   : STORE_CATEGORIES[key][lang]}
+              {/* Round 23: the count makes single-store categories visible. */}
+              <span className="filter-count">{key === "alle" ? stores.length : stores.filter((store) => store.category === key).length}</span>
             </button>
           ))}
         </div>

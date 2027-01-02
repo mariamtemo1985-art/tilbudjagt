@@ -111,12 +111,15 @@ export const ROUND17_AUDIT = (route) => {
     const MONTHS = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
     const dates = [...document.querySelectorAll(".guides-list .guide-card-meta")].map((m) => {
       const t = /(\d{1,2})\.\s+([a-zæøå]+)\s+(\d{4})/i.exec(m.textContent || "");
-      return t ? { label: m.closest(".guide-card")?.querySelector("h2")?.textContent?.trim() || m.textContent.trim(), ms: Date.UTC(+t[3], MONTHS.indexOf(t[2].toLowerCase()), +t[1]) } : { label: m.textContent.trim(), ms: null };
+      return t ? { el: m, label: m.closest(".guide-card")?.querySelector("h2")?.textContent?.trim() || m.textContent.trim(), ms: Date.UTC(+t[3], MONTHS.indexOf(t[2].toLowerCase()), +t[1]) } : { label: m.textContent.trim(), ms: null };
     });
     if (dates.length < 10) out.push(`only ${dates.length} guide dates found`);
     for (let i = 0; i < dates.length; i++) {
       if (dates[i].ms === null) { out.push(`guide without readable date: «${dates[i].label}»`); break; }
-      if (i && dates[i].ms > dates[i - 1].ms) { out.push(`guides not sorted by update date: «${dates[i - 1].label}» before newer «${dates[i].label}»`); break; }
+      const seasonalFinished = new Set([...document.querySelectorAll(".guide-card")].filter((c) => c.querySelector(".guide-season-past")).map((c) => c));
+      const slugOf = (m) => m && m.closest(".guide-card");
+      if (i && seasonalFinished.has(slugOf(dates[i - 1].el)) && !seasonalFinished.has(slugOf(dates[i].el))) { out.push(`finished-season guide still before newer guides: «${dates[i - 1].label}»`); break; }
+      if (i && dates[i].ms > dates[i - 1].ms && !(seasonalFinished.has(slugOf(dates[i].el)) && !seasonalFinished.has(slugOf(dates[i - 1].el)))) { out.push(`guides not sorted by update date: «${dates[i - 1].label}» before newer «${dates[i].label}»`); break; }
     }
   }
 

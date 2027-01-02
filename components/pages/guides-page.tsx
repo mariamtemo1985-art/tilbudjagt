@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import CookieSettingsLink from "@/components/cookie-settings-link";
-import { isSeasonalPromotionActive } from "@/lib/seasonal";
+import { isSeasonalPromotionActive, seasonalRank } from "@/lib/seasonal";
 import { ArrowRight, BookOpen, Tag } from "lucide-react";
 import { getPublishedGuides } from "@/lib/guides";
 import { localizeGuide } from "@/lib/guides-i18n";
@@ -91,7 +91,8 @@ export default function GuidesPage({ lang = "da" }: { lang?: Locale }) {
     // Round 17: the list follows the update date shown on every card,
     // newest first. A finished season is still labelled (seasonalPast) and is
     // never promoted on the homepage or in a hero banner.
-    .sort((a, b) => guideUpdatedMs(b.updated) - guideUpdatedMs(a.updated))
+    // Round 23: finished seasons always go last, then newest update first.
+    .sort((a, b) => seasonalRank(a.slug) - seasonalRank(b.slug) || guideUpdatedMs(b.updated) - guideUpdatedMs(a.updated))
     .map((guide) => localizeGuide(guide, lang));
   const items: GuideListItem[] = guides.map((guide) => {
     const words = guide.sections.reduce(

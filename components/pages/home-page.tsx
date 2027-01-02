@@ -121,8 +121,12 @@ export default function HomePage({
   weeklyDeals,
   comparisons,
   latestGuides,
+  directoryCount = 0,
+  feedStoreCount = 0,
 }: {
   weeklyDeals: DealCard[];
+  directoryCount?: number;
+  feedStoreCount?: number;
   comparisons: { cross: CrossComparison[]; unit: UnitComparison[] };
   latestGuides: LatestGuide[];
 }) {
@@ -193,7 +197,7 @@ export default function HomePage({
         </div>
       </section>
 
-      <PriceCompare cross={comparisons.cross} unit={comparisons.unit} />
+      <PriceCompare cross={comparisons.cross} unit={comparisons.unit} directoryCount={directoryCount} feedStoreCount={feedStoreCount} />
 
       <GuideHighlights lang={lang} guides={latestGuides} />
 
